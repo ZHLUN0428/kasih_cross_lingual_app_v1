@@ -28,7 +28,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // TODO: 安卓上面可以，之後去其他設定看看
-
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     return ScreenUtilInit(
       designSize: const Size(360, 690),
@@ -40,7 +39,7 @@ class MyApp extends StatelessWidget {
           locale: context.locale,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
-            primarySwatch: Colors.orange,
+            primarySwatch: Colors.red,
           ),
           // 根據有沒有登入，會進入一個分流頁面，這個分流頁面將會寫在最外面
           home: const DiverseHomeLogin(),
@@ -48,5 +47,5 @@ class MyApp extends StatelessWidget {
       },
     );
   }
-}
 
+}

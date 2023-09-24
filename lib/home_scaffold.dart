@@ -3,7 +3,8 @@
 // 像是選擇是否需要每次登進去 app 都要撥出這些東西等等
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+// 主目錄
+import 'homePage/homePage.dart';
 
 class DiverseHomeLogin extends StatefulWidget {
   const DiverseHomeLogin({Key? key}) : super(key: key);
@@ -29,12 +30,76 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  int currentPageIndex = 0;
+  static final GlobalKey<FormState> _floatKey = GlobalKey<FormState>();
+
+  // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
+  final dynamic myFloatingButton = SizedBox(
+    height: 75.0,
+    width: 75.0,
+    child: InkWell(
+      onLongPress: (){print(1);},
+      child: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(
+          Icons.mic_rounded,
+          size: 40.0,
+        ),
+      ),
+    ),
+  );
+
+  final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
+    FloatingActionButtonLocation.centerDocked,
+    offsetX: 0,
+    offsetY: 0,
+  );
+
+  // 基本目錄都在這邊做設定
+  List<Widget> _buildScreen() {
+    return [
+       UnderConstructionWidget(), // TODO: 設計 homepage
+       UnderConstructionWidget(), // TODO: 翻譯頁面
+       UnderConstructionWidget(), // TODO: 資源頁面
+       UnderConstructionWidget()  // TODO: 個人帳號管理
+    ];
+  }
+
+  // 底下 appber 的參數都在這邊設定
+  List<Widget> _buildBottomAppbar() {
+    return [
+      NavigationDestination(
+        icon: const Icon(Icons.home_filled),
+        label: "MAIN_BOTTOMBAR_HOME_BTN".tr(),
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.translate),
+        label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
+      ),
+      // FloatingActionButton(
+      //   onPressed: (){},
+      //   tooltip: 'Increment',
+      //   elevation: 4.0,
+      //   child: const Icon(Icons.add),
+      // ),
+      NavigationDestination(
+        icon: const Icon(Icons.difference),
+        label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.person),
+        label: "MAIN_BOTTOMBAR_ACCOUNT_BTN".tr(),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    PersistentTabController controller;
-    controller = PersistentTabController(initialIndex: 0);
+    List<Widget> differentPages = _buildScreen();
+    List<Widget> bottomAppbar = _buildBottomAppbar();
     const double appbarHeight = 130.0; // 設定上面高度
     const double navbarHeight = 78.0; // 設定底下高度
+
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
@@ -43,83 +108,49 @@ class _HomePageState extends State<HomePage> {
           preferredSize: const Size.fromHeight(appbarHeight),
           child: AppBar(
             centerTitle: true,
-            backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0),      // 設計師要求的，要去 figma 上面看
-
+            backgroundColor:
+                const Color.fromRGBO(217, 102, 102, 1.0), // 設計師要求的，要去 figma 上面看
           ),
         ),
         backgroundColor: Colors.black,
-        resizeToAvoidBottomInset: false, // 不要讓鍵盤擠壓頁面
-        body: PersistentTabView(
-          context,
-          bottomScreenMargin: navbarHeight,
-          navBarHeight: navbarHeight,
-          controller: controller,
-          screens: _buildScreen(),
-          items: _navBarsItems(),
-          confineInSafeArea: true,
-          backgroundColor: Colors.white,
-          // NOTE: 若要更改顏色從這邊改
-          resizeToAvoidBottomInset: true,
-          // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
-          hideNavigationBarWhenKeyboardShows: true,
-          // Recommended to set 'resizeToAvoidBottomInset' as true while using this argument. Default is true.
-          decoration: NavBarDecoration(
-            borderRadius: BorderRadius.circular(10.0),
-            colorBehindNavBar: Colors.green,
-          ),
-          popAllScreensOnTapOfSelectedTab: true,
-          popActionScreens: PopActionScreensType.all,
-          navBarStyle: NavBarStyle.style15, // NOTE:15 可以幫我們把中間的按鈕弄出來，但有時候會有問題
+        resizeToAvoidBottomInset: false,
+        // 不要讓鍵盤擠壓頁面
+        // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],
+        body: differentPages[currentPageIndex],
+        // 下面的選單
+        bottomNavigationBar: NavigationBar(
+          onDestinationSelected: (int index) {
+            setState(() {
+              // 我把floating 的按鈕寫在 list 中，所以 要跳過一個數字
+              currentPageIndex = index;
+            });
+          },
+          indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
+          selectedIndex: currentPageIndex,
+          destinations: bottomAppbar,
         ),
+
+        floatingActionButton: myFloatingButton,
+        floatingActionButtonLocation: fabLocation,
       ),
     );
   }
-
-  List<Widget> _buildScreen() {
-    return [
-      const Placeholder(), // TODO: 設計 homepage
-      const Text("幹尼娘"), // TODO: 翻譯頁面
-      const Text("幹尼娘"), // TODO: 鏈結到翻譯頁面或是當作按鈕
-      const Placeholder(), // TODO: 資源頁面
-      const Text("機機大")  // TODO: 個人帳號管理
-    ];
-  }
-
-  List<PersistentBottomNavBarItem> _navBarsItems() {
-    return [
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.home_filled),
-        title: 'MAIN_BOTTOMBAR_HOME_BTN'.tr(),
-        activeColorPrimary: Colors.black,
-        inactiveColorPrimary: Colors.black,
-      ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.translate),
-        title: 'MAIN_BOTTOMBAR_TRANSLATE_BTN'.tr(),
-        activeColorPrimary: Colors.black,
-        inactiveColorPrimary: Colors.black,
-      ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.mic_rounded, color: Colors.white, size: 70),
-        activeColorPrimary: Colors.red,
-        inactiveColorPrimary: Colors.red,
-      ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.difference),
-        title: 'MAIN_BOTTOMBAR_RESOURCE_BTN'.tr(),
-        activeColorPrimary: Colors.black,
-        inactiveColorPrimary: Colors.black,
-      ),
-      PersistentBottomNavBarItem(
-        icon: const Icon(Icons.person),
-        title: 'MAIN_BOTTOMBAR_ACCOUNT_BTN'.tr(),
-        activeColorPrimary: Colors.black,
-        inactiveColorPrimary: Colors.black,
-      ),
-    ];
-  }
 }
 
+class FloatingButtonCustomLocation extends FloatingActionButtonLocation {
+  late FloatingActionButtonLocation location;
+  late final double offsetX;
+  late final double offsetY;
+
+  FloatingButtonCustomLocation(this.location,
+      {this.offsetX = 0, this.offsetY = 0});
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
+    Offset offset = location.getOffset(scaffoldGeometry);
+    return Offset(offset.dx + offsetX, offset.dy + offsetY);
+  }
+}
 // 以下未來要新增的
 // return StreamBuilder(
 // stream: Auth().authStateChanges,
