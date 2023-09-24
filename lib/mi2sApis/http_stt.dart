@@ -6,18 +6,18 @@ import 'server.dart';
 
 
 Future<List<String>> speech2text(String base64String,  String origin, String trans) async {
-  var service_id = "";
+  var serviceId = "";
   if(origin=='中文'.tr()){
-    service_id = 'A004';
+    serviceId = 'A004';
   }
   else if (origin=='英文'.tr()){
-    service_id = 'A006';
+    serviceId = 'A006';
   }
   else if (origin == '印尼文'.tr()){
-    service_id = 'A007';
+    serviceId = 'A007';
   }
   else if (origin == '台語'.tr()){
-    service_id = 'A005';
+    serviceId = 'A005';
   }
 
   final response = await http.post(
@@ -29,7 +29,7 @@ Future<List<String>> speech2text(String base64String,  String origin, String tra
       "audio_data": base64String,
       "audio_format": "wav",
       "token": "2023@asr@MigrantWorkers",
-      "service_id": service_id,
+      "service_id": serviceId,
     }),
   );
 
@@ -37,19 +37,19 @@ Future<List<String>> speech2text(String base64String,  String origin, String tra
 
   if (response.statusCode == 200) {
     print(response.statusCode.toString());
-    var text_response = jsonDecode(response.body);
-    print(text_response['words_list']);
-    print(text_response['words_list'][0].replaceAll("<SPOKEN_NOISE>", ""));
-    var translation_text = text_response['words_list'][0].replaceAll("<SPOKEN_NOISE>", "");
-    if(service_id == 'A004')
+    var textResponse = jsonDecode(response.body);
+    print(textResponse['words_list']);
+    print(textResponse['words_list'][0].replaceAll("<SPOKEN_NOISE>", ""));
+    var translationText = textResponse['words_list'][0].replaceAll("<SPOKEN_NOISE>", "");
+    if(serviceId == 'A004')
     {
-      translation_text = translation_text.replaceAll(" ","");
+      translationText = translationText.replaceAll(" ","");
     }
-    var trans_result = await translate(translation_text,origin,trans);
+    var transResult = await translate(translationText,origin,trans);
 
     List<String> results = []; // result[0]:辨識結果 ; result[1]:翻譯結果
-    results.add(translation_text.toString());
-    results.add(trans_result.toString());
+    results.add(translationText.toString());
+    results.add(transResult.toString());
     return results;
   } else {
     print(response.statusCode.toString());
