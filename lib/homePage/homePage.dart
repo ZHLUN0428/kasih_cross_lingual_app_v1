@@ -1,5 +1,8 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 
+import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -9,25 +12,148 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  double carouselHeight = 268.0;
+  double carouselWidth = 372.0;
+  double carouselMargin = 30.0;
+  int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
+  int currentIndex = 0;
+  // ListViewItem
+  int listViewItemCnt = 8;
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    List<Widget> carouselItems = _buildCarousel();
+    List<Widget> carouselPages = _buildCarouselPage();
+    return Container(
+      margin: EdgeInsets.only(left: carouselMargin, right: carouselMargin),
+      child: Column(
+        children: [
+          CarouselSlider(
+            //NOTE: 上方的 slider
+            options: CarouselOptions(
+              height: carouselHeight,
+              viewportFraction: 1,
+              autoPlay: true,
+              autoPlayInterval: const Duration(seconds: 4),
+              enlargeCenterPage: true,
+              onPageChanged: (index, reason) {
+                setState(() {
+                  print(index);
+                  currentIndex = index;
+                });
+              },
+            ),
+            items: carouselItems.map((Widget container) {
+              return Builder(
+                builder: (BuildContext context) {
+                  return container;
+                },
+              );
+            }).toList(),
+          ),
+          Row(
+            // NOTE: slider 的 page 編號
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: carouselPages,
+          ),
+          Container(
+            margin: const EdgeInsets.only(bottom: 20),
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              // 字體都在這邊設置，之後會全部統一
+              child: Text(
+                "Features",
+                style: TextStyle(fontFamily: "roboto", fontSize: 24),
+              ),
+            ),
+          ),
+          // 以下為 Listview，也就是功能頁面的快捷鍵
+          // 使用 Expanded 讓他不要亂跳
+          Expanded(child: ListView.builder(
+            itemCount: listViewItemCnt,
+            itemBuilder: (BuildContext context, int index) {
+              return buildListViewItem(context, index);
+            },
+          ))
+        ],
+      ),
+    );
+  }
+
+  // 下排的 物件以及快捷鍵都在這邊做設定
+  Widget buildListViewItem(BuildContext context, int index) {
+    return  InkWell(
+      onTap: () {
+        print("Card tapped!"); // TODO 這邊放給他們連結
+      },
+      child: Card(
+        margin: EdgeInsets.only(bottom: carouselMargin),
+        color: Colors.blueGrey,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(25.0)),
+            side: BorderSide(width: 5, color: Colors.transparent)),
+        child: const SizedBox(
+          width: 372,
+            height: 135,
+            child: Center(child: Text("temp"))),
+      ),
+    );
+  }
+
+  List<Widget> _buildCarousel() {
+    // TODO 在這邊新增你想要的東西
+    return [
+      for (int i = 0; i < carouselItemCnt; i++)
+        InkWell(
+          onTap: () {
+            // TODO 可能可以新增連結
+            print("Card tapped!"); // TODO 這邊放給他們連結
+          },
+          child: Card(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(25.0)),
+                side: BorderSide(width: 5, color: Colors.green)),
+            color: Colors.green,
+            margin:
+                EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
+            child: SizedBox(
+              width: carouselWidth,
+              height: carouselHeight,
+              child: Center(
+                // child: Image.asset(name)
+                // TODO: 這邊換成要給他們看的圖片
+                child: Text('Page $i'),
+              ),
+            ),
+          ),
+        ),
+      // 添加更多的 Carousel Item
+    ];
+  }
+
+  List<Widget> _buildCarouselPage() {
+    return [
+      for (int i = 0; i < carouselItemCnt; i++)
+        Container(
+          height: 10,
+          width: 10,
+          margin: const EdgeInsets.only(left: 10, right: 10),
+          decoration: BoxDecoration(
+            color: currentIndex == i ? Colors.red : Colors.grey,
+            shape: BoxShape.circle,
+          ),
+        )
+    ];
   }
 }
 
-
-
-
-
-
-
-
-
 // 這個 widget 讓別人知道還在製作
 class UnderConstructionWidget extends StatelessWidget {
+  const UnderConstructionWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return const Center(
       child: Text(
         "Under Construction",
         style: TextStyle(

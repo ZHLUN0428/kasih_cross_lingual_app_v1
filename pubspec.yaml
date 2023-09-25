@@ -47,6 +47,10 @@ dependencies:
   connectivity_alert_widget: ^2.0.0+2
   battery_plus: ^2.0.2
 
+  # 主頁的左右滑動圖片
+  carousel_slider: ^4.2.1
+
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

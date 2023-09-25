@@ -57,14 +57,14 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
     return [
-      UnderConstructionWidget(), // TODO: 設計 homepage
+      HomePage(), // TODO: 設計 homepage
       UnderConstructionWidget(), // TODO: 翻譯頁面
       UnderConstructionWidget(), // TODO: 資源頁面
       UnderConstructionWidget() // TODO: 個人帳號管理
     ];
   }
 
-  // 底下 appber 的參數都在這邊設定
+  // 底下 appbar 的參數都在這邊設定
   List<Widget> _buildBottomAppbar() {
     return [
       NavigationDestination(
@@ -109,8 +109,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   Widget build(BuildContext context) {
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    const double appbarHeight = 130.0; // 設定上面高度
-    const double navbarHeight = 78.0; // 設定底下高度
+    const double appbarHeight = 80.0; // 設定上面高度
+    const double navbarHeight = 80.0; // 設定底下高度
     const double navbarTopHeight = 40.0; // 設定更上面的圖層
 
     return WillPopScope(
@@ -190,7 +190,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
             ],
           ),
         ),
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.white,
         resizeToAvoidBottomInset: false,
         // 不要讓鍵盤擠壓頁面
         // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
