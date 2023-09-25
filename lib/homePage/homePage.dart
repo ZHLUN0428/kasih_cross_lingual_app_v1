@@ -20,7 +20,7 @@ class _HomePageState extends State<HomePage> {
 
   // bottom
   double bottomItemMargin = 15;
-  double bottomBorderRadious = 10.0;
+  double bottomBorderRadius = 10.0;
   @override
   Widget build(BuildContext context) {
     List<Widget> carouselItems = _buildCarousel();
@@ -81,7 +81,7 @@ class _HomePageState extends State<HomePage> {
                   margin: EdgeInsets.only(bottom: bottomItemMargin),
                   color: Colors.blueGrey,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                      borderRadius: BorderRadius.all(Radius.circular(bottomBorderRadius)),
                       side: const BorderSide(width: 5, color: Colors.transparent)),
                   child: const SizedBox(
                       width: 372,
@@ -103,7 +103,7 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.blueGrey,
                         shape: RoundedRectangleBorder(
                             borderRadius:
-                                BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                                BorderRadius.all(Radius.circular(bottomBorderRadius)),
                             side: const BorderSide(
                                 width: 5, color: Colors.transparent)),
                         child: const SizedBox(
@@ -124,7 +124,7 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.blueGrey,
                         shape: RoundedRectangleBorder(
                             borderRadius:
-                                BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                                BorderRadius.all(Radius.circular(bottomBorderRadius)),
                             side: const BorderSide(
                                 width: 5, color: Colors.transparent)),
                         child: const SizedBox(
