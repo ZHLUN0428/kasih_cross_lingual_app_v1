@@ -17,9 +17,10 @@ class _HomePageState extends State<HomePage> {
   double carouselMargin = 30.0;
   int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
   int currentIndex = 0;
-  // ListViewItem
-  int listViewItemCnt = 8;
 
+  // bottom
+  double bottomItemMargin = 15;
+  double bottomBorderRadious = 10.0;
   @override
   Widget build(BuildContext context) {
     List<Widget> carouselItems = _buildCarousel();
@@ -63,17 +64,79 @@ class _HomePageState extends State<HomePage> {
               // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "Features",
-                style: TextStyle(fontFamily: "roboto", fontSize: 24),
+                style: TextStyle(
+                    fontFamily: "roboto", fontSize: 24), // TODO 改成 global 大小
               ),
             ),
           ),
-          // 以下為 Listview，也就是功能頁面的快捷鍵
-          // 使用 Expanded 讓他不要亂跳
-          Expanded(child: ListView.builder(
-            itemCount: listViewItemCnt,
-            itemBuilder: (BuildContext context, int index) {
-              return buildListViewItem(context, index);
-            },
+          // 下方 Feature
+          Expanded(
+              child: Column(
+            children: [
+              InkWell(
+                onTap: () {
+                  print("Card tapped!"); // TODO 這邊放給他們連結
+                },
+                child: Card(
+                  margin: EdgeInsets.only(bottom: bottomItemMargin),
+                  color: Colors.blueGrey,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                      side: const BorderSide(width: 5, color: Colors.transparent)),
+                  child: const SizedBox(
+                      width: 372,
+                      height: 135,
+                      child: Center(child: Text("temp"))),
+                ),
+              ),
+              Row(
+                children: [
+                  // 左邊
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        print("Card tapped!"); // TODO 這邊放給他們連結
+                      },
+                      child: Card(
+                        margin: EdgeInsets.only(
+                            bottom: bottomItemMargin, right: bottomItemMargin),
+                        color: Colors.blueGrey,
+                        shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                            side: const BorderSide(
+                                width: 5, color: Colors.transparent)),
+                        child: const SizedBox(
+                            width: 372 / 2 - 30,
+                            height: 135,
+                            child: Center(child: Text("temp"))),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        print("Card tapped!"); // TODO 這邊放給他們連結
+                      },
+                      child: Card(
+                        margin: EdgeInsets.only(
+                            bottom: bottomItemMargin, left: bottomItemMargin),
+                        color: Colors.blueGrey,
+                        shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(bottomBorderRadious)),
+                            side: const BorderSide(
+                                width: 5, color: Colors.transparent)),
+                        child: const SizedBox(
+                            width: 372 / 2 - 30,
+                            height: 135,
+                            child: Center(child: Text("temp"))),
+                      ),
+                    ),
+                  )
+                ],
+              )
+            ],
           ))
         ],
       ),
@@ -82,7 +145,7 @@ class _HomePageState extends State<HomePage> {
 
   // 下排的 物件以及快捷鍵都在這邊做設定
   Widget buildListViewItem(BuildContext context, int index) {
-    return  InkWell(
+    return InkWell(
       onTap: () {
         print("Card tapped!"); // TODO 這邊放給他們連結
       },
@@ -93,9 +156,7 @@ class _HomePageState extends State<HomePage> {
             borderRadius: BorderRadius.all(Radius.circular(25.0)),
             side: BorderSide(width: 5, color: Colors.transparent)),
         child: const SizedBox(
-          width: 372,
-            height: 135,
-            child: Center(child: Text("temp"))),
+            width: 372, height: 135, child: Center(child: Text("temp"))),
       ),
     );
   }
@@ -110,9 +171,9 @@ class _HomePageState extends State<HomePage> {
             print("Card tapped!"); // TODO 這邊放給他們連結
           },
           child: Card(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(25.0)),
-                side: BorderSide(width: 5, color: Colors.green)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(bottomItemMargin)),
+                side: const BorderSide(width: 5, color: Colors.green)),
             color: Colors.green,
             margin:
                 EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
@@ -157,7 +218,7 @@ class UnderConstructionWidget extends StatelessWidget {
       child: Text(
         "Under Construction",
         style: TextStyle(
-          fontSize: 24.0, // 自定义字体大小
+          fontSize: 24.0, // TODO 改成 global 大小
           fontWeight: FontWeight.bold, // 自定义字体粗细
           color: Colors.red, // 自定义文本颜色
         ),

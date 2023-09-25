@@ -17,6 +17,7 @@ class HomePageScaffold extends StatefulWidget {
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   int currentPageIndex = 0;
+
   // 設定左上方時間
   late DateTime _currentTime;
   late Timer _timer;
@@ -109,8 +110,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   Widget build(BuildContext context) {
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    const double appbarHeight = 80.0; // 設定上面高度
-    const double navbarHeight = 80.0; // 設定底下高度
+    const double appbarHeight = 120.0; // 設定上面高度
+    const double navbarHeight = 100.0; // 設定底下高度
     const double navbarTopHeight = 40.0; // 設定更上面的圖層
 
     return WillPopScope(
@@ -119,75 +120,81 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         // 上面的 bar，這邊會給予主要頁面的資訊以及時間、wifi、connection、battery，以及 Title
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(appbarHeight),
-          child: Column(
-            children: [
-              Container(
-                color: const Color.fromRGBO(217, 102, 102, 1.0),
-                child: Row(
-                  children: [
-                    const SizedBox(
-                      // 不要太左邊
-                      width: 10,
-                    ),
-                    Expanded(
-                      // 左邊時間
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          '${_currentTime.hour}:${_currentTime.minute.toString().padLeft(2, '0')}',
-                          style: const TextStyle(color: Colors.white),
-                        ), // 显示当前时间,
-                      ),
-                    ),
-                    const Expanded(
-                      // 中間點點
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Icon(Icons.circle_rounded, color: Colors.white,),
-                      ),
-                    ),
-                    Expanded(
-                      // 右邊 連線以及電池
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          children: [
-                            const Expanded(child: SizedBox()), // 擠壓至右邊
-                            // wifi
-                            ConnectivityAlertWidget(
-                              onlineWidget:  const Icon(Icons.signal_wifi_4_bar, color: Colors.white),
-                              offlineWidget: const Icon(Icons.signal_wifi_connected_no_internet_4_rounded, color: Colors.white),
-                            ),
-                            // TODO 找到行動網路的實作方法
-                            Icon(     // TODO 這邊可以寫更多，例如正在充電的話給其他圖案
-                              _batteryLevel < 50 ? Icons.battery_full : Icons.battery_4_bar_rounded,
-                              color: Colors.white,
-                            )
-                          ],
+          child: AppBar(
+            centerTitle: true,
+            backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0),
+            flexibleSpace: SizedBox(
+              height: appbarHeight, // 设置AppBar的高度
+              child: Column(
+                children: [
+                  Container(
+                    color: const Color.fromRGBO(217, 102, 102, 1.0),
+                    height: navbarTopHeight,
+                    child: Row(
+                      children: [
+                        const SizedBox(
+                          width: 10,
                         ),
-                      ),
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              '${_currentTime.hour}:${_currentTime.minute.toString().padLeft(2, '0')}',
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ),
+                        const Expanded(
+                          child: Align(
+                            alignment: Alignment.center,
+                            child: Icon(
+                              Icons.circle_rounded,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              children: [
+                                const Expanded(child: SizedBox()),
+                                ConnectivityAlertWidget(
+                                  onlineWidget: const Icon(
+                                      Icons.signal_wifi_4_bar,
+                                      color: Colors.white),
+                                  offlineWidget: const Icon(
+                                      Icons
+                                          .signal_wifi_connected_no_internet_4_rounded,
+                                      color: Colors.white),
+                                ),
+                                Icon(
+                                  _batteryLevel < 50
+                                      ? Icons.battery_full
+                                      : Icons.battery_4_bar_rounded,
+                                  color: Colors.white,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                      ],
                     ),
-                    const SizedBox(
-                      // 不要太右邊
-                      width: 10,
+                  ),
+                  Expanded(
+                      child: Container(
+                    alignment: Alignment.center,
+                    child: Text(
+                      "HOME_APPBAR_TITLE_TXT".tr(),
+                      style: const TextStyle(fontSize: 24, color: Colors.white),
                     ),
-                  ],
-                ),
+                  ))
+                ],
               ),
-              // Container( // 這個 Container 用來設定設計師要的最上層的點點
-              //   height: navbarTopHeight,
-              //   width: double.infinity,
-              //   color: const Color.fromRGBO(217, 102, 102, 1.0),
-              //   child: const Icon(Icons.circle, color: Colors.white, size: navbarTopHeight - 10),
-              // ),
-              AppBar(
-                centerTitle: true,
-                backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0), // 設計師要求的，要去 figma 上面看
-                title: Text(
-                  "HOME_APPBAR_TITLE_TXT".tr(),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
         backgroundColor: Colors.white,
@@ -221,16 +228,15 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     if (_batteryStateSubscription != null) {
       _batteryStateSubscription!.cancel();
     }
-
   }
 
   void getBatteryState() {
     _batteryStateSubscription =
         _battery.onBatteryStateChanged.listen((BatteryState state) {
-          setState(() {
-            _batteryState = state;
-          });
-        });
+      setState(() {
+        _batteryState = state;
+      });
+    });
   }
 
   getBatteryLevel() async {
