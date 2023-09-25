@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart'; // 頁面多語言
 import 'package:flutter/services.dart';
 
 // 登入需求
-import 'home_scaffold.dart';
+import 'diverse_flow.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
