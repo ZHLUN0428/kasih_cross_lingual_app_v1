@@ -1,26 +1,28 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
+import 'package:easy_localization/easy_localization.dart';
+import '../control_page_index.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final IndexControl currentPage;
+  const HomePage({super.key, required this.currentPage});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  double carouselHeight = 268.0;
-  double carouselWidth = 372.0;
-  double carouselMargin = 30.0;
-  int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
-  int currentIndex = 0;
+  final double carouselHeight = 268.0;
+  final double carouselWidth = 372.0;
+  final double carouselMargin = 30.0;
+  final int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
+  int carouselIndex = 0;
 
   // bottom
-  double bottomItemMargin = 15;
-  double bottomBorderRadius = 10.0;
+  final double bottomItemMargin = 15;
+  final double bottomBorderRadius = 10.0;
+
   @override
   Widget build(BuildContext context) {
     List<Widget> carouselItems = _buildCarousel();
@@ -40,7 +42,7 @@ class _HomePageState extends State<HomePage> {
               onPageChanged: (index, reason) {
                 setState(() {
                   print(index);
-                  currentIndex = index;
+                  carouselIndex = index;
                 });
               },
             ),
@@ -73,64 +75,66 @@ class _HomePageState extends State<HomePage> {
           Expanded(
               child: Column(
             children: [
-              InkWell(
-                onTap: () {
-                  print("Card tapped!"); // TODO 這邊放給他們連結
-                },
+              SizedBox(
+                width: 372,
+                height: 140,
                 child: Card(
                   margin: EdgeInsets.only(bottom: bottomItemMargin),
                   color: Colors.blueGrey,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(bottomBorderRadius)),
-                      side: const BorderSide(width: 5, color: Colors.transparent)),
-                  child: const SizedBox(
-                      width: 372,
-                      height: 135,
-                      child: Center(child: Text("temp"))),
+                      borderRadius:
+                          BorderRadius.all(Radius.circular(bottomBorderRadius)),
+                      side: const BorderSide(
+                          width: 5, color: Colors.transparent)),
+                  child: ElevatedButton(
+                      onPressed: () {},
+                      child: Text(
+                          "HOME_DAILY_CONVERSATION_TXT".tr()) // TODO 換成 row
+                      ),
                 ),
               ),
               Row(
                 children: [
                   // 左邊
                   Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        print("Card tapped!"); // TODO 這邊放給他們連結
-                      },
+                    child: SizedBox(
+                      width: 178,
+                      height: 140,
                       child: Card(
                         margin: EdgeInsets.only(
-                            bottom: bottomItemMargin, right: bottomItemMargin),
+                            bottom: bottomItemMargin,
+                            right: bottomItemMargin / 2),
                         color: Colors.blueGrey,
                         shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(bottomBorderRadius)),
+                            borderRadius: BorderRadius.all(
+                                Radius.circular(bottomBorderRadius)),
                             side: const BorderSide(
                                 width: 5, color: Colors.transparent)),
-                        child: const SizedBox(
-                            width: 372 / 2 - 30,
-                            height: 135,
-                            child: Center(child: Text("temp"))),
+                        child: ElevatedButton(
+                            onPressed: () {
+
+                              widget.currentPage.setPage(3);
+
+                            }, child: Text("HOME_CARING_DEMENTIA_TXT".tr())),
                       ),
                     ),
                   ),
                   Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        print("Card tapped!"); // TODO 這邊放給他們連結
-                      },
+                    child: SizedBox(
+                      width: 178,
+                      height: 140,
                       child: Card(
                         margin: EdgeInsets.only(
-                            bottom: bottomItemMargin, left: bottomItemMargin),
+                            bottom: bottomItemMargin,
+                            left: bottomItemMargin / 2),
                         color: Colors.blueGrey,
                         shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(bottomBorderRadius)),
+                            borderRadius: BorderRadius.all(
+                                Radius.circular(bottomBorderRadius)),
                             side: const BorderSide(
                                 width: 5, color: Colors.transparent)),
-                        child: const SizedBox(
-                            width: 372 / 2 - 30,
-                            height: 135,
-                            child: Center(child: Text("temp"))),
+                        child: ElevatedButton(
+                            onPressed: () {}, child: Text("HOME_WOUND_CARE_TXT".tr())),
                       ),
                     ),
                   )
@@ -165,21 +169,18 @@ class _HomePageState extends State<HomePage> {
     // TODO 在這邊新增你想要的東西
     return [
       for (int i = 0; i < carouselItemCnt; i++)
-        InkWell(
-          onTap: () {
-            // TODO 可能可以新增連結
-            print("Card tapped!"); // TODO 這邊放給他們連結
-          },
+        SizedBox(
+          width: carouselWidth,
+          height: carouselHeight,
           child: Card(
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(bottomItemMargin)),
+                borderRadius:
+                    BorderRadius.all(Radius.circular(bottomItemMargin)),
                 side: const BorderSide(width: 5, color: Colors.green)),
             color: Colors.green,
-            margin:
-                EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
-            child: SizedBox(
-              width: carouselWidth,
-              height: carouselHeight,
+            margin: EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
+            child: MaterialButton(
+              onPressed: (){},
               child: Center(
                 // child: Image.asset(name)
                 // TODO: 這邊換成要給他們看的圖片
@@ -200,7 +201,7 @@ class _HomePageState extends State<HomePage> {
           width: 10,
           margin: const EdgeInsets.only(left: 10, right: 10),
           decoration: BoxDecoration(
-            color: currentIndex == i ? Colors.red : Colors.grey,
+            color: carouselIndex == i ? Colors.red : Colors.grey,
             shape: BoxShape.circle,
           ),
         )
