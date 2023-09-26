@@ -23,15 +23,17 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   // 設定左上方時間
   late DateTime _currentTime;
 
+  // ignore: unused_field
+  late Timer _pageTimer;
   // 聽取電池
   final _battery = Battery();
-  late Timer _batteryTimer;
 
   StreamSubscription<BatteryState>? _batteryStateSubscription;
   int _batteryLevel = 0;
   late Timer timer;
 
   // bool? _isInPowerSaveMode;
+  // ignore: unused_field
   BatteryState? _batteryState;
 
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
@@ -67,6 +69,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       ), // TODO: 設計 homepage
       const TranslationMainPage(), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
+      // TODO: 到時候如果有 backward 的需求，這邊要寫一個
       const UnderConstructionWidget() // TODO: 個人帳號管理
     ];
   }
@@ -99,11 +102,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     super.initState();
     getBatteryState();
 
-    currentPage = IndexControl(0, refresh);
+    currentPage = IndexControl(0, refresh, false);
     _currentTime = DateTime.now();
-    // TODO: battery onchanged ==> reload
-    _batteryTimer = Timer.periodic(const Duration(minutes: 1), (timer) {
+
+    _pageTimer = Timer.periodic(const Duration(minutes: 1), (timer) {
       getBatteryLevel();
+      setTime(timer);
     });
   }
 
@@ -186,13 +190,26 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                     ),
                   ),
                   Expanded(
-                      child: Container(
-                    alignment: Alignment.center,
-                    child: Text(
-                      "HOME_APPBAR_TITLE_TXT".tr(),
-                      style: const TextStyle(fontSize: 24, color: Colors.white),
-                    ),
-                  ))
+                      child: Row(
+                    children: [
+                      Expanded(
+                          child: Container(
+                              alignment: Alignment.centerLeft,
+                              margin: const EdgeInsets.only(left: 10),
+                              child: currentPage.isBackward
+                                  ? const Icon(Icons.arrow_back_sharp)
+                                  : const SizedBox())),
+                      Container(
+                        alignment: Alignment.center,
+                        child: Text(
+                          "HOME_APPBAR_TITLE_TXT".tr(),
+                          style: const TextStyle(
+                              fontSize: 24, color: Colors.white),
+                        ),
+                      ),
+                      Expanded(child: Container())
+                    ],
+                  )),
                 ],
               ),
             ),

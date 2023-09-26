@@ -4,16 +4,17 @@ import 'package:flutter/material.dart';
 class IndexControl {
   int currentIndex;
   VoidCallback refresh;
+  bool isBackward;
 
-  IndexControl(this.currentIndex, this.refresh);
+  IndexControl(this.currentIndex, this.refresh, this.isBackward);
 
   int getCurrentPage() {
     return currentIndex;
   }
 
-  void setPage(int dest){
+  void setPage(int dest) {
     currentIndex = dest;
     refresh();
   }
-
+  // void pagePush() // TODO 這邊留給之後如果要搞 推到另外一頁的時候，這邊會更新 local stack
 }
