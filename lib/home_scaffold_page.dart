@@ -67,19 +67,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
     return [
-<<<<<<< HEAD
-      HomePage(), // TODO: 設計 homepage
-      TranslateMainPage(), // TODO: 翻譯頁面
-      UnderConstructionWidget(), // TODO: 資源頁面
-      UnderConstructionWidget() // TODO: 個人帳號管理
-=======
       HomePage(
         currentPage: currentPage,
       ), // TODO: 設計 homepage
       const TranslationMainPage(), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
       const UnderConstructionWidget() // TODO: 個人帳號管理
->>>>>>> 3f26657971712ef740e70c4ca25699d978c2ab99
     ];
   }
 
