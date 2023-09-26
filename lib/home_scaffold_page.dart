@@ -3,8 +3,9 @@ import 'package:battery_plus/battery_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/mi2sApis/translatePage/translate_main_page.dart';
 import 'homePage/homePage.dart'; // 主目錄
-
+import '';
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
@@ -59,7 +60,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   List<Widget> _buildScreen() {
     return [
       HomePage(), // TODO: 設計 homepage
-      UnderConstructionWidget(), // TODO: 翻譯頁面
+      TranslateMainPage(), // TODO: 翻譯頁面
       UnderConstructionWidget(), // TODO: 資源頁面
       UnderConstructionWidget() // TODO: 個人帳號管理
     ];
