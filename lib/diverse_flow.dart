@@ -2,7 +2,6 @@
 // 以後可以在此分流更多資料
 // 像是選擇是否需要每次登進去 app 都要撥出這些東西等等
 import 'package:flutter/material.dart';
-import 'homePage/homePage.dart'; // 主目錄
 import 'home_scaffold_page.dart';
 
 class DiverseHomeLogin extends StatefulWidget {
