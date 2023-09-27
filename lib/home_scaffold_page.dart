@@ -1,4 +1,3 @@
-import 'package:connectivity_alert_widget/connectivity_alert_widget.dart'; // 顯示目前 status
 import 'package:battery_plus/battery_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
@@ -20,21 +19,8 @@ class HomePageScaffold extends StatefulWidget {
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   late IndexControl currentPage;
-  // 設定左上方時間
-  late DateTime _currentTime;
-
-  // ignore: unused_field
-  late Timer _pageTimer;
-  // 聽取電池
-  final _battery = Battery();
 
   StreamSubscription<BatteryState>? _batteryStateSubscription;
-  int _batteryLevel = 0;
-  late Timer timer;
-
-  // bool? _isInPowerSaveMode;
-  // ignore: unused_field
-  BatteryState? _batteryState;
 
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
   final dynamic myFloatingButton = SizedBox(
@@ -100,120 +86,45 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   @override
   void initState() {
     super.initState();
-    getBatteryState();
 
     currentPage = IndexControl(0, refresh, false);
-    _currentTime = DateTime.now();
-
-    _pageTimer = Timer.periodic(const Duration(minutes: 1), (timer) {
-      getBatteryLevel();
-      setTime(timer);
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    const double appbarHeight = 120.0; // 設定上面高度
-    const double navbarHeight = 100.0; // 設定底下高度
-    const double navbarTopHeight = 40.0; // 設定更上面的圖層
+    final double appbarHeight =
+        MediaQuery.of(context).size.height * 0.07; // 設定上面高度
+    final double navbarHeight =
+        MediaQuery.of(context).size.height * 0.11; // 設定底下高度
 
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
         // 上面的 bar，這邊會給予主要頁面的資訊以及時間、wifi、connection、battery，以及 Title
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(appbarHeight),
-          child: AppBar(
-            centerTitle: true,
-            backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0),
-            flexibleSpace: SizedBox(
-              height: appbarHeight, // 设置AppBar的高度
-              child: Column(
-                children: [
-                  Container(
-                    color: const Color.fromRGBO(217, 102, 102, 1.0),
-                    height: navbarTopHeight,
-                    child: Row(
-                      children: [
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              '${_currentTime.hour}:${_currentTime.minute.toString().padLeft(2, '0')}',
-                              style: const TextStyle(color: Colors.white),
-                            ),
-                          ),
-                        ),
-                        const Expanded(
-                          child: Align(
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.circle_rounded,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            child: Row(
-                              children: [
-                                const Expanded(child: SizedBox()),
-                                ConnectivityAlertWidget(
-                                  onlineWidget: const Icon(
-                                      Icons.signal_wifi_4_bar,
-                                      color: Colors.white),
-                                  offlineWidget: const Icon(
-                                      Icons
-                                          .signal_wifi_connected_no_internet_4_rounded,
-                                      color: Colors.white),
-                                ),
-                                Icon(
-                                  _batteryLevel > 50
-                                      ? Icons.battery_full
-                                      : Icons.battery_4_bar_rounded,
-                                  color: Colors.white,
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                      child: Row(
-                    children: [
-                      Expanded(
-                          child: Container(
-                              alignment: Alignment.centerLeft,
-                              margin: const EdgeInsets.only(left: 10),
-                              child: currentPage.isBackward
-                                  ? const Icon(Icons.arrow_back_sharp)
-                                  : const SizedBox())),
-                      Container(
-                        alignment: Alignment.center,
-                        child: Text(
-                          "HOME_APPBAR_TITLE_TXT".tr(),
-                          style: const TextStyle(
-                              fontSize: 24, color: Colors.white),
-                        ),
-                      ),
-                      Expanded(child: Container())
-                    ],
-                  )),
-                ],
+        appBar: AppBar(
+          toolbarHeight: appbarHeight,
+          flexibleSpace: SizedBox(
+              child: Row(
+            children: [
+              Expanded(
+                  child: Container(
+                      alignment: Alignment.centerLeft,
+                      margin: const EdgeInsets.only(left: 10),
+                      child: currentPage.isBackward
+                          ? const Icon(Icons.arrow_back_sharp)
+                          : const SizedBox())),
+              Container(
+                alignment: Alignment.center,
+                child: Text(
+                  "HOME_APPBAR_TITLE_TXT".tr(),
+                  style: const TextStyle(fontSize: 24, color: Colors.white),
+                ),
               ),
-            ),
-          ),
+              Expanded(child: Container())
+            ],
+          )),
         ),
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: false,
@@ -246,28 +157,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     if (_batteryStateSubscription != null) {
       _batteryStateSubscription!.cancel();
     }
-  }
-
-  void setTime(Timer timer) {
-    setState(() {
-      _currentTime = DateTime.now();
-    });
-  }
-
-  void getBatteryState() {
-    _batteryStateSubscription =
-        _battery.onBatteryStateChanged.listen((BatteryState state) {
-      setState(() {
-        _batteryState = state;
-      });
-    });
-  }
-
-  getBatteryLevel() async {
-    final level = await _battery.batteryLevel;
-    setState(() {
-      _batteryLevel = level;
-    });
   }
 
   refresh() {

@@ -13,18 +13,30 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final double carouselHeight = 268.0;
-  final double carouselWidth = 372.0;
-  final double carouselMargin = 30.0;
+  // carousel 上面
+  final double carouselMargin = 20.0;
   final int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
+  late double carouselHeight;
+  late double carouselWidth;
   int carouselIndex = 0;
 
-  // bottom
+  // cards 下面
   final double bottomItemMargin = 15;
   final double bottomBorderRadius = 10.0;
+  late double bottomTwoCardWidth;
+  late double bottomTwoCardHeight;
 
   @override
   Widget build(BuildContext context) {
+    // 這邊自行調整高度寬度比例
+    double contextHeight = MediaQuery.of(context).size.height;
+    double contextWidth = MediaQuery.of(context).size.width;
+
+    carouselHeight = contextHeight * 0.2816;
+    carouselWidth = contextWidth * 0.9;
+    bottomTwoCardHeight = contextHeight * 0.17;
+    bottomTwoCardWidth = contextWidth * 0.16;
+
     List<Widget> carouselItems = _buildCarousel();
     List<Widget> carouselPages = _buildCarouselPage();
     return Container(
@@ -75,31 +87,37 @@ class _HomePageState extends State<HomePage> {
           Expanded(
               child: Column(
             children: [
-              SizedBox(
-                width: 372,
-                height: 140,
-                child: Card(
-                  margin: EdgeInsets.only(bottom: bottomItemMargin),
-                  color: Colors.blueGrey,
-                  shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.all(Radius.circular(bottomBorderRadius)),
-                      side: const BorderSide(
-                          width: 5, color: Colors.transparent)),
-                  child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text(
-                          "HOME_DAILY_CONVERSATION_TXT".tr()) // TODO 換成 row
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      width: double.infinity, // 讓他延展
+                      height: bottomTwoCardHeight,
+                      child: Card(
+                        margin: EdgeInsets.only(
+                          bottom: bottomItemMargin,
+                        ),
+                        color: Colors.blueGrey,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(
+                                Radius.circular(bottomBorderRadius)),
+                            side: const BorderSide(
+                                width: 5, color: Colors.transparent)),
+                        child: ElevatedButton(
+                            onPressed: () {},
+                            child: Text("HOME_DAILY_CONVERSATION_TXT".tr())),
                       ),
-                ),
+                    ),
+                  )
+                ],
               ),
               Row(
                 children: [
                   // 左邊
                   Expanded(
                     child: SizedBox(
-                      width: 178,
-                      height: 140,
+                      width: bottomTwoCardWidth,
+                      height: bottomTwoCardHeight,
                       child: Card(
                         margin: EdgeInsets.only(
                             bottom: bottomItemMargin,
@@ -112,17 +130,16 @@ class _HomePageState extends State<HomePage> {
                                 width: 5, color: Colors.transparent)),
                         child: ElevatedButton(
                             onPressed: () {
-
                               widget.currentPage.setPage(3);
-
-                            }, child: Text("HOME_CARING_DEMENTIA_TXT".tr())),
+                            },
+                            child: Text("HOME_CARING_DEMENTIA_TXT".tr())),
                       ),
                     ),
                   ),
                   Expanded(
                     child: SizedBox(
-                      width: 178,
-                      height: 140,
+                      width: bottomTwoCardWidth,
+                      height: bottomTwoCardHeight,
                       child: Card(
                         margin: EdgeInsets.only(
                             bottom: bottomItemMargin,
@@ -134,7 +151,8 @@ class _HomePageState extends State<HomePage> {
                             side: const BorderSide(
                                 width: 5, color: Colors.transparent)),
                         child: ElevatedButton(
-                            onPressed: () {}, child: Text("HOME_WOUND_CARE_TXT".tr())),
+                            onPressed: () {},
+                            child: Text("HOME_WOUND_CARE_TXT".tr())),
                       ),
                     ),
                   )
@@ -178,9 +196,10 @@ class _HomePageState extends State<HomePage> {
                     BorderRadius.all(Radius.circular(bottomItemMargin)),
                 side: const BorderSide(width: 5, color: Colors.green)),
             color: Colors.green,
-            margin: EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
+            margin:
+                EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
             child: MaterialButton(
-              onPressed: (){},
+              onPressed: () {},
               child: Center(
                 // child: Image.asset(name)
                 // TODO: 這邊換成要給他們看的圖片

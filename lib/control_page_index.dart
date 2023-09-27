@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-// 這個物件用來控制要到哪裡
+// 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   int currentIndex;
   VoidCallback refresh;
