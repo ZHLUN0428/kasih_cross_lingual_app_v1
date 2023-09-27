@@ -4,15 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:kasih_cross_lingual_app/mi2sApis/translatePage/translate_main_page.dart';
+import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
 import 'homePage/homePage.dart'; // 主目錄
-<<<<<<< HEAD
-import '';
-=======
-import 'translationPage/translate_main_page.dart';
+import 'translatePage/translate_main_page.dart';
 import 'control_page_index.dart';
 
->>>>>>> 3f26657971712ef740e70c4ca25699d978c2ab99
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
@@ -70,7 +66,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       HomePage(
         currentPage: currentPage,
       ), // TODO: 設計 homepage
-      const TranslationMainPage(), // TODO: 翻譯頁面
+      TranslateMainPage(
+        currentPage: currentPage,
+      ), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
       const UnderConstructionWidget() // TODO: 個人帳號管理
     ];
@@ -193,7 +191,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                   Expanded(
                       child: Container(
                     alignment: Alignment.center,
-                    child: Text(
+                    child: Text( //TODO
                       "HOME_APPBAR_TITLE_TXT".tr(),
                       style: const TextStyle(fontSize: 24, color: Colors.white),
                     ),
