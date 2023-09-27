@@ -27,6 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // TODO: 安卓上面可以，之後去其他設定看看
+
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarBrightness: Brightness.light,
@@ -34,8 +35,9 @@ class MyApp extends StatelessWidget {
       statusBarColor: Colors.transparent,
       systemNavigationBarColor: Colors.transparent,
     ));
+
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      designSize: const Size(412.0, 852.0),
       builder: (context, child) {
         return MaterialApp(
           localizationsDelegates: context.localizationDelegates,

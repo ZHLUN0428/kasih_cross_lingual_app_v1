@@ -3,9 +3,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'homePage/homePage.dart'; // 主目錄
+import 'homePage/home_page.dart'; // 主目錄
 import 'translationPage/translate_main_page.dart';
 import 'control_page_index.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -94,10 +95,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   Widget build(BuildContext context) {
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    final double appbarHeight =
-        MediaQuery.of(context).size.height * 0.07; // 設定上面高度
-    final double navbarHeight =
-        MediaQuery.of(context).size.height * 0.11; // 設定底下高度
+    final double appbarHeight = 70.0.h; // 設定上面高度
+    final double navbarHeight = 80.0.h; // 設定底下高度
 
     return WillPopScope(
       onWillPop: () async => false,
@@ -162,13 +161,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   refresh() {
     setState(() {});
   }
-
-// Future<void> checkBatterSaveMode() async {
-//   final isInPowerSaveMode = await _battery.isInBatterySaveMode;
-//   setState(() {
-//     _isInPowerSaveMode = isInPowerSaveMode;
-//   });
-// }
 }
 
 class FloatingButtonCustomLocation extends FloatingActionButtonLocation {

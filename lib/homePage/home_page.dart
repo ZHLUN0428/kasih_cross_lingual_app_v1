@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
 import '../control_page_index.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -14,29 +15,20 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   // carousel 上面
-  final double carouselMargin = 20.0;
+  final double carouselMargin = 20.0.w;
+  final double carouselHeight = 240.0.h;
+  final double carouselWidth = double.infinity;
   final int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
-  late double carouselHeight;
-  late double carouselWidth;
   int carouselIndex = 0;
 
   // cards 下面
-  final double bottomItemMargin = 15;
+  final double bottomItemMargin = 15.w;
   final double bottomBorderRadius = 10.0;
-  late double bottomTwoCardWidth;
-  late double bottomTwoCardHeight;
+  final double bottomTwoCardWidth = double.infinity;
+  final double bottomTwoCardHeight = 135.0.h;
 
   @override
   Widget build(BuildContext context) {
-    // 這邊自行調整高度寬度比例
-    double contextHeight = MediaQuery.of(context).size.height;
-    double contextWidth = MediaQuery.of(context).size.width;
-
-    carouselHeight = contextHeight * 0.2816;
-    carouselWidth = contextWidth * 0.9;
-    bottomTwoCardHeight = contextHeight * 0.17;
-    bottomTwoCardWidth = contextWidth * 0.16;
-
     List<Widget> carouselItems = _buildCarousel();
     List<Widget> carouselPages = _buildCarouselPage();
     return Container(
