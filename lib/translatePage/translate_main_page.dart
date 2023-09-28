@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '/homePage/homePage.dart';
+import '/homePage/home_page.dart';
 import '../control_page_index.dart';
 
 class TranslateMainPage extends StatefulWidget {
@@ -8,52 +8,54 @@ class TranslateMainPage extends StatefulWidget {
   @override
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
+
 class _TranslateMainPageState extends State<TranslateMainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Column(
           children: <Widget>[
             //language translate icon
             Card(
               child: Container(
-                margin:const EdgeInsets.only(top:10),
-                alignment:Alignment.center,
+                margin: const EdgeInsets.only(top: 10),
+                alignment: Alignment.center,
                 color: Colors.amber,
-                width: MediaQuery.of(context).size.width*0.9,
-                height:MediaQuery.of(context).size.height*0.05,
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: MediaQuery.of(context).size.height * 0.05,
               ),
             ),
-            //input your text here
+            //Enter Text here
             Container(
               // alignment:Alignment.center,
-              margin:const EdgeInsets.only(top:10),
-              width: MediaQuery.of(context).size.width*0.9,
-              height:MediaQuery.of(context).size.height*0.2,
-              decoration:BoxDecoration(
+              margin: const EdgeInsets.only(top: 10),
+              width: MediaQuery.of(context).size.width * 0.9,
+              height: MediaQuery.of(context).size.height * 0.2,
+              decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.0),
-                color:Colors.pink[50],
+                color: Colors.grey[300],
               ),
-              child:const TextField(
-                decoration:InputDecoration(
+              child: const TextField(
+                decoration: InputDecoration(
                   hintText: 'Enter Text here...',
-                  border:InputBorder.none,
+                  border: InputBorder.none,
                 ),
               ),
             ),
-            //Recent Translation mark
+            //Recent Translation
             Container(
-              margin:const EdgeInsets.only(left:5,top:10,right:5),
-              child: const Row(
-                children:<Widget>[
-                  Text(
+              margin: const EdgeInsets.only(left: 10, top: 10, right: 10),
+              child: Row(
+                children: <Widget>[
+                  const Text(
                     'Recent Translation',
                     style: TextStyle(fontSize: 20),
                   ),
-                  Spacer(),
-                  Padding(padding: EdgeInsets.all(8.0),
-                      child: Icon(Icons.schedule)
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.schedule),
+                    onPressed: () {},
                   ),
                 ],
               ),
@@ -61,32 +63,20 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
             //Recent Translation history
             Container(
               alignment: Alignment.center,
-              child: Card(
-                child: Container(
-                  margin:const EdgeInsets.only(top:5),
-                  color: Colors.blue,
-                  width: MediaQuery.of(context).size.width*0.9,
-                  height:MediaQuery.of(context).size.height*0.4,
-                  child: ListView(
-                    padding: const EdgeInsets.all(8),
-                    children: <Widget>[
-                      ListView(
-                        padding:const EdgeInsets.all(8),
-                        shrinkWrap: true,
-                        children: const <Widget>[
-                          ListTile(
-                              title: Text('phrase1')
-                          ),
-                          ListTile(
-                            title: Text('phrase2'),
-                          ),
-                          ListTile(
-                              title: Text('phrase3')
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+              child: Container(
+                margin: const EdgeInsets.only(top: 10),
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: MediaQuery.of(context).size.height * 0.4,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.0),
+                  color: Colors.pink[50],
+                ),
+                child: Column(
+                  children: <Widget>[
+                    Container(),
+                    Container(),
+                    Container(),
+                  ],
                 ),
               ),
             ),

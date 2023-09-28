@@ -11,13 +11,12 @@ void main() async {
   await EasyLocalization.ensureInitialized();
   // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
   runApp(EasyLocalization(
-      supportedLocales: const [Locale('en', ''), Locale('zh', '')],
-      path:'assets/translations',
-      fallbackLocale: const Locale('en', ''),
-      saveLocale: false,
-      child: const MyApp(),
-    )
-  );
+    supportedLocales: const [Locale('en', ''), Locale('zh', '')],
+    path: 'assets/translations',
+    fallbackLocale: const Locale('en', ''),
+    saveLocale: false,
+    child: const MyApp(),
+  ));
   // runApp(const MyApp());
 }
 
@@ -28,10 +27,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // TODO: 安卓上面可以，之後去其他設定看看
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    return ScreenUtilInit(
-      designSize: const Size(360, 690),
 
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+    ));
+
+    return ScreenUtilInit(
+      designSize: const Size(412.0, 852.0),
       builder: (context, child) {
         return MaterialApp(
           localizationsDelegates: context.localizationDelegates,
@@ -47,5 +53,4 @@ class MyApp extends StatelessWidget {
       },
     );
   }
-
 }
