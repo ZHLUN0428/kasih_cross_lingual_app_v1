@@ -13,7 +13,9 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   final double loggingBottomHeight = 551.0.h;
   final double leftRightMargin = 30.0.w;
   final double dropDownMenuHeight = 60.0.h;
-  late List<DropdownMenuEntry<String>> languageSet;
+  late List<DropdownMenuItem<String>> languageSet;
+  final origMenuController = TextEditingController();
+  final transMenuController = TextEditingController();
 
   @override
   void initState() {
@@ -59,22 +61,73 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                     ),
                   ),
                   Container(
+                    alignment: Alignment.centerLeft,
                     margin: EdgeInsets.only(top: 40.0.h),
-                    height: dropDownMenuHeight,
-                    child: DropdownMenu(
-                      // controller: , // TODO
-                      width: 352.0.w,
-                      inputDecorationTheme: InputDecorationTheme(),
-                      dropdownMenuEntries: languageSet,
-                      onSelected: (value) {
-                        print(); // TODO
-                      },
+                    child: Text(
+                      "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
+                      style: TextStyle(fontSize: 18.sp),
                     ),
                   ),
                   Container(
+                      height: dropDownMenuHeight,
+                      child: DropdownButtonFormField(
+                        dropdownColor: const Color(0xFFF2F2F2),
+                        elevation: 1,
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.language_rounded)),
+                        value: "TRANS_LANGUAGE_IDN".tr(),
+                        items: languageSet,
+                        onChanged: (_) {
+                          // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                        },
+                      )),
+                  Container(
+                    alignment: Alignment.centerLeft,
                     margin: EdgeInsets.only(top: 40.0.h),
-                    height: dropDownMenuHeight,
-                    child: Placeholder(),
+                    child: Text(
+                      "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
+                      style: TextStyle(fontSize: 18.sp),
+                    ),
+                  ),
+                  SizedBox(
+                      height: dropDownMenuHeight,
+                      child: DropdownButtonFormField(
+                        elevation: 1,
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.language_rounded)),
+                        value: "TRANS_LANGUAGE_TAI".tr(),
+                        items: languageSet,
+                        onChanged: (_) {
+                          // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                        },
+                      )),
+                  Container(
+                    // 登入按鈕
+                    margin: EdgeInsets.only(top: 100.0.h),
+                    height: 56.0.h,
+                    child: FilledButton(
+                      onPressed: () {
+                        // 登入系統坐在這邊，他會 post 到後端比對是否有這個帳號
+                        // TODO 要做出 flowchart 中的是否為你的帳號
+                      },
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Text(
+                          "LOGIN_CONTINUE_TXT".tr(),
+                          style: TextStyle(fontSize: 20.sp),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(top: 6.0.h),
+                    child: Text(
+                      "LOGIN_SKIP_TXT".tr(),
+                      style: TextStyle(
+                          color: Colors.red,
+                          decoration: TextDecoration.underline,
+                          fontSize: 14.sp),
+                    ),
                   )
                 ]),
               ),
@@ -87,24 +140,28 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     );
   }
 
-  List<DropdownMenuEntry<String>> _buildLanguageSet() {
+  List<DropdownMenuItem<String>> _buildLanguageSet() {
     return [
-      DropdownMenuEntry<String>(
-        value: "TRANS_LANGUAGE_IDN".tr(),
-        label: "TRANS_LANGUAGE_IDN".tr(),
-      ),
-      DropdownMenuEntry<String>(
-        value: "TRANS_LANGUAGE_EN".tr(),
-        label: "TRANS_LANGUAGE_EN".tr(),
-      ),
-      DropdownMenuEntry<String>(
-        value: "TRANS_LANGUAGE_ZH".tr(),
-        label: "TRANS_LANGUAGE_ZH".tr(),
-      ),
-      DropdownMenuEntry<String>(
-        value: "TRANS_LANGUAGE_TAI".tr(),
-        label: "TRANS_LANGUAGE_TAI".tr(),
-      ),
+      DropdownMenuItem<String>(
+          value: "TRANS_LANGUAGE_IDN".tr(),
+          child: Text(
+            "TRANS_LANGUAGE_IDN".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "TRANS_LANGUAGE_EN".tr(),
+          child: Text(
+            "TRANS_LANGUAGE_EN".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "TRANS_LANGUAGE_ZH".tr(),
+          child: Text(
+            "TRANS_LANGUAGE_ZH".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "TRANS_LANGUAGE_TAI".tr(),
+          child: Text(
+            "TRANS_LANGUAGE_TAI".tr(),
+          )),
     ];
   }
 }

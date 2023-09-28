@@ -18,6 +18,8 @@
   "LOGIN_SETLANG_SELECT_TITLE":"Select your Language",
   "LOGIN_SETLANG_ORIG_LANG_TXT":"Original Language",
   "LOGIN_SETLANG_TARG_LANG_TXT":"Translate Language",
+  "LOGIN_CONTINUE_TXT":"Continue",
+  "LOGIN_SKIP_TXT":"SKIP",
   "HOME_APPBAR_TITLE_TXT": "KASIH",
   "HOME_DAILY_CONVERSATION_TXT": "Daily Conversation",
   "HOME_CARING_DEMENTIA_TXT": "Caring for Dementia Patients",
