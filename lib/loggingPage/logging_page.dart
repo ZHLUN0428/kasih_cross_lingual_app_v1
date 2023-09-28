@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+import 'sign_up_page.dart';
+
 class LoggingPage extends StatefulWidget {
   const LoggingPage({super.key});
 
@@ -14,13 +16,13 @@ class _LoggingPageState extends State<LoggingPage> {
   final double leftRightMargin = 30.0.w;
   final emailAddrController = TextEditingController();
   final passwdController = TextEditingController();
+  late bool _passwdIsVisible;
 
+  Color loggingTextColor = Colors.red;
   @override
   void initState() {
     super.initState();
-    // TODO 把偵測是否正確的放上去
-    emailAddrController.addListener(() {});
-    passwdController.addListener(() {});
+    _passwdIsVisible = false;
   }
 
   @override
@@ -46,7 +48,7 @@ class _LoggingPageState extends State<LoggingPage> {
             // 1. 放置圖片、Logo 區
             // TODO 把他們給的圖片放上去
             SizedBox(height: 225.0.h, child: Placeholder()),
-            // 2. 放置
+            // 2. 放置文字區
             SizedBox(
               height: loggingBottomHeight,
               child: Container(
@@ -79,6 +81,9 @@ class _LoggingPageState extends State<LoggingPage> {
                             ),
                           ),
                           TextField(
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.mail),
+                            ),
                             cursorColor: Colors.red,
                             controller: emailAddrController,
                           ),
@@ -99,6 +104,21 @@ class _LoggingPageState extends State<LoggingPage> {
                             ),
                           ),
                           TextField(
+                            obscureText: _passwdIsVisible,
+                            decoration: InputDecoration(
+                              prefixIcon: const Icon(Icons.key),
+                              suffixIcon: IconButton(
+                                icon: Icon(_passwdIsVisible
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined),
+                                onPressed: () {
+                                  // 傳換 password 是否可以被看到
+                                  setState(() {
+                                    _passwdIsVisible = !_passwdIsVisible;
+                                  });
+                                },
+                              ),
+                            ),
                             cursorColor: Colors.red,
                             controller: passwdController,
                           ),
@@ -113,6 +133,7 @@ class _LoggingPageState extends State<LoggingPage> {
                       child: FilledButton(
                         onPressed: () {
                           // 登入系統坐在這邊，他會 post 到後端比對是否有這個帳號
+                          // TODO 要做出 flowchart 中的是否為你的帳號
                         },
                         child: Align(
                           alignment: Alignment.center,
@@ -132,17 +153,31 @@ class _LoggingPageState extends State<LoggingPage> {
                           Text("LOGIN_SIGNUP_REC_TXT".tr(),
                               style: TextStyle(fontSize: 14.sp)),
                           GestureDetector(
+                              onTapDown: (details) {
+                                setState(() {
+                                  loggingTextColor = Colors.blue;
+                                });
+                              },
+                              onTapUp: (details) {
+                                setState(() {
+                                  loggingTextColor = Colors.red;
+                                });
+                              },
                               onTap: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        // TODO 註冊帳號葉面
-                                        builder: (context) => Placeholder()));
+                                if (Navigator.canPop(context)) {
+                                  Navigator.pop(context);
+                                } else {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              const SignUpPage()));
+                                }
                               },
                               child: Text("LOGIN_SIGNUP_REC_BTN".tr(),
                                   style: TextStyle(
                                       fontSize: 15.sp,
-                                      color: Colors.red,
+                                      color: loggingTextColor,
                                       decoration: TextDecoration.underline))),
                         ],
                       ),
