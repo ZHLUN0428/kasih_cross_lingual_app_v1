@@ -20,9 +20,9 @@ class DiverseHomeLogin extends StatefulWidget {
 class _WidgetTreeState extends State<DiverseHomeLogin> {
   @override
   Widget build(BuildContext context) {
-    // return const SignUpPage();
+    return const SignUpPage();
     // return const LoggingPage();
-    return const SetLanguagePage();
+    // return const SetLanguagePage();
     // return const HomePageScaffold();
   }
 }

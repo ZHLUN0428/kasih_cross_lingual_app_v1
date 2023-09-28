@@ -1,6 +1,4 @@
-import 'package:battery_plus/battery_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'homePage/home_page.dart'; // 主目錄
@@ -20,8 +18,6 @@ class HomePageScaffold extends StatefulWidget {
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   late IndexControl currentPage;
-
-  StreamSubscription<BatteryState>? _batteryStateSubscription;
 
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
   final dynamic myFloatingButton = SizedBox(
@@ -148,14 +144,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         floatingActionButtonLocation: fabLocation,
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    if (_batteryStateSubscription != null) {
-      _batteryStateSubscription!.cancel();
-    }
   }
 
   refresh() {
