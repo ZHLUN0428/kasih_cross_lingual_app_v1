@@ -45,8 +45,10 @@ dependencies:
   persistent_bottom_nav_bar: ^4.0.2
   # 用來處理第一頁兩個物件重疊
   assorted_layout_widgets: ^8.0.4
-
-
+  # 用來紀錄 app 內部設定，好讓下次登入的時候會記錄當前設定
+  shared_preferences: ^2.2.1
+  # 圓形的國旗
+  circle_flags: ^3.0.1
 
   # 主頁的左右滑動圖片
   carousel_slider: ^4.2.1

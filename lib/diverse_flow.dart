@@ -9,6 +9,7 @@ import 'home_scaffold_page.dart';
 import 'loggingPage/logging_page.dart';
 import 'loggingPage/sign_up_page.dart';
 import 'loggingPage/set_language_page.dart';
+import 'setConfig/set_config_page.dart';
 
 class DiverseHomeLogin extends StatefulWidget {
   const DiverseHomeLogin({Key? key}) : super(key: key);
@@ -20,10 +21,11 @@ class DiverseHomeLogin extends StatefulWidget {
 class _WidgetTreeState extends State<DiverseHomeLogin> {
   @override
   Widget build(BuildContext context) {
-    return const SignUpPage();
+    // return const SignUpPage();
+
     // return const LoggingPage();
     // return const SetLanguagePage();
-    // return const HomePageScaffold();
+    return const HomePageScaffold();
   }
 }
 

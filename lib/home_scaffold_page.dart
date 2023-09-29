@@ -1,10 +1,11 @@
-import 'package:easy_localization/easy_localization.dart';
-
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+
+import 'control_page_index.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'translationPage/translate_main_page.dart';
-import 'control_page_index.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+import 'setConfig/set_config_page.dart'; // 個人化設定
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -18,7 +19,7 @@ class HomePageScaffold extends StatefulWidget {
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   late IndexControl currentPage;
-
+  late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
   final dynamic myFloatingButton = SizedBox(
     height: 75.0,
@@ -53,7 +54,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       const TranslationMainPage(), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
       // TODO: 到時候如果有 backward 的需求，這邊要寫一個
-      const UnderConstructionWidget() // TODO: 個人帳號管理
+      SetConfigPage(
+        currentPage: currentPage,
+      ) // TODO: 個人帳號管理
     ];
   }
 
@@ -93,7 +96,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     List<Widget> bottomAppbar = _buildBottomAppbar();
     final double appbarHeight = 70.0.h; // 設定上面高度
     final double navbarHeight = 80.0.h; // 設定底下高度
-
+    _body = currentPage.isBackward
+        ? currentPage.getCurrentWidget()
+        : differentPages[currentPage.getCurrentPage()];
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
@@ -108,7 +113,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                       alignment: Alignment.centerLeft,
                       margin: const EdgeInsets.only(left: 10),
                       child: currentPage.isBackward
-                          ? const Icon(Icons.arrow_back_sharp)
+                          ? IconButton(
+                              onPressed: () {
+                                currentPage.pagePop();
+                              },
+                              icon: const Icon(Icons.arrow_back_sharp))
                           : const SizedBox())),
               Container(
                 alignment: Alignment.center,
@@ -125,7 +134,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         resizeToAvoidBottomInset: false,
         // 不要讓鍵盤擠壓頁面
         // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
-        body: differentPages[currentPage.getCurrentPage()],
+        body: _body,
         // 下面的選單
         bottomNavigationBar: NavigationBar(
           onDestinationSelected: (int index) {
