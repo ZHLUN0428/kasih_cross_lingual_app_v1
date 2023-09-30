@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 
-import 'control_page_index.dart';
+import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'translationPage/translate_main_page.dart';
 import 'setConfig/set_config_page.dart'; // 個人化設定
@@ -26,6 +26,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     width: 75.0,
     child: GestureDetector(
       onLongPress: () {
+        // ignore: avoid_print
         print(1); // TODO 錄音按鈕設置放這邊
         // animation Here
       },
@@ -50,13 +51,13 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     return [
       HomePage(
         currentPage: currentPage,
-      ), // TODO: 設計 homepage
+      ),
       const TranslationMainPage(), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
-      // TODO: 到時候如果有 backward 的需求，這邊要寫一個
+
       SetConfigPage(
         currentPage: currentPage,
-      ) // TODO: 個人帳號管理
+      )
     ];
   }
 

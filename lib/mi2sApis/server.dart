@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 const ASR_SERVER = "http://140.116.245.149:2802/asr"; // 辨識
 const TTS_SERVER = "140.116.245.147"; // 合成（socket)
 const TRANS_SERVER = "http://140.116.245.157:1002/translation"; // 翻譯

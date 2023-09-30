@@ -6,7 +6,8 @@
 import 'package:flutter/material.dart';
 
 import 'home_scaffold_page.dart';
-import 'loggingPage/logging_page.dart';
+import 'control_page_and_auth.dart';
+import 'loggingPage/sign_in_page.dart';
 import 'loggingPage/sign_up_page.dart';
 import 'loggingPage/set_language_page.dart';
 import 'setConfig/set_config_page.dart';
@@ -23,12 +24,17 @@ class _WidgetTreeState extends State<DiverseHomeLogin> {
   Widget build(BuildContext context) {
     // return const SignUpPage();
 
-    // return const LoggingPage();
-    // return const SetLanguagePage();
-    return const HomePageScaffold();
+    return StreamBuilder(
+        stream: Auth().authStateChanges,
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return const HomePageScaffold();
+          } else {
+            return const LoggingPage();
+          }
+        });
   }
 }
-
 // 以下未來要新增的
 // return StreamBuilder(
 // stream: Auth().authStateChanges,

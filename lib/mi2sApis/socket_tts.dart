@@ -1,9 +1,10 @@
+// ignore_for_file: prefer_interpolation_to_compose_strings, avoid_print
+
 import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'server.dart';
-
 
 class Text2Speech {
   // initialize data
@@ -11,32 +12,31 @@ class Text2Speech {
   // socket state
   bool socketStatus = false;
   // service token
-  final String token ="mi2stts";
+  final String token = "mi2stts";
   // Connect to socket
   // parameter: call back function, speech synthesized text, speech language
   // default model is man
-  Future connect(void Function(String) player, String strings, String language ) async {
+  Future connect(
+      void Function(String) player, String strings, String language) async {
     String speaker = "";
     String outmsg = "";
     int port = 10000;
-    if (language=="taiwanese"){
+    if (language == "taiwanese") {
       speaker = "F64";
       language = "tw_tl";
-    }
-    else if (language=="chinese"){
+    } else if (language == "chinese") {
       speaker = "F64";
       language = 'zh';
-    }
-    else if (language=="english"){
+    } else if (language == "english") {
       speaker = "en10";
       language = 'en';
     }
     /* 印尼文的時候會有不同的呼叫方法 */
-    if (language=='indonesian'){
+    if (language == 'indonesian') {
       outmsg = token + "@@@" + strings;
       port = 10018;
     } else {
-      outmsg = token + "@@@" + strings + "@@@" + speaker +"@@@"+ language;
+      outmsg = token + "@@@" + strings + "@@@" + speaker + "@@@" + language;
     }
 
     //將outmsg轉成byte[]
@@ -49,7 +49,6 @@ class Text2Speech {
     g[1] = ((outbyte.length & 0x00ff0000) >>> 16);
     g[2] = ((outbyte.length & 0x0000ff00) >>> 8);
     g[3] = ((outbyte.length & 0x000000ff));
-
 
     await Socket.connect(TTS_SERVER, port).then((socket) async {
       print('------Successfully connected------');

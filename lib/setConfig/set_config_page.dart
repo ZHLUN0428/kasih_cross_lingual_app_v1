@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
 
-import '../control_page_index.dart';
+import '../control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -77,10 +77,55 @@ class _SetConfigPageState extends State<SetConfigPage> {
                     ),
                   ],
                 )),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 20.h),
+            child: ElevatedButton(
+              style:
+                  ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
+              onPressed: _signOut, // 這裡進入設定頁面
+              child: Container(
+                  height: 80.h,
+                  padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(right: 28.w),
+                        width: 24.w,
+                        child: const Icon(
+                          Icons.logout,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "ACC_LOGOUT_BTN".tr(),
+                          style:
+                              TextStyle(fontSize: 28.sp, color: Colors.black54),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 16.w),
+                        width: 24.w,
+                        child: const Icon(
+                          Icons.arrow_right,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                    ],
+                  )),
+            ),
           )
         ],
       ),
     );
+  }
+
+  Future<void> _signOut() async {
+    // TODO 可以做一個 alert
+    await Auth().signOut();
   }
 }
 
@@ -95,6 +140,7 @@ class SetLanguagePage extends StatefulWidget {
 class _SetLanguagePageState extends State<SetLanguagePage> {
   late Widget widgetHolder;
   final double leftRightMargin = 30.0.w;
+  // ignore: prefer_typing_uninitialized_variables
   late var _currentLanguageSelection;
   @override
   Widget build(BuildContext context) {

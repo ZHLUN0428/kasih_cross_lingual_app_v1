@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:kasih_cross_lingual_app/loggingPage/logging_page.dart';
+import 'package:kasih_cross_lingual_app/loggingPage/sign_in_page.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../control_page_and_auth.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -25,6 +28,8 @@ class _SignUpPageState extends State<SignUpPage> {
   late bool _isValidEmailAddr;
   late bool _isPasswdTouched;
   late bool _isPasswdConfirmTouched;
+
+  String emailErrorMessage = '';
   @override
   void initState() {
     super.initState();
@@ -77,7 +82,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       Container(
                         // 放登入提醒
                         margin: EdgeInsets.only(
-                            top: 46.0.h,
+                            top: 30.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         child: Align(
@@ -94,7 +99,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             top: 25.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 83.0.h,
+                        height: 89.0.h,
                         child: Column(
                           children: [
                             Align(
@@ -114,6 +119,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                 RegExp regex = RegExp(
                                     "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}\$");
                                 setState(() {
+                                  emailErrorMessage = "";
                                   if (signupEmailAddrController.text.isEmpty) {
                                     return;
                                   }
@@ -131,13 +137,13 @@ class _SignUpPageState extends State<SignUpPage> {
                       ),
                       Container(
                         // 密碼是否正確
-                        alignment: Alignment.centerLeft,
+                        alignment: Alignment.topLeft,
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
                         height: 19.0.h,
                         child: Text(
                           _isValidEmailAddr
-                              ? ""
+                              ? emailErrorMessage
                               : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
                           style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
@@ -195,7 +201,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             // 這邊去偵測輸入的 email 是否正確
                             Container(
                                 // margin: EdgeInsets.only(top: .0.h),
-                                alignment: Alignment.centerLeft,
+                                alignment: Alignment.topLeft,
                                 margin: EdgeInsets.only(
                                     left: leftRightMargin,
                                     right: leftRightMargin),
@@ -214,11 +220,11 @@ class _SignUpPageState extends State<SignUpPage> {
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
                         // 驗證密碼
-                        height: 83.0.h,
+                        height: 89.0.h,
                         child: Column(
                           children: [
                             Align(
-                              alignment: Alignment.centerLeft,
+                              alignment: Alignment.topLeft,
                               child: Text(
                                 "LOGIN_PASSWORD_CONFIRM_TXT".tr(),
                                 style: TextStyle(fontSize: 18.sp),
@@ -270,9 +276,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             right: leftRightMargin),
                         height: 56.0.h,
                         child: FilledButton(
-                          onPressed: () {
-                            // 登入系統坐在這邊，他會 post 到後端比對是否有這個帳號
-                          },
+                          onPressed: createUserWithEmailAndPassword,
                           child: Align(
                             alignment: Alignment.center,
                             child: Text(
@@ -290,33 +294,37 @@ class _SignUpPageState extends State<SignUpPage> {
                           children: [
                             Text("LOGIN_BACK_TO_LOGIN_TXT".tr(),
                                 style: TextStyle(fontSize: 14.sp)),
-                            GestureDetector(
-                                onTapDown: (details) {
-                                  setState(() {
-                                    signupTextColor = Colors.blue;
-                                  });
-                                },
-                                onTapUp: (details) {
-                                  setState(() {
-                                    signupTextColor = Colors.red;
-                                  });
-                                },
-                                onTap: () {
-                                  if (Navigator.canPop(context)) {
-                                    Navigator.pop(context);
-                                  } else {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const LoggingPage()));
-                                  }
-                                },
-                                child: Text("LOGIN_LOGIN_TXT".tr(),
-                                    style: TextStyle(
-                                        fontSize: 15.sp,
-                                        color: signupTextColor,
-                                        decoration: TextDecoration.underline))),
+                            Container(
+                              margin: EdgeInsets.only(left: 10.w),
+                              child: GestureDetector(
+                                  onTapDown: (details) {
+                                    setState(() {
+                                      signupTextColor = Colors.blue;
+                                    });
+                                  },
+                                  onTapUp: (details) {
+                                    setState(() {
+                                      signupTextColor = Colors.red;
+                                    });
+                                  },
+                                  onTap: () {
+                                    if (Navigator.canPop(context)) {
+                                      Navigator.pop(context);
+                                    } else {
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const LoggingPage()));
+                                    }
+                                  },
+                                  child: Text("LOGIN_LOGIN_BTN".tr(),
+                                      style: TextStyle(
+                                          fontSize: 15.sp,
+                                          color: signupTextColor,
+                                          decoration:
+                                              TextDecoration.underline))),
+                            ),
                           ],
                         ),
                       ),
@@ -333,28 +341,33 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  List<DropdownMenuItem<String>> _buildLanguageSet() {
-    return [
-      DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_IDN".tr(),
-          child: Text(
-            "TRANS_LANGUAGE_IDN".tr(),
-          )),
-      DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_EN".tr(),
-          child: Text(
-            "TRANS_LANGUAGE_EN".tr(),
-          )),
-      DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_ZH".tr(),
-          child: Text(
-            "TRANS_LANGUAGE_ZH".tr(),
-          )),
-      DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_TAI".tr(),
-          child: Text(
-            "TRANS_LANGUAGE_TAI".tr(),
-          )),
-    ];
+  Future<void> createUserWithEmailAndPassword() async {
+    final navigator = Navigator.of(context);
+    if (_isValidEmailAddr && _passwdIsValidated && _passwdIsOK) {
+      try {
+        await Auth().createUserWithEmailAndPassword(
+          email: signupEmailAddrController.text.trim(),
+          password: signupPasswdController.text.trim(),
+        );
+        signInWithEmailAndPassword();
+        navigator.pop();
+      } on FirebaseAuthException catch (e) {
+        if (e.code == "email-already-in-use") {
+          setState(() {
+            emailErrorMessage = "LOGIN_EMAIL_ALREADY_IN_USE".tr();
+          });
+        }
+      }
+    } else {
+      return;
+    }
+  }
+
+  Future<void> signInWithEmailAndPassword() async {
+    try {
+      await Auth().signInWithEmailAndPassword(
+          email: signupEmailAddrController.text.trim(),
+          password: signupPasswdController.text.trim());
+    } on FirebaseAuthException catch (_) {}
   }
 }
