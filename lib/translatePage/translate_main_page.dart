@@ -63,16 +63,18 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     decoration: const InputDecoration(
                       hintText: 'Enter Text here...',
                       border: InputBorder.none,
+                      contentPadding: EdgeInsets.only(top:30.0,left:10.0),
                     ),
+                    style:const TextStyle(fontSize: 24.0),
                   ),
                 ),
-                //Recent Translation
+                //Translate History
                 Container(
                   margin: EdgeInsets.only(top: 30.0.h),
                   child: Row(
                     children: <Widget>[
                       const Text(
-                        'Recent Translation',
+                        'Translate History',
                         style: TextStyle(fontSize: 20),
                       ),
                       const Spacer(),
@@ -94,11 +96,17 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                       color: Colors.pink[50],
                     ),
-                    child: Column(
-                      children: <Widget>[
-                        Container(),
-                        Container(),
-                        Container(),
+                    child:ListView(
+                      children:<Widget>[
+                        Container(
+                          color:Colors.red,
+                        ),
+                        Container(
+                          color:Colors.blue,
+                        ),
+                        Container(
+                          color:Colors.amberAccent,
+                        ),
                       ],
                     ),
                   ),
@@ -112,44 +120,4 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 }
 
-//try to use stack method
-// class _TranslateMainPageState extends State<TranslateMainPage> {
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       // appBar: AppBar(
-//       //
-//       // ),
-//       body: Stack(
-//         children: <Widget>[
-//           Positioned(
-//             // top:98,
-//             left:23,
-//             child: Container(
-//               color: Colors.amber,
-//               width: 366,
-//               height: 48,
-//             ),
-//           ),
-//           Positioned(
-//             // top:165,
-//             left:18,
-//             child: Container(
-//               color: Colors.blue,
-//               width: 371,
-//               height:421,
-//             ),
-//           ),
-//           Positioned(
-//             // top:608,
-//             left:23,
-//             child: Container(
-//               color: Colors.red,
-//               width: 367,
-//               height:206,
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
+
