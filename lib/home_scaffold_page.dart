@@ -87,7 +87,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   void initState() {
     super.initState();
 
-    currentPage = IndexControl(0, refresh, false);
+    currentPage = IndexControl(0, refresh, false, context);
   }
 
   @override
@@ -99,6 +99,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     _body = currentPage.isBackward
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
+
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(

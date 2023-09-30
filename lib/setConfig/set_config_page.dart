@@ -40,75 +40,10 @@ class _SetConfigPageState extends State<SetConfigPage> {
             style: ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
             onPressed: () {
               widgetHolder = SetLanguagePage(currentPage: widget.currentPage);
-              widget.currentPage.pagePush(SetConfigPage(
-                currentPage: widget.currentPage,
-              )); // 在這行就會自動 setstate 所以不需要特別弄
-            }, // 這裡進入設定頁面
-            child: Container(
-                height: 80.h,
-                padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
-                child: Row(
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(right: 28.w),
-                      width: 24.w,
-                      child: const Icon(
-                        Icons.language_rounded,
-                        color: Colors.black54,
-                        size: 40,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        "ACC_HOME_LANG_BTN".tr(),
-                        style:
-                            TextStyle(fontSize: 28.sp, color: Colors.black54),
-                      ),
-                    ),
-                    Container(
-                      margin: EdgeInsets.only(left: 16.w),
-                      width: 24.w,
-                      child: const Icon(
-                        Icons.arrow_right,
-                        color: Colors.black54,
-                        size: 40,
-                      ),
-                    ),
-                  ],
-                )),
-          )
-        ],
-      ),
-    );
-  }
-}
+              widget.currentPage.pagePush(
+                  context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
 
-class ConfigPage extends StatefulWidget {
-  final IndexControl currentPage;
-  const ConfigPage({super.key, required this.currentPage});
-
-  @override
-  State<ConfigPage> createState() => _ConfigPageState();
-}
-
-class _ConfigPageState extends State<ConfigPage> {
-  late Widget widgetHolder;
-  final double leftRightMargin = 30.0.w;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(
-          top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
-      child: Column(
-        children: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
-            onPressed: () {
-              setState(() {
-                widget.currentPage.pagePush(context.widget);
-                widgetHolder = SetLanguagePage(currentPage: widget.currentPage);
-              });
+              widget.currentPage.refresh();
             }, // 這裡進入設定頁面
             child: Container(
                 height: 80.h,
@@ -160,18 +95,19 @@ class SetLanguagePage extends StatefulWidget {
 class _SetLanguagePageState extends State<SetLanguagePage> {
   late Widget widgetHolder;
   final double leftRightMargin = 30.0.w;
-
-  var _currentLanguageSelection = '';
-
-  final List<String> languages = [
-    "TRANS_LANGUAGE_ZH".tr(),
-    "TRANS_LANGUAGE_IDN".tr(),
-    "TRANS_LANGUAGE_EN".tr()
-  ];
-
-  final List<String> languageFlags = ['tw', 'id', 'us'];
+  late var _currentLanguageSelection;
   @override
   Widget build(BuildContext context) {
+    _currentLanguageSelection = context.locale.toString();
+    // 放在 build method 裡面就可以在 initstate 的時候被更新到
+    List<String> languages = [
+      "TRANS_LANGUAGE_ZH".tr(),
+      "TRANS_LANGUAGE_IDN".tr(),
+      "TRANS_LANGUAGE_EN".tr()
+    ];
+    final List<String> languageFlags = ['tw', 'id', 'us'];
+    final List<String> languageSettings = ['zh', 'id', 'en'];
+
     return Container(
       margin: EdgeInsets.only(
           top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
@@ -194,7 +130,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                     selected: true,
                     controlAffinity: ListTileControlAffinity.trailing,
                     // value: languages[index],
-                    value: languages[index],
+                    value: languageSettings[index],
                     groupValue: _currentLanguageSelection,
                     title: Row(
                       children: [
@@ -217,6 +153,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                     onChanged: (value) {
                       setState(() {
                         _currentLanguageSelection = value.toString();
+                        widget.currentPage.setLanguage(value.toString());
                       });
                     },
                   );
