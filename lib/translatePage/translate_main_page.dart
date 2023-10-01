@@ -6,6 +6,14 @@ import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+//initial dropdown_menu content
+const List<String> leftList = <String>[
+  'Taiwanese',
+  'Indonisiam',
+  'English',
+  'Indonesian'
+];
+const List<String> translatehistory = <String>['translate1','translate2','translate3'];
 
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -14,19 +22,11 @@ class TranslateMainPage extends StatefulWidget {
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
 
-//initial dropdown_menu content
-const List<String> leftList = <String>[
-  'Taiwanese',
-  'Indonisiam',
-  'English',
-  'Indonesian'
-];
-
 class _TranslateMainPageState extends State<TranslateMainPage> {
-  final TextEditingController textTranslateTextController =
-      TextEditingController();
+  final TextEditingController textTranslateTextController = TextEditingController();
   String selectedLanguage = 'Taiwanese';
   String rightSelectedLanguage = 'English';
+
   void swapLanguage() {
     setState(() {
       final tempLanguage = selectedLanguage;
@@ -34,7 +34,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       rightSelectedLanguage = tempLanguage;
     });
   }
-
   @override
   void initState() {
     // TODO: implement initState
@@ -179,20 +178,31 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     height: MediaQuery.of(context).size.height * 0.4,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.0),
-                      color: Colors.pink[50],
                     ),
-                    child: ListView(
-                      children: <Widget>[
-                        Container(
-                          color: Colors.red,
-                        ),
-                        Container(
-                          color: Colors.blue,
-                        ),
-                        Container(
-                          color: Colors.amberAccent,
-                        ),
-                      ],
+                    child: ListView.builder(
+                      itemCount: translatehistory.length,
+                      itemBuilder: (BuildContext context,int index){
+                        return Padding(
+                          padding:const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
+                          child:Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey),
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: ListTile(
+                              title:Text(
+                                translatehistory[index],
+                                textAlign: TextAlign.start,
+                              ),
+                              subtitle: const Text(
+                                'xsddd',
+                                textAlign: TextAlign.start,
+                                style: TextStyle(fontSize:16.0,fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
