@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import '/homePage/home_page.dart';
-import '../control_page_index.dart';
+import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -11,8 +14,26 @@ class TranslateMainPage extends StatefulWidget {
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
 
+//initial dropdown_menu content
+const List<String> leftList = <String>[
+  'Taiwanese',
+  'Indonisiam',
+  'English',
+  'Indonesian'
+];
+
 class _TranslateMainPageState extends State<TranslateMainPage> {
-  final TextEditingController textTranslateTextController = TextEditingController();
+  final TextEditingController textTranslateTextController =
+      TextEditingController();
+  String selectedLanguage = 'Taiwanese';
+  String rightSelectedLanguage = 'English';
+  void swapLanguage() {
+    setState(() {
+      final tempLanguage = selectedLanguage;
+      selectedLanguage = rightSelectedLanguage;
+      rightSelectedLanguage = tempLanguage;
+    });
+  }
 
   @override
   void initState() {
@@ -35,17 +56,81 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         body: SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
           child: Container(
-            margin  : EdgeInsets.only(left: 20.0.w, right: 20.0.w),
+            margin: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
             child: Column(
               children: <Widget>[
                 //language translate icon
                 Card(
+                  elevation: 0,
                   child: Container(
                     margin: const EdgeInsets.only(top: 10),
                     alignment: Alignment.center,
-                    color: Colors.amber,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.height * 0.05,
+                    child: Row(
+                      children: <Widget>[
+                        //左邊下拉式選單
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: DropdownButton<String>(
+                              value: selectedLanguage,
+                              onChanged: (String? newValue) {
+                                setState(() {
+                                  selectedLanguage = newValue!;
+                                });
+                              },
+                              items: leftList.map((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              }).toList(),
+                              //let the dropdown_menu title border transparent
+                              underline: Container(
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                      bottom: BorderSide(
+                                          color: Colors.transparent)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.compare_arrows_sharp),
+                          onPressed: swapLanguage,
+                        ),
+                        //右邊下拉式選單
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: DropdownButton<String>(
+                              value: rightSelectedLanguage,
+                              onChanged: (String? newValue) {
+                                setState(() {
+                                  rightSelectedLanguage = newValue!;
+                                });
+                              },
+                              items: leftList.map((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              }).toList(),
+                              //let the dropdown_menu title border transparent
+                              underline: Container(
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                      bottom: BorderSide(
+                                          color: Colors.transparent)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 //Enter Text here
@@ -63,9 +148,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     decoration: const InputDecoration(
                       hintText: 'Enter Text here...',
                       border: InputBorder.none,
-                      contentPadding: EdgeInsets.only(top:30.0,left:10.0),
+                      contentPadding: EdgeInsets.only(top: 30.0, left: 10.0),
                     ),
-                    style:const TextStyle(fontSize: 24.0),
+                    style: const TextStyle(fontSize: 24.0),
                   ),
                 ),
                 //Translate History
@@ -96,16 +181,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                       color: Colors.pink[50],
                     ),
-                    child:ListView(
-                      children:<Widget>[
+                    child: ListView(
+                      children: <Widget>[
                         Container(
-                          color:Colors.red,
+                          color: Colors.red,
                         ),
                         Container(
-                          color:Colors.blue,
+                          color: Colors.blue,
                         ),
                         Container(
-                          color:Colors.amberAccent,
+                          color: Colors.amberAccent,
                         ),
                       ],
                     ),
@@ -119,5 +204,3 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     );
   }
 }
-
-

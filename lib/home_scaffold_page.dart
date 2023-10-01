@@ -1,18 +1,13 @@
-import 'package:battery_plus/battery_plus.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-//<<<<<<< HEAD
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
-//import 'homePage/homePage.dart'; // 主目錄
-import 'translatePage/translate_main_page.dart';
-//=======
+
+import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'translationPage/translate_main_page.dart';
-//>>>>>>> df835123bb896c926e10ad510ecea717cdf44776
-import 'control_page_index.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+import 'setConfig/set_config_page.dart'; // 個人化設定
+
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -26,15 +21,14 @@ class HomePageScaffold extends StatefulWidget {
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   late IndexControl currentPage;
-
-  StreamSubscription<BatteryState>? _batteryStateSubscription;
-
+  late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
   final dynamic myFloatingButton = SizedBox(
     height: 75.0,
     width: 75.0,
     child: GestureDetector(
       onLongPress: () {
+        // ignore: avoid_print
         print(1); // TODO 錄音按鈕設置放這邊
         // animation Here
       },
@@ -59,13 +53,15 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     return [
       HomePage(
         currentPage: currentPage,
-      ), // TODO: 設計 homepage
+      ),
       TranslateMainPage(
-        currentPage: currentPage,
+         currentPage: currentPage,
       ), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
-      // TODO: 到時候如果有 backward 的需求，這邊要寫一個
-      const UnderConstructionWidget() // TODO: 個人帳號管理
+
+      SetConfigPage(
+        currentPage: currentPage,
+      )
     ];
   }
 
@@ -96,7 +92,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   void initState() {
     super.initState();
 
-    currentPage = IndexControl(0, refresh, false);
+    currentPage = IndexControl(0, refresh, false, context);
   }
 
   @override
@@ -105,6 +101,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     List<Widget> bottomAppbar = _buildBottomAppbar();
     final double appbarHeight = 70.0.h; // 設定上面高度
     final double navbarHeight = 80.0.h; // 設定底下高度
+    _body = currentPage.isBackward
+        ? currentPage.getCurrentWidget()
+        : differentPages[currentPage.getCurrentPage()];
 
     return WillPopScope(
       onWillPop: () async => false,
@@ -197,7 +196,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                       alignment: Alignment.centerLeft,
                       margin: const EdgeInsets.only(left: 10),
                       child: currentPage.isBackward
-                          ? const Icon(Icons.arrow_back_sharp)
+                          ? IconButton(
+                              onPressed: () {
+                                currentPage.pagePop();
+                              },
+                              icon: const Icon(Icons.arrow_back_sharp))
                           : const SizedBox())),
               Container(
                 alignment: Alignment.center,
@@ -215,7 +218,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         resizeToAvoidBottomInset: false,
         // 不要讓鍵盤擠壓頁面
         // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
-        body: differentPages[currentPage.getCurrentPage()],
+        body: _body,
         // 下面的選單
         bottomNavigationBar: NavigationBar(
           onDestinationSelected: (int index) {
@@ -234,14 +237,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         floatingActionButtonLocation: fabLocation,
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    if (_batteryStateSubscription != null) {
-      _batteryStateSubscription!.cancel();
-    }
   }
 
   refresh() {

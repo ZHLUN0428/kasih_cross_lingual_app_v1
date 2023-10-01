@@ -1,0 +1,210 @@
+import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
+
+import '../control_page_and_auth.dart';
+
+class SetConfigPage extends StatefulWidget {
+  final IndexControl currentPage;
+  const SetConfigPage({super.key, required this.currentPage});
+
+  @override
+  State<SetConfigPage> createState() => _SetConfigPageState();
+}
+
+class _SetConfigPageState extends State<SetConfigPage> {
+  late Widget widgetHolder;
+  final double leftRightMargin = 30.0.w;
+
+  @override
+  void initState() {
+    super.initState();
+    // widgetHolder = SetLanguagePage();
+    widgetHolder = configPage(context);
+  }
+
+  // 這邊找個方式讀取
+  @override
+  Widget build(BuildContext context) {
+    return widgetHolder;
+  }
+
+  Widget configPage(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(
+          top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
+      child: Column(
+        children: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
+            onPressed: () {
+              widgetHolder = SetLanguagePage(currentPage: widget.currentPage);
+              widget.currentPage.pagePush(
+                  context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
+
+              widget.currentPage.refresh();
+            }, // 這裡進入設定頁面
+            child: Container(
+                height: 80.h,
+                padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+                child: Row(
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(right: 28.w),
+                      width: 24.w,
+                      child: const Icon(
+                        Icons.language_rounded,
+                        color: Colors.black54,
+                        size: 40,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        "ACC_HOME_LANG_BTN".tr(),
+                        style:
+                            TextStyle(fontSize: 28.sp, color: Colors.black54),
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(left: 16.w),
+                      width: 24.w,
+                      child: const Icon(
+                        Icons.arrow_right,
+                        color: Colors.black54,
+                        size: 40,
+                      ),
+                    ),
+                  ],
+                )),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 20.h),
+            child: ElevatedButton(
+              style:
+                  ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
+              onPressed: _signOut, // 這裡進入設定頁面
+              child: Container(
+                  height: 80.h,
+                  padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(right: 28.w),
+                        width: 24.w,
+                        child: const Icon(
+                          Icons.logout,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "ACC_LOGOUT_BTN".tr(),
+                          style:
+                              TextStyle(fontSize: 28.sp, color: Colors.black54),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 16.w),
+                        width: 24.w,
+                        child: const Icon(
+                          Icons.arrow_right,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                    ],
+                  )),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Future<void> _signOut() async {
+    // TODO 可以做一個 alert
+    await Auth().signOut();
+  }
+}
+
+class SetLanguagePage extends StatefulWidget {
+  final IndexControl currentPage;
+  const SetLanguagePage({super.key, required this.currentPage});
+
+  @override
+  State<SetLanguagePage> createState() => _SetLanguagePageState();
+}
+
+class _SetLanguagePageState extends State<SetLanguagePage> {
+  late Widget widgetHolder;
+  final double leftRightMargin = 30.0.w;
+  // ignore: prefer_typing_uninitialized_variables
+  late var _currentLanguageSelection;
+  @override
+  Widget build(BuildContext context) {
+    _currentLanguageSelection = context.locale.toString();
+    // 放在 build method 裡面就可以在 initstate 的時候被更新到
+    List<String> languages = [
+      "TRANS_LANGUAGE_ZH".tr(),
+      "TRANS_LANGUAGE_IDN".tr(),
+      "TRANS_LANGUAGE_EN".tr()
+    ];
+    final List<String> languageFlags = ['tw', 'id', 'us'];
+    final List<String> languageSettings = ['zh', 'id', 'en'];
+
+    return Container(
+      margin: EdgeInsets.only(
+          top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
+      child: Column(children: [
+        Container(
+          alignment: Alignment.centerLeft,
+          margin: EdgeInsets.only(bottom: 20.0.h),
+          child: Text(
+            "ACC_HOME_LANG_BTN".tr(),
+            style: TextStyle(fontSize: 20.sp),
+          ),
+        ),
+        Expanded(
+            child: ListView.separated(
+                controller: ScrollController(),
+                separatorBuilder: (_, __) => SizedBox(height: 10.0.h),
+                itemCount: languages.length,
+                itemBuilder: (context, index) {
+                  return RadioListTile(
+                    selected: true,
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    // value: languages[index],
+                    value: languageSettings[index],
+                    groupValue: _currentLanguageSelection,
+                    title: Row(
+                      children: [
+                        Container(
+                            margin: EdgeInsets.only(right: 28.w),
+                            width: 24.w,
+                            child: CircleFlag(
+                              languageFlags[index],
+                              size: 24,
+                            )),
+                        Expanded(
+                          child: Text(
+                            languages[index],
+                            style: TextStyle(
+                                fontSize: 18.sp, color: Colors.black54),
+                          ),
+                        ),
+                      ],
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        _currentLanguageSelection = value.toString();
+                        widget.currentPage.setLanguage(value.toString());
+                      });
+                    },
+                  );
+                }))
+      ]),
+    );
+  }
+}
