@@ -13,7 +13,7 @@ const List<String> leftList = <String>[
   'English',
   'Indonesian'
 ];
-const List<String> translatehistory = <String>['translate1','translate2','translate3'];
+const List<String> translatehistory = <String>['translate1','translate2','translate3','4','5'];
 
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -181,6 +181,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     ),
                     child: ListView.builder(
                       itemCount: translatehistory.length,
+
+
                       itemBuilder: (BuildContext context,int index){
                         return Padding(
                           padding:const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
