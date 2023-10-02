@@ -108,84 +108,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
-        // 上面的 bar，這邊會給予主要頁面的資訊以及時間、wifi、connection、battery，以及 Title
-// <<<<<<< HEAD
-//         appBar: PreferredSize(
-//           preferredSize: const Size.fromHeight(appbarHeight),
-//           child: AppBar(
-//             centerTitle: true,
-//             backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0),
-//             flexibleSpace: SizedBox(
-//               height: appbarHeight, // 设置AppBar的高度
-//               child: Column(
-//                 children: [
-//                   Container(
-//                     color: const Color.fromRGBO(217, 102, 102, 1.0),
-//                     height: navbarTopHeight,
-//                     child: Row(
-//                       children: [
-//                         const SizedBox(
-//                           width: 10,
-//                         ),
-//                         Expanded(
-//                           child: Align(
-//                             alignment: Alignment.centerLeft,
-//                             child: Text(
-//                               '${_currentTime.hour}:${_currentTime.minute.toString().padLeft(2, '0')}',
-//                               style: const TextStyle(color: Colors.white),
-//                             ),
-//                           ),
-//                         ),
-//                         const Expanded(
-//                           child: Align(
-//                             alignment: Alignment.center,
-//                             child: Icon(
-//                               Icons.circle_rounded,
-//                               color: Colors.white,
-//                             ),
-//                           ),
-//                         ),
-//                         Expanded(
-//                           child: Align(
-//                             alignment: Alignment.centerRight,
-//                             child: Row(
-//                               children: [
-//                                 const Expanded(child: SizedBox()),
-//                                 ConnectivityAlertWidget(
-//                                   onlineWidget: const Icon(
-//                                       Icons.signal_wifi_4_bar,
-//                                       color: Colors.white),
-//                                   offlineWidget: const Icon(
-//                                       Icons
-//                                           .signal_wifi_connected_no_internet_4_rounded,
-//                                       color: Colors.white),
-//                                 ),
-//                                 Icon(
-//                                   _batteryLevel > 50
-//                                       ? Icons.battery_full
-//                                       : Icons.battery_4_bar_rounded,
-//                                   color: Colors.white,
-//                                 )
-//                               ],
-//                             ),
-//                           ),
-//                         ),
-//                         const SizedBox(
-//                           width: 10,
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                   Expanded(
-//                       child: Container(
-//                     alignment: Alignment.center,
-//                     child: Text( //TODO
-//                       "HOME_APPBAR_TITLE_TXT".tr(),
-//                       style: const TextStyle(fontSize: 24, color: Colors.white),
-//                     ),
-//                   ))
-//                 ],
-//=======
+
         appBar: AppBar(
           toolbarHeight: appbarHeight,
           flexibleSpace: SizedBox(
@@ -208,7 +131,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                   "HOME_APPBAR_TITLE_TXT".tr(),
                   style: const TextStyle(fontSize: 24, color: Colors.white),
                 ),
-//>>>>>>> df835123bb896c926e10ad510ecea717cdf44776
               ),
               Expanded(child: Container())
             ],
