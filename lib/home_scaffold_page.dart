@@ -6,9 +6,8 @@ import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
 
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
-import 'translationPage/translate_main_page.dart';
-import 'setConfig/set_config_page.dart'; // 個人化設定
 
+import 'setConfig/set_config_page.dart'; // 個人化設定
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -56,7 +55,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         currentPage: currentPage,
       ),
       TranslateMainPage(
-         currentPage: currentPage,
+        currentPage: currentPage,
       ), // TODO: 翻譯頁面
       const ResourcePage(), // TODO: 資源頁面
 
@@ -109,7 +108,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
-
         appBar: AppBar(
           toolbarHeight: appbarHeight,
           flexibleSpace: SizedBox(

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
-
-// firebase
 import 'package:firebase_auth/firebase_auth.dart';
+// firebase
+
+import 'set_language_page.dart';
 import 'sign_up_page.dart';
 import '../control_page_and_auth.dart';
 
@@ -17,6 +18,7 @@ class LoggingPage extends StatefulWidget {
 class _LoggingPageState extends State<LoggingPage> {
   final double loggingBottomHeight = 551.0.h;
   final double leftRightMargin = 30.0.w;
+  final double loggingTextFieldHeight = 95.0.h;
   final emailAddrController = TextEditingController();
   final passwdController = TextEditingController();
 
@@ -94,7 +96,7 @@ class _LoggingPageState extends State<LoggingPage> {
                             top: 40.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 95.0.h,
+                        height: loggingTextFieldHeight,
                         child: Column(
                           children: [
                             Align(
@@ -120,7 +122,7 @@ class _LoggingPageState extends State<LoggingPage> {
                             top: 13.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 95.0.h,
+                        height: loggingTextFieldHeight,
                         child: Column(
                           children: [
                             Align(
@@ -252,6 +254,7 @@ class _LoggingPageState extends State<LoggingPage> {
   }
 
   Future<void> signInWithEmailAndPassword() async {
+    final navigator = Navigator.of(context);
     try {
       await Auth().signInWithEmailAndPassword(
           email: emailAddrController.text.trim(),
@@ -260,6 +263,10 @@ class _LoggingPageState extends State<LoggingPage> {
       _passwdIsViable = false;
       refresh();
     }
+    // 設定語言頁面，因為使用 push method，所以在 set_language_page 要使用 pop method
+    // 會寫在這邊的理由為，等登入了之後要自動跳轉
+    navigator
+        .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
   }
 
   refresh() {

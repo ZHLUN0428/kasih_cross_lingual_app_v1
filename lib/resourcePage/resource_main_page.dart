@@ -32,8 +32,8 @@ class _ResourcePageState extends State<ResourcePage> {
                 return Padding(
                   padding: const EdgeInsets.only(top: 16.0),
                   // 第一個card和appbar之間的間距
-                  child: buildListItem(
-                      "Item 1", Colors.white, "assets/resource/Flat_tick_icon.svg.png"),
+                  child: buildListItem("Item 1", Colors.white,
+                      "assets/resource/Flat_tick_icon.svg.png"),
                 );
               } else if (index == 1) {
                 return buildListItem(
@@ -82,13 +82,13 @@ class _ResourcePageState extends State<ResourcePage> {
                 ),
                 //圖片設定
                 Container(
-                    width: 100, // 图片宽度
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(imagePath),
-                        fit: BoxFit.cover,
-                      ),
+                  width: 100, // 图片宽度
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(imagePath),
+                      fit: BoxFit.cover,
                     ),
+                  ),
                 ),
               ],
             ),
