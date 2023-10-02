@@ -22,8 +22,6 @@ class DiverseHomeLogin extends StatefulWidget {
 class _WidgetTreeState extends State<DiverseHomeLogin> {
   @override
   Widget build(BuildContext context) {
-    // return const SignUpPage();
-
     return StreamBuilder(
         stream: Auth().authStateChanges,
         builder: (context, snapshot) {

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
 
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'translationPage/translate_main_page.dart';
 import 'setConfig/set_config_page.dart'; // 個人化設定
+
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -52,7 +54,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       HomePage(
         currentPage: currentPage,
       ),
-      const TranslationMainPage(), // TODO: 翻譯頁面
+      TranslateMainPage(
+         currentPage: currentPage,
+      ), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
 
       SetConfigPage(
@@ -105,6 +109,83 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       onWillPop: () async => false,
       child: Scaffold(
         // 上面的 bar，這邊會給予主要頁面的資訊以及時間、wifi、connection、battery，以及 Title
+// <<<<<<< HEAD
+//         appBar: PreferredSize(
+//           preferredSize: const Size.fromHeight(appbarHeight),
+//           child: AppBar(
+//             centerTitle: true,
+//             backgroundColor: const Color.fromRGBO(217, 102, 102, 1.0),
+//             flexibleSpace: SizedBox(
+//               height: appbarHeight, // 设置AppBar的高度
+//               child: Column(
+//                 children: [
+//                   Container(
+//                     color: const Color.fromRGBO(217, 102, 102, 1.0),
+//                     height: navbarTopHeight,
+//                     child: Row(
+//                       children: [
+//                         const SizedBox(
+//                           width: 10,
+//                         ),
+//                         Expanded(
+//                           child: Align(
+//                             alignment: Alignment.centerLeft,
+//                             child: Text(
+//                               '${_currentTime.hour}:${_currentTime.minute.toString().padLeft(2, '0')}',
+//                               style: const TextStyle(color: Colors.white),
+//                             ),
+//                           ),
+//                         ),
+//                         const Expanded(
+//                           child: Align(
+//                             alignment: Alignment.center,
+//                             child: Icon(
+//                               Icons.circle_rounded,
+//                               color: Colors.white,
+//                             ),
+//                           ),
+//                         ),
+//                         Expanded(
+//                           child: Align(
+//                             alignment: Alignment.centerRight,
+//                             child: Row(
+//                               children: [
+//                                 const Expanded(child: SizedBox()),
+//                                 ConnectivityAlertWidget(
+//                                   onlineWidget: const Icon(
+//                                       Icons.signal_wifi_4_bar,
+//                                       color: Colors.white),
+//                                   offlineWidget: const Icon(
+//                                       Icons
+//                                           .signal_wifi_connected_no_internet_4_rounded,
+//                                       color: Colors.white),
+//                                 ),
+//                                 Icon(
+//                                   _batteryLevel > 50
+//                                       ? Icons.battery_full
+//                                       : Icons.battery_4_bar_rounded,
+//                                   color: Colors.white,
+//                                 )
+//                               ],
+//                             ),
+//                           ),
+//                         ),
+//                         const SizedBox(
+//                           width: 10,
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                   Expanded(
+//                       child: Container(
+//                     alignment: Alignment.center,
+//                     child: Text( //TODO
+//                       "HOME_APPBAR_TITLE_TXT".tr(),
+//                       style: const TextStyle(fontSize: 24, color: Colors.white),
+//                     ),
+//                   ))
+//                 ],
+//=======
         appBar: AppBar(
           toolbarHeight: appbarHeight,
           flexibleSpace: SizedBox(
@@ -127,6 +208,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                   "HOME_APPBAR_TITLE_TXT".tr(),
                   style: const TextStyle(fontSize: 24, color: Colors.white),
                 ),
+//>>>>>>> df835123bb896c926e10ad510ecea717cdf44776
               ),
               Expanded(child: Container())
             ],
