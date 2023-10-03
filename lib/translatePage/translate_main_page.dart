@@ -15,7 +15,8 @@ const List<String> leftList = <String>[
   'Taiwanese',
   'English'
 ];
-const List<String> userinput = <String>['translate1','南調愛乃','5'];
+
+const List<String> userinput = <String>['translate1', '南調愛乃', '5'];
 
 class TranslateMainPage extends StatefulWidget {
   late IndexControl currentPage;
@@ -25,15 +26,16 @@ class TranslateMainPage extends StatefulWidget {
 }
 
 class _TranslateMainPageState extends State<TranslateMainPage> {
-  final TextEditingController textTranslateTextController = TextEditingController();
-  final star=[];
-  List<bool> staricon =[];
+  final TextEditingController textTranslateTextController =
+      TextEditingController();
+  final star = [];
+  List<bool> staricon = [];
   String selectedLanguage = 'English';
   String rightSelectedLanguage = 'English';
   bool isIconGradle = false;
   // bool staricon = false;
 
-  void togglestarIcon(int index){
+  void togglestarIcon(int index) {
     setState(() {
       staricon[index] = !staricon[index];
     });
@@ -46,6 +48,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       rightSelectedLanguage = tempLanguage;
     });
   }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -155,14 +158,15 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children:[
+                    children: [
                       Padding(
-                          padding:EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
                           child: Text(
                             selectedLanguage,
-                            style:TextStyle(fontSize: 16.0,color:Colors.red),
-                          )
-                      ),
+                            style: const TextStyle(
+                                fontSize: 16.0, color: Colors.red),
+                          )),
                       TextField(
                         controller: textTranslateTextController,
                         decoration: const InputDecoration(
@@ -173,12 +177,13 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         style: const TextStyle(fontSize: 16.0),
                       ),
                       Padding(
-                          padding:EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
                           child: Text(
                             rightSelectedLanguage,
-                            style:TextStyle(fontSize: 16.0,color:Colors.red),
-                          )
-                      ),
+                            style: const TextStyle(
+                                fontSize: 16.0, color: Colors.red),
+                          )),
                     ],
                   ),
                 ),
@@ -196,7 +201,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         icon: const Icon(Icons.schedule),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(builder: (context) =>  TranslateHistoryPage()),
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const TranslateHistoryPage()),
                           );
                         },
                       ),
@@ -214,38 +221,43 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: ListView.builder(
-                      itemCount: userinput.length,
-                      itemBuilder: (BuildContext context,int index){
-                          if (staricon.length <=index){
+                        itemCount: userinput.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          if (staricon.length <= index) {
                             staricon.add(false);
                           }
                           return Padding(
-                            padding:const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
-                            child:Container(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8.0, horizontal: 16.0),
+                            child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               child: ListTile(
-                                title:Text(
+                                title: Text(
                                   userinput[index],
                                   textAlign: TextAlign.start,
                                 ),
                                 subtitle: Row(
-                                  children:<Widget>[
+                                  children: <Widget>[
                                     const Text(
                                       'xsddd',
                                       textAlign: TextAlign.start,
-                                      style: TextStyle(fontSize:16.0,fontWeight: FontWeight.bold),
+                                      style: TextStyle(
+                                          fontSize: 16.0,
+                                          fontWeight: FontWeight.bold),
                                     ),
-                                    const  Spacer(),
+                                    const Spacer(),
                                     IconButton(
-                                      icon:const Icon(Icons.volume_up),
-                                      onPressed:(){},
+                                      icon: const Icon(Icons.volume_up),
+                                      onPressed: () {},
                                     ),
                                     IconButton(
-                                      icon: staricon[index]?Icon(Icons.grade_sharp):Icon(Icons.grade_outlined),
-                                      onPressed:(){
+                                      icon: staricon[index]
+                                          ? const Icon(Icons.grade_sharp)
+                                          : const Icon(Icons.grade_outlined),
+                                      onPressed: () {
                                         togglestarIcon(index);
                                       },
                                     ),
@@ -254,8 +266,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               ),
                             ),
                           );
-                        }
-                    ),
+                        }),
                   ),
                 ),
               ],
@@ -266,6 +277,3 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     );
   }
 }
-
-
-
