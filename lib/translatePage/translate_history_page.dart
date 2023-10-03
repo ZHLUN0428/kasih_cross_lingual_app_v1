@@ -1,0 +1,99 @@
+//below is the Translate History icon 's new page,it will show the all the translate history in new page
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+import '/homePage/home_page.dart';
+import '../control_page_and_auth.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+
+
+const List<String> userinput = <String>['translate1','南調愛乃','5'];
+
+class TranslateHistoryPage extends StatelessWidget {
+  const TranslateHistoryPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Translate'),
+      ),
+      body: Column(
+        children: <Widget>[
+          Container(
+            margin: const EdgeInsets.only(top: 20.0, left: 10.0),
+            alignment: Alignment.centerLeft,
+            child: const Text('Translate History',
+              style: TextStyle(
+                fontSize: 24.0,
+              ),
+            ),
+          ),
+          SingleChildScrollView(
+            child: Container(
+              alignment: Alignment.center,
+              child: Container(
+                margin: EdgeInsets.only(top: 20.0.h),
+                width: double.infinity,
+                height: MediaQuery
+                    .of(context)
+                    .size
+                    .height * 0.8,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+                child: ListView.builder(
+                    itemCount: userinput.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8.0, horizontal: 16.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey),
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          child: ListTile(
+                            title: Text(
+                              userinput[index],
+                              textAlign: TextAlign.start,
+                            ),
+                            subtitle: Row(
+                              children: <Widget>[
+                                const Text(
+                                  'xsddd',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(fontSize: 16.0,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const Spacer(),
+                                IconButton(
+                                  icon: const Icon(Icons.volume_up),
+                                  onPressed: () {},
+                                ),
+                                IconButton(
+                                  icon: const Icon(
+                                      Icons.content_copy_outlined),
+                                  onPressed: () {},
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.delete_outline),
+                                  onPressed: () {},
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

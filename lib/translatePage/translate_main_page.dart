@@ -6,26 +6,38 @@ import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-//initial dropdown_menu content
+import 'translate_history_page.dart';
+
+//initial dropdown_menu content,left right list are both same
 const List<String> leftList = <String>[
+  'Indonesian',
+  'Chinese',
   'Taiwanese',
-  'Indonisiam',
-  'English',
-  'Indonesian'
+  'English'
 ];
-const List<String> translatehistory = <String>['translate1','translate2','translate3'];
+const List<String> userinput = <String>['translate1','南調愛乃','5'];
 
 class TranslateMainPage extends StatefulWidget {
-  final IndexControl currentPage;
-  const TranslateMainPage({super.key, required this.currentPage});
+  late IndexControl currentPage;
+  TranslateMainPage({super.key, required this.currentPage});
   @override
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
 
 class _TranslateMainPageState extends State<TranslateMainPage> {
   final TextEditingController textTranslateTextController = TextEditingController();
-  String selectedLanguage = 'Taiwanese';
+  final star=[];
+  List<bool> staricon =[];
+  String selectedLanguage = 'English';
   String rightSelectedLanguage = 'English';
+  bool isIconGradle = false;
+  // bool staricon = false;
+
+  void togglestarIcon(int index){
+    setState(() {
+      staricon[index] = !staricon[index];
+    });
+  }
 
   void swapLanguage() {
     setState(() {
@@ -48,12 +60,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       onTap: () {
         // 觸摸收起鍵盤
         // TODO 在這邊翻譯
-        print(textTranslateTextController.text);
-        FocusScope.of(context).requestFocus(FocusNode());
+        // print(textTranslateTextController.text);
+        // FocusScope.of(context).requestFocus(FocusNode());
       },
       child: Scaffold(
         body: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
           child: Container(
             margin: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
             child: Column(
@@ -142,19 +153,38 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     borderRadius: BorderRadius.circular(10.0),
                     color: Colors.grey[300],
                   ),
-                  child: TextField(
-                    controller: textTranslateTextController,
-                    decoration: const InputDecoration(
-                      hintText: 'Enter Text here...',
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.only(top: 30.0, left: 10.0),
-                    ),
-                    style: const TextStyle(fontSize: 24.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children:[
+                      Padding(
+                          padding:EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+                          child: Text(
+                            selectedLanguage,
+                            style:TextStyle(fontSize: 16.0,color:Colors.red),
+                          )
+                      ),
+                      TextField(
+                        controller: textTranslateTextController,
+                        decoration: const InputDecoration(
+                          hintText: 'Enter Text here...',
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.only(left: 15.0),
+                        ),
+                        style: const TextStyle(fontSize: 16.0),
+                      ),
+                      Padding(
+                          padding:EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+                          child: Text(
+                            rightSelectedLanguage,
+                            style:TextStyle(fontSize: 16.0,color:Colors.red),
+                          )
+                      ),
+                    ],
                   ),
                 ),
                 //Translate History
                 Container(
-                  margin: EdgeInsets.only(top: 30.0.h),
+                  margin: EdgeInsets.only(top: 20.0.h),
                   child: Row(
                     children: <Widget>[
                       const Text(
@@ -164,7 +194,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       const Spacer(),
                       IconButton(
                         icon: const Icon(Icons.schedule),
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (context) =>  TranslateHistoryPage()),
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -175,34 +209,52 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   child: Container(
                     margin: EdgeInsets.only(top: 20.0.h),
                     width: double.infinity,
-                    height: MediaQuery.of(context).size.height * 0.4,
+                    height: MediaQuery.of(context).size.height * 0.35,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: ListView.builder(
-                      itemCount: translatehistory.length,
+                      itemCount: userinput.length,
                       itemBuilder: (BuildContext context,int index){
-                        return Padding(
-                          padding:const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
-                          child:Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.grey),
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            child: ListTile(
-                              title:Text(
-                                translatehistory[index],
-                                textAlign: TextAlign.start,
+                          if (staricon.length <=index){
+                            staricon.add(false);
+                          }
+                          return Padding(
+                            padding:const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
+                            child:Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.grey),
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
-                              subtitle: const Text(
-                                'xsddd',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(fontSize:16.0,fontWeight: FontWeight.bold),
+                              child: ListTile(
+                                title:Text(
+                                  userinput[index],
+                                  textAlign: TextAlign.start,
+                                ),
+                                subtitle: Row(
+                                  children:<Widget>[
+                                    const Text(
+                                      'xsddd',
+                                      textAlign: TextAlign.start,
+                                      style: TextStyle(fontSize:16.0,fontWeight: FontWeight.bold),
+                                    ),
+                                    const  Spacer(),
+                                    IconButton(
+                                      icon:const Icon(Icons.volume_up),
+                                      onPressed:(){},
+                                    ),
+                                    IconButton(
+                                      icon: staricon[index]?Icon(Icons.grade_sharp):Icon(Icons.grade_outlined),
+                                      onPressed:(){
+                                        togglestarIcon(index);
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        }
                     ),
                   ),
                 ),
@@ -214,3 +266,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     );
   }
 }
+
+
+
