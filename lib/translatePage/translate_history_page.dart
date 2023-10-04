@@ -19,6 +19,7 @@ class TranslateHistoryPage extends StatefulWidget {
 }
 
 class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
+
   @override
   void initState() {
     super.initState();
@@ -31,6 +32,40 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
       });
     }
   }
+  showAlertDialog(BuildContext context,int index) {
+    // Init
+    AlertDialog dialog = AlertDialog(
+      title: Text("Delete this translation?"),
+      content:Text("Are you sure you want to delete this translation? You can't undo this action."),
+      actions: [
+        ElevatedButton(
+            child: Text("CANCEL"),
+            onPressed: () {
+              Navigator.pop(context);
+            }
+        ),
+        ElevatedButton(
+            child: Text("DELETE"),
+            onPressed: () {
+              deleteitem(index);
+              Navigator.pop(context);
+            }
+        ),
+      ],
+      shape:RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.0),
+      ),
+    );
+
+    // Show the dialog
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return dialog;
+        }
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -99,9 +134,11 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                 IconButton(
                                   icon: const Icon(Icons.delete_outline),
                                   onPressed: () {
-                                    deleteitem(index);
-
+                                    showAlertDialog(context,index);
                                   },
+                                  // onPressed: () {
+                                  //   deleteitem(index);
+                                  // },
                                 ),
                               ],
                             ),

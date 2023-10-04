@@ -278,3 +278,4 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     );
   }
 }
+
