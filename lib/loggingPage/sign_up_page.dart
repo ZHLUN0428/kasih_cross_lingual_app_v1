@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/loggingPage/sign_in_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'set_language_page.dart';
 import '../control_page_and_auth.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -16,6 +17,7 @@ class SignUpPage extends StatefulWidget {
 class _SignUpPageState extends State<SignUpPage> {
   final double loggingBottomHeight = 551.0.h;
   final double leftRightMargin = 30.0.w;
+  final double loggingTextFieldHeight = 95.0.h;
   final signupEmailAddrController = TextEditingController();
   final signupPasswdController = TextEditingController();
   final signupConfirmPasswdController = TextEditingController();
@@ -96,10 +98,10 @@ class _SignUpPageState extends State<SignUpPage> {
                       Container(
                         // 輸入帳號
                         margin: EdgeInsets.only(
-                            top: 25.0.h,
+                            top: 15.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 89.0.h,
+                        height: loggingTextFieldHeight,
                         child: Column(
                           children: [
                             Align(
@@ -132,27 +134,29 @@ class _SignUpPageState extends State<SignUpPage> {
                                 });
                               },
                             ),
+                            Container(
+                              // 密碼是否正確
+                              alignment: Alignment.topLeft,
+                              margin: EdgeInsets.only(
+                                  left: leftRightMargin,
+                                  right: leftRightMargin),
+                              height: 18.0.h,
+                              child: Text(
+                                _isValidEmailAddr
+                                    ? emailErrorMessage
+                                    : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
+                                style: TextStyle(
+                                    color: Colors.red, fontSize: 12.sp),
+                              ),
+                            ),
                           ],
-                        ),
-                      ),
-                      Container(
-                        // 密碼是否正確
-                        alignment: Alignment.topLeft,
-                        margin: EdgeInsets.only(
-                            left: leftRightMargin, right: leftRightMargin),
-                        height: 19.0.h,
-                        child: Text(
-                          _isValidEmailAddr
-                              ? emailErrorMessage
-                              : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
-                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
                       ),
                       Container(
                         // 輸入密碼
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
-                        height: 100.0.h,
+                        height: loggingTextFieldHeight,
                         child: Column(
                           children: [
                             Align(
@@ -220,7 +224,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
                         // 驗證密碼
-                        height: 89.0.h,
+                        height: loggingTextFieldHeight,
                         child: Column(
                           children: [
                             Align(
@@ -329,7 +333,9 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                       Container(
-                        height: 100.h,
+                        // 存在的目的只是要把下面填滿
+                        // 不知道為啥要填滿，非常詭異
+                        height: 100,
                       )
                     ],
                   ),
@@ -358,9 +364,11 @@ class _SignUpPageState extends State<SignUpPage> {
           });
         }
       }
-    } else {
-      return;
     }
+    // 設定語言頁面，因為使用 push method，所以在 set_language_page 要使用 pop method
+    // 會寫在這邊的理由為，等登入了之後要自動跳轉
+    navigator
+        .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
   }
 
   Future<void> signInWithEmailAndPassword() async {

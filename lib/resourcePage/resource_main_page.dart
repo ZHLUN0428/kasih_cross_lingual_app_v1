@@ -35,6 +35,7 @@ class _ResourcePageState extends State<ResourcePage> {
                 return Padding(
                   padding: const EdgeInsets.only(top: 16.0),
                   // 第一個card和appbar之間的間距
+<<<<<<< HEAD
                   child: buildListItem("Caring Tips", Colors.white,
                       "assets/resource/Flat_tick_icon.svg.png", () {
                     // 點擊卡片時，導航到目標頁面
@@ -43,6 +44,10 @@ class _ResourcePageState extends State<ResourcePage> {
                       MaterialPageRoute(builder: (context) => CaringTips()),
                     );
                   }),
+=======
+                  child: buildListItem("Item 1", Colors.white,
+                      "assets/resource/Flat_tick_icon.svg.png"),
+>>>>>>> 0243a40aa9e812e5187cafebb82178c4fc250c19
                 );
               } else if (index == 1) {
                 return buildListItem(

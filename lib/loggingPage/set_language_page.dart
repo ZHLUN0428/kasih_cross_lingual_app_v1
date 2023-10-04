@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// 除錯使用
+import '../home_scaffold_page.dart';
 
 class SetLanguagePage extends StatefulWidget {
   const SetLanguagePage({super.key});
@@ -14,8 +18,8 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   final double leftRightMargin = 30.0.w;
   final double dropDownMenuHeight = 60.0.h;
   late List<DropdownMenuItem<String>> languageSet;
-  final origMenuController = TextEditingController();
-  final transMenuController = TextEditingController();
+  String fromLanguage = "id";
+  String toLanguage = "tai";
 
   Color loggingTextColor = Colors.red;
   @override
@@ -99,10 +103,11 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             elevation: 1,
                             decoration: const InputDecoration(
                                 prefixIcon: Icon(Icons.language_rounded)),
-                            value: "TRANS_LANGUAGE_IDN".tr(),
+                            value: "id",
                             items: languageSet,
-                            onChanged: (_) {
-                              // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                            // from Language
+                            onChanged: (value) {
+                              fromLanguage = value.toString();
                             },
                           )),
                       Container(
@@ -123,23 +128,31 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             elevation: 1,
                             decoration: const InputDecoration(
                                 prefixIcon: Icon(Icons.language_rounded)),
-                            value: "TRANS_LANGUAGE_TAI".tr(),
+                            value: "tai",
                             items: languageSet,
-                            onChanged: (_) {
-                              // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                            onChanged: (value) {
+                              toLanguage = value.toString();
                             },
                           )),
                       Container(
-                        // 登入按鈕
+                        // 繼續按鈕
                         margin: EdgeInsets.only(
                             top: 80.0.h,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         height: 56.0.h,
                         child: FilledButton(
-                          onPressed: () {
-                            // 登入系統坐在這邊，他會 post 到後端比對是否有這個帳號
-                            // TODO 要做出 flowchart 中的是否為你的帳號
+                          onPressed: () async {
+                            final navigator = Navigator.of(context);
+                            await setPreference();
+                            if (navigator.canPop()) {
+                              navigator.pop();
+                            } else {
+                              // 除錯使用
+                              navigator.pushReplacement(MaterialPageRoute(
+                                  builder: (context) =>
+                                      const HomePageScaffold()));
+                            }
                           },
                           child: Align(
                             alignment: Alignment.center,
@@ -152,12 +165,27 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 6.0.h),
-                        child: Text(
-                          "LOGIN_SKIP_TXT".tr(),
-                          style: TextStyle(
-                              color: Colors.red,
-                              decoration: TextDecoration.underline,
-                              fontSize: 15.sp),
+                        child: TextButton(
+                          onPressed: () async {
+                            // 不選的話直接不理他，使用 id => tai
+                            final navigator = Navigator.of(context);
+                            await setDefaultPreference();
+                            if (navigator.canPop()) {
+                              navigator.pop();
+                            } else {
+                              // 除錯使用
+                              navigator.pushReplacement(MaterialPageRoute(
+                                  builder: (context) =>
+                                      const HomePageScaffold()));
+                            }
+                          },
+                          child: Text(
+                            "LOGIN_SKIP_TXT".tr(),
+                            style: TextStyle(
+                                color: Colors.red,
+                                decoration: TextDecoration.underline,
+                                fontSize: 15.sp),
+                          ),
                         ),
                       )
                     ],
@@ -173,25 +201,41 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   List<DropdownMenuItem<String>> _buildLanguageSet() {
     return [
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_IDN".tr(),
+          value: "id",
           child: Text(
             "TRANS_LANGUAGE_IDN".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_EN".tr(),
+          value: "en",
           child: Text(
             "TRANS_LANGUAGE_EN".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_ZH".tr(),
+          value: "zh",
           child: Text(
             "TRANS_LANGUAGE_ZH".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_TAI".tr(),
+          value: "tai",
           child: Text(
             "TRANS_LANGUAGE_TAI".tr(),
           )),
     ];
+  }
+
+  // 預設設定 id 到 tai
+  Future<void> setDefaultPreference() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('fromLanguage', 'id');
+    await prefs.setString('toLanguage', 'tai');
+
+    // 可以添加成功设置的提示或其他操作
+  }
+
+  // 使用上面設定好的
+  Future<void> setPreference() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('fromLanguage', fromLanguage);
+    await prefs.setString('toLanguage', toLanguage);
   }
 }
