@@ -8,11 +8,8 @@ import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 
-<<<<<<< HEAD
-=======
 import 'setConfig/set_config_page.dart'; // 個人化設定
 
->>>>>>> 0243a40aa9e812e5187cafebb82178c4fc250c19
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {

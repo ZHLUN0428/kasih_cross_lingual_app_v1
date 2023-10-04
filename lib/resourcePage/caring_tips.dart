@@ -38,8 +38,8 @@ class _CaringTipsState extends State<CaringTips> {
                       "assets/resource/Flat_tick_icon.svg.png"),
                 );
               } else if (index == 1) {
-                return buildListItem(
-                    "Item 2", Colors.white, "assets/image2.png");
+                return buildListItem("Item 2", Colors.white,
+                    "assets/resource/Flat_tick_icon.svg.png");
               }
               return const SizedBox(); // 防止錯誤
             },
