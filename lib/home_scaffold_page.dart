@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
+import 'package:kasih_cross_lingual_app/resourcePage/caring_tips.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
 
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 
+<<<<<<< HEAD
+=======
 import 'setConfig/set_config_page.dart'; // 個人化設定
 
+>>>>>>> 0243a40aa9e812e5187cafebb82178c4fc250c19
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
@@ -57,7 +61,13 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       TranslateMainPage(
         currentPage: currentPage,
       ), // TODO: 翻譯頁面
-      const ResourcePage(), // TODO: 資源頁面
+      ResourcePage(
+        currentPage: currentPage,
+      ),
+
+      CaringTips(
+        currentPage: currentPage,
+      ), // TODO: 資源頁面
 
       SetConfigPage(
         currentPage: currentPage,
