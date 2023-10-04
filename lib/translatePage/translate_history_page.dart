@@ -10,10 +10,12 @@ import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_main_page.dart';
 import 'package:flutter/foundation.dart';
 
-// List<String> userinput = <String>['translate1','南調愛乃','5'];
+
 
 class TranslateHistoryPage extends StatefulWidget {
-  const TranslateHistoryPage({super.key});
+  final List<String> userinputlist;
+  const TranslateHistoryPage(this.userinputlist, {super.key});
+  // const TranslateHistoryPage({super.key});
   @override
   State<TranslateHistoryPage> createState() =>  _TranslateHistoryPageState();
 }
@@ -26,12 +28,13 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   }
 
   void deleteitem(int index) {
-    if (index >= 0 && index < userinput.length) {
+    if (index >= 0 && index < widget.userinputlist.length) {
       setState(() {
-        userinput.removeAt(index);
+        widget.userinputlist.removeAt(index);
       });
     }
   }
+  //press delete item will show the delete alert dialog，and below is the delete alert dialog implementation
   showAlertDialog(BuildContext context,int index) {
     // Init
     AlertDialog dialog = AlertDialog(
@@ -65,8 +68,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
         }
     );
   }
-
-
+  //translate history page implementation
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -98,7 +100,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                   borderRadius: BorderRadius.circular(10.0),
                 ),
                 child: ListView.builder(
-                    itemCount: userinput.length,
+                    itemCount: widget.userinputlist.length,
                     itemBuilder: (BuildContext context, int index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(
@@ -110,7 +112,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                           ),
                           child: ListTile(
                             title: Text(
-                              userinput[index],
+                              widget.userinputlist[index],
                               textAlign: TextAlign.start,
                             ),
                             subtitle: Row(

@@ -1,12 +1,17 @@
+import 'dart:developer';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+import 'package:kasih_cross_lingual_app/translatePage/mi2sApis/translate.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import '/homePage/home_page.dart';
 import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_history_page.dart';
+import 'mi2sApis/translate.dart';
 
 //initial dropdown_menu content,left right list are both same
 const List<String> leftList = <String>[
@@ -15,11 +20,12 @@ const List<String> leftList = <String>[
   'Taiwanese',
   'English'
 ];
-List<String> userinput = <String>['translate1', '南調愛乃', '5'];
-
+List<String> userinput =['a','b','c'];
 class TranslateMainPage extends StatefulWidget {
+  Map<String,dynamic> translationdata;
   late IndexControl currentPage;
-  TranslateMainPage({super.key, required this.currentPage});
+
+  TranslateMainPage({super.key,required this.translationdata,required this.currentPage});
   @override
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
@@ -27,19 +33,21 @@ class TranslateMainPage extends StatefulWidget {
 class _TranslateMainPageState extends State<TranslateMainPage> {
   final TextEditingController textTranslateTextController =
       TextEditingController();
-  final star = [];
+  FocusNode focusnode = FocusNode();
+  //用來儲存使用者輸入的歷史紀錄
+  List<String> userinputlist =[];
   List<bool> staricon = [];
   String selectedLanguage = 'English';
   String rightSelectedLanguage = 'English';
   bool isIconGradle = false;
   // bool staricon = false;
-
+  //use to change the star icon state
   void togglestarIcon(int index) {
     setState(() {
       staricon[index] = !staricon[index];
     });
   }
-
+  //use to change the language
   void swapLanguage() {
     setState(() {
       final tempLanguage = selectedLanguage;
@@ -47,14 +55,34 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       rightSelectedLanguage = tempLanguage;
     });
   }
-
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    // TextTranslateExtension
+    String temp = textTranslateTextController.text;
+    if(temp.isNotEmpty) {
+      usertohistory(temp);
+    }
+    setState(() {});
+  }
+  //use to put the user input in the list
+  void usertohistory(String string){
+    userinputlist.add(string);
   }
 
+  void translatefun(String input) async {
+    Map<String,dynamic> translationdata={
+      'userInput':input,
+      'sourceLanguage':selectedLanguage,
+      'targetLanguage':rightSelectedLanguage,
+    };
+
+    String translated = await translate(input, selectedLanguage, rightSelectedLanguage);
+    print(translated);
+    // Navigator.of(context).push(
+    //   MaterialPageRoute(
+    //       builder: (context) => TranslateMainPage(currentPage:, translationdata: {},))
+    // );
+  }
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -174,6 +202,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           contentPadding: EdgeInsets.only(left: 15.0),
                         ),
                         style: const TextStyle(fontSize: 16.0),
+                        onSubmitted: (String userinputlist){
+                          usertohistory(userinputlist);
+                          translatefun(userinputlist);
+                        },
+                        focusNode: focusnode,
                       ),
                       Padding(
                           padding: const EdgeInsets.symmetric(
@@ -182,7 +215,40 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             rightSelectedLanguage,
                             style: const TextStyle(
                                 fontSize: 16.0, color: Colors.red),
-                          )),
+                          )
+                      ),
+                      // Padding(
+                      //   padding:const EdgeInsets.symmetric(
+                      //     horizontal: 16.0,
+                      //     vertical: 8.0,
+                      //   ),
+                      //   child:Text(
+                      //     translatefun(userinput),
+                      //     style:const TextStyle(
+                      //       fontSize: 16.0,
+                      //       fontWeight: FontWeight.bold,
+                      //     ),
+                      //   ),
+                      // )
+                      // Column(
+                      //   crossAxisAlignment: CrossAxisAlignment.start,
+                      //   children: userinputlist.map((userinput) {
+                      //     final translatedText = translatefun(userinput);
+                      //     return Padding(
+                      //       padding: const EdgeInsets.symmetric(
+                      //         horizontal: 16.0,
+                      //         vertical: 8.0,
+                      //       ),
+                      //       child: Text(
+                      //         'Translated Text for "$userinput": $translated',
+                      //         style: const TextStyle(
+                      //           fontSize: 16.0,
+                      //           fontWeight: FontWeight.bold,
+                      //         ),
+                      //       ),
+                      //     );
+                      //   }).toList(),
+                      // ),
                     ],
                   ),
                 ),
@@ -202,7 +268,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           Navigator.of(context).push(
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    const TranslateHistoryPage()),
+                                    TranslateHistoryPage(userinputlist)),
                           ).then((value) {
                             setState(() {});
                           });
@@ -222,7 +288,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: ListView.builder(
-                        itemCount: userinput.length,
+                        itemCount: userinputlist.length,
                         itemBuilder: (BuildContext context, int index) {
                           if (staricon.length <= index) {
                             staricon.add(false);
@@ -237,7 +303,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               ),
                               child: ListTile(
                                 title: Text(
-                                  userinput[index],
+                                  userinputlist[index],
                                   textAlign: TextAlign.start,
                                 ),
                                 subtitle: Row(

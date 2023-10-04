@@ -55,7 +55,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         currentPage: currentPage,
       ),
       TranslateMainPage(
-         currentPage: currentPage,
+         currentPage: currentPage, translationdata: {},
       ), // TODO: 翻譯頁面
       const UnderConstructionWidget(), // TODO: 資源頁面
 
