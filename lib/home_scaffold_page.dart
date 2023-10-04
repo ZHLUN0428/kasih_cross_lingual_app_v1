@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高�
 import 'package:kasih_cross_lingual_app/resourcePage/caring_tips.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
+import 'package:flutter_swipe_detector/flutter_swipe_detector.dart';
 
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
@@ -62,10 +63,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         currentPage: currentPage,
       ),
 
-      CaringTips(
-        currentPage: currentPage,
-      ), // TODO: 資源頁面
-
       SetConfigPage(
         currentPage: currentPage,
       )
@@ -113,58 +110,58 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         : differentPages[currentPage.getCurrentPage()];
 
     return WillPopScope(
-      onWillPop: () async => false,
-      child: Scaffold(
-        appBar: AppBar(
-          toolbarHeight: appbarHeight,
-          flexibleSpace: SizedBox(
-              child: Row(
-            children: [
-              Expanded(
-                  child: Container(
-                      alignment: Alignment.centerLeft,
-                      margin: const EdgeInsets.only(left: 10),
-                      child: currentPage.isBackward
-                          ? IconButton(
-                              onPressed: () {
-                                currentPage.pagePop();
-                              },
-                              icon: const Icon(Icons.arrow_back_sharp))
-                          : const SizedBox())),
-              Container(
-                alignment: Alignment.center,
-                child: Text(
-                  "HOME_APPBAR_TITLE_TXT".tr(),
-                  style: const TextStyle(fontSize: 24, color: Colors.white),
-                ),
-              ),
-              Expanded(child: Container())
-            ],
-          )),
-        ),
-        backgroundColor: Colors.white,
-        resizeToAvoidBottomInset: false,
-        // 不要讓鍵盤擠壓頁面
-        // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
-        body: _body,
-        // 下面的選單
-        bottomNavigationBar: NavigationBar(
-          onDestinationSelected: (int index) {
-            setState(() {
-              // 我把floating 的按鈕寫在 list 中，所以 要跳過一個數字
-              currentPage.setPage(index);
-            });
-          },
-          height: navbarHeight,
-          indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
-          selectedIndex: currentPage.getCurrentPage(),
-          destinations: bottomAppbar,
-        ),
+        onWillPop: () async => false,
+        // MainPage
 
-        floatingActionButton: myFloatingButton,
-        floatingActionButtonLocation: fabLocation,
-      ),
-    );
+        child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: appbarHeight,
+            flexibleSpace: SizedBox(
+                child: Row(
+              children: [
+                Expanded(
+                    child: Container(
+                        alignment: Alignment.centerLeft,
+                        margin: const EdgeInsets.only(left: 10),
+                        child: currentPage.isBackward
+                            ? IconButton(
+                                onPressed: () {
+                                  currentPage.pagePop();
+                                },
+                                icon: const Icon(Icons.arrow_back_sharp))
+                            : const SizedBox())),
+                Container(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "HOME_APPBAR_TITLE_TXT".tr(),
+                    style: const TextStyle(fontSize: 24, color: Colors.white),
+                  ),
+                ),
+                Expanded(child: Container())
+              ],
+            )),
+          ),
+          backgroundColor: Colors.white,
+          resizeToAvoidBottomInset: false,
+          // 不要讓鍵盤擠壓頁面
+          // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
+          body: _body,
+          // 下面的選單
+          bottomNavigationBar: NavigationBar(
+            onDestinationSelected: (int index) {
+              setState(() {
+                currentPage.setPage(index);
+              });
+            },
+            height: navbarHeight,
+            indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
+            selectedIndex: currentPage.getCurrentPage(),
+            destinations: bottomAppbar,
+          ),
+
+          floatingActionButton: myFloatingButton,
+          floatingActionButtonLocation: fabLocation,
+        ));
   }
 
   refresh() {

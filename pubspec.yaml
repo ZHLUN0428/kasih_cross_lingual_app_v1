@@ -62,6 +62,9 @@ dependencies:
   firebase_performance: ^0.9.2+6
   firebase_database: ^10.2.6
 
+  # 他們想要左右滑動
+  flutter_swipe_detector: ^2.0.0
+
 
 dev_dependencies:
   flutter_test:
