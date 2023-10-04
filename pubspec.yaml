@@ -37,6 +37,7 @@ dependencies:
   easy_localization_loader: ^1.0.1
   flutter_screenutil: ^5.7.0
   gzx_dropdown_menu: ^3.1.0
+  provider: ^5.0.0
 #  easy_localization_loader:
 #    git: https://github.com/aissat/easy_localization_loader.git
 

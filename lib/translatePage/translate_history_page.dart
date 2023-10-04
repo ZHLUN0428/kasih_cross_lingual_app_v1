@@ -7,12 +7,30 @@ import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+import 'translate_main_page.dart';
+import 'package:flutter/foundation.dart';
 
+// List<String> userinput = <String>['translate1','南調愛乃','5'];
 
-const List<String> userinput = <String>['translate1','南調愛乃','5'];
-
-class TranslateHistoryPage extends StatelessWidget {
+class TranslateHistoryPage extends StatefulWidget {
   const TranslateHistoryPage({super.key});
+  @override
+  State<TranslateHistoryPage> createState() =>  _TranslateHistoryPageState();
+}
+
+class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  void deleteitem(int index) {
+    if (index >= 0 && index < userinput.length) {
+      setState(() {
+        userinput.removeAt(index);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +98,10 @@ class TranslateHistoryPage extends StatelessWidget {
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.delete_outline),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    deleteitem(index);
+
+                                  },
                                 ),
                               ],
                             ),
@@ -97,3 +118,6 @@ class TranslateHistoryPage extends StatelessWidget {
     );
   }
 }
+
+
+

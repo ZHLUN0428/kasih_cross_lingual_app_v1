@@ -15,8 +15,7 @@ const List<String> leftList = <String>[
   'Taiwanese',
   'English'
 ];
-
-const List<String> userinput = <String>['translate1', '南調愛乃', '5'];
+List<String> userinput = <String>['translate1', '南調愛乃', '5'];
 
 class TranslateMainPage extends StatefulWidget {
   late IndexControl currentPage;
@@ -204,7 +203,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             MaterialPageRoute(
                                 builder: (context) =>
                                     const TranslateHistoryPage()),
-                          );
+                          ).then((value) {
+                            setState(() {});
+                          });
                         },
                       ),
                     ],
