@@ -27,29 +27,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   late IndexControl currentPage;
   late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
-  final dynamic myFloatingButton = SizedBox(
-    height: 75.0,
-    width: 75.0,
-    child: GestureDetector(
-      onLongPress: () {
-        // ignore: avoid_print
-        print(1); // TODO 錄音按鈕設置放這邊
-        // animation Here
-      },
-      child: FloatingActionButton(
-        onPressed: () {},
-        child: const Icon(
-          Icons.mic_rounded,
-          size: 50.0,
-        ),
-      ),
-    ),
-  );
 
   final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
     FloatingActionButtonLocation.centerDocked,
     offsetX: 0,
-    offsetY: 0,
+    offsetY: 15,
   );
 
   // 基本目錄都在這邊做設定
@@ -104,10 +86,31 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08; // 設定上面高度
+    final double navbarHeight = contextHeight * 0.1; // 設定底下高度
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    final double appbarHeight = 70.0.h; // 設定上面高度
-    final double navbarHeight = 80.0.h; // 設定底下高度
+    final dynamic myFloatingButton = SizedBox(
+      height: contextWidth * 0.15,
+      width: contextWidth * 0.15,
+      child: GestureDetector(
+        onLongPress: () {
+          // ignore: avoid_print
+          print(1); // TODO 錄音按鈕設置放這邊
+          // animation Here
+        },
+        child: FloatingActionButton(
+          onPressed: () {},
+          child: const Icon(
+            Icons.mic_rounded,
+            size: 50.0,
+          ),
+        ),
+      ),
+    );
+
     _body = currentPage.isBackward
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
@@ -134,12 +137,16 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                                 icon: const Icon(Icons.arrow_back_sharp))
                             : const SizedBox())),
                 Container(
-                  alignment: Alignment.center,
-                  child: Text(
-                    "HOME_APPBAR_TITLE_TXT".tr(),
-                    style: const TextStyle(fontSize: 24, color: Colors.white),
-                  ),
-                ),
+                    margin: EdgeInsets.only(top: contextHeight * 0.02),
+                    alignment: Alignment.center,
+                    child: currentPage.getCurrentPage() == 0
+                        ? const Image(
+                            image: AssetImage(
+                                "assets/backgrounds/Home_KasihLogo.png"))
+                        : const Image(
+                            // TODO 改成相對應的字
+                            image: AssetImage(
+                                "assets/backgrounds/Home_KasihLogo.png"))),
                 Expanded(child: Container())
               ],
             )),

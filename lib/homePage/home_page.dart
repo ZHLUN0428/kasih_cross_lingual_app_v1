@@ -17,6 +17,7 @@ class _HomePageState extends State<HomePage> {
   int carouselIndex = 0;
   // [ItemTxt, ImagePosition, Url]
   List<List<String>> homepageCarouselItems = [
+    // 以後可以新增 url 在最後一個欄位
     ['HOME_NEWS_TXT'.tr(), 'assets/backgrounds/Home_news.png', ""],
     [
       'HOME_EMERG_TELEPHONE_TXT'.tr(),
