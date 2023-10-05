@@ -15,14 +15,11 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  final double loggingBottomHeight = 551.0.h;
-  final double leftRightMargin = 30.0.w;
-  final double loggingTextFieldHeight = 95.0.h;
   final signupEmailAddrController = TextEditingController();
   final signupPasswdController = TextEditingController();
   final signupConfirmPasswdController = TextEditingController();
   Color signupTextColor = Colors.red;
-
+  final String backgroundPosition = "assets/backgrounds/";
   // 密碼
   // late bool _passwdIsVisible;
   late bool _passwdIsOK;
@@ -45,6 +42,16 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double leftRightMargin = contextWidth * 0.07;
+    double loggingTextFieldHeight;
+    if (contextHeight < 700) {
+      // 有很多東西要調整
+      loggingTextFieldHeight = contextHeight * 0.105;
+    } else {
+      loggingTextFieldHeight = contextHeight * 0.09;
+    }
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
@@ -64,16 +71,37 @@ class _SignUpPageState extends State<SignUpPage> {
             Positioned(
               top: 0, // 距离顶部的距离
               child: Container(
-                width: 421.0.w, //? 设定宽度
-                height: 400.0.h, // 设定高度
-                color: Colors.red,
+                width: contextWidth, //? 设定宽度
+                height: contextHeight * 0.48, // 设定高度
+
+                decoration: BoxDecoration(
+                    image: DecorationImage(
+                        colorFilter: const ColorFilter.mode(
+                            Color.fromARGB(255, 248, 189, 184),
+                            BlendMode.color),
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                            "${backgroundPosition}Login_background.png"))),
+
+                child: Column(
+                  children: [
+                    Expanded(child: Container()),
+                    Image(
+                      image: AssetImage("${backgroundPosition}KasihLogo.png"),
+                    ),
+                    Expanded(
+                      child: Container(),
+                    )
+                  ],
+                ),
               ),
             ),
 
             // 下面的物体
             Positioned(
-                top: 250.0.h,
-                width: 421.w,
+                top: contextHeight * 0.35,
+                width: contextWidth,
+                bottom: 0,
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(40),
@@ -84,7 +112,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       Container(
                         // 放登入提醒
                         margin: EdgeInsets.only(
-                            top: 30.0.h,
+                            top: contextHeight * 0.05,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         child: Align(
@@ -98,7 +126,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       Container(
                         // 輸入帳號
                         margin: EdgeInsets.only(
-                            top: 15.0.h,
+                            top: contextHeight * 0.015,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         height: loggingTextFieldHeight,
@@ -134,22 +162,20 @@ class _SignUpPageState extends State<SignUpPage> {
                                 });
                               },
                             ),
-                            Container(
-                              // 密碼是否正確
-                              alignment: Alignment.topLeft,
-                              margin: EdgeInsets.only(
-                                  left: leftRightMargin,
-                                  right: leftRightMargin),
-                              height: 18.0.h,
-                              child: Text(
-                                _isValidEmailAddr
-                                    ? emailErrorMessage
-                                    : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
-                                style: TextStyle(
-                                    color: Colors.red, fontSize: 12.sp),
-                              ),
-                            ),
                           ],
+                        ),
+                      ),
+                      Container(
+                        // 密碼是否正確
+                        alignment: Alignment.topLeft,
+                        margin: EdgeInsets.only(
+                            left: leftRightMargin, right: leftRightMargin),
+                        height: contextHeight * 0.02,
+                        child: Text(
+                          _isValidEmailAddr
+                              ? emailErrorMessage
+                              : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
                       ),
                       Container(
@@ -203,23 +229,22 @@ class _SignUpPageState extends State<SignUpPage> {
                               },
                             ),
                             // 這邊去偵測輸入的 email 是否正確
-                            Container(
-                                // margin: EdgeInsets.only(top: .0.h),
-                                alignment: Alignment.topLeft,
-                                margin: EdgeInsets.only(
-                                    left: leftRightMargin,
-                                    right: leftRightMargin),
-                                height: 19.0.h,
-                                child: Text(
-                                  _passwdIsOK
-                                      ? ""
-                                      : "LOGIN_INVALID_PASSWD_NOTICE".tr(),
-                                  style: TextStyle(
-                                      color: Colors.red, fontSize: 12.sp),
-                                )),
                           ],
                         ),
                       ),
+                      Container(
+                          // margin: EdgeInsets.only(top: .0.h),
+                          alignment: Alignment.topLeft,
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          height: contextHeight * 0.02,
+                          child: Text(
+                            _passwdIsOK
+                                ? ""
+                                : "LOGIN_INVALID_PASSWD_NOTICE".tr(),
+                            style:
+                                TextStyle(color: Colors.red, fontSize: 12.sp),
+                          )),
                       Container(
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
@@ -273,12 +298,24 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                       Container(
+                          alignment: Alignment.topLeft,
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          height: contextHeight * 0.02,
+                          child: Text(
+                            _passwdIsValidated
+                                ? ""
+                                : "LOGIN_INVALID_CONFIRMED_PASSWD_NOTICE".tr(),
+                            style:
+                                TextStyle(color: Colors.red, fontSize: 12.sp),
+                          )),
+                      Container(
                         // 註冊／建立帳號
                         margin: EdgeInsets.only(
-                            top: 26.0.h,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: 56.0.h,
+                            top: contextHeight * 0.005,
+                            left: leftRightMargin * 2,
+                            right: leftRightMargin * 2),
+                        height: contextHeight * 0.065,
                         child: FilledButton(
                           onPressed: createUserWithEmailAndPassword,
                           child: Align(
@@ -290,53 +327,39 @@ class _SignUpPageState extends State<SignUpPage> {
                           ),
                         ),
                       ),
-                      Container(
-                        margin: EdgeInsets.only(top: 6.0.h),
-                        height: 28.0.h,
+                      SizedBox(
+                        height: contextHeight * 0.04,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text("LOGIN_BACK_TO_LOGIN_TXT".tr(),
                                 style: TextStyle(fontSize: 14.sp)),
                             Container(
-                              margin: EdgeInsets.only(left: 10.w),
-                              child: GestureDetector(
-                                  onTapDown: (details) {
-                                    setState(() {
-                                      signupTextColor = Colors.blue;
-                                    });
-                                  },
-                                  onTapUp: (details) {
-                                    setState(() {
-                                      signupTextColor = Colors.red;
-                                    });
-                                  },
-                                  onTap: () {
-                                    if (Navigator.canPop(context)) {
-                                      Navigator.pop(context);
-                                    } else {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const LoggingPage()));
-                                    }
-                                  },
-                                  child: Text("LOGIN_LOGIN_BTN".tr(),
-                                      style: TextStyle(
-                                          fontSize: 15.sp,
-                                          color: signupTextColor,
-                                          decoration:
-                                              TextDecoration.underline))),
+                              margin: const EdgeInsets.only(left: 5),
+                              child: TextButton(
+                                style: TextButton.styleFrom(
+                                    padding: const EdgeInsets.all(0)),
+                                onPressed: () {
+                                  if (Navigator.canPop(context)) {
+                                    Navigator.pop(context);
+                                  } else {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const LoggingPage()));
+                                  }
+                                },
+                                child: Text("LOGIN_LOGIN_BTN".tr(),
+                                    style: TextStyle(
+                                        fontSize: 15.sp,
+                                        color: signupTextColor,
+                                        decoration: TextDecoration.underline)),
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      Container(
-                        // 存在的目的只是要把下面填滿
-                        // 不知道為啥要填滿，非常詭異
-                        height: 100,
-                      )
                     ],
                   ),
                 )),
@@ -363,6 +386,7 @@ class _SignUpPageState extends State<SignUpPage> {
             emailErrorMessage = "LOGIN_EMAIL_ALREADY_IN_USE".tr();
           });
         }
+        return;
       }
     }
     // 設定語言頁面，因為使用 push method，所以在 set_language_page 要使用 pop method
