@@ -114,7 +114,9 @@ class _HomePageState extends State<HomePage> {
                               splashFactory: InkSparkle.splashFactory,
                               backgroundColor: Colors.white,
                               foregroundColor: Colors.red[100]),
-                          onPressed: () {}, // TODO 放置 url
+                          onPressed: () async {
+                            await deleteThisTranslationAlert(context);
+                          }, // TODO 放置 url
                           child: Row(
                             children: [
                               Expanded(

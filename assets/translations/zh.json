@@ -4,7 +4,7 @@
   "ACC_HOME_FONT_BTN": "Fonts",
   "ACC_HOME_LANG_BTN": "語言設定",
   "ACC_LANGUAGE_APPBAR_TXT": "帳號管理",
-  "ACC_LOGOUT_BTN":"登出",
+  "ACC_LOGOUT_BTN": "登出",
   "HOME_APPBAR_TITLE_TXT": "KASIH",
   "HOME_CARING_DEMENTIA_TXT": "照顧失智症患者",
   "HOME_DAILY_CONVERSATION_TXT": "日常對話",
@@ -35,8 +35,8 @@
   "LOGIN_SIGNUP_REC_TXT": "沒有帳號嗎？",
   "LOGIN_SIGNUP_TITLE": "註冊新帳號",
   "LOGIN_SKIP_TXT": "跳過",
-  "LOGIN_PASSWDORD_NOT_VIABLE":"密碼錯誤，或是沒有註冊。",
-  "LOGIN_EMAIL_ALREADY_IN_USE":"這個帳號已被註冊過",
+  "LOGIN_PASSWDORD_NOT_VIABLE": "密碼錯誤，或是沒有註冊。",
+  "LOGIN_EMAIL_ALREADY_IN_USE": "這個帳號已被註冊過",
   "MAIN_BOTTOMBAR_ACCOUNT_BTN": "帳號",
   "MAIN_BOTTOMBAR_HOME_BTN": "主頁",
   "MAIN_BOTTOMBAR_RESOURCE_BTN": "資源",
@@ -65,5 +65,12 @@
   "TRANS_LANGUAGE_ZH": "中文",
   "TRANS_RESULT_INPUT_DEFAULT_TXT": "This is a sentence",
   "TRANS_RESULT_OUTPUT_DEFAULT_TXT": "This is the result",
-  "TRANS_STAR_APPBAR_TXT": ""
+  "TRANS_STAR_APPBAR_TXT": "",
+  "ALERT_ERROR_TITLE": "糟了個糕...",
+  "ALERT_ERROR_CONTENT": "出錯了，等等再試試唄～",
+  "ALERT_DELETE_TRANSLATION": "刪除此譯文？",
+  "ALERT_DELETE_TRANSLATION_CONTENT":"你確定要刪除此譯文？\n此動作不可返回喔！",
+  "ALERT_DELETE": "刪除",
+  "ALERT_ACCEPT": "好的",
+  "ALERT_CANCEL": "取消"
 }

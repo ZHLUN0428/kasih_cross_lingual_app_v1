@@ -65,5 +65,11 @@
   "MAIN_BOTTOMBAR_HOME_BTN": "Home",
   "MAIN_BOTTOMBAR_TRANSLATE_BTN": "Translate",
   "MAIN_BOTTOMBAR_RESOURCE_BTN": "Resource",
-  "MAIN_BOTTOMBAR_ACCOUNT_BTN": "Account"
+  "MAIN_BOTTOMBAR_ACCOUNT_BTN": "Account",
+  "ALERT_ERROR_TITLE": "Oops",
+  "ALERT_ERROR_CONTENT":"Something went wrong. Please try again later.",
+  "ALERT_DELETE_TRANSLATION":"Delete this translation?",
+  "ALERT_DELETE":"DELETE",
+  "ALERT_ACCEPT":"OK",
+  "ALERT_CANCEL":"CANCEL"
 }
