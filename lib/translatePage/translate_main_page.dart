@@ -11,6 +11,22 @@ import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/translate.dart';
 
+class TranslationRecord {
+  final String input;
+  final String translatedText;
+  final String sourceLanguage;
+  final String targetLanguage;
+  bool isStarred;
+
+  TranslationRecord({
+    required this.input,
+    required this.translatedText,
+    required this.sourceLanguage,
+    required this.targetLanguage,
+    this.isStarred = false,
+  });
+}
+
 //initial dropdown_menu content,left right list are both same
 const List<String> leftList = <String>[
   'Indonesian',
@@ -33,26 +49,19 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       TextEditingController();
   Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
+  List<TranslationRecord> translationHistory=[];
   //用來儲存使用者輸入的歷史紀錄
   List<String> userinputlist =[];
   List<bool> staricon = [];
   String selectedLanguage = 'English';
   String rightSelectedLanguage = 'English';
   bool isIconGradle = false;
-  // bool staricon = false;
 
-  ValueNotifier<String> selectedLanguageNotifier = ValueNotifier<String>('English');
-  ValueNotifier<String> rightSelectedLanguageNotifier = ValueNotifier<String>('English');
-  @override
-  void dispose() {
-    selectedLanguageNotifier.dispose();
-    rightSelectedLanguageNotifier.dispose();
-    super.dispose();
-  }
+
   //use to change the star icon state
   void togglestarIcon(int index) {
     setState(() {
-      staricon[index] = !staricon[index];
+      translationHistory[index].isStarred = !translationHistory[index].isStarred;
     });
   }
   //use to change the language
@@ -74,19 +83,35 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
   //use to put the user input in the list
   void usertohistory(String string){
-    userinputlist.add(string);
+    setState(() {
+      if(selectedLanguage != rightSelectedLanguage){
+        translationHistory.add(
+          TranslationRecord(
+            input: string,
+            translatedText: '',
+            sourceLanguage: selectedLanguage,
+            targetLanguage: rightSelectedLanguage,
+          ),
+        );
+      }
+    });
   }
 
   void translatefun(String input) async {
-    // Map<String,dynamic> translationdata={
-    //   'userInput':input,
-    //   'sourceLanguage':selectedLanguage,
-    //   'targetLanguage':rightSelectedLanguage,
-    // };
-    // String translated = await translate(input, selectedLanguage, rightSelectedLanguage);
-    String translated = await translate(input,selectedLanguage,rightSelectedLanguage);
-    setState(() {
+    String? tempTranslated;
+    if(selectedLanguage == rightSelectedLanguage){
+      setState(() {
+        tempTranslated="";
+      });
+    }
+    else{
+      tempTranslated =null;
+      String translated = await translate(input,selectedLanguage,rightSelectedLanguage);
       translatedtext = Future.value(translated);
+      textTranslateTextController.clear();
+    }
+    setState(() {
+      translatedtext = Future.value(tempTranslated);
     });
   }
   @override
@@ -287,7 +312,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: ListView.builder(
-                        itemCount: userinputlist.length,
+                        itemCount: translationHistory.length,
                         itemBuilder: (BuildContext context, int index) {
                           if (staricon.length <= index) {
                             staricon.add(false);
@@ -302,13 +327,13 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               ),
                               child: ListTile(
                                 title: Text(
-                                  userinputlist[index],
+                                  translationHistory[index].input,
                                   textAlign: TextAlign.start,
                                 ),
                                 subtitle: Row(
                                   children: <Widget>[
                                     FutureBuilder<String?>(
-                                      future: translate(userinputlist[index],selectedLanguage,rightSelectedLanguage),
+                                      future: translate(translationHistory[index].input,translationHistory[index].sourceLanguage,translationHistory[index].targetLanguage),
                                       builder: (context,snapshot){
                                         if (snapshot.connectionState == ConnectionState.waiting) {
                                           // 正在加载翻译结果
