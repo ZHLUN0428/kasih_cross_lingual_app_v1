@@ -37,7 +37,7 @@ class _ResourcePageState extends State<ResourcePage> {
                 padding: const EdgeInsets.only(top: 16.0),
                 // 第一個card和appbar之間的間距
                 child: buildListItem("Caring Tips", Colors.white,
-                    "assets/resource/Flat_tick_icon.svg.png", () {
+                    "assets/backgrounds/caring_tips.png", () {
                   // 點擊卡片時，導航到目標頁面
                   Widget itemHolder = CaringTips(
                     currentPage: widget.currentPage,
@@ -47,7 +47,7 @@ class _ResourcePageState extends State<ResourcePage> {
               );
             } else if (index == 1) {
               return buildListItem("Useful Phrases", Colors.white,
-                  "assets/resource/Flat_tick_icon.svg.png", () {
+                  "assets/backgrounds/useful_phrases.png", () {
                 // 點擊卡片時，導航到目標頁面
                 Widget itemHolder = UsefulPhrases(
                   currentPage: widget.currentPage,
@@ -56,7 +56,7 @@ class _ResourcePageState extends State<ResourcePage> {
               });
             } else if (index == 2) {
               return buildListItem("Social Resources", Colors.white,
-                  "assets/resource/Flat_tick_icon.svg.png", () {
+                  "assets/backgrounds/social_resources.png", () {
                 // 點擊卡片時，導航到目標頁面
                 Widget itemHolder = SocialResources(
                   currentPage: widget.currentPage,
@@ -105,7 +105,7 @@ class _ResourcePageState extends State<ResourcePage> {
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage(imagePath),
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/daily_care_list.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/personal_list.dart';
 import 'resource_main_page.dart';
 import '../control_page_and_auth.dart';
 
@@ -34,11 +36,23 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
                 padding: const EdgeInsets.only(top: 16.0),
                 // 第一個card和appbar之間的間距
                 child: buildListItem("Daily Care", Colors.white,
-                    "assets/resource/Flat_tick_icon.svg.png"),
+                    "assets/backgrounds/daily_care.png", () {
+                  // 點擊卡片時，導航到目標頁面
+                  Widget itemHolder = DailyCareList(
+                    currentPage: widget.currentPage,
+                  );
+                  widget.currentPage.pagePush(context.widget, itemHolder);
+                }),
               );
             } else if (index == 1) {
-              return buildListItem("Personal", Colors.white,
-                  "assets/resource/Flat_tick_icon.svg.png");
+              return buildListItem(
+                  "Personal", Colors.white, "assets/backgrounds/personal.png", () {
+                  // 點擊卡片時，導航到目標頁面
+                  Widget itemHolder = PersonalList(
+                    currentPage: widget.currentPage,
+                  );
+                  widget.currentPage.pagePush(context.widget, itemHolder);
+                });
             }
             return const SizedBox(); // 防止錯誤
           },
@@ -47,34 +61,43 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     );
   }
 
-  Widget buildListItem(String title, Color color, String imagePath) {
+  Widget buildListItem(String title, Color color, String imagePath, Function()? onTap) {
     return InkWell(
-      onTap: () {
-        print("$title tapped!");
-      },
+      onTap: onTap,
       child: Card(
         elevation: 0, // 陰影效果
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(imagePath), //img
-              fit: BoxFit.cover,
-            ),
-          ),
-          height: 120, // card height
-          child: Center(
-            // text font
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 24,
-                color: Colors.white,
+        child: Stack(
+          children: [
+            ColorFiltered(
+              colorFilter: const ColorFilter.mode(
+                Color.fromRGBO(206, 59, 59, 0.3), // RGB color with 30% opacity
+                BlendMode.srcOver, // This blend mode overlays the color
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(imagePath), //img
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                height: 120, // card height
               ),
             ),
-          ),
+            Positioned.fill( //position a child widget in a stack
+              child: Center(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
