@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// 除錯使用
+import '../home_scaffold_page.dart';
 
 class SetLanguagePage extends StatefulWidget {
   const SetLanguagePage({super.key});
@@ -10,13 +14,10 @@ class SetLanguagePage extends StatefulWidget {
 }
 
 class _SetLanguagePageState extends State<SetLanguagePage> {
-  final double loggingBottomHeight = 551.0.h;
-  final double leftRightMargin = 30.0.w;
-  final double dropDownMenuHeight = 60.0.h;
   late List<DropdownMenuItem<String>> languageSet;
-  final origMenuController = TextEditingController();
-  final transMenuController = TextEditingController();
-
+  final String backgroundPosition = "assets/backgrounds/";
+  String fromLanguage = "id";
+  String toLanguage = "tai";
   Color loggingTextColor = Colors.red;
   @override
   void initState() {
@@ -26,6 +27,16 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double leftRightMargin = contextWidth * 0.07;
+    final double dropDownMenuHeight = contextHeight * 0.07;
+    double loggingTextFieldHeight;
+    if (contextHeight < 700) {
+      loggingTextFieldHeight = contextHeight * 0.11;
+    } else {
+      loggingTextFieldHeight = contextHeight * 0.09;
+    }
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
@@ -42,19 +53,40 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
           alignment: Alignment.center,
           children: [
             // 上面的物体
+            // 上面的物体
             Positioned(
               top: 0, // 距离顶部的距离
               child: Container(
-                width: 421.0.w, //? 设定宽度
-                height: 400.0.h, // 设定高度
-                color: Colors.red,
+                width: contextWidth, //? 设定宽度
+                height: contextHeight * 0.48, // 设定高度
+
+                decoration: BoxDecoration(
+                    image: DecorationImage(
+                        colorFilter: const ColorFilter.mode(
+                            Color.fromARGB(255, 236, 135, 126),
+                            BlendMode.color),
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                            "${backgroundPosition}Login_background.png"))),
+
+                child: Column(
+                  children: [
+                    Expanded(child: Container()),
+                    Image(
+                      image: AssetImage("${backgroundPosition}KasihLogo.png"),
+                    ),
+                    Expanded(
+                      child: Container(),
+                    )
+                  ],
+                ),
               ),
             ),
 
             // 下面的物体
             Positioned(
-                top: 250.0.h,
-                width: 421.w,
+                top: contextHeight * 0.35,
+                width: contextWidth,
                 bottom: 0,
                 child: Container(
                   decoration: BoxDecoration(
@@ -66,7 +98,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       Container(
                         // 放登入提醒
                         margin: EdgeInsets.only(
-                            top: 40.0.h,
+                            top: contextHeight * 0.05,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         child: Align(
@@ -81,10 +113,10 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         // 選擇原始語言
                         alignment: Alignment.topLeft,
                         margin: EdgeInsets.only(
-                            top: 40.0.h,
+                            top: contextHeight * 0.015,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 40.0.h,
+                        height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
                           style: TextStyle(fontSize: 18.sp),
@@ -93,23 +125,24 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       Container(
                           margin: EdgeInsets.only(
                               left: leftRightMargin, right: leftRightMargin),
-                          height: dropDownMenuHeight,
+                          height: contextWidth * 0.15,
                           child: DropdownButtonFormField(
                             dropdownColor: const Color(0xFFF2F2F2),
                             elevation: 1,
                             decoration: const InputDecoration(
                                 prefixIcon: Icon(Icons.language_rounded)),
-                            value: "TRANS_LANGUAGE_IDN".tr(),
+                            value: "id",
                             items: languageSet,
-                            onChanged: (_) {
-                              // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                            // from Language
+                            onChanged: (value) {
+                              fromLanguage = value.toString();
                             },
                           )),
                       Container(
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
                         alignment: Alignment.centerLeft,
-                        height: 40.0.h,
+                        height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_TARG_LANG_TXT".tr(),
                           style: TextStyle(fontSize: 18.sp),
@@ -123,23 +156,31 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             elevation: 1,
                             decoration: const InputDecoration(
                                 prefixIcon: Icon(Icons.language_rounded)),
-                            value: "TRANS_LANGUAGE_TAI".tr(),
+                            value: "tai",
                             items: languageSet,
-                            onChanged: (_) {
-                              // TODO 將這個文字 pass 下去，同時間也要記錄在 cache 中
+                            onChanged: (value) {
+                              toLanguage = value.toString();
                             },
                           )),
                       Container(
-                        // 登入按鈕
+                        // 繼續按鈕
                         margin: EdgeInsets.only(
-                            top: 80.0.h,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: 56.0.h,
+                            top: contextHeight * 0.08,
+                            left: leftRightMargin * 2,
+                            right: leftRightMargin * 2),
+                        height: contextHeight * 0.065,
                         child: FilledButton(
-                          onPressed: () {
-                            // 登入系統坐在這邊，他會 post 到後端比對是否有這個帳號
-                            // TODO 要做出 flowchart 中的是否為你的帳號
+                          onPressed: () async {
+                            final navigator = Navigator.of(context);
+                            await setPreference();
+                            if (navigator.canPop()) {
+                              navigator.pop();
+                            } else {
+                              // 除錯使用
+                              navigator.pushReplacement(MaterialPageRoute(
+                                  builder: (context) =>
+                                      const HomePageScaffold()));
+                            }
                           },
                           child: Align(
                             alignment: Alignment.center,
@@ -151,13 +192,28 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(top: 6.0.h),
-                        child: Text(
-                          "LOGIN_SKIP_TXT".tr(),
-                          style: TextStyle(
-                              color: Colors.red,
-                              decoration: TextDecoration.underline,
-                              fontSize: 15.sp),
+                        margin: EdgeInsets.only(top: contextHeight * 0.01),
+                        child: TextButton(
+                          onPressed: () async {
+                            // 不選的話直接不理他，使用 id => tai
+                            final navigator = Navigator.of(context);
+                            await setDefaultPreference();
+                            if (navigator.canPop()) {
+                              navigator.pop();
+                            } else {
+                              // 除錯使用
+                              navigator.pushReplacement(MaterialPageRoute(
+                                  builder: (context) =>
+                                      const HomePageScaffold()));
+                            }
+                          },
+                          child: Text(
+                            "LOGIN_SKIP_TXT".tr(),
+                            style: TextStyle(
+                                color: Colors.red,
+                                decoration: TextDecoration.underline,
+                                fontSize: 15.sp),
+                          ),
                         ),
                       )
                     ],
@@ -173,25 +229,41 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   List<DropdownMenuItem<String>> _buildLanguageSet() {
     return [
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_IDN".tr(),
+          value: "id",
           child: Text(
             "TRANS_LANGUAGE_IDN".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_EN".tr(),
+          value: "en",
           child: Text(
             "TRANS_LANGUAGE_EN".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_ZH".tr(),
+          value: "zh",
           child: Text(
             "TRANS_LANGUAGE_ZH".tr(),
           )),
       DropdownMenuItem<String>(
-          value: "TRANS_LANGUAGE_TAI".tr(),
+          value: "tai",
           child: Text(
             "TRANS_LANGUAGE_TAI".tr(),
           )),
     ];
+  }
+
+  // 預設設定 id 到 tai
+  Future<void> setDefaultPreference() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('fromLanguage', 'id');
+    await prefs.setString('toLanguage', 'tai');
+
+    // 可以添加成功设置的提示或其他操作
+  }
+
+  // 使用上面設定好的
+  Future<void> setPreference() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('fromLanguage', fromLanguage);
+    await prefs.setString('toLanguage', toLanguage);
   }
 }

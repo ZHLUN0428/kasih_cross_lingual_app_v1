@@ -14,23 +14,40 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  // carousel 上面
-  final double carouselMargin = 20.0.w;
-  final double carouselHeight = 240.0.h;
-  final double carouselWidth = double.infinity;
-  final int carouselItemCnt = 5; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
   int carouselIndex = 0;
-
-  // cards 下面
-  final double bottomItemMargin = 15.w;
-  final double bottomBorderRadius = 10.0;
-  final double bottomTwoCardWidth = double.infinity;
-  final double bottomTwoCardHeight = 135.0.h;
+  // [ItemTxt, ImagePosition, Url]
+  List<List<String>> homepageCarouselItems = [
+    // 以後可以新增 url 在最後一個欄位
+    ['HOME_NEWS_TXT'.tr(), 'assets/backgrounds/Home_news.png', ""],
+    [
+      'HOME_EMERG_TELEPHONE_TXT'.tr(),
+      'assets/backgrounds/Home_emerg_phoneList.png',
+      ""
+    ],
+    ['HOME_DISH_TXT'.tr(), 'assets/backgrounds/Home_dish.png', ""]
+  ];
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> carouselItems = _buildCarousel();
-    List<Widget> carouselPages = _buildCarouselPage();
+    // context width and height
+    // carousel 上面
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+
+    final double carouselMargin = contextWidth * 0.05;
+    final double carouselHeight = contextHeight * 0.3;
+
+    // cards 下面
+    final double bottomItemMargin = contextWidth * 0.04;
+    const double bottomBorderRadius = 10.0;
+    final double bottomTwoCardWidth = contextWidth * 0.43;
+    final double bottomTwoCardHeight = contextHeight * 0.15;
+    const double carouselWidth = double.infinity;
+    const int carouselItemCnt = 3; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
+
+    List<Widget> carouselItems = _buildCarousel(
+        carouselWidth, carouselHeight, bottomItemMargin, carouselMargin);
+    List<Widget> carouselPages = _buildCarouselPage(carouselItemCnt);
     return Container(
       margin: EdgeInsets.only(left: carouselMargin, right: carouselMargin),
       child: Column(
@@ -66,12 +83,12 @@ class _HomePageState extends State<HomePage> {
           ),
           Container(
             margin: const EdgeInsets.only(bottom: 20),
-            child: const Align(
+            child: Align(
               alignment: Alignment.centerLeft,
               // 字體都在這邊設置，之後會全部統一
               child: Text(
-                "Features",
-                style: TextStyle(
+                "HOME_FEAT_TXT".tr(),
+                style: const TextStyle(
                     fontFamily: "roboto", fontSize: 24), // TODO 改成 global 大小
               ),
             ),
@@ -83,23 +100,48 @@ class _HomePageState extends State<HomePage> {
               Row(
                 children: [
                   Expanded(
-                    child: SizedBox(
-                      width: double.infinity, // 讓他延展
+                    child: Container(
+                      width: contextWidth - 2 * carouselMargin, // 讓他延展
                       height: bottomTwoCardHeight,
-                      child: Card(
-                        margin: EdgeInsets.only(
-                          bottom: bottomItemMargin,
-                        ),
-                        color: Colors.blueGrey,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(bottomBorderRadius)),
-                            side: const BorderSide(
-                                width: 5, color: Colors.transparent)),
-                        child: ElevatedButton(
-                            onPressed: () {},
-                            child: Text("HOME_DAILY_CONVERSATION_TXT".tr())),
+                      margin: EdgeInsets.only(bottom: bottomItemMargin),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(bottomBorderRadius)),
                       ),
+                      child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              splashFactory: InkSparkle.splashFactory,
+                              backgroundColor: Colors.white,
+                              foregroundColor: Colors.red[100]),
+                          onPressed: () {}, // TODO 放置 url
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: Text(
+                                "HOME_DAILY_CARE_TXT".tr(),
+                                style: TextStyle(
+                                  color: const Color(0xFF3E454F),
+                                  fontSize: 24.sp,
+                                  fontFamily: 'Roboto',
+                                  fontWeight: FontWeight.w500,
+                                  height: 0.05,
+                                ),
+                              )),
+                              Container(
+                                margin:
+                                    EdgeInsets.only(right: contextWidth * 0.1),
+                                child: const Opacity(
+                                  opacity: 0.5,
+                                  child: Image(
+                                    fit: BoxFit.fill,
+                                    image: AssetImage(
+                                        "assets/backgrounds/Home_dailyCare.png"),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )),
                     ),
                   )
                 ],
@@ -108,47 +150,116 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   // 左邊
                   Expanded(
-                    child: SizedBox(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(bottomBorderRadius)),
+                      ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
-                      child: Card(
-                        margin: EdgeInsets.only(
-                            bottom: bottomItemMargin,
-                            right: bottomItemMargin / 2),
-                        color: Colors.blueGrey,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(bottomBorderRadius)),
-                            side: const BorderSide(
-                                width: 5, color: Colors.transparent)),
-                        child: ElevatedButton(
-                            onPressed: () {
-                              widget.currentPage.setPage(3);
-                            },
-                            child: Text("HOME_CARING_DEMENTIA_TXT".tr())),
+                      child: ElevatedButton(
+                        // 按鈕外觀設定
+                        style: ElevatedButton.styleFrom(
+                            splashFactory: InkSparkle.splashFactory,
+                            backgroundColor: Colors.white,
+                            foregroundColor: Colors.red[100]),
+                        onPressed: () {},
+                        child: Stack(
+                          children: [
+                            Positioned(
+                                bottom: bottomTwoCardHeight * 0.05,
+                                right: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.5,
+                                  child: const Opacity(
+                                    opacity: 0.5,
+                                    child: Image(
+                                      image: AssetImage(
+                                          "assets/backgrounds/Home_woundCare.png"),
+                                    ),
+                                  ),
+                                )),
+                            Positioned(
+                                top: bottomTwoCardHeight * 0.1,
+                                left: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.8,
+                                  child: Text(
+                                    "HOME_WOUND_CARE_TXT".tr(),
+                                    style: TextStyle(
+                                      color: const Color(0xFF3E454F),
+                                      fontSize: 24.sp,
+                                      fontFamily: 'Roboto',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                )),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                  SizedBox(
+                    width: bottomItemMargin,
+                  ),
+                  // 右邊
                   Expanded(
-                    child: SizedBox(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(
+                            Radius.circular(bottomBorderRadius)),
+                      ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
-                      child: Card(
-                        margin: EdgeInsets.only(
-                            bottom: bottomItemMargin,
-                            left: bottomItemMargin / 2),
-                        color: Colors.blueGrey,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(bottomBorderRadius)),
-                            side: const BorderSide(
-                                width: 5, color: Colors.transparent)),
-                        child: ElevatedButton(
-                            onPressed: () {},
-                            child: Text("HOME_WOUND_CARE_TXT".tr())),
+                      child: ElevatedButton(
+                        // 按鈕外觀設定
+                        style: ElevatedButton.styleFrom(
+                            splashFactory: InkSparkle.splashFactory,
+                            backgroundColor: Colors.white,
+                            foregroundColor: Colors.red[100]),
+                        onPressed: () {},
+                        child: Stack(
+                          children: [
+                            Positioned(
+                                bottom: bottomTwoCardHeight * 0.05,
+                                right: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.5,
+                                  child: const Opacity(
+                                    opacity: 0.5,
+                                    child: Image(
+                                      colorBlendMode: BlendMode.darken,
+                                      image: AssetImage(
+                                          "assets/backgrounds/Home_dementiaCare.png"),
+                                    ),
+                                  ),
+                                )),
+                            Positioned(
+                                top: bottomTwoCardHeight * 0.1,
+                                left: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.8,
+                                  child: Text(
+                                    "HOME_DEMENTIA_CARE_TXT".tr(),
+                                    style: TextStyle(
+                                      color: const Color(0xFF3E454F),
+                                      fontSize: 24.sp,
+                                      fontFamily: 'Roboto',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                )),
+                          ],
+                        ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               )
             ],
@@ -158,56 +269,42 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // 下排的 物件以及快捷鍵都在這邊做設定
-  Widget buildListViewItem(BuildContext context, int index) {
-    return InkWell(
-      onTap: () {
-        print("Card tapped!"); // TODO 這邊放給他們連結
-      },
-      child: Card(
-        margin: EdgeInsets.only(bottom: carouselMargin),
-        color: Colors.blueGrey,
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(25.0)),
-            side: BorderSide(width: 5, color: Colors.transparent)),
-        child: const SizedBox(
-            width: 372, height: 135, child: Center(child: Text("temp"))),
-      ),
-    );
-  }
-
-  List<Widget> _buildCarousel() {
+  List<Widget> _buildCarousel(double carouselWidth, double carouselHeight,
+      double bottomItemMargin, double carouselMargin) {
     // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
     return [
-      for (int i = 0; i < carouselItemCnt; i++)
-        SizedBox(
+      for (var item in homepageCarouselItems)
+        Container(
+          margin: EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(bottomItemMargin)),
+              image: DecorationImage(
+                  colorFilter: ColorFilter.mode(
+                      Colors.red.withOpacity(0.4), BlendMode.darken),
+                  fit: BoxFit.cover,
+                  image: AssetImage(item[1]))),
           width: carouselWidth,
           height: carouselHeight,
-          child: Card(
-            shape: RoundedRectangleBorder(
-                borderRadius:
-                    BorderRadius.all(Radius.circular(bottomItemMargin)),
-                side: const BorderSide(width: 5, color: Colors.green)),
-            color: Colors.green,
-            margin:
-                EdgeInsets.only(top: carouselMargin, bottom: carouselMargin),
-            child: MaterialButton(
+          child: TextButton(
               onPressed: () {},
-              child: Center(
-                // child: Image.asset(name)
-                // TODO: 這邊換成要給他們看的圖片
-                child: Text('Page $i'),
-              ),
-            ),
-          ),
+              child: Container(
+                alignment: Alignment.center,
+                child: Text(
+                  item[0],
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w700),
+                ),
+              )),
         ),
       // 添加更多的 Carousel Item
     ];
   }
 
-  List<Widget> _buildCarouselPage() {
+  List<Widget> _buildCarouselPage(int carouselItemCnt) {
     return [
-      for (int i = 0; i < carouselItemCnt; i++)
+      for (int i = 0; i < homepageCarouselItems.length; i++)
         Container(
           height: 10,
           width: 10,

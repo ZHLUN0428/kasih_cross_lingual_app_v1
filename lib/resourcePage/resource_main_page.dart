@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/social_resources.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/useful_phrases.dart';
+import 'caring_tips.dart';
 import '../control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
@@ -22,44 +25,58 @@ class _ResourcePageState extends State<ResourcePage> {
       ),
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),
-        child: Expanded(
-          child: ListView.separated(
-            itemCount: 3, //卡片數目
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 16.0); // 卡片間距
-            },
-            //build card(名稱，顏色，圖片路徑)
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 16.0),
-                  // 第一個card和appbar之間的間距
-                  child: buildListItem("Item 1", Colors.white,
-                      "assets/resource/Flat_tick_icon.svg.png"),
+        child: ListView.separated(
+          itemCount: 3, // card number
+          separatorBuilder: (context, index) {
+            return const SizedBox(height: 16.0); // card space
+          },
+          // build card(名稱，顏色，圖片路徑)
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return Padding(
+                padding: const EdgeInsets.only(top: 16.0),
+                // 第一個card和appbar之間的間距
+                child: buildListItem("Caring Tips", Colors.white,
+                    "assets/resource/Flat_tick_icon.svg.png", () {
+                  // 點擊卡片時，導航到目標頁面
+                  Widget itemHolder = CaringTips(
+                    currentPage: widget.currentPage,
+                  );
+                  widget.currentPage.pagePush(context.widget, itemHolder);
+                }),
+              );
+            } else if (index == 1) {
+              return buildListItem("Useful Phrases", Colors.white,
+                  "assets/resource/Flat_tick_icon.svg.png", () {
+                // 點擊卡片時，導航到目標頁面
+                Widget itemHolder = UsefulPhrases(
+                  currentPage: widget.currentPage,
                 );
-              } else if (index == 1) {
-                return buildListItem(
-                    "Item 2", Colors.white, "assets/image2.png");
-              } else if (index == 2) {
-                return buildListItem(
-                    "Item 3", Colors.white, "assets/image3.png");
-              }
-              return const SizedBox(); // 防止錯誤
-            },
-          ),
+                widget.currentPage.pagePush(context.widget, itemHolder);
+              });
+            } else if (index == 2) {
+              return buildListItem("Social Resources", Colors.white,
+                  "assets/resource/Flat_tick_icon.svg.png", () {
+                // 點擊卡片時，導航到目標頁面
+                Widget itemHolder = SocialResources(
+                  currentPage: widget.currentPage,
+                );
+                widget.currentPage.pagePush(context.widget, itemHolder);
+              });
+            }
+            return const SizedBox(); // 防止錯誤
+          },
         ),
       ),
     );
   }
 
-  Widget buildListItem(String title, Color color, String imagePath) {
+  Widget buildListItem(
+      String title, Color color, String imagePath, Function()? onTap) {
     return InkWell(
-      onTap: () {
-        // card click
-        print("$title tapped!");
-      },
+      onTap: onTap, // 調用傳入的 onTap 函數
       child: Card(
-        elevation: 4, // 陰影效果
+        elevation: 4, // 陰影
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
@@ -77,14 +94,14 @@ class _ResourcePageState extends State<ResourcePage> {
                       title,
                       style: const TextStyle(
                         fontSize: 24, // text size
-                        color: Colors.black, // text color
+                        color: Colors.black, //text color
                       ),
                     ),
                   ),
                 ),
-                //img config
+                //image config
                 Container(
-                  width: 100, // 圖片寬度
+                  width: 100,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage(imagePath),
