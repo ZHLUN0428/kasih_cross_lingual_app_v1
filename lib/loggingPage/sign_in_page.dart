@@ -70,7 +70,7 @@ class _LoggingPageState extends State<LoggingPage> {
                 decoration: BoxDecoration(
                     image: DecorationImage(
                         colorFilter: const ColorFilter.mode(
-                            Color.fromARGB(255, 248, 189, 184),
+                            Color.fromARGB(255, 236, 135, 126),
                             BlendMode.color),
                         fit: BoxFit.cover,
                         image: AssetImage(

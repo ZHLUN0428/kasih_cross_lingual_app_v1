@@ -14,13 +14,10 @@ class SetLanguagePage extends StatefulWidget {
 }
 
 class _SetLanguagePageState extends State<SetLanguagePage> {
-  final double loggingBottomHeight = 551.0.h;
-  final double leftRightMargin = 30.0.w;
-  final double dropDownMenuHeight = 60.0.h;
   late List<DropdownMenuItem<String>> languageSet;
+  final String backgroundPosition = "assets/backgrounds/";
   String fromLanguage = "id";
   String toLanguage = "tai";
-
   Color loggingTextColor = Colors.red;
   @override
   void initState() {
@@ -30,6 +27,16 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double leftRightMargin = contextWidth * 0.07;
+    final double dropDownMenuHeight = contextHeight * 0.07;
+    double loggingTextFieldHeight;
+    if (contextHeight < 700) {
+      loggingTextFieldHeight = contextHeight * 0.11;
+    } else {
+      loggingTextFieldHeight = contextHeight * 0.09;
+    }
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
@@ -46,19 +53,40 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
           alignment: Alignment.center,
           children: [
             // 上面的物体
+            // 上面的物体
             Positioned(
               top: 0, // 距离顶部的距离
               child: Container(
-                width: 421.0.w, //? 设定宽度
-                height: 400.0.h, // 设定高度
-                color: Colors.red,
+                width: contextWidth, //? 设定宽度
+                height: contextHeight * 0.48, // 设定高度
+
+                decoration: BoxDecoration(
+                    image: DecorationImage(
+                        colorFilter: const ColorFilter.mode(
+                            Color.fromARGB(255, 236, 135, 126),
+                            BlendMode.color),
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                            "${backgroundPosition}Login_background.png"))),
+
+                child: Column(
+                  children: [
+                    Expanded(child: Container()),
+                    Image(
+                      image: AssetImage("${backgroundPosition}KasihLogo.png"),
+                    ),
+                    Expanded(
+                      child: Container(),
+                    )
+                  ],
+                ),
               ),
             ),
 
             // 下面的物体
             Positioned(
-                top: 250.0.h,
-                width: 421.w,
+                top: contextHeight * 0.35,
+                width: contextWidth,
                 bottom: 0,
                 child: Container(
                   decoration: BoxDecoration(
@@ -70,7 +98,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       Container(
                         // 放登入提醒
                         margin: EdgeInsets.only(
-                            top: 40.0.h,
+                            top: contextHeight * 0.05,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         child: Align(
@@ -85,10 +113,10 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         // 選擇原始語言
                         alignment: Alignment.topLeft,
                         margin: EdgeInsets.only(
-                            top: 40.0.h,
+                            top: contextHeight * 0.015,
                             left: leftRightMargin,
                             right: leftRightMargin),
-                        height: 40.0.h,
+                        height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
                           style: TextStyle(fontSize: 18.sp),
@@ -97,7 +125,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       Container(
                           margin: EdgeInsets.only(
                               left: leftRightMargin, right: leftRightMargin),
-                          height: dropDownMenuHeight,
+                          height: contextWidth * 0.15,
                           child: DropdownButtonFormField(
                             dropdownColor: const Color(0xFFF2F2F2),
                             elevation: 1,
@@ -114,7 +142,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         margin: EdgeInsets.only(
                             left: leftRightMargin, right: leftRightMargin),
                         alignment: Alignment.centerLeft,
-                        height: 40.0.h,
+                        height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_TARG_LANG_TXT".tr(),
                           style: TextStyle(fontSize: 18.sp),
@@ -137,10 +165,10 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       Container(
                         // 繼續按鈕
                         margin: EdgeInsets.only(
-                            top: 80.0.h,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: 56.0.h,
+                            top: contextHeight * 0.08,
+                            left: leftRightMargin * 2,
+                            right: leftRightMargin * 2),
+                        height: contextHeight * 0.065,
                         child: FilledButton(
                           onPressed: () async {
                             final navigator = Navigator.of(context);
@@ -164,7 +192,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(top: 6.0.h),
+                        margin: EdgeInsets.only(top: contextHeight * 0.01),
                         child: TextButton(
                           onPressed: () async {
                             // 不選的話直接不理他，使用 id => tai
