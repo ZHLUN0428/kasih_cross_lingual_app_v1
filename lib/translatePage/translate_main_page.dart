@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
@@ -33,6 +31,7 @@ class TranslateMainPage extends StatefulWidget {
 class _TranslateMainPageState extends State<TranslateMainPage> {
   final TextEditingController textTranslateTextController =
       TextEditingController();
+  Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
   //用來儲存使用者輸入的歷史紀錄
   List<String> userinputlist =[];
@@ -41,6 +40,15 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   String rightSelectedLanguage = 'English';
   bool isIconGradle = false;
   // bool staricon = false;
+
+  ValueNotifier<String> selectedLanguageNotifier = ValueNotifier<String>('English');
+  ValueNotifier<String> rightSelectedLanguageNotifier = ValueNotifier<String>('English');
+  @override
+  void dispose() {
+    selectedLanguageNotifier.dispose();
+    rightSelectedLanguageNotifier.dispose();
+    super.dispose();
+  }
   //use to change the star icon state
   void togglestarIcon(int index) {
     setState(() {
@@ -70,18 +78,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 
   void translatefun(String input) async {
-    Map<String,dynamic> translationdata={
-      'userInput':input,
-      'sourceLanguage':selectedLanguage,
-      'targetLanguage':rightSelectedLanguage,
-    };
-
-    String translated = await translate(input, selectedLanguage, rightSelectedLanguage);
-    print(translated);
-    // Navigator.of(context).push(
-    //   MaterialPageRoute(
-    //       builder: (context) => TranslateMainPage(currentPage:, translationdata: {},))
-    // );
+    // Map<String,dynamic> translationdata={
+    //   'userInput':input,
+    //   'sourceLanguage':selectedLanguage,
+    //   'targetLanguage':rightSelectedLanguage,
+    // };
+    // String translated = await translate(input, selectedLanguage, rightSelectedLanguage);
+    String translated = await translate(input,selectedLanguage,rightSelectedLanguage);
+    setState(() {
+      translatedtext = Future.value(translated);
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -135,6 +141,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 ),
                               ),
                             ),
+
                           ),
                         ),
                         IconButton(
@@ -217,38 +224,30 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 fontSize: 16.0, color: Colors.red),
                           )
                       ),
-                      // Padding(
-                      //   padding:const EdgeInsets.symmetric(
-                      //     horizontal: 16.0,
-                      //     vertical: 8.0,
-                      //   ),
-                      //   child:Text(
-                      //     translatefun(userinput),
-                      //     style:const TextStyle(
-                      //       fontSize: 16.0,
-                      //       fontWeight: FontWeight.bold,
-                      //     ),
-                      //   ),
-                      // )
-                      // Column(
-                      //   crossAxisAlignment: CrossAxisAlignment.start,
-                      //   children: userinputlist.map((userinput) {
-                      //     final translatedText = translatefun(userinput);
-                      //     return Padding(
-                      //       padding: const EdgeInsets.symmetric(
-                      //         horizontal: 16.0,
-                      //         vertical: 8.0,
-                      //       ),
-                      //       child: Text(
-                      //         'Translated Text for "$userinput": $translated',
-                      //         style: const TextStyle(
-                      //           fontSize: 16.0,
-                      //           fontWeight: FontWeight.bold,
-                      //         ),
-                      //       ),
-                      //     );
-                      //   }).toList(),
-                      // ),
+                      //chat_gpt said
+                      FutureBuilder<String?>(
+                          future: translatedtext,
+                          builder: (context,snapshot){
+                            if (snapshot.connectionState == ConnectionState.waiting) {
+                              // 正在加载翻译结果
+                              return CircularProgressIndicator();
+                            } else if (snapshot.hasError) {
+                              // 加载出错
+                              return Text('Error: ${snapshot.error}');
+                            } else {
+                              // 显示翻译结果
+                              return Container(
+                                margin:const EdgeInsets.only(left:15.0),
+                                child: Text(
+                                  snapshot.data ?? '', // 注意此处使用 ?? '' 来处理 null 值
+                                  style: const TextStyle(
+                                    fontSize: 16.0,
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                      ),
                     ],
                   ),
                 ),
@@ -277,7 +276,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     ],
                   ),
                 ),
-                //Recent Translation history
+                //Translation history listview
                 Container(
                   alignment: Alignment.center,
                   child: Container(
@@ -308,12 +307,29 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 ),
                                 subtitle: Row(
                                   children: <Widget>[
-                                    const Text(
-                                      'xsddd',
-                                      textAlign: TextAlign.start,
-                                      style: TextStyle(
-                                          fontSize: 16.0,
-                                          fontWeight: FontWeight.bold),
+                                    FutureBuilder<String?>(
+                                      future: translate(userinputlist[index],selectedLanguage,rightSelectedLanguage),
+                                      builder: (context,snapshot){
+                                        if (snapshot.connectionState == ConnectionState.waiting) {
+                                          // 正在加载翻译结果
+                                          return CircularProgressIndicator();
+                                        } else if (snapshot.hasError) {
+                                          // 加载出错
+                                          return Text('Error: ${snapshot.error}');
+                                        } else {
+                                          // 显示翻译结果
+                                          return Container(
+                                            child: Text(
+                                              snapshot.data ?? '', // 注意此处使用 ?? '' 来处理 null 值
+                                              style: const TextStyle(
+                                                fontSize: 16.0,
+                                                color:Colors.black,
+                                                // fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                      },
                                     ),
                                     const Spacer(),
                                     IconButton(
