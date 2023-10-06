@@ -27,6 +27,10 @@ class TranslationRecord {
   });
 }
 
+//用來儲存使用者輸入的歷史紀錄
+// TODO: 需要另外找一個方法把 history 記下
+List<TranslationRecord> translationHistory = [];
+
 //initial dropdown_menu content,left right list are both same
 const List<String> leftList = <String>[
   'Indonesian',
@@ -49,8 +53,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       TextEditingController();
   Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
-  List<TranslationRecord> translationHistory = [];
-  //用來儲存使用者輸入的歷史紀錄
+
   List<String> userinputlist = [];
   List<bool> staricon = [];
   String selectedLanguage = 'English';
@@ -58,7 +61,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   bool isIconGradle = false;
 
   //use to change the star icon state
-  void togglestarIcon(int index) {
+  void togglestarIcon(
+    int index,
+  ) {
     setState(() {
       translationHistory[index].isStarred =
           !translationHistory[index].isStarred;
@@ -78,7 +83,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   void initState() {
     super.initState();
     String temp = textTranslateTextController.text;
-    setState(() {});
   }
 
   //將輸入丟進translate function 做翻譯
