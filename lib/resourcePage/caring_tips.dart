@@ -34,11 +34,11 @@ class _CaringTipsState extends State<CaringTips> {
                 padding: const EdgeInsets.only(top: 16.0),
                 // 第一個card和appbar之間的間距
                 child: buildListItem("General Caring Skills", Colors.white,
-                    "assets/resource/Flat_tick_icon.svg.png"),
+                    "assets/backgrounds/general_caring.png"),
               );
             } else if (index == 1) {
-              return buildListItem("Taking Care of Dementia Patients",
-                  Colors.white, "assets/resource/Flat_tick_icon.svg.png");
+              return buildListItem("    Taking Care of \nDementia Patients",
+                  Colors.white, "assets/backgrounds/taking_care.png");
             }
             return const SizedBox(); // 防止錯誤
           },
@@ -57,24 +57,35 @@ class _CaringTipsState extends State<CaringTips> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(imagePath), //img
-              fit: BoxFit.cover,
-            ),
-          ),
-          height: 120, // card height
-          child: Center(
-            // text font
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 24,
-                color: Colors.white,
+        child: Stack(
+          children: [
+            ColorFiltered(
+              colorFilter: const ColorFilter.mode(
+                Color.fromRGBO(206, 59, 59, 0.3), // RGB color with 30% opacity
+                BlendMode.srcOver, // This blend mode overlays the color
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(imagePath), //img
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                height: 120, // card height
               ),
             ),
-          ),
+            Positioned.fill( //position a child widget in a stack
+              child: Center(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
