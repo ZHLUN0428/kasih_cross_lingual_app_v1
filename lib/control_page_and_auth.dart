@@ -16,7 +16,6 @@ class IndexControl {
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
   Widget poppedWiget = const Placeholder(); // 需要有 init 值，所以放 placeholder
-
   // 建構式
   IndexControl(
     this.currentIndex,

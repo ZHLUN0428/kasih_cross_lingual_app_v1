@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
-import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
-
+import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
+import 'package:circle_flags/circle_flags.dart';
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
@@ -111,8 +111,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
 
     return WillPopScope(
         onWillPop: () async => false,
-        // MainPage
-
         child: Scaffold(
           appBar: AppBar(
             toolbarHeight: appbarHeight,
