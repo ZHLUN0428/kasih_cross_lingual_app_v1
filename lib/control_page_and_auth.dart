@@ -1,6 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
@@ -86,6 +89,9 @@ class IndexControl {
   // widget.(IndexControl).pagePush(
   //                                context.widget, # 當前的物件
   //                                Widget               )
+  bool canPop() {
+    return widgetStack.isEmpty;
+  }
 
   void setLanguage(String value) {
     context.setLocale(Locale(value));
@@ -118,4 +124,78 @@ class Auth {
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
   }
+}
+
+void errorAlertPopOut() async {
+  return showDialog<void>(
+    context: navigatorKey.currentContext!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("ALERT_ERROR_TITLE".tr()),
+        content: Text("ALERT_ERROR_CONTENT".tr()),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: Text("ALERT_ACCEPT".tr()),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+Future<void> deleteThisTranslationAlert(BuildContext context) async {
+  // 可以 input 啥東東，或回傳啥東東
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("ALERT_DELETE_TRANSLATION".tr()),
+        content: Text("ALERT_DELETE_TRANSLATION_CONTENT".tr()),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: Text("ALERT_CANCEL".tr()),
+          ),
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: Text("ALERT_DELETE".tr()),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+Future<void> easterEgg(BuildContext context) async {
+  // 可以 input 啥東東，或回傳啥東東
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text("以三為多、懂嗎？"),
+        content: const Image(
+          image: AssetImage("assets/backgrounds/Alert_easteregg.jpg"),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: const Text("懂了！"),
+          ),
+        ],
+      );
+    },
+  );
 }

@@ -10,54 +10,51 @@ import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_main_page.dart';
 import 'package:flutter/foundation.dart';
 
-
-
 class TranslateHistoryPage extends StatefulWidget {
-  final List<String> userinputlist;
   final List<TranslationRecord> translationHistory;
-  const TranslateHistoryPage(this.translationHistory, {super.key});
-  // const TranslateHistoryPage({super.key});
+  final String? translatedText = globalTranslatedText;
+  // TranslateHistoryPage(this.translationHistory, {super.key});
+  TranslateHistoryPage({Key? key, required this.translationHistory}) : super(key: key);
   @override
-  State<TranslateHistoryPage> createState() =>  _TranslateHistoryPageState();
+  State<TranslateHistoryPage> createState() => _TranslateHistoryPageState();
 }
 
 class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
-
   @override
   void initState() {
     super.initState();
   }
 
   void deleteitem(int index) {
-    if (index >= 0 && index < widget.userinputlist.length) {
+    if (index >= 0 && index < widget.translationHistory.length) {
       setState(() {
-        widget.userinputlist.removeAt(index);
+        widget.translationHistory.removeAt(index);
       });
-      Navigator.pop(context,true);
+      // Navigator.pop(context, true);
     }
   }
+
   //press delete item will show the delete alert dialog，and below is the delete alert dialog implementation
-  showAlertDialog(BuildContext context,int index) {
+  showAlertDialog(BuildContext context, int index) {
     // Init
     AlertDialog dialog = AlertDialog(
-      title: Text("Delete this translation?"),
-      content:Text("Are you sure you want to delete this translation? You can't undo this action."),
+      title: const Text("Delete this translation?"),
+      content: const Text(
+          "Are you sure you want to delete this translation? You can't undo this action."),
       actions: [
         ElevatedButton(
-            child: Text("CANCEL"),
+            child: const Text("CANCEL"),
             onPressed: () {
               Navigator.pop(context);
-            }
-        ),
+            }),
         ElevatedButton(
-            child: Text("DELETE"),
+            child: const Text("DELETE"),
             onPressed: () {
               deleteitem(index);
               Navigator.pop(context);
-            }
-        ),
+            }),
       ],
-      shape:RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10.0),
       ),
     );
@@ -67,9 +64,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
         context: context,
         builder: (BuildContext context) {
           return dialog;
-        }
-    );
+        });
   }
+
   //translate history page implementation
   @override
   Widget build(BuildContext context) {
@@ -82,7 +79,8 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
           Container(
             margin: const EdgeInsets.only(top: 20.0, left: 10.0),
             alignment: Alignment.centerLeft,
-            child: const Text('Translate History',
+            child: const Text(
+              'Translate History',
               style: TextStyle(
                 fontSize: 24.0,
               ),
@@ -94,16 +92,14 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
               child: Container(
                 margin: EdgeInsets.only(top: 20.0.h),
                 width: double.infinity,
-                height: MediaQuery
-                    .of(context)
-                    .size
-                    .height * 0.8,
+                height: MediaQuery.of(context).size.height * 0.8,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10.0),
                 ),
                 child: ListView.builder(
                     itemCount: widget.translationHistory.length,
                     itemBuilder: (BuildContext context, int index) {
+                      TranslationRecord record = widget.translationHistory[index];
                       return Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 8.0, horizontal: 16.0),
@@ -114,40 +110,39 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                           ),
                           child: ListTile(
                             title: Text(
-                              translationRecord.transla
+                              record.input,
                               textAlign: TextAlign.start,
                             ),
                             subtitle: Row(
                               children: <Widget>[
-                                const Text(
-                                  'xsddd',
+                                 Text(
+                                  record.translatedText,
                                   textAlign: TextAlign.start,
-                                  style: TextStyle(fontSize: 16.0,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                const Spacer(),
-                                IconButton(
-                                  icon: const Icon(Icons.volume_up),
-                                  onPressed: () {},
-                                ),
-                                IconButton(
-                                  icon: const Icon(
-                                      Icons.content_copy_outlined),
-                                  onPressed: () {},
-                                ),
-                                IconButton(
-                                  icon: const Icon(Icons.delete_outline),
-                                  onPressed: () {
-                                    showAlertDialog(context,index);
-                                  },
-                                ),
+                                  style: const TextStyle(
+                                      fontSize: 16.0,
+                                    color: Colors.black),
+                                  ),
+                                  const Spacer(),
+                                  IconButton(
+                                    icon: const Icon(Icons.volume_up),
+                                    onPressed: () {},
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.content_copy_outlined),
+                                    onPressed: () {},
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_outline),
+                                    onPressed: () {
+                                      showAlertDialog(context, index);
+                                    },
+                                  ),
                               ],
                             ),
                           ),
                         ),
                       );
-                    }
-                ),
+                    }),
               ),
             ),
           ),
@@ -156,6 +151,3 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
     );
   }
 }
-
-
-

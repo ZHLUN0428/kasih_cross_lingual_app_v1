@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
-import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:circle_flags/circle_flags.dart';
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
-import 'translationPage/translate_main_page.dart';
 import 'setConfig/set_config_page.dart'; // 個人化設定
-
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -23,29 +21,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   late IndexControl currentPage;
   late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
-  final dynamic myFloatingButton = SizedBox(
-    height: 75.0,
-    width: 75.0,
-    child: GestureDetector(
-      onLongPress: () {
-        // ignore: avoid_print
-        print(1); // TODO 錄音按鈕設置放這邊
-        // animation Here
-      },
-      child: FloatingActionButton(
-        onPressed: () {},
-        child: const Icon(
-          Icons.mic_rounded,
-          size: 50.0,
-        ),
-      ),
-    ),
-  );
 
   final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
     FloatingActionButtonLocation.centerDocked,
     offsetX: 0,
-    offsetY: 0,
+    offsetY: 15,
   );
 
   // 基本目錄都在這邊做設定
@@ -55,9 +35,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         currentPage: currentPage,
       ),
       TranslateMainPage(
-         currentPage: currentPage, translationdata: {},
+        currentPage: currentPage,
       ), // TODO: 翻譯頁面
-      const UnderConstructionWidget(), // TODO: 資源頁面
+
+      ResourcePage(
+        currentPage: currentPage,
+      ),
 
       SetConfigPage(
         currentPage: currentPage,
@@ -97,81 +80,90 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08; // 設定上面高度
+    final double navbarHeight = contextHeight * 0.1; // 設定底下高度
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    final double appbarHeight = 70.0.h; // 設定上面高度
-    final double navbarHeight = 80.0.h; // 設定底下高度
+    final dynamic myFloatingButton = SizedBox(
+      height: contextWidth * 0.15,
+      width: contextWidth * 0.15,
+      child: GestureDetector(
+        onLongPress: () {
+          // ignore: avoid_print
+          print(1); // TODO 錄音按鈕設置放這邊
+          // animation Here
+        },
+        child: FloatingActionButton(
+          onPressed: () {},
+          child: const Icon(
+            Icons.mic_rounded,
+            size: 50.0,
+          ),
+        ),
+      ),
+    );
+
     _body = currentPage.isBackward
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
 
     return WillPopScope(
-      onWillPop: () async => false,
-      child: Scaffold(
-        // 上面的 bar，這邊會給予主要頁面的資訊以及時間、wifi、connection、battery，以及 Title
-        appBar: AppBar(
-          toolbarHeight: appbarHeight,
-          flexibleSpace: SizedBox(
-              child: Row(
-            children: [
-              Expanded(
-                  child: Container(
-                      alignment: Alignment.centerLeft,
-                      margin: const EdgeInsets.only(left: 10),
-                      child: currentPage.isBackward
-                          ? IconButton(
-                              onPressed: () {
-                                currentPage.pagePop();
-                              },
-                              icon: const Icon(Icons.arrow_back_sharp))
-                          : const SizedBox())),
-              Container(
-                alignment: Alignment.center,
-                child: Text(
-                  "HOME_APPBAR_TITLE_TXT".tr(),
-                  style: const TextStyle(fontSize: 24, color: Colors.white),
-                ),
+        onWillPop: () async => false,
+        child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: appbarHeight,
+            flexibleSpace: SizedBox(
+                child: Row(
+              children: [
+                Expanded(
+                    child: Container(
+                        alignment: Alignment.centerLeft,
+                        margin: const EdgeInsets.only(left: 10),
+                        child: currentPage.isBackward
+                            ? IconButton(
+                                onPressed: () {
+                                  currentPage.pagePop();
+                                },
+                                icon: const Icon(Icons.arrow_back_sharp))
+                            : const SizedBox())),
+                Container(
+                    margin: EdgeInsets.only(top: contextHeight * 0.02),
+                    alignment: Alignment.center,
+                    child: currentPage.getCurrentPage() == 0
+                        ? const Image(
+                            image: AssetImage(
+                                "assets/backgrounds/Home_KasihLogo.png"))
+                        : const Image(
+                            // TODO 改成相對應的字
+                            image: AssetImage(
+                                "assets/backgrounds/Home_KasihLogo.png"))),
+                Expanded(child: Container())
+              ],
+            )),
+          ),
+          backgroundColor: Colors.white,
+          resizeToAvoidBottomInset: false,
+          // 不要讓鍵盤擠壓頁面
+          // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
+          body: _body,
+          // 下面的選單
+          bottomNavigationBar: NavigationBar(
+            onDestinationSelected: (int index) {
+              setState(() {
+                currentPage.setPage(index);
+              });
+            },
+            height: navbarHeight,
+            indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
+            selectedIndex: currentPage.getCurrentPage(),
+            destinations: bottomAppbar,
+          ),
 
-              ),
-              Expanded(
-                  child: Container(
-                    alignment:Alignment.centerRight,
-                    margin: const EdgeInsets.only(top:10,right:10),
-                    child: currentPage.getCurrentPage() == 1
-                        ? IconButton(
-                            onPressed: () {
-
-                            },
-                            icon: const Icon(Icons.grade_outlined,size:30,))
-                        : const SizedBox()
-                  )
-              ),
-            ],
-          )),
-        ),
-        backgroundColor: Colors.white,
-        resizeToAvoidBottomInset: false,
-        // 不要讓鍵盤擠壓頁面
-        // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
-        body: _body,
-        // 下面的選單
-        bottomNavigationBar: NavigationBar(
-          onDestinationSelected: (int index) {
-            setState(() {
-              // 我把floating 的按鈕寫在 list 中，所以 要跳過一個數字
-              currentPage.setPage(index);
-            });
-          },
-          height: navbarHeight,
-          indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
-          selectedIndex: currentPage.getCurrentPage(),
-          destinations: bottomAppbar,
-        ),
-
-        floatingActionButton: myFloatingButton,
-        floatingActionButtonLocation: fabLocation,
-      ),
-    );
+          floatingActionButton: myFloatingButton,
+          floatingActionButtonLocation: fabLocation,
+        ));
   }
 
   refresh() {
