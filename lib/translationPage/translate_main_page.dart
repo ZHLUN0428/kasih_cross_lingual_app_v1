@@ -35,7 +35,7 @@ const List<String> leftList = <String>[
   'English'
 ];
 String? globalTranslatedText;
-bool istranslating = false;
+// bool istranslating = false;
 
 class TranslateMainPage extends StatefulWidget {
   late IndexControl currentPage;
@@ -83,7 +83,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
   //將輸入丟進translate function 做翻譯
   void translatefun(String input) async {
-    String? tempTranslated;
+    if(input.isEmpty){
+      return;
+    }
+    String tempTranslated;
     if (selectedLanguage == rightSelectedLanguage) {
       tempTranslated = "";
     } else {

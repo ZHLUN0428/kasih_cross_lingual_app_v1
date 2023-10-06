@@ -1,4 +1,4 @@
-//below is the Translate History icon 's new page,it will show the all the translate history in new page
+//below is the Translate History new page,it will show the all the translate history in new page
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';

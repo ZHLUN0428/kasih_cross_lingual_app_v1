@@ -3,9 +3,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:circle_flags/circle_flags.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_record_page.dart';
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
+import 'translationPage/translate_record_page.dart';
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -96,7 +98,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
           // animation Here
         },
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                  builder: (context) => RecordPage()),
+            );
+          },
           child: const Icon(
             Icons.mic_rounded,
             size: 50.0,
