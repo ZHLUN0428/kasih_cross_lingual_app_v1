@@ -65,5 +65,11 @@
   "MAIN_BOTTOMBAR_HOME_BTN": "Beranda",
   "MAIN_BOTTOMBAR_TRANSLATE_BTN": "Terjemahan",
   "MAIN_BOTTOMBAR_RESOURCE_BTN": "Sumber",
-  "MAIN_BOTTOMBAR_ACCOUNT_BTN": "Akun"
+  "MAIN_BOTTOMBAR_ACCOUNT_BTN": "Akun",
+  "ALERT_ERROR_TITLE": "Oops",
+  "ALERT_ERROR_CONTENT": "Ada yang salah. Silakan coba lagi nanti.",
+  "ALERT_DELETE_TRANSLATION": "Hapus terjemahan ini?",
+  "ALERT_DELETE": "HAPUS",
+  "ALERT_ACCEPT": "OK",
+  "ALERT_CANCEL": "BATAL"
 }

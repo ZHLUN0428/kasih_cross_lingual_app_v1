@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
-import 'package:kasih_cross_lingual_app/resourcePage/caring_tips.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/social_resources.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/useful_phrases.dart';
 import 'package:kasih_cross_lingual_app/translatePage/translate_main_page.dart';
-import 'package:flutter_swipe_detector/flutter_swipe_detector.dart';
 
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
-
 import 'setConfig/set_config_page.dart'; // 個人化設定
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增

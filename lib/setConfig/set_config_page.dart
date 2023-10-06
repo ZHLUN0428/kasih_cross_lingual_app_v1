@@ -14,45 +14,40 @@ class SetConfigPage extends StatefulWidget {
 }
 
 class _SetConfigPageState extends State<SetConfigPage> {
-  late Widget widgetHolder;
-  final double leftRightMargin = 30.0.w;
-
-  @override
-  void initState() {
-    super.initState();
-    // widgetHolder = SetLanguagePage();
-    widgetHolder = configPage(context);
-  }
-
   // 這邊找個方式讀取
   @override
   Widget build(BuildContext context) {
-    return widgetHolder;
-  }
-
-  Widget configPage(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double leftRightMargin = contextWidth * 0.06;
+    final double labelTextMargin = contextWidth * 0.08;
+    int countdown = 0;
     return Container(
       margin: EdgeInsets.only(
-          top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
+          top: contextHeight * 0.02,
+          left: leftRightMargin,
+          right: leftRightMargin),
       child: Column(
         children: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
             onPressed: () {
-              widgetHolder = SetLanguagePage(currentPage: widget.currentPage);
+              Widget widgetHolder =
+                  SetLanguagePage(currentPage: widget.currentPage);
               widget.currentPage.pagePush(
                   context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
 
               widget.currentPage.refresh();
             }, // 這裡進入設定頁面
             child: Container(
-                height: 80.h,
-                padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+                height: contextHeight * 0.1,
+                padding: EdgeInsets.only(
+                    top: contextHeight * 0.01, bottom: contextHeight * 0.01),
                 child: Row(
                   children: [
                     Container(
-                      margin: EdgeInsets.only(right: 28.w),
-                      width: 24.w,
+                      margin: EdgeInsets.only(right: labelTextMargin),
+                      width: contextWidth * 0.06,
                       child: const Icon(
                         Icons.language_rounded,
                         color: Colors.black54,
@@ -79,19 +74,20 @@ class _SetConfigPageState extends State<SetConfigPage> {
                 )),
           ),
           Container(
-            margin: EdgeInsets.only(top: 20.h),
+            margin: EdgeInsets.only(top: contextHeight * 0.02),
             child: ElevatedButton(
               style:
                   ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
               onPressed: _signOut, // 這裡進入設定頁面
               child: Container(
-                  height: 80.h,
-                  padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+                  height: contextHeight * 0.1,
+                  padding: EdgeInsets.only(
+                      top: contextHeight * 0.01, bottom: contextHeight * 0.01),
                   child: Row(
                     children: [
                       Container(
-                        margin: EdgeInsets.only(right: 28.w),
-                        width: 24.w,
+                        margin: EdgeInsets.only(right: labelTextMargin),
+                        width: contextWidth * 0.06,
                         child: const Icon(
                           Icons.logout,
                           color: Colors.black54,
@@ -117,6 +113,27 @@ class _SetConfigPageState extends State<SetConfigPage> {
                     ],
                   )),
             ),
+          ),
+          // 以下為彩蛋，請自行刪除
+          const Expanded(
+            child: SizedBox(),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: SizedBox(
+              height: contextHeight * 0.1,
+              width: contextHeight * 0.1,
+              child: GestureDetector(
+                onTap: () async {
+                  countdown++;
+                  print(countdown);
+                  if (countdown > 15) {
+                    countdown = 0;
+                    easterEgg(context);
+                  }
+                },
+              ),
+            ),
           )
         ],
       ),
@@ -139,7 +156,7 @@ class SetLanguagePage extends StatefulWidget {
 
 class _SetLanguagePageState extends State<SetLanguagePage> {
   late Widget widgetHolder;
-  final double leftRightMargin = 30.0.w;
+
   // ignore: prefer_typing_uninitialized_variables
   late var _currentLanguageSelection;
   @override
@@ -153,10 +170,15 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     ];
     final List<String> languageFlags = ['tw', 'id', 'us'];
     final List<String> languageSettings = ['zh', 'id', 'en'];
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double leftRightMargin = contextWidth * 0.06;
 
     return Container(
       margin: EdgeInsets.only(
-          top: 30.0.h, left: leftRightMargin, right: leftRightMargin),
+          top: contextHeight * 0.03,
+          left: leftRightMargin,
+          right: leftRightMargin),
       child: Column(children: [
         Container(
           alignment: Alignment.centerLeft,
@@ -169,7 +191,8 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
         Expanded(
             child: ListView.separated(
                 controller: ScrollController(),
-                separatorBuilder: (_, __) => SizedBox(height: 10.0.h),
+                separatorBuilder: (_, __) =>
+                    SizedBox(height: contextHeight * 0.01),
                 itemCount: languages.length,
                 itemBuilder: (context, index) {
                   return RadioListTile(
@@ -181,8 +204,8 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                     title: Row(
                       children: [
                         Container(
-                            margin: EdgeInsets.only(right: 28.w),
-                            width: 24.w,
+                            margin: EdgeInsets.only(right: contextWidth * 0.06),
+                            width: contextWidth * 0.06,
                             child: CircleFlag(
                               languageFlags[index],
                               size: 24,
@@ -203,7 +226,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       });
                     },
                   );
-                }))
+                })),
       ]),
     );
   }

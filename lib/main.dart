@@ -7,14 +7,19 @@ import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'diverse_flow.dart';
+import 'control_page_and_auth.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   // firebase 初始化
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-
+  // 錯誤設定
+  FlutterError.onError = (details) {
+    errorAlertPopOut();
+  };
   await EasyLocalization.ensureInitialized();
   // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
   runApp(EasyLocalization(
@@ -64,4 +69,25 @@ class MyApp extends StatelessWidget {
       },
     );
   }
+}
+
+void errorAlertPopOut() async {
+  return showDialog<void>(
+    context: navigatorKey.currentContext!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("ALERT_ERROR_TITLE".tr()),
+        content: Text("ALERT_ERROR_CONTENT".tr()),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: Text("ALERT_ACCEPT".tr()),
+          ),
+        ],
+      );
+    },
+  );
 }

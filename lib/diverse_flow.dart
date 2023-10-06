@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'home_scaffold_page.dart';
 import 'control_page_and_auth.dart';
 import 'loggingPage/sign_in_page.dart';
-import 'loggingPage/set_language_page.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class DiverseHomeLogin extends StatefulWidget {
   const DiverseHomeLogin({Key? key}) : super(key: key);
