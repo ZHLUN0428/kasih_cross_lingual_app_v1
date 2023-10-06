@@ -292,9 +292,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           Navigator.of(context).push(
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    TranslateHistoryPage(userinputlist)),
+                                    TranslateHistoryPage(translationHistory)),
                           ).then((value) {
-                            setState(() {});
+                            if(value==true){
+                              setState(() {});
+                            }
                           });
                         },
                       ),
@@ -331,6 +333,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   textAlign: TextAlign.start,
                                 ),
                                 subtitle: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: <Widget>[
                                     FutureBuilder<String?>(
                                       future: translate(translationHistory[index].input,translationHistory[index].sourceLanguage,translationHistory[index].targetLanguage),
@@ -343,7 +346,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                           return Text('Error: ${snapshot.error}');
                                         } else {
                                           // 显示翻译结果
-                                          return Container(
+                                          return Expanded(
                                             child: Text(
                                               snapshot.data ?? '', // 注意此处使用 ?? '' 来处理 null 值
                                               style: const TextStyle(

@@ -14,7 +14,8 @@ import 'package:flutter/foundation.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
   final List<String> userinputlist;
-  const TranslateHistoryPage(this.userinputlist, {super.key});
+  final List<TranslationRecord> translationHistory;
+  const TranslateHistoryPage(this.translationHistory, {super.key});
   // const TranslateHistoryPage({super.key});
   @override
   State<TranslateHistoryPage> createState() =>  _TranslateHistoryPageState();
@@ -32,6 +33,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
       setState(() {
         widget.userinputlist.removeAt(index);
       });
+      Navigator.pop(context,true);
     }
   }
   //press delete item will show the delete alert dialog，and below is the delete alert dialog implementation
@@ -100,7 +102,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                   borderRadius: BorderRadius.circular(10.0),
                 ),
                 child: ListView.builder(
-                    itemCount: widget.userinputlist.length,
+                    itemCount: widget.translationHistory.length,
                     itemBuilder: (BuildContext context, int index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(
@@ -112,7 +114,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                           ),
                           child: ListTile(
                             title: Text(
-                              widget.userinputlist[index],
+                              translationRecord.transla
                               textAlign: TextAlign.start,
                             ),
                             subtitle: Row(
@@ -138,9 +140,6 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                   onPressed: () {
                                     showAlertDialog(context,index);
                                   },
-                                  // onPressed: () {
-                                  //   deleteitem(index);
-                                  // },
                                 ),
                               ],
                             ),
