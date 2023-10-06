@@ -87,12 +87,13 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     if (selectedLanguage == rightSelectedLanguage) {
       tempTranslated = "";
     } else {
-      tempTranslated = await translate(input, selectedLanguage, rightSelectedLanguage);
+      tempTranslated =
+          await translate(input, selectedLanguage, rightSelectedLanguage);
       textTranslateTextController.clear();
-      if(tempTranslated!=null){
+      if (tempTranslated != null) {
         TranslationRecord translationRecord = TranslationRecord(
           input: input,
-          translatedText: tempTranslated?? '',
+          translatedText: tempTranslated ?? '',
           sourceLanguage: selectedLanguage,
           targetLanguage: rightSelectedLanguage,
         );
@@ -220,8 +221,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           contentPadding: EdgeInsets.only(left: 15.0),
                         ),
                         style: const TextStyle(fontSize: 16.0),
-                        onSubmitted: (String ui){
-                          if(ui!=null){
+                        onSubmitted: (String ui) {
+                          if (ui != null) {
                             translatefun(ui);
                           }
                         },
@@ -276,17 +277,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       IconButton(
                         icon: const Icon(Icons.schedule),
                         onPressed: () {
-                          Navigator.of(context)
-                              .push(
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    TranslateHistoryPage(translationHistory:translationHistory)),
-                          )
-                              .then((value) {
-                            //if (value == true) {
-                              setState(() {});
-                            //}
-                          });
+                          Widget itemHolder = TranslateHistoryPage(
+                              translationHistory: translationHistory);
+                          widget.currentPage
+                              .pagePush(context.widget, itemHolder);
                         },
                       ),
                     ],
@@ -327,7 +321,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   children: <Widget>[
                                     Expanded(
                                       child: Text(
-                                        translationHistory[index].translatedText,
+                                        translationHistory[index]
+                                            .translatedText,
                                         style: const TextStyle(
                                           fontSize: 16.0,
                                           color: Colors.black,
@@ -335,7 +330,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         ),
                                       ),
                                     ),
-
                                     const Spacer(),
                                     IconButton(
                                       icon: const Icon(Icons.volume_up),
