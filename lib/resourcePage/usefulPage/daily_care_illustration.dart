@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import '../resource_main_page.dart';
+import '../../control_page_and_auth.dart';
 
 class DailyCareIllustration extends StatefulWidget {
   const DailyCareIllustration({Key? key, required this.currentPage})

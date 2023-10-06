@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/daily_care_list.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/personal_list.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_list.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/personal_list.dart';
+import '../resource_main_page.dart';
+import '../../control_page_and_auth.dart';
 
 class UsefulPhrases extends StatefulWidget {
   const UsefulPhrases({Key? key, required this.currentPage}) : super(key: key);

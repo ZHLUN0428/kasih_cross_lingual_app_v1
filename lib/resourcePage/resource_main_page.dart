@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/social_resources.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/useful_phrases.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/useful_phrases.dart';
 import 'caring_tips.dart';
 import '../control_page_and_auth.dart';
 

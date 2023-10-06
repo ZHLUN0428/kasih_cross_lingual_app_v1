@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_illustration.dart';
+import '../resource_main_page.dart';
+import '../../control_page_and_auth.dart';
 
-class PersonalList extends StatefulWidget {
-  const PersonalList({Key? key, required this.currentPage})
-      : super(key: key);
+class DailyCareList extends StatefulWidget {
+  const DailyCareList({Key? key, required this.currentPage}) : super(key: key);
   final IndexControl currentPage;
   @override
-  State<PersonalList> createState() => _PersonalListState();
+  State<DailyCareList> createState() => _DailyCareListState();
 }
 
-class _PersonalListState extends State<PersonalList> {
+class _DailyCareListState extends State<DailyCareList> {
   final double listMargin = 20.0.w;
 
-  // TODO: List
+  // TODO: phrases list
   final List<Map<String, String>> cardData = [
     {
-      'name': '匯錢',
-      'translate': '123-456-7890',
+      'name': '豬肉',
+      'translate': 'pork',
     },
     {
-      'name': 'Caring for Dementia Patients',
-      'translate': '987-654-3210',
+      'name': '阿公',
+      'translate': 'papa',
     },
   ];
 
@@ -47,11 +47,16 @@ class _PersonalListState extends State<PersonalList> {
               padding: const EdgeInsets.only(top: 16.0),
               // Spacing between the first card and app bar
               child: buildListItem(
-                cardInfo['name'] ?? '', // Get name
-                Colors.white,
-                Icons.arrow_right,
-                cardInfo['translate'] ?? '',
-              ),
+                  cardInfo['name'] ?? '', // Get name
+                  Colors.white,
+                  Icons.arrow_right,
+                  cardInfo['translate'] ?? '', () {
+                // 點擊卡片時，導航到目標頁面
+                Widget itemHolder = DailyCareIllustration(
+                  currentPage: widget.currentPage,
+                );
+                widget.currentPage.pagePush(context.widget, itemHolder);
+              }),
             );
           },
         ),
@@ -59,12 +64,10 @@ class _PersonalListState extends State<PersonalList> {
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, IconData icon, String translate) {
+  Widget buildListItem(String title, Color color, IconData icon,
+      String translate, Function()? onTap) {
     return InkWell(
-      onTap: () {
-        print("$title tapped!");
-      },
+      onTap: onTap,
       child: Card(
         elevation: 4, // Adds elevation (shadow) to the card
         shape: RoundedRectangleBorder(

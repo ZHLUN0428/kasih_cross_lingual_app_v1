@@ -91,6 +91,7 @@ class IndexControl {
 
   // 使用方法：
   // 首先如果要在某一個頁面 push 的話
+  // by Nelson: 要加在 onclick function 喔 ～ <3
   // widget.(IndexControl).pagePush(
   //                                context.widget, # 當前的物件
   //                                Widget               )
