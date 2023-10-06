@@ -1,3 +1,4 @@
+import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,10 +16,9 @@ class SocialResources extends StatefulWidget {
 class _SocialResourcesState extends State<SocialResources> {
   final double listMargin = 20.0.w;
 
-  // Sample phonebook data
   final List<Map<String, String>> cardData = [
     {
-      'name': 'General Care Skills',
+      'name': 'RES_PH_HOME_APPBAR_TXT'.tr(),
       'phone': '123-456-7890',
     },
     {
@@ -26,9 +26,11 @@ class _SocialResourcesState extends State<SocialResources> {
       'phone': '987-654-3210',
     },
   ];
+  // Sample phonebook data
 
   @override
   Widget build(BuildContext context) {
+    // Here
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -61,58 +63,52 @@ class _SocialResourcesState extends State<SocialResources> {
 
   Widget buildListItem(
       String title, Color color, IconData icon, String phoneNumber) {
-    return InkWell(
-      onTap: () {
-        print("$title tapped!");
-      },
-      child: Card(
-        elevation: 4, // Adds elevation (shadow) to the card
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.0),
-        ),
-        child: Container(
-          color: color,
-          height: 80, // Card height
-          child: Row(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 2, // Show at most 1 line of text
-                      overflow: TextOverflow
-                          .ellipsis, // Show ellipsis (...) if text overflows
-                      style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.black,
-                      ),
+    return Container(
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.0), color: Colors.grey[100]),
+
+      height: 80, // Card height
+      child: FilledButton(
+        onPressed: () {},
+        child: Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 2, // Show at most 1 line of text
+                    overflow: TextOverflow
+                        .ellipsis, // Show ellipsis (...) if text overflows
+                    style: const TextStyle(
+                      fontSize: 18,
+                      color: Colors.black,
                     ),
-                    const SizedBox(height: 8.0), // Vertical spacing
-                    Text(
-                      phoneNumber,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: Colors.black, // or any other color
-                      ),
+                  ),
+                  const SizedBox(height: 8.0), // Vertical spacing
+                  Text(
+                    phoneNumber,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      color: Colors.black, // or any other color
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const Spacer(), // Use Spacer to align elements to the right
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Icon(
-                  icon,
-                  color: Colors.red, // Red color
-                  size: 32.0, // Icon size
-                ),
+            ),
+            const Spacer(), // Use Spacer to align elements to the right
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Icon(
+                icon,
+                color: Colors.red, // Red color
+                size: 32.0, // Icon size
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
