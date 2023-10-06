@@ -16,50 +16,48 @@ class _DailyCareListState extends State<DailyCareList> {
   final double listMargin = 20.0.w;
 
   // TODO: phrases list
-  final List<Map<String, String>> cardData = [
-    {
-      'name': '豬肉',
-      'translate': 'pork',
-    },
-    {
-      'name': '阿公',
-      'translate': 'papa',
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
-      body: Container(
-        margin: EdgeInsets.only(left: listMargin, right: listMargin),
-        child: ListView.separated(
-          itemCount: cardData.length,
-          separatorBuilder: (context, index) {
-            return const SizedBox(height: 2.0); // Card spacing
-          },
-          // Create cards (name, color)
-          itemBuilder: (context, index) {
-            final cardInfo = cardData[index];
-            return Padding(
-              padding: const EdgeInsets.only(top: 16.0),
-              // Spacing between the first card and app bar
-              child: buildListItem(
-                  cardInfo['name'] ?? '', // Get name
-                  Colors.white,
-                  Icons.arrow_right,
-                  cardInfo['translate'] ?? '', () {
-                // 點擊卡片時，導航到目標頁面
-                Widget itemHolder = DailyCareIllustration(
-                  currentPage: widget.currentPage,
-                );
-                widget.currentPage.pagePush(context.widget, itemHolder);
-              }),
-            );
-          },
+    //list
+    final List<Map<String, String>> cardData = [
+      {
+        'name': '豬肉',
+        'translate': 'pork',
+      },
+      {
+        'name': '阿公',
+        'translate': 'papa',
+      },
+    ];
+
+    List<Widget> cardWidgets = [];
+    for (final cardInfo in cardData) {
+      cardWidgets.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 16.0),
+          // Spacing between the first card and app bar
+          child: buildListItem(
+            cardInfo['name'] ?? '', // Get name
+            Colors.white,
+            Icons.arrow_right,
+            cardInfo['translate'] ?? '',
+            () {
+              // 點擊卡片時，導航到目標頁面
+              Widget itemHolder = DailyCareIllustration(
+                currentPage: widget.currentPage,
+              );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            },
+          ),
         ),
+      );
+    }
+
+    return Container(
+      margin: EdgeInsets.only(left: listMargin, right: listMargin),
+      child: Column(
+        children: cardWidgets,
       ),
     );
   }
@@ -121,5 +119,3 @@ class _DailyCareListState extends State<DailyCareList> {
     );
   }
 }
-
-//TODO: 返回畫面會有錯誤

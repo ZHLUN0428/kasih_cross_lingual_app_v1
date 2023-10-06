@@ -18,9 +18,10 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
   @override
   Widget build(BuildContext context) {
+    // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [
       [
-        "Title",
+        "Daily Care",
         "assets/backgrounds/daily_care.png",
         () {
           Widget itemHolder = DailyCareList(
@@ -30,111 +31,86 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         }
       ],
       [
-        "Title",
-        "assets/backgrounds/daily_care.png",
+        "Personal",
+        "assets/backgrounds/personal.png",
         () {
-          print("i");
-        }
-      ],
-      [
-        "Title",
-        "assets/backgrounds/daily_care.png",
-        () {
-          print("i");
+          Widget itemHolder = PersonalList(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
     ];
-    // build here
-    // context here ()
-    List<Widget> _body = [
-      for (int i = 0; i < data.length; i++)
-        InkWell(
-          onTap: data[i][2],
-          child: Card(
-            elevation: 0, // 陰影效果
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            child: Stack(
-              children: [
-                ColorFiltered(
-                  colorFilter: const ColorFilter.mode(
-                    Color.fromRGBO(
-                        206, 59, 59, 0.3), // RGB color with 30% opacity
-                    BlendMode.srcOver, // This blend mode overlays the color
-                  ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(data[i][1]), //img
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    height: 120, // card height
-                  ),
-                ),
-                Positioned.fill(
-                  //position a child widget in a stack
-                  child: Center(
-                    child: Text(
-                      data[i][0],
-                      style: const TextStyle(
-                        fontSize: 24,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        )
-    ];
-    return Column(
-      children: _body,
-    );
-  }
 
-  Widget buildListItem(
-      String title, Color color, String imagePath, Function()? onTap) {
-    return InkWell(
-      onTap: onTap,
-      child: Card(
-        elevation: 0, // 陰影效果
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.0),
-        ),
-        child: Stack(
+    // card build before return
+    List<Widget> body = [
+      for (int i = 0; i < data.length; i++)
+        Column(
           children: [
-            ColorFiltered(
-              colorFilter: const ColorFilter.mode(
-                Color.fromRGBO(206, 59, 59, 0.3), // RGB color with 30% opacity
-                BlendMode.srcOver, // This blend mode overlays the color
-              ),
-              child: Container(
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(imagePath), //img
-                    fit: BoxFit.cover,
+            InkWell(
+              onTap: data[i][2],
+              child: Stack(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(
+                        bottom: 16.0), // card vertical spaces
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          16.0), //round corner uses container to set
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.5),
+                          spreadRadius: 1,
+                          blurRadius: 5,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(16.0), // clip rounded corner
+                      child: ColorFiltered(
+                        colorFilter: const ColorFilter.mode(
+                          Color.fromRGBO(
+                              206, 59, 59, 0.3), // RGB color with 30% opacity
+                          BlendMode
+                              .srcOver, // This blend mode overlays the color
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(data[i][1]), // Image
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          height: 120, // Card height
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                height: 120, // card height
-              ),
-            ),
-            Positioned.fill(
-              //position a child widget in a stack
-              child: Center(
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    color: Colors.white,
+                  Positioned.fill(
+                    // Position a child widget in a stack
+                    child: Center(
+                      child: Text(
+                        data[i][0],
+                        style: const TextStyle(
+                          fontSize: 24,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ],
         ),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        children: body,
       ),
     );
   }
