@@ -16,19 +16,19 @@ class _SocialResourcesState extends State<SocialResources> {
   final double listMargin = 20.0.w;
 
   // Sample phonebook data
-  final List<Map<String, String>> cardData = [
-    {
-      'name': 'General Care Skills',
-      'phone': '123-456-7890',
-    },
-    {
-      'name': 'Caring for Dementia Patients',
-      'phone': '987-654-3210',
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, String>> cardData = [
+      {
+        'name': 'RES_PH_HOME_APPBAR_TXT'.tr(),
+        'phone': '123-456-7890',
+      },
+      {
+        'name': 'Caring for Dementia Patients',
+        'phone': '987-654-3210',
+      },
+    ];
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
