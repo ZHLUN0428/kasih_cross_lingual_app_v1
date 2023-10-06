@@ -127,27 +127,6 @@ class Auth {
   }
 }
 
-void errorAlertPopOut() async {
-  return showDialog<void>(
-    context: navigatorKey.currentContext!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text("ALERT_ERROR_TITLE".tr()),
-        content: Text("ALERT_ERROR_CONTENT".tr()),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () {
-              // 在这里可以添加对话框中按钮的逻辑
-              Navigator.of(context).pop();
-            },
-            child: Text("ALERT_ACCEPT".tr()),
-          ),
-        ],
-      );
-    },
-  );
-}
-
 Future<void> deleteThisTranslationAlert(BuildContext context) async {
   // 可以 input 啥東東，或回傳啥東東
   return showDialog<void>(
