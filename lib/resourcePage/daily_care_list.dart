@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/daily_care_illustration.dart';
 import 'resource_main_page.dart';
 import '../control_page_and_auth.dart';
 
 class DailyCareList extends StatefulWidget {
-  const DailyCareList({Key? key, required this.currentPage})
-      : super(key: key);
+  const DailyCareList({Key? key, required this.currentPage}) : super(key: key);
   final IndexControl currentPage;
   @override
   State<DailyCareList> createState() => _DailyCareListState();
@@ -47,11 +47,16 @@ class _DailyCareListState extends State<DailyCareList> {
               padding: const EdgeInsets.only(top: 16.0),
               // Spacing between the first card and app bar
               child: buildListItem(
-                cardInfo['name'] ?? '', // Get name
-                Colors.white,
-                Icons.arrow_right, 
-                cardInfo['translate'] ?? '', 
-              ),
+                  cardInfo['name'] ?? '', // Get name
+                  Colors.white,
+                  Icons.arrow_right,
+                  cardInfo['translate'] ?? '', () {
+                // 點擊卡片時，導航到目標頁面
+                Widget itemHolder = DailyCareIllustration(
+                  currentPage: widget.currentPage,
+                );
+                widget.currentPage.pagePush(context.widget, itemHolder);
+              }),
             );
           },
         ),
@@ -59,12 +64,10 @@ class _DailyCareListState extends State<DailyCareList> {
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, IconData icon, String translate) {
+  Widget buildListItem(String title, Color color, IconData icon,
+      String translate, Function()? onTap) {
     return InkWell(
-      onTap: () {
-        print("$title tapped!");
-      },
+      onTap: onTap,
       child: Card(
         elevation: 4, // Adds elevation (shadow) to the card
         shape: RoundedRectangleBorder(

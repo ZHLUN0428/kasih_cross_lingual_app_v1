@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +56,8 @@ class IndexControl {
 
     // 推入 stack 中
     widgetStack.add(pushItem);
+    print("type of widget");
+    print(pushItem.runtimeType);
 
     // 把新的頁面附值給回傳的目標
     poppedWiget = newItem;
