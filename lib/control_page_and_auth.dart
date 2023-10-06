@@ -176,3 +176,27 @@ Future<void> deleteThisTranslationAlert(BuildContext context) async {
     },
   );
 }
+
+Future<void> easterEgg(BuildContext context) async {
+  // 可以 input 啥東東，或回傳啥東東
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text("以三為多、懂嗎？"),
+        content: const Image(
+          image: AssetImage("assets/backgrounds/Alert_easteregg.jpg"),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: const Text("懂了！"),
+          ),
+        ],
+      );
+    },
+  );
+}

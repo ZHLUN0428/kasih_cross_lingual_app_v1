@@ -114,9 +114,7 @@ class _HomePageState extends State<HomePage> {
                               splashFactory: InkSparkle.splashFactory,
                               backgroundColor: Colors.white,
                               foregroundColor: Colors.red[100]),
-                          onPressed: () async {
-                            await deleteThisTranslationAlert(context);
-                          }, // TODO 放置 url
+                          onPressed: () {}, // TODO 放置 url
                           child: Row(
                             children: [
                               Expanded(
@@ -223,7 +221,9 @@ class _HomePageState extends State<HomePage> {
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
-                        onPressed: () {},
+                        onPressed: () {
+                          throw Exception('測試 Exception');
+                        },
                         child: Stack(
                           children: [
                             Positioned(
