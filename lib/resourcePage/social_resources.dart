@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'resource_main_page.dart';
 import '../control_page_and_auth.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SocialResources extends StatefulWidget {
   const SocialResources({Key? key, required this.currentPage})
@@ -16,64 +17,91 @@ class SocialResources extends StatefulWidget {
 class _SocialResourcesState extends State<SocialResources> {
   final double listMargin = 20.0.w;
 
-  final List<Map<String, String>> cardData = [
-    {
-      'name': 'RES_PH_HOME_APPBAR_TXT'.tr(),
-      'phone': '123-456-7890',
-    },
-    {
-      'name': 'Caring for Dementia Patients',
-      'phone': '987-654-3210',
-    },
-  ];
   // Sample phonebook data
 
   @override
   Widget build(BuildContext context) {
-    // Here
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
-      body: Container(
-        margin: EdgeInsets.only(left: listMargin, right: listMargin),
-        child: ListView.separated(
-          itemCount: cardData.length,
-          separatorBuilder: (context, index) {
-            return const SizedBox(height: 2.0); // Card spacing
-          },
-          // Create cards (name, color)
-          itemBuilder: (context, index) {
-            final cardInfo = cardData[index];
-            return Padding(
-              padding: const EdgeInsets.only(top: 16.0),
-              // Spacing between the first card and app bar
-              child: buildListItem(
-                cardInfo['name'] ?? '', // Get name
-                Colors.white,
-                Icons.phone, // Red phone icon
-                cardInfo['phone'] ?? '', // Get phone number
-              ),
-            );
-          },
-        ),
+    //list
+    final List<Map<String, String>> cardData = [
+      {
+        'name': 'Nomor pengaduan TKI',
+        'phone': '1955',
+      },
+      {
+        'name': 'KDEI',
+        'phone': '02-8752-6170',
+      },
+      {
+        'name': 'KDEI SMS pengaduan',
+        'phone': '0911-510-420',
+      },
+      {
+        'name': 'Kecelakaan kerja',
+        'phone': '02-2571-5591',
+      },
+      {
+        'name': 'Pelecehan seksual',
+        'phone': '113',
+      },
+      {
+        'name': 'Polisi',
+        'phone': '110',
+      },
+      {
+        'name': 'Rumah sakit',
+        'phone': '119',
+      },
+    ];
+    return Container(
+      margin: EdgeInsets.only(left: listMargin, right: listMargin),
+      child: ListView.separated(
+        itemCount: cardData.length,
+        separatorBuilder: (context, index) {
+          return const SizedBox(height: 2.0); // Card spacing
+        },
+        // Create cards (name, color)
+        itemBuilder: (context, index) {
+          final cardInfo = cardData[index];
+          return Padding(
+            padding: const EdgeInsets.only(top: 16.0),
+            // Spacing between the first card and app bar
+            child: buildListItem(
+              cardInfo['name'] ?? '', // Get name
+              Colors.white,
+              Icons.phone, // Red phone icon
+              cardInfo['phone'] ?? '', // Get phone number
+            ),
+          );
+        },
       ),
     );
   }
 
   Widget buildListItem(
       String title, Color color, IconData icon, String phoneNumber) {
-    return Container(
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0), color: Colors.grey[100]),
-
-      height: 80, // Card height
-      child: FilledButton(
-        onPressed: () {},
+    return InkWell(
+      onTap: () {
+        _makePhoneCall(phoneNumber);
+      },
+      child: Container(
+        margin: EdgeInsets.only(left: listMargin, right: listMargin),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.0),
+          color: color,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5),
+              spreadRadius: 1,
+              blurRadius: 5,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        height: 80, // Container height
         child: Row(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,4 +141,13 @@ class _SocialResourcesState extends State<SocialResources> {
       ),
     );
   }
+}
+
+// Helper function to launch the phone dialer
+Future<void> _makePhoneCall(String phoneNumber) async {
+  final Uri launchUri = Uri(
+    scheme: 'tel',
+    path: phoneNumber,
+  );
+  await launchUrl(launchUri);
 }

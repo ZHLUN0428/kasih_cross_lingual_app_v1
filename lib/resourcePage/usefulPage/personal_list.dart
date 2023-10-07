@@ -1,29 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import '../resource_main_page.dart';
+import '../../control_page_and_auth.dart';
 
-class DailyCareList extends StatefulWidget {
-  const DailyCareList({Key? key, required this.currentPage})
-      : super(key: key);
+class PersonalList extends StatefulWidget {
+  const PersonalList({Key? key, required this.currentPage}) : super(key: key);
   final IndexControl currentPage;
   @override
-  State<DailyCareList> createState() => _DailyCareListState();
+  State<PersonalList> createState() => _PersonalListState();
 }
 
-class _DailyCareListState extends State<DailyCareList> {
+class _PersonalListState extends State<PersonalList> {
   final double listMargin = 20.0.w;
 
-  // TODO: phrases list
+  // TODO: List
   final List<Map<String, String>> cardData = [
     {
-      'name': '豬肉',
-      'translate': 'pork',
+      'name': '匯錢',
+      'translate': '123-456-7890',
     },
     {
-      'name': '阿公',
-      'translate': 'papa',
+      'name': 'Caring for Dementia Patients',
+      'translate': '987-654-3210',
     },
   ];
 
@@ -49,8 +48,8 @@ class _DailyCareListState extends State<DailyCareList> {
               child: buildListItem(
                 cardInfo['name'] ?? '', // Get name
                 Colors.white,
-                Icons.arrow_right, 
-                cardInfo['translate'] ?? '', 
+                Icons.arrow_right,
+                cardInfo['translate'] ?? '',
               ),
             );
           },
