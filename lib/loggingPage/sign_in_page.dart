@@ -44,6 +44,8 @@ class _LoggingPageState extends State<LoggingPage> {
       loggingTextFieldHeight = contextHeight * 0.11;
     } else if (contextHeight < 750) {
       loggingTextFieldHeight = contextHeight * 0.105;
+    } else {
+      loggingTextFieldHeight = contextHeight * 0.09;
     }
 
     return Scaffold(

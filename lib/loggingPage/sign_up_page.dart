@@ -47,10 +47,11 @@ class _SignUpPageState extends State<SignUpPage> {
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
-      // 有很多東西要調整
-      loggingTextFieldHeight = contextHeight * 0.105;
+      loggingTextFieldHeight = contextHeight * 0.11;
     } else if (contextHeight < 750) {
-      loggingTextFieldHeight = contextHeight * 0.1;
+      loggingTextFieldHeight = contextHeight * 0.105;
+    } else {
+      loggingTextFieldHeight = contextHeight * 0.09;
     }
     return Scaffold(
       // 找不到更好的寫法了
