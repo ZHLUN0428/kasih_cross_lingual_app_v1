@@ -1,3 +1,4 @@
+import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
@@ -121,77 +122,77 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
             child: Column(
               children: <Widget>[
                 //language translate icon
-                Card(
-                  elevation: 0,
-                  child: Container(
-                    margin: const EdgeInsets.only(top: 10),
-                    alignment: Alignment.center,
-                    width: double.infinity,
-                    height: MediaQuery.of(context).size.height * 0.05,
-                    child: Row(
-                      children: <Widget>[
-                        //左邊下拉式選單
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: DropdownButton<String>(
-                              value: selectedLanguage,
-                              onChanged: (String? newValue) {
-                                setState(() {
-                                  selectedLanguage = newValue!;
-                                });
-                              },
-                              items: leftList.map((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              }).toList(),
-                              //let the dropdown_menu title border transparent
-                              underline: Container(
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                          color: Colors.transparent)),
-                                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  width: double.infinity,
+                  height: MediaQuery.of(context).size.height * 0.05,
+                  //可對dropdown下拉式選單調整字體大小顏色.....
+                  // decoration: BoxDecoration(
+                  //   color:Colors.black,
+                  // ),
+                  child: Row(
+                    children: <Widget>[
+                      //左邊下拉式選單
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: DropdownButton<String>(
+                            value: selectedLanguage,
+                            onChanged: (String? newValue) {
+                              setState(() {
+                                selectedLanguage = newValue!;
+                              });
+                            },
+                            items: leftList.map((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(value),
+                              );
+                            }).toList(),
+                            //let the dropdown_menu title border transparent
+                            underline: Container(
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                        color: Colors.transparent)),
                               ),
                             ),
                           ),
                         ),
-                        IconButton(
-                          icon: const Icon(Icons.compare_arrows_sharp),
-                          onPressed: swapLanguage,
-                        ),
-                        //右邊下拉式選單
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            child: DropdownButton<String>(
-                              value: rightSelectedLanguage,
-                              onChanged: (String? newValue) {
-                                setState(() {
-                                  rightSelectedLanguage = newValue!;
-                                });
-                              },
-                              items: leftList.map((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              }).toList(),
-                              //let the dropdown_menu title border transparent
-                              underline: Container(
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                          color: Colors.transparent)),
-                                ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.sync_alt),
+                        onPressed: swapLanguage,
+                      ),
+                      //右邊下拉式選單
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: DropdownButton<String>(
+                            value: rightSelectedLanguage,
+                            onChanged: (String? newValue) {
+                              setState(() {
+                                rightSelectedLanguage = newValue!;
+                              });
+                            },
+                            items: leftList.map((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(value),
+                              );
+                            }).toList(),
+                            //let the dropdown_menu title border transparent
+                            underline: Container(
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                        color: Colors.transparent)),
                               ),
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
                 //Enter Text here
@@ -301,7 +302,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   child: Container(
                     margin: EdgeInsets.only(top: 20.0.h),
                     width: double.infinity,
-                    height: MediaQuery.of(context).size.height * 0.35,
+                    height: MediaQuery.of(context).size.height * 0.33,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.0),
                     ),
