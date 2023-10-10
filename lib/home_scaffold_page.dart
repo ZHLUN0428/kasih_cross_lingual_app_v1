@@ -1,8 +1,12 @@
+import 'dart:io';
+import 'dart:convert';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
-import 'package:circle_flags/circle_flags.dart';
+import 'package:record/record.dart';
+import 'utils/sound_player.dart';
 import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
@@ -17,6 +21,13 @@ class HomePageScaffold extends StatefulWidget {
 }
 
 class _HomePageScaffoldState extends State<HomePageScaffold> {
+  // 錄音的功能先在這邊 init
+  bool isRecord = false; //當前是否正在錄音
+  String audioPath = ""; // 暫時資料夾
+  String base64String = ""; // 把她轉換成 b64encoding String 之後存起來
+  AudioEncoder encoder = AudioEncoder.wav;
+  final player = SoundPlayer(); //音檔播放器
+
   // NOTE all variable
   late IndexControl currentPage;
   late Widget _body;
@@ -32,17 +43,19 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   List<Widget> _buildScreen() {
     return [
       HomePage(
+        // 主頁
         currentPage: currentPage,
       ),
       TranslateMainPage(
-        currentPage: currentPage,
-      ), // TODO: 翻譯頁面
-
-      ResourcePage(
+        // 翻譯頁面
         currentPage: currentPage,
       ),
-
+      ResourcePage(
+        // 資源頁面
+        currentPage: currentPage,
+      ),
       SetConfigPage(
+        // 設定葉面
         currentPage: currentPage,
       )
     ];
@@ -74,6 +87,13 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   @override
   void initState() {
     super.initState();
+    player.init();
+
+    if (Platform.isIOS) {
+      encoder = AudioEncoder.pcm16bit;
+    } else {
+      encoder = AudioEncoder.wav;
+    }
 
     currentPage = IndexControl(0, refresh, false, context);
   }
@@ -84,16 +104,44 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     final double contextWidth = MediaQuery.of(context).size.width;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
+    final record = Record();
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
+
     final dynamic myFloatingButton = SizedBox(
       height: contextWidth * 0.15,
       width: contextWidth * 0.15,
       child: GestureDetector(
-        onLongPress: () {
-          // ignore: avoid_print
-          print(1); // TODO 錄音按鈕設置放這邊
-          // animation Here
+        onLongPressStart: (_) async {
+          // 開始錄音
+          print("d\dd\d\d\\n");
+          if (await record.hasPermission()) {
+            Directory tempDir = await getTemporaryDirectory();
+            audioPath = '${tempDir.path}/record.wav';
+            debugPrint(audioPath);
+
+            await record.start(
+              numChannels: 1,
+              path: audioPath,
+              encoder: encoder,
+              bitRate: 128000,
+              samplingRate: 16000,
+            );
+
+            setState(() {
+              isRecord = true;
+            });
+          }
+        },
+        onLongPressEnd: (_) async {
+          // 停止錄音
+          await record.stop();
+          var fileBytes = await File(audioPath).readAsBytes();
+          setState(() {
+            base64String = base64Encode(fileBytes);
+            currentPage.setB64String(base64String);
+            isRecord = false;
+          });
         },
         child: FloatingActionButton(
           onPressed: () {},

@@ -63,7 +63,7 @@ class _HomePageState extends State<HomePage> {
               onPageChanged: (index, reason) {
                 setState(() {
                   // ignore: avoid_print
-                  print(index);
+                  // print(index);
                   carouselIndex = index;
                 });
               },
