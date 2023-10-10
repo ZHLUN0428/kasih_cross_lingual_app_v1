@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
 
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
   final IndexControl currentPage;

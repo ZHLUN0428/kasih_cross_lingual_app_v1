@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'set_language_page.dart';
 import 'sign_up_page.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class LoggingPage extends StatefulWidget {
   const LoggingPage({super.key});

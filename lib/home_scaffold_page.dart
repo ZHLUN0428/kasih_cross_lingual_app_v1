@@ -1,11 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:circle_flags/circle_flags.dart';
-import 'control_page_and_auth.dart';
+import 'package:path_provider/path_provider.dart';
+import 'controls/control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
+import 'package:record/record.dart';
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -17,6 +21,12 @@ class HomePageScaffold extends StatefulWidget {
 }
 
 class _HomePageScaffoldState extends State<HomePageScaffold> {
+  // 錄音參數
+  int recordNumber = 0;
+  bool isRecord = false; //當前是否正在錄音
+  String audioPath = "";
+  String base64String = "";
+  AudioEncoder encoder = AudioEncoder.wav;
   // NOTE all variable
   late IndexControl currentPage;
   late Widget _body;
@@ -80,6 +90,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    // 錄音使用
+    final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
@@ -90,10 +102,32 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       height: contextWidth * 0.15,
       width: contextWidth * 0.15,
       child: GestureDetector(
-        onLongPress: () {
-          // ignore: avoid_print
-          print(1); // TODO 錄音按鈕設置放這邊
-          // animation Here
+        onLongPressStart: (_) async {
+          if (await record.hasPermission()) {
+            Directory tempDir = await getTemporaryDirectory();
+            audioPath = '${tempDir.path}/record$recordNumber.wav';
+            recordNumber++;
+            debugPrint(audioPath);
+
+            await record.start(
+              numChannels: 1,
+              path: audioPath,
+              encoder: encoder,
+              bitRate: 128000,
+              samplingRate: 16000,
+            );
+            setState(() {
+              isRecord = true;
+            });
+          }
+        },
+        onLongPressEnd: (_) async {
+          await record.stop();
+          var fileBytes = await File(audioPath).readAsBytes();
+          setState(() {
+            base64String = base64Encode(fileBytes);
+            isRecord = false;
+          });
         },
         child: FloatingActionButton(
           onPressed: () {},

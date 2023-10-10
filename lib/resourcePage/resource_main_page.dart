@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/social_resources.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/useful_phrases.dart';
 import 'caring_tips.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({Key? key, required this.currentPage}) : super(key: key);

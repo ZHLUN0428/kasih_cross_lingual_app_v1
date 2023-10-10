@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class CaringTips extends StatefulWidget {
   const CaringTips({Key? key, required this.currentPage}) : super(key: key);
@@ -74,7 +74,8 @@ class _CaringTipsState extends State<CaringTips> {
                 height: 120, // card height
               ),
             ),
-            Positioned.fill( //position a child widget in a stack
+            Positioned.fill(
+              //position a child widget in a stack
               child: Center(
                 child: Text(
                   title,

@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 
 import 'home_scaffold_page.dart';
-import 'control_page_and_auth.dart';
+import 'controls/control_page_and_auth.dart';
 import 'loggingPage/sign_in_page.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();

@@ -5,7 +5,7 @@ import 'package:kasih_cross_lingual_app/loggingPage/sign_in_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'set_language_page.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});

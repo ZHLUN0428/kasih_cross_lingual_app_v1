@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/translate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/translate.dart';
 
@@ -44,8 +44,7 @@ class TranslateMainPage extends StatefulWidget {
 }
 
 class _TranslateMainPageState extends State<TranslateMainPage> {
-  final TextEditingController textTranslateTextController =
-      TextEditingController();
+  final textTranslateTextController = TextEditingController();
   Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
   String bottomTranslatedText = "";
@@ -226,13 +225,15 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         contentPadding: EdgeInsets.only(left: 15.0),
                       ),
                       style: const TextStyle(fontSize: 16.0),
-                      onSubmitted: (String ui) async {
+                      focusNode: focusnode,
+                      onSubmitted: (ui) async {
                         await translatefun(ui).then((value) {
                           bottomTranslatedText = value.toString();
                         });
+                        // 讓他留在上面
+                        textTranslateTextController.text = ui;
                         refresh();
                       },
-                      focusNode: focusnode,
                     ),
                     Padding(
                         padding: const EdgeInsets.symmetric(
