@@ -1,9 +1,6 @@
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:path/path.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -14,6 +11,7 @@ class IndexControl {
   VoidCallback refresh;
   bool isBackward;
   BuildContext context;
+  String b64String = "";
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
@@ -96,6 +94,15 @@ class IndexControl {
   //                                Widget               )
   bool canPop() {
     return widgetStack.isEmpty;
+  }
+
+// 因為所有 page 都會使用 currentPageControl，所以用這個 class 記錄下語音
+  String getB64String() {
+    return b64String;
+  }
+
+  void setB64String(String inputString) {
+    b64String = inputString;
   }
 
   void setLanguage(String value) {
