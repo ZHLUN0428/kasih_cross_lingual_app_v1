@@ -21,7 +21,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [
       [
-        "Daily Care",
+        "RES_UESFUL_DAILY".tr(),
         "assets/backgrounds/daily_care.png",
         () {
           Widget itemHolder = DailyCareList(
@@ -31,7 +31,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         }
       ],
       [
-        "Personal",
+        "RES_UESFUL_PERSONAL".tr(),
         "assets/backgrounds/personal.png",
         () {
           Widget itemHolder = PersonalList(

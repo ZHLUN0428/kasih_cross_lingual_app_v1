@@ -71,5 +71,19 @@
   "ALERT_DELETE_TRANSLATION": "Delete this translation?",
   "ALERT_DELETE": "DELETE",
   "ALERT_ACCEPT": "OK",
-  "ALERT_CANCEL": "CANCEL"
+  "ALERT_CANCEL": "CANCEL",
+  "PHONE_1955LABOR": "Labor Hotline",
+  "PHONE_IDINTP": "Indonesian Office in Taipei",
+  "PHONE_KDIE_SMS": "KDEI SMS Complaint",
+  "PHONE_ACCIDENT": "Work Accidenet",
+  "PHONE_113": "Sexual Harassment Protection",
+  "PHONE_POLICE": "Police",
+  "PHONE_EMERGENCY": "Emergency Rescue Hotline",
+  "RES_MAIN_CARE": "Caring Tips",
+  "RES_MAIN_PHRASES": "Useful Phrases",
+  "RES_MAIN_SOCIAL": "Social Resources",
+  "RES_CARE_SKILLS": "General Caring Skills",
+  "RES_CARE_DEMENPATIENTS": "Taking Care of Dementia Patients",
+  "RES_UESFUL_DAILY": "Daily Care",
+  "RES_UESFUL_PERSONAL": "Personal"
 }
