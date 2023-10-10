@@ -11,10 +11,12 @@ import 'translate_main_page.dart';
 import 'package:flutter/foundation.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
+  final IndexControl currentPage;
   final List<TranslationRecord> translationHistory;
   final String? translatedText = globalTranslatedText;
   // TranslateHistoryPage(this.translationHistory, {super.key});
-  TranslateHistoryPage({Key? key, required this.translationHistory})
+  TranslateHistoryPage(
+      {Key? key, required this.translationHistory, required this.currentPage})
       : super(key: key);
   @override
   State<TranslateHistoryPage> createState() => _TranslateHistoryPageState();
