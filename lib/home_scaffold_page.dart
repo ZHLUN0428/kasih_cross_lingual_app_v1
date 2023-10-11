@@ -48,6 +48,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   List<Widget> _buildScreen() {
     return [
       HomePage(
+        // 主頁
         currentPage: currentPage,
       ),
       TranslateMainPage(
@@ -59,8 +60,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       ResourcePage(
         currentPage: currentPage,
       ),
-
       SetConfigPage(
+        // 設定葉面
         currentPage: currentPage,
       )
     ];
@@ -93,6 +94,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   void initState() {
     super.initState();
 
+    if (Platform.isIOS) {
+      encoder = AudioEncoder.pcm16bit;
+    } else {
+      encoder = AudioEncoder.wav;
+    }
+
     currentPage = IndexControl(0, refresh, false, context);
     audioController = AudioPlayRecordController(refresh);
   }
@@ -106,8 +113,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     final double contextWidth = MediaQuery.of(context).size.width;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
+
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
+
     final dynamic myFloatingButton = SizedBox(
       height: contextWidth * 0.15,
       width: contextWidth * 0.15,

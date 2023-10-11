@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_player.dart';
@@ -36,12 +35,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
   String fromLanguage = "id";
   String toLanguage = "tai";
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-  }
 
   //use to change the language
   void swapLanguage() {
