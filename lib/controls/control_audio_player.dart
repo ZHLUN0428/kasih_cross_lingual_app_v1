@@ -63,18 +63,54 @@ class AudioPlayRecordController {
   String base64String = "";
   String beforeTranslatedString = "";
   String afterTranslatedString = "";
+  String origin = "id";
+  String trans = "tai";
 
   VoidCallback refresh;
 
   AudioPlayRecordController(this.refresh);
-
-  Future<List<String>> recognitionCurrentString() async {
-    // 從設定好的 pref 中得到資料
+  Future<void> getLanguege() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? origin = prefs.getString("fromLanguage");
     String? trans = prefs.getString("toLanguage");
     origin ??= 'id';
     trans ??= 'tai';
+  }
+
+  void swapLanguage() {
+    String temp = origin;
+    origin = trans;
+    trans = temp;
+  }
+
+  void setfromLanguage(String fromLanguage) {
+    origin = fromLanguage;
+  }
+
+  void setToLanguage(String toLanguage) {
+    trans = toLanguage;
+  }
+
+  String getFromLanguage() {
+    return origin;
+  }
+
+  String getToLanguage() {
+    return trans;
+  }
+
+  List<String> getLanguage() {
+    return [origin, trans];
+  }
+
+  Future<void> saveLanguage(String fromLanguage, String toLanguage) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString("fromLanguage", fromLanguage);
+    prefs.setString("toLanguage", toLanguage);
+  }
+
+  Future<List<String>> recognitionCurrentString() async {
+    // 從設定好的 pref 中得到資料
 
     debugPrint(origin);
     debugPrint(trans);

@@ -24,6 +24,8 @@ class Text2Speech {
     String speaker = "";
     String outmsg = "";
     int port = 10000;
+    print("slkfdja;sldkfja;sldkfja;ldskfj;alskdfj");
+    print(language);
     if (language == "tai") {
       speaker = "F64";
       language = "tw_tl";

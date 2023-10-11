@@ -150,6 +150,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
 
           // 到翻譯頁面
           currentPage.setPage(1);
+
           List<String> value = await audioController.recognitionCurrentString();
           TranslationRecord transLog = TranslationRecord(
             input: value[0],

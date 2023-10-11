@@ -9,6 +9,7 @@ import 'server.dart';
 Future<List<String>> speech2text(
     String base64String, String origin, String trans) async {
   var serviceId = "";
+
   if (origin == "zh") {
     serviceId = 'A004';
   } else if (origin == "en") {
@@ -31,7 +32,7 @@ Future<List<String>> speech2text(
       "service_id": serviceId,
     }),
   );
-
+  print(response.body);
   if (response.statusCode == 200) {
     print(response.statusCode.toString());
     var textResponse = jsonDecode(response.body);

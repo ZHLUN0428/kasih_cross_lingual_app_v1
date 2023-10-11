@@ -36,22 +36,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   String fromLanguage = "id";
   String toLanguage = "tai";
 
-  //use to change the language
-  void swapLanguage() {
-    setState(() {
-      final tempLanguage = fromLanguage;
-      fromLanguage = toLanguage;
-      toLanguage = tempLanguage;
-    });
-  }
-
   //將輸入丟進translate function 做翻譯
   Future<String> translatefun(String input) async {
     String? tempTranslated;
     if (fromLanguage == toLanguage) {
       tempTranslated = "";
     } else {
-      tempTranslated = await translate(input, fromLanguage, toLanguage);
+      tempTranslated = await translate(
+          input,
+          widget.audioControl.getFromLanguage(),
+          widget.audioControl.getToLanguage());
 
       // 老師想要馬上撥放出來 = =
       Text2Speech tts = Text2Speech();
@@ -65,6 +59,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
       widget.translationControl.append(translationRecord);
     }
+    refresh();
     return tempTranslated;
   }
 
@@ -118,7 +113,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: DropdownButton<String>(
-                            value: fromLanguage,
+                            value: widget.audioControl.getFromLanguage(),
                             items: languageSet,
                             //let the dropdown_menu title border transparent
                             underline: Container(
@@ -131,6 +126,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             onChanged: (value) {
                               setState(() {
                                 fromLanguage = value.toString();
+                                widget.audioControl
+                                    .setfromLanguage(fromLanguage);
                               });
                             },
                           ),
@@ -138,14 +135,18 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       ),
                       IconButton(
                         icon: const Icon(Icons.compare_arrows_sharp),
-                        onPressed: swapLanguage,
+                        onPressed: () {
+                          setState(() {
+                            widget.audioControl.swapLanguage();
+                          });
+                        },
                       ),
                       //右邊下拉式選單
                       Expanded(
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: DropdownButton<String>(
-                            value: toLanguage,
+                            value: widget.audioControl.getToLanguage(),
                             items: languageSet,
                             //let the dropdown_menu title border transparent
                             underline: Container(
@@ -158,6 +159,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             onChanged: (value) {
                               setState(() {
                                 toLanguage = value.toString();
+                                widget.audioControl.setToLanguage(toLanguage);
                               });
                             },
                           ),
@@ -184,7 +186,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16.0, vertical: 8.0),
                         child: Text(
-                          languageListMap[fromLanguage]!,
+                          languageListMap[
+                              widget.audioControl.getFromLanguage()]!,
                           style: const TextStyle(
                               fontSize: 16.0, color: Colors.red),
                         )),
@@ -208,7 +211,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16.0, vertical: 8.0),
                         child: Text(
-                          languageListMap[toLanguage]!,
+                          languageListMap[widget.audioControl.getToLanguage()]!,
                           style: const TextStyle(
                               fontSize: 16.0, color: Colors.red),
                         )),
