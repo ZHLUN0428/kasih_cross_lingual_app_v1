@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:audioplayers/audioplayers.dart';
+// mi2s Api 在這邊把語音辨識弄好，然後把他丟到 beforeTranslatedString
+import '../translationPage/mi2sApis/http_stt.dart';
+import '../translationPage/mi2sApis/socket_tts.dart';
+
+class TranslationRecord {
+  final String input;
+  String translatedText;
+  String targetLanguage; // zh, en, id, tai
+  final String audioPath;
+  bool isStarred;
+
+  TranslationRecord({
+    required this.input,
+    required this.translatedText,
+    required this.targetLanguage,
+    required this.audioPath,
+    this.isStarred = false,
+  });
+}
+
+class TranslationRecordControl {
+  List<TranslationRecord> translationHistory = [];
+
+  //use to change the star icon state
+  void togglestarIcon(int index) {
+    print(index);
+
+    translationHistory[index].isStarred = !translationHistory[index].isStarred;
+  }
+
+  void append(TranslationRecord record) {
+    translationHistory.add(record);
+  }
+
+  int length() {
+    return translationHistory.length;
+  }
+
+  void play(int index) async {
+    final audioPlayer = AudioPlayer();
+    audioPlayer.play(UrlSource(translationHistory[index].audioPath));
+  }
+
+  TranslationRecord getItem(int index) {
+    return translationHistory[index];
+  }
+
+  void remove(int index) {
+    translationHistory.removeAt(index);
+  }
+
+  bool isStarred(index) {
+    return translationHistory[index].isStarred;
+  }
+}
+
+class AudioPlayRecordController {
+  String audioPath = "";
+  String currentTranslatedAudioPath = "";
+  String base64String = "";
+  String beforeTranslatedString = "";
+  String afterTranslatedString = "";
+  String origin = "id";
+  String trans = "tai";
+
+  VoidCallback refresh;
+
+  AudioPlayRecordController(this.refresh);
+  Future<void> getLanguege() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? origin = prefs.getString("fromLanguage");
+    String? trans = prefs.getString("toLanguage");
+    origin ??= 'id';
+    trans ??= 'tai';
+  }
+
+  void swapLanguage() {
+    String temp = origin;
+    origin = trans;
+    trans = temp;
+  }
+
+  void setfromLanguage(String fromLanguage) {
+    origin = fromLanguage;
+  }
+
+  void setToLanguage(String toLanguage) {
+    trans = toLanguage;
+  }
+
+  String getFromLanguage() {
+    return origin;
+  }
+
+  String getToLanguage() {
+    return trans;
+  }
+
+  List<String> getLanguage() {
+    return [origin, trans];
+  }
+
+  Future<void> saveLanguage(String fromLanguage, String toLanguage) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString("fromLanguage", fromLanguage);
+    prefs.setString("toLanguage", toLanguage);
+  }
+
+  Future<List<String>> recognitionCurrentString() async {
+    // 從設定好的 pref 中得到資料
+
+    debugPrint(origin);
+    debugPrint(trans);
+
+    // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
+    await speech2text(base64String, origin, trans).then((value) {
+      beforeTranslatedString = value[0];
+      afterTranslatedString = value[1];
+      debugPrint(value[0]);
+      debugPrint(value[1]);
+    });
+
+    // 翻譯完成之後立刻拿去合成
+    final Text2Speech tts = Text2Speech();
+    await tts.connect(afterTranslatedString, trans).then((value) {
+      currentTranslatedAudioPath = value;
+    });
+    return [
+      beforeTranslatedString,
+      afterTranslatedString,
+      currentTranslatedAudioPath,
+      trans
+    ];
+  }
+
+  void setCurrentTranslatedAudioPath(String inputString) {
+    currentTranslatedAudioPath = inputString;
+    refresh();
+  }
+
+  String getCurrentTranslatedAudioPath() {
+    return currentTranslatedAudioPath;
+  }
+
+  void setBeforeString(String inputString) {
+    beforeTranslatedString = inputString;
+    refresh();
+  }
+
+  String getBeforeString() {
+    return beforeTranslatedString;
+  }
+
+  void setAfterString(String inputString) {
+    afterTranslatedString = inputString;
+    refresh();
+  }
+
+  String getAfterString() {
+    return afterTranslatedString;
+  }
+
+  void setBase64String(String input64String) {
+    base64String = input64String;
+  }
+
+  String getBase64String() {
+    return base64String;
+  }
+
+  void setAudioPath(String inputAudioPath) {
+    audioPath = inputAudioPath;
+  }
+
+  String getCurrentAudioPath() {
+    return audioPath;
+  }
+}

@@ -1,15 +1,19 @@
-import 'dart:io';
 import 'dart:convert';
-import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
-import 'package:record/record.dart';
-import 'utils/sound_player.dart';
-import 'control_page_and_auth.dart';
+import 'package:path_provider/path_provider.dart';
+
+// 控制用
+import 'controls/control_audio_player.dart';
+import 'controls/control_page_and_auth.dart';
+
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
+import 'package:record/record.dart';
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -21,13 +25,14 @@ class HomePageScaffold extends StatefulWidget {
 }
 
 class _HomePageScaffoldState extends State<HomePageScaffold> {
-  // 錄音的功能先在這邊 init
+  // 錄音參數
+  int recordNumber = 0;
   bool isRecord = false; //當前是否正在錄音
-  String audioPath = ""; // 暫時資料夾
-  String base64String = ""; // 把她轉換成 b64encoding String 之後存起來
+  late AudioPlayRecordController audioController;
+  final TranslationRecordControl translationControl =
+      TranslationRecordControl();
   AudioEncoder encoder = AudioEncoder.wav;
-  final player = SoundPlayer(); //音檔播放器
-
+  final audioPlayer = AudioPlayer();
   // NOTE all variable
   late IndexControl currentPage;
   late Widget _body;
@@ -47,11 +52,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         currentPage: currentPage,
       ),
       TranslateMainPage(
-        // 翻譯頁面
         currentPage: currentPage,
-      ),
+        audioControl: audioController,
+        translationControl: translationControl,
+      ), // TODO: 翻譯頁面
+
       ResourcePage(
-        // 資源頁面
         currentPage: currentPage,
       ),
       SetConfigPage(
@@ -87,7 +93,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   @override
   void initState() {
     super.initState();
-    player.init();
 
     if (Platform.isIOS) {
       encoder = AudioEncoder.pcm16bit;
@@ -96,15 +101,19 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     }
 
     currentPage = IndexControl(0, refresh, false, context);
+    audioController = AudioPlayRecordController(refresh);
   }
 
   @override
   Widget build(BuildContext context) {
+    // 錄音使用
+
+    final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
-    final record = Record();
+
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
 
@@ -113,34 +122,45 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
       width: contextWidth * 0.15,
       child: GestureDetector(
         onLongPressStart: (_) async {
-          // 開始錄音
-          print("d\dd\d\d\\n");
           if (await record.hasPermission()) {
             Directory tempDir = await getTemporaryDirectory();
-            audioPath = '${tempDir.path}/record.wav';
-            debugPrint(audioPath);
+            audioController
+                .setAudioPath('${tempDir.path}/record$recordNumber.wav');
+            recordNumber++;
+            debugPrint(audioController.getCurrentAudioPath());
 
             await record.start(
               numChannels: 1,
-              path: audioPath,
+              path: audioController.getCurrentAudioPath(),
               encoder: encoder,
               bitRate: 128000,
               samplingRate: 16000,
             );
-
             setState(() {
               isRecord = true;
             });
           }
         },
         onLongPressEnd: (_) async {
-          // 停止錄音
           await record.stop();
-          var fileBytes = await File(audioPath).readAsBytes();
+          var fileBytes =
+              await File(audioController.getCurrentAudioPath()).readAsBytes();
+          audioController.setBase64String(base64Encode(fileBytes));
+          isRecord = false;
+
+          // 到翻譯頁面
+          currentPage.setPage(1);
+
+          List<String> value = await audioController.recognitionCurrentString();
+          TranslationRecord transLog = TranslationRecord(
+            input: value[0],
+            translatedText: value[1],
+            audioPath: value[2],
+            targetLanguage: value[3],
+          );
+
           setState(() {
-            base64String = base64Encode(fileBytes);
-            currentPage.setB64String(base64String);
-            isRecord = false;
+            translationControl.append(transLog);
           });
         },
         child: FloatingActionButton(

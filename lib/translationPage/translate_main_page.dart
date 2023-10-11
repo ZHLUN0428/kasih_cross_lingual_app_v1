@@ -1,123 +1,99 @@
 import 'package:flutter/material.dart';
-import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/translate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:easy_localization/easy_localization.dart';
 
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
+import '../controls/control_audio_player.dart';
 import 'translate_history_page.dart';
+import 'mi2sApis/socket_tts.dart';
 import 'mi2sApis/translate.dart';
 
-class TranslationRecord {
-  final String input;
-  String translatedText;
-  final String sourceLanguage;
-  final String targetLanguage;
-  bool isStarred;
-
-  TranslationRecord({
-    required this.input,
-    required this.translatedText,
-    required this.sourceLanguage,
-    required this.targetLanguage,
-    this.isStarred = false,
-  });
-}
-
-//用來儲存使用者輸入的歷史紀錄
-// TODO: 需要另外找一個方法把 history 記下
-List<TranslationRecord> translationHistory = [];
-
 //initial dropdown_menu content,left right list are both same
-const List<String> leftList = <String>[
-  'Indonesian',
-  'Chinese',
-  'Taiwanese',
-  'English'
-];
+
 String? globalTranslatedText;
 bool istranslating = false;
 
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
-  const TranslateMainPage({super.key, required this.currentPage});
+  final AudioPlayRecordController audioControl;
+  final TranslationRecordControl translationControl;
+  const TranslateMainPage(
+      {super.key,
+      required this.currentPage,
+      required this.audioControl,
+      required this.translationControl});
   @override
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
 
 class _TranslateMainPageState extends State<TranslateMainPage> {
-  final TextEditingController textTranslateTextController =
-      TextEditingController();
+  final textTranslateTextController = TextEditingController();
   Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
   String bottomTranslatedText = "";
   List<String> userinputlist = [];
-  List<bool> staricon = [];
-  String selectedLanguage = 'English';
-  String rightSelectedLanguage = 'Chinese';
-  bool isIconGradle = false;
 
-  //use to change the star icon state
-  void togglestarIcon(
-    int index,
-  ) {
-    setState(() {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
-    });
-  }
-
-  //use to change the language
-  void swapLanguage() {
-    setState(() {
-      final tempLanguage = selectedLanguage;
-      selectedLanguage = rightSelectedLanguage;
-      rightSelectedLanguage = tempLanguage;
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    String temp = textTranslateTextController.text;
-  }
+  String fromLanguage = "id";
+  String toLanguage = "tai";
 
   //將輸入丟進translate function 做翻譯
   Future<String> translatefun(String input) async {
     String? tempTranslated;
-    if (selectedLanguage == rightSelectedLanguage) {
+    if (fromLanguage == toLanguage) {
       tempTranslated = "";
     } else {
-      tempTranslated =
-          await translate(input, selectedLanguage, rightSelectedLanguage);
-      textTranslateTextController.clear();
-      if (tempTranslated != null) {
-        TranslationRecord translationRecord = TranslationRecord(
-          input: input,
-          translatedText: tempTranslated ?? '',
-          sourceLanguage: selectedLanguage,
-          targetLanguage: rightSelectedLanguage,
-        );
+      tempTranslated = await translate(
+          input,
+          widget.audioControl.getFromLanguage(),
+          widget.audioControl.getToLanguage());
 
-        translationHistory.add(translationRecord);
-      }
+      // 老師想要馬上撥放出來 = =
+      Text2Speech tts = Text2Speech();
+      String audioPath = await tts.connect(tempTranslated, toLanguage);
+
+      TranslationRecord translationRecord = TranslationRecord(
+          input: input,
+          translatedText: tempTranslated,
+          targetLanguage: toLanguage,
+          audioPath: audioPath);
+
+      widget.translationControl.append(translationRecord);
     }
+    refresh();
     return tempTranslated;
   }
 
   @override
   Widget build(BuildContext context) {
+    // ignore: unused_local_variable
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
+    final double translateTextMargin = contextWidth * 0.05;
 
-    final double TranslateTextMargin = contextWidth * 0.05;
+    Map<String, String> languageListMap = {
+      "id": 'TRANS_LANGUAGE_IDN'.tr(),
+      "zh": 'TRANS_LANGUAGE_ZH'.tr(),
+      "tai": 'TRANS_LANGUAGE_TAI'.tr(),
+      "en": 'TRANS_LANGUAGE_EN'.tr()
+    };
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
-      onTap: () {
-        // 觸摸收起鍵盤
-        // TODO 在這邊翻譯
-        // print(textTranslateTextController.text);
-        // FocusScope.of(context).requestFocus(FocusNode());
+      onTap: () async {
+        // MediaQuery.of(context).viewInsets.bottom 偵測鍵盤是否起來
+        if (MediaQuery.of(context).viewInsets.bottom != 0) {
+          // 如果鍵盤在的話就收起來
+          FocusManager.instance.primaryFocus?.unfocus();
+          // 收起來之後看看是否需要翻譯
+          if (textTranslateTextController.text.isNotEmpty) {
+            await translatefun(textTranslateTextController.text).then((value) {
+              bottomTranslatedText = value.toString();
+            });
+          }
+        }
       },
+      onPanCancel: () async {},
       child: SingleChildScrollView(
         child: Container(
           margin: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
@@ -138,18 +114,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: DropdownButton<String>(
-                            value: selectedLanguage,
-                            onChanged: (String? newValue) {
-                              setState(() {
-                                selectedLanguage = newValue!;
-                              });
-                            },
-                            items: leftList.map((String value) {
-                              return DropdownMenuItem<String>(
-                                value: value,
-                                child: Text(value),
-                              );
-                            }).toList(),
+                            value: widget.audioControl.getFromLanguage(),
+                            items: languageSet,
                             //let the dropdown_menu title border transparent
                             underline: Container(
                               decoration: const BoxDecoration(
@@ -158,30 +124,31 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         BorderSide(color: Colors.transparent)),
                               ),
                             ),
+                            onChanged: (value) {
+                              setState(() {
+                                fromLanguage = value.toString();
+                                widget.audioControl
+                                    .setfromLanguage(fromLanguage);
+                              });
+                            },
                           ),
                         ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.compare_arrows_sharp),
-                        onPressed: swapLanguage,
+                        onPressed: () {
+                          setState(() {
+                            widget.audioControl.swapLanguage();
+                          });
+                        },
                       ),
                       //右邊下拉式選單
                       Expanded(
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: DropdownButton<String>(
-                            value: rightSelectedLanguage,
-                            onChanged: (String? newValue) {
-                              setState(() {
-                                rightSelectedLanguage = newValue!;
-                              });
-                            },
-                            items: leftList.map((String value) {
-                              return DropdownMenuItem<String>(
-                                value: value,
-                                child: Text(value),
-                              );
-                            }).toList(),
+                            value: widget.audioControl.getToLanguage(),
+                            items: languageSet,
                             //let the dropdown_menu title border transparent
                             underline: Container(
                               decoration: const BoxDecoration(
@@ -190,6 +157,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         BorderSide(color: Colors.transparent)),
                               ),
                             ),
+                            onChanged: (value) {
+                              setState(() {
+                                toLanguage = value.toString();
+                                widget.audioControl.setToLanguage(toLanguage);
+                              });
+                            },
                           ),
                         ),
                       ),
@@ -214,7 +187,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16.0, vertical: 8.0),
                         child: Text(
-                          selectedLanguage,
+                          languageListMap[
+                              widget.audioControl.getFromLanguage()]!,
                           style: const TextStyle(
                               fontSize: 16.0, color: Colors.red),
                         )),
@@ -226,25 +200,25 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         contentPadding: EdgeInsets.only(left: 15.0),
                       ),
                       style: const TextStyle(fontSize: 16.0),
-                      onSubmitted: (String ui) async {
+                      focusNode: focusnode,
+                      onSubmitted: (ui) async {
                         await translatefun(ui).then((value) {
                           bottomTranslatedText = value.toString();
                         });
                         refresh();
                       },
-                      focusNode: focusnode,
                     ),
                     Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16.0, vertical: 8.0),
                         child: Text(
-                          rightSelectedLanguage,
+                          languageListMap[widget.audioControl.getToLanguage()]!,
                           style: const TextStyle(
                               fontSize: 16.0, color: Colors.red),
                         )),
                     // 重新更改成，如果有翻譯的話，就會在這邊呈現，字串初始化會在 build method 中實現，所以不用擔心刪除字串
                     Container(
-                        margin: EdgeInsets.only(left: TranslateTextMargin),
+                        margin: EdgeInsets.only(left: translateTextMargin),
                         child: Text(bottomTranslatedText))
                   ],
                 ),
@@ -263,7 +237,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       icon: const Icon(Icons.schedule),
                       onPressed: () {
                         Widget itemHolder = TranslateHistoryPage(
-                          translationHistory: translationHistory,
+                          translationControl: widget.translationControl,
                           currentPage: widget.currentPage,
                         );
                         widget.currentPage.pagePush(context.widget, itemHolder);
@@ -276,18 +250,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
               Container(
                 alignment: Alignment.center,
                 child: Container(
-                  margin: EdgeInsets.only(top: 20.0.h),
                   width: double.infinity,
                   height: MediaQuery.of(context).size.height * 0.35,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child: ListView.builder(
-                      itemCount: translationHistory.length,
+                      itemCount: widget.translationControl.length(),
                       itemBuilder: (BuildContext context, int index) {
-                        if (staricon.length <= index) {
-                          staricon.add(false);
-                        }
+                        int reverseIndex =
+                            (widget.translationControl.length() - 1) - index;
                         return Padding(
                           padding: const EdgeInsets.symmetric(
                               vertical: 8.0, horizontal: 16.0),
@@ -298,7 +270,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             ),
                             child: ListTile(
                               title: Text(
-                                translationHistory[index].input,
+                                widget.translationControl
+                                    .getItem(reverseIndex)
+                                    .input,
                                 textAlign: TextAlign.start,
                               ),
                               subtitle: Row(
@@ -307,7 +281,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
-                                      translationHistory[index].translatedText,
+                                      widget.translationControl
+                                          .getItem(reverseIndex)
+                                          .translatedText,
                                       style: const TextStyle(
                                         fontSize: 16.0,
                                         color: Colors.black,
@@ -318,14 +294,21 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   const Spacer(),
                                   IconButton(
                                     icon: const Icon(Icons.volume_up),
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      widget.translationControl
+                                          .play(reverseIndex);
+                                    },
                                   ),
                                   IconButton(
-                                    icon: staricon[index]
+                                    icon: widget.translationControl
+                                            .isStarred(reverseIndex)
                                         ? const Icon(Icons.grade_sharp)
                                         : const Icon(Icons.grade_outlined),
                                     onPressed: () {
-                                      togglestarIcon(index);
+                                      setState(() {
+                                        widget.translationControl
+                                            .togglestarIcon(reverseIndex);
+                                      });
                                     },
                                   ),
                                 ],
@@ -341,6 +324,31 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         ),
       ),
     );
+  }
+
+  List<DropdownMenuItem<String>> _buildLanguageSet() {
+    return [
+      DropdownMenuItem<String>(
+          value: "id",
+          child: Text(
+            "TRANS_LANGUAGE_IDN".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "en",
+          child: Text(
+            "TRANS_LANGUAGE_EN".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "zh",
+          child: Text(
+            "TRANS_LANGUAGE_ZH".tr(),
+          )),
+      DropdownMenuItem<String>(
+          value: "tai",
+          child: Text(
+            "TRANS_LANGUAGE_TAI".tr(),
+          )),
+    ];
   }
 
   refresh() {

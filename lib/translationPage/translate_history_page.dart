@@ -1,22 +1,18 @@
 //below is the Translate History icon 's new page,it will show the all the translate history in new page
-import 'package:easy_localization/easy_localization.dart';
+
 import 'package:flutter/material.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import '/homePage/home_page.dart';
-import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_main_page.dart';
-import 'package:flutter/foundation.dart';
+import '../controls/control_audio_player.dart';
+import '../controls/control_page_and_auth.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
   final IndexControl currentPage;
-  final List<TranslationRecord> translationHistory;
+  final TranslationRecordControl translationControl;
   final String? translatedText = globalTranslatedText;
   // TranslateHistoryPage(this.translationHistory, {super.key});
   TranslateHistoryPage(
-      {Key? key, required this.translationHistory, required this.currentPage})
+      {Key? key, required this.translationControl, required this.currentPage})
       : super(key: key);
   @override
   State<TranslateHistoryPage> createState() => _TranslateHistoryPageState();
@@ -29,9 +25,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   }
 
   void deleteitem(int index) {
-    if (index >= 0 && index < widget.translationHistory.length) {
+    if (index >= 0 && index < widget.translationControl.length()) {
       setState(() {
-        widget.translationHistory.removeAt(index);
+        widget.translationControl.remove(index);
       });
       // Navigator.pop(context, true);
     }
@@ -96,9 +92,12 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                 borderRadius: BorderRadius.circular(10.0),
               ),
               child: ListView.builder(
-                  itemCount: widget.translationHistory.length,
+                  itemCount: widget.translationControl.length(),
                   itemBuilder: (BuildContext context, int index) {
-                    TranslationRecord record = widget.translationHistory[index];
+                    int reverseIndex =
+                        (widget.translationControl.length() - 1) - index;
+                    TranslationRecord record =
+                        widget.translationControl.getItem(reverseIndex);
                     return Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 8.0, horizontal: 16.0),
@@ -123,7 +122,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                               const Spacer(),
                               IconButton(
                                 icon: const Icon(Icons.volume_up),
-                                onPressed: () {},
+                                onPressed: () {
+                                  widget.translationControl.play(reverseIndex);
+                                },
                               ),
                               IconButton(
                                 icon: const Icon(Icons.content_copy_outlined),
@@ -132,7 +133,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                               IconButton(
                                 icon: const Icon(Icons.delete_outline),
                                 onPressed: () {
-                                  showAlertDialog(context, index);
+                                  showAlertDialog(context, reverseIndex);
                                 },
                               ),
                             ],

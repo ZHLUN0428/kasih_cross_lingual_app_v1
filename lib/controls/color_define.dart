@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const MaterialColor bg_color = MaterialColor(
+const MaterialColor bgColor = MaterialColor(
   0xffFFFFF3,
   <int, Color>{
     50: Color(0xffFFFFF3),
@@ -16,7 +16,7 @@ const MaterialColor bg_color = MaterialColor(
   },
 );
 
-const MaterialColor button_color = MaterialColor(
+const MaterialColor buttonColor = MaterialColor(
   0xfffffdfa,
   <int, Color>{
     50: Color(0xfffffdfa),
@@ -64,7 +64,7 @@ const MaterialColor yellow = MaterialColor(
   },
 );
 
-const MaterialColor orange_yellow = MaterialColor(
+const MaterialColor orangeYellow = MaterialColor(
   0xfff3b07f,
   <int, Color>{
     50: Color(0xfff3b07f),
@@ -80,7 +80,7 @@ const MaterialColor orange_yellow = MaterialColor(
   },
 );
 
-const MaterialColor dark_blue = MaterialColor(
+const MaterialColor darkBlue = MaterialColor(
   0xff264653,
   <int, Color>{
     50: Color(0xff264653),

@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_illustration.dart';
 import '../resource_main_page.dart';
-import '../../control_page_and_auth.dart';
+import '../../controls/control_page_and_auth.dart';
 
 class DailyCareList extends StatefulWidget {
   const DailyCareList({Key? key, required this.currentPage}) : super(key: key);

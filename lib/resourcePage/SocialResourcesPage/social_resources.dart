@@ -2,8 +2,13 @@ import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+<<<<<<< HEAD:lib/resourcePage/SocialResourcesPage/social_resources.dart
 import '../resource_main_page.dart';
 import '../../control_page_and_auth.dart';
+=======
+import 'resource_main_page.dart';
+import '../controls/control_page_and_auth.dart';
+>>>>>>> 356b6dd8c58fe1f64ddd7393ca36b6c5152b87e7:lib/resourcePage/social_resources.dart
 import 'package:url_launcher/url_launcher.dart';
 
 class SocialResources extends StatefulWidget {

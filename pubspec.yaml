@@ -69,9 +69,8 @@ dependencies:
   # 他們想要左右滑動
   flutter_swipe_detector: ^2.0.0
   flutter_launcher_icons: ^0.13.1
-  flutter_sound: ^8.3.9
-  flutter_sound_lite: ^8.3.9
   record: ^4.4.4
+  audioplayers: ^5.2.0
 
 flutter_launcher_icons:
   android: "launcher_icon"

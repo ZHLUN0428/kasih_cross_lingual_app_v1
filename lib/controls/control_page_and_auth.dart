@@ -2,8 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   // currentIndex 只能給主頁使用
@@ -56,7 +54,7 @@ class IndexControl {
 
     // 推入 stack 中
     widgetStack.add(pushItem);
-    print("type of widget");
+    debugPrint("type of widget");
     print(pushItem.runtimeType);
 
     // 把新的頁面附值給回傳的目標

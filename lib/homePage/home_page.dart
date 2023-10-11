@@ -3,7 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -62,8 +62,6 @@ class _HomePageState extends State<HomePage> {
               enlargeCenterPage: true,
               onPageChanged: (index, reason) {
                 setState(() {
-                  // ignore: avoid_print
-                  // print(index);
                   carouselIndex = index;
                 });
               },
