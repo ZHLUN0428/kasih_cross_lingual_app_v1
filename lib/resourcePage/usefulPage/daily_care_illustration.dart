@@ -44,8 +44,8 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Text('上行文本'),
-                      Text('下行文本'),
+                      Text('test1'), //TODO: 將創建CONTAINER另寫function才能創不同卡片
+                      Text("test1"),
                     ],
                   ),
                   IconButton(

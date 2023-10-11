@@ -71,5 +71,19 @@
   "ALERT_DELETE_TRANSLATION": "Hapus terjemahan ini?",
   "ALERT_DELETE": "HAPUS",
   "ALERT_ACCEPT": "OK",
-  "ALERT_CANCEL": "BATAL"
+  "ALERT_CANCEL": "BATAL",
+  "PHONE_1955LABOR": "Nomor pengaduan TKI",
+  "PHONE_IDINTP": "KDEI",
+  "PHONE_KDIE_SMS": "KDEI SMS pengaduan",
+  "PHONE_ACCIDENT": "Kecelakaan kerja",
+  "PHONE_113": "Pelecehan seksual",
+  "PHONE_POLICE": "Polisi",
+  "PHONE_EMERGENCY": "Rumah sakit",
+  "RES_MAIN_CARE": "Tip merawat",
+  "RES_MAIN_PHRASES": "Frase yang berguna",
+  "RES_MAIN_SOCIAL": "Sumber Daya Sosial",
+  "RES_CARE_SKILLS": "Keterampilan Merawat Umum",
+  "RES_CARE_DEMENPATIENTS": "Merawat Pasien Demensia",
+  "RES_UESFUL_DAILY": "Perawatan harian",
+  "RES_UESFUL_PERSONAL": "Pribadi"
 }

@@ -2,8 +2,13 @@ import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+<<<<<<< HEAD:lib/resourcePage/SocialResourcesPage/social_resources.dart
+import '../resource_main_page.dart';
+import '../../control_page_and_auth.dart';
+=======
 import 'resource_main_page.dart';
 import '../controls/control_page_and_auth.dart';
+>>>>>>> 356b6dd8c58fe1f64ddd7393ca36b6c5152b87e7:lib/resourcePage/social_resources.dart
 import 'package:url_launcher/url_launcher.dart';
 
 class SocialResources extends StatefulWidget {
@@ -16,6 +21,7 @@ class SocialResources extends StatefulWidget {
 
 class _SocialResourcesState extends State<SocialResources> {
   final double listMargin = 20.0.w;
+  final double containerMargin = 4.0.w;
 
   // Sample phonebook data
 
@@ -24,31 +30,31 @@ class _SocialResourcesState extends State<SocialResources> {
     //list
     final List<Map<String, String>> cardData = [
       {
-        'name': 'Nomor pengaduan TKI',
+        'name': 'PHONE_1955LABOR'.tr(),
         'phone': '1955',
       },
       {
-        'name': 'KDEI',
+        'name': 'PHONE_IDINTP'.tr(),
         'phone': '02-8752-6170',
       },
       {
-        'name': 'KDEI SMS pengaduan',
+        'name': 'PHONE_KDIE_SMS'.tr(),
         'phone': '0911-510-420',
       },
       {
-        'name': 'Kecelakaan kerja',
+        'name': 'PHONE_ACCIDENT'.tr(),
         'phone': '02-2571-5591',
       },
       {
-        'name': 'Pelecehan seksual',
+        'name': 'PHONE_113'.tr(),
         'phone': '113',
       },
       {
-        'name': 'Polisi',
+        'name': 'PHONE_POLICE'.tr(),
         'phone': '110',
       },
       {
-        'name': 'Rumah sakit',
+        'name': 'PHONE_EMERGENCY'.tr(),
         'phone': '119',
       },
     ];
@@ -84,7 +90,7 @@ class _SocialResourcesState extends State<SocialResources> {
         _makePhoneCall(phoneNumber);
       },
       child: Container(
-        margin: EdgeInsets.only(left: listMargin, right: listMargin),
+        margin: EdgeInsets.only(left: containerMargin, right: containerMargin),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.0),
           color: color,
@@ -97,7 +103,7 @@ class _SocialResourcesState extends State<SocialResources> {
             ),
           ],
         ),
-        height: 80, // Container height
+        height: 100, // Container height
         child: Row(
           children: [
             Padding(
