@@ -65,6 +65,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
   @override
   Widget build(BuildContext context) {
+    // ignore: unused_local_variable
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();

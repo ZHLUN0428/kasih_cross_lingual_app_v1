@@ -2,8 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:easy_localization/easy_localization.dart';
-
 import 'translate_main_page.dart';
 import '../controls/control_audio_player.dart';
 import '../controls/control_page_and_auth.dart';
