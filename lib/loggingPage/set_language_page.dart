@@ -22,7 +22,6 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   @override
   void initState() {
     super.initState();
-    languageSet = _buildLanguageSet();
   }
 
   @override
@@ -31,7 +30,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     final double contextWidth = MediaQuery.of(context).size.width;
     final double leftRightMargin = contextWidth * 0.07;
     final double dropDownMenuHeight = contextHeight * 0.07;
-
+    languageSet = _buildLanguageSet();
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,

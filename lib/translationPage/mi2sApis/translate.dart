@@ -8,42 +8,36 @@ Future<String> translate(
     String translation_text, String orgin, String trans) async {
   // TODO: 這邊的表達式只是為了應急老師的要求處理的
   var model = 'zh2id_kevin';
-  if (orgin == '中文' || orgin == "Cina" || orgin == "Chinese") {
-    if (trans == '英文' || trans == "English" || trans == "Inggris") {
+  if (orgin == "zh") {
+    if (trans == "en") {
       model = 'zh2en_0406Osborn';
-    } else if (trans == '印尼文' ||
-        trans == "Indonesia" ||
-        trans == "Indonesian") {
+    } else if (trans == "id") {
       model = 'zh2id_kevin';
-    } else if (trans == '台語' || trans == "Taiwan" || trans == "Taiwanese") {
+    } else if (trans == "tai") {
       model = 'zh2tai';
     }
-  } else if (orgin == '英文' || orgin == "Inggris" || orgin == "English") {
-    if (trans == '中文' || trans == "Cina" || trans == "Chinese") {
+  } else if (orgin == "en") {
+    if (trans == "zh") {
       model = 'en2zh_0416Osborn';
-    } else if (trans == "印尼文" ||
-        trans == "Indonesia" ||
-        trans == "Indonesian") {
+    } else if (trans == "id") {
       model = 'en2id';
-    } else if (trans == "台語" || trans == "Taiwan" || trans == "Taiwanese") {
+    } else if (trans == "tai") {
       model = 'en2tai';
     }
-  } else if (orgin == '印尼文' || orgin == "Indonesia" || orgin == "Indonesian") {
-    if (trans == '中文' || trans == "Cina" || trans == "Chinese") {
+  } else if (orgin == "id") {
+    if (trans == "zh") {
       model = 'id2zh_kevin';
-    } else if (trans == "台語" || trans == "Taiwan" || trans == "Taiwanese") {
+    } else if (trans == "tai") {
       model = 'id2tai';
-    } else if (trans == '英文' || trans == "English" || trans == "Inggris") {
+    } else if (trans == "en") {
       model = 'id2en';
     }
-  } else if (orgin == '台語' || orgin == "Taiwan" || orgin == "Taiwanese") {
-    if (trans == '中文' || trans == "Cina" || trans == "Chinese") {
+  } else if (orgin == "tai") {
+    if (trans == "zh") {
       model = 'tai2zh';
-    } else if (trans == "印尼文" ||
-        trans == "Indonesia" ||
-        trans == "Indonesian") {
+    } else if (trans == "id") {
       model = "tai2id";
-    } else if (trans == '英文' || trans == "English" || trans == "Inggris") {
+    } else if (trans == "en") {
       model = 'tai2en';
     }
   }
