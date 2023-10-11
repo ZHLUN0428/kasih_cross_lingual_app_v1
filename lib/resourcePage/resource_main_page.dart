@@ -3,13 +3,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/SocialResourcesPage/social_resources.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/useful_phrases.dart';
-<<<<<<< HEAD
 import 'caringTipsPage/caring_tips.dart';
-import '../control_page_and_auth.dart';
-=======
-import 'caring_tips.dart';
 import '../controls/control_page_and_auth.dart';
->>>>>>> 356b6dd8c58fe1f64ddd7393ca36b6c5152b87e7
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({Key? key, required this.currentPage}) : super(key: key);
