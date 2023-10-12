@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -207,7 +206,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             style: TextStyle(
                                 color: Colors.red,
                                 decoration: TextDecoration.underline,
-                                fontSize: 15.sp),
+                                fontSize: 15 / textScale),
                           ),
                         ),
                       )
