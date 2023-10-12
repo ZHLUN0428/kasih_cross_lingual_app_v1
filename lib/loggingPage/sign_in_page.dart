@@ -38,6 +38,7 @@ class _LoggingPageState extends State<LoggingPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
@@ -115,7 +116,7 @@ class _LoggingPageState extends State<LoggingPage> {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "LOGIN_LOGIN_TXT".tr(),
-                            style: TextStyle(fontSize: 24.sp),
+                            style: TextStyle(fontSize: 24 / textScale),
                           ),
                         ),
                       ),
@@ -132,7 +133,7 @@ class _LoggingPageState extends State<LoggingPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_EMAIL_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 16 / textScale),
                               ),
                             ),
                             TextField(
@@ -158,7 +159,7 @@ class _LoggingPageState extends State<LoggingPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_PASSWORD_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 16 / textScale),
                               ),
                             ),
                             TextField(
@@ -209,7 +210,8 @@ class _LoggingPageState extends State<LoggingPage> {
                                   : !_passwdIsViable
                                       ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
                                       : "",
-                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                          style: TextStyle(
+                              color: Colors.red, fontSize: 12 / textScale),
                         ),
                       ),
                       Container(
@@ -225,7 +227,7 @@ class _LoggingPageState extends State<LoggingPage> {
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_LOGIN_BTN".tr(),
-                              style: TextStyle(fontSize: 20.sp),
+                              style: TextStyle(fontSize: 20 / textScale),
                             ),
                           ),
                         ),
@@ -236,7 +238,7 @@ class _LoggingPageState extends State<LoggingPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text("LOGIN_SIGNUP_REC_TXT".tr(),
-                                style: TextStyle(fontSize: 14.sp)),
+                                style: TextStyle(fontSize: 14 / textScale)),
                             Container(
                               margin: const EdgeInsets.only(left: 10),
                               child: TextButton(
@@ -255,7 +257,7 @@ class _LoggingPageState extends State<LoggingPage> {
                                 },
                                 child: Text("LOGIN_SIGNUP_REC_BTN".tr(),
                                     style: TextStyle(
-                                        fontSize: 15.sp,
+                                        fontSize: 15 / textScale,
                                         color: loggingTextColor,
                                         decoration: TextDecoration.underline)),
                               ),

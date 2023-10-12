@@ -44,6 +44,7 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
@@ -120,7 +121,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "LOGIN_SIGNUP_TITLE".tr(),
-                            style: TextStyle(fontSize: 24.sp),
+                            style: TextStyle(fontSize: 24 / textScale),
                           ),
                         ),
                       ),
@@ -137,7 +138,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_EMAIL_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 18 / textScale),
                               ),
                             ),
                             TextField(
@@ -176,7 +177,8 @@ class _SignUpPageState extends State<SignUpPage> {
                           _isValidEmailAddr
                               ? emailErrorMessage
                               : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
-                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                          style: TextStyle(
+                              color: Colors.red, fontSize: 12 / textScale),
                         ),
                       ),
                       Container(
@@ -190,7 +192,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_PASSWORD_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 18 / textScale),
                               ),
                             ),
                             TextField(
@@ -243,8 +245,8 @@ class _SignUpPageState extends State<SignUpPage> {
                             _passwdIsOK
                                 ? ""
                                 : "LOGIN_INVALID_PASSWD_NOTICE".tr(),
-                            style:
-                                TextStyle(color: Colors.red, fontSize: 12.sp),
+                            style: TextStyle(
+                                color: Colors.red, fontSize: 12 / textScale),
                           )),
                       Container(
                         margin: EdgeInsets.only(
@@ -257,7 +259,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               alignment: Alignment.topLeft,
                               child: Text(
                                 "LOGIN_PASSWORD_CONFIRM_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 18 / textScale),
                               ),
                             ),
                             TextField(
@@ -307,8 +309,8 @@ class _SignUpPageState extends State<SignUpPage> {
                             _passwdIsValidated
                                 ? ""
                                 : "LOGIN_INVALID_CONFIRMED_PASSWD_NOTICE".tr(),
-                            style:
-                                TextStyle(color: Colors.red, fontSize: 12.sp),
+                            style: TextStyle(
+                                color: Colors.red, fontSize: 12 / textScale),
                           )),
                       Container(
                         // 註冊／建立帳號
@@ -323,7 +325,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_SIGNUP_REC_BTN".tr(),
-                              style: TextStyle(fontSize: 20.sp),
+                              style: TextStyle(fontSize: 20 / textScale),
                             ),
                           ),
                         ),
@@ -334,7 +336,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text("LOGIN_BACK_TO_LOGIN_TXT".tr(),
-                                style: TextStyle(fontSize: 14.sp)),
+                                style: TextStyle(fontSize: 14 / textScale)),
                             Container(
                               margin: const EdgeInsets.only(left: 5),
                               child: TextButton(
@@ -353,7 +355,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                 },
                                 child: Text("LOGIN_LOGIN_BTN".tr(),
                                     style: TextStyle(
-                                        fontSize: 15.sp,
+                                        fontSize: 15 / textScale,
                                         color: signupTextColor,
                                         decoration: TextDecoration.underline)),
                               ),

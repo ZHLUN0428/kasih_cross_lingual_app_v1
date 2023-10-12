@@ -68,6 +68,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     // ignore: unused_local_variable
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
     final double translateTextMargin = contextWidth * 0.05;
 
@@ -96,7 +97,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       onPanCancel: () async {},
       child: SingleChildScrollView(
         child: Container(
-          margin: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
+          margin: EdgeInsets.only(
+              left: contextWidth * 0.05, right: contextWidth * 0.05),
           child: Column(
             children: <Widget>[
               //language translate icon
@@ -106,7 +108,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   margin: const EdgeInsets.only(top: 10),
                   alignment: Alignment.center,
                   width: double.infinity,
-                  height: MediaQuery.of(context).size.height * 0.05,
+                  height: contextHeight * 0.05,
                   child: Row(
                     children: <Widget>[
                       //左邊下拉式選單
@@ -175,7 +177,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 // alignment:Alignment.center,
                 margin: const EdgeInsets.only(top: 10),
                 width: double.infinity,
-                height: 230.0.h,
+                height: contextHeight * 0.24,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10.0),
                   color: Colors.grey[300],
@@ -189,8 +191,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         child: Text(
                           languageListMap[
                               widget.audioControl.getFromLanguage()]!,
-                          style: const TextStyle(
-                              fontSize: 16.0, color: Colors.red),
+                          style: TextStyle(
+                              fontSize: 16 / textScale, color: Colors.red),
                         )),
                     TextField(
                       controller: textTranslateTextController,
@@ -199,7 +201,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.only(left: 15.0),
                       ),
-                      style: const TextStyle(fontSize: 16.0),
+                      style: TextStyle(fontSize: 16 / textScale),
                       focusNode: focusnode,
                       onSubmitted: (ui) async {
                         await translatefun(ui).then((value) {
@@ -213,8 +215,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                             horizontal: 16.0, vertical: 8.0),
                         child: Text(
                           languageListMap[widget.audioControl.getToLanguage()]!,
-                          style: const TextStyle(
-                              fontSize: 16.0, color: Colors.red),
+                          style: TextStyle(
+                              fontSize: 16 / textScale, color: Colors.red),
                         )),
                     // 重新更改成，如果有翻譯的話，就會在這邊呈現，字串初始化會在 build method 中實現，所以不用擔心刪除字串
                     Container(
@@ -225,12 +227,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
               ),
               //Translate History
               Container(
-                margin: EdgeInsets.only(top: 20.0.h),
+                margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Row(
                   children: <Widget>[
-                    const Text(
+                    Text(
                       'Translate History',
-                      style: TextStyle(fontSize: 20),
+                      style: TextStyle(fontSize: 20 / textScale),
                     ),
                     const Spacer(),
                     IconButton(
@@ -284,8 +286,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                       widget.translationControl
                                           .getItem(reverseIndex)
                                           .translatedText,
-                                      style: const TextStyle(
-                                        fontSize: 16.0,
+                                      style: TextStyle(
+                                        fontSize: 16.0 / textScale,
                                         color: Colors.black,
                                         // fontWeight: FontWeight.bold,
                                       ),

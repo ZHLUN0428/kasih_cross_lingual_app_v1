@@ -111,6 +111,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
 

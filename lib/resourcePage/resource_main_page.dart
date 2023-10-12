@@ -19,6 +19,9 @@ class _ResourcePageState extends State<ResourcePage> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -43,7 +46,7 @@ class _ResourcePageState extends State<ResourcePage> {
                     currentPage: widget.currentPage,
                   );
                   widget.currentPage.pagePush(context.widget, itemHolder);
-                }),
+                }, textScale),
               );
             } else if (index == 1) {
               return buildListItem("RES_MAIN_PHRASES".tr(), Colors.white,
@@ -53,7 +56,7 @@ class _ResourcePageState extends State<ResourcePage> {
                   currentPage: widget.currentPage,
                 );
                 widget.currentPage.pagePush(context.widget, itemHolder);
-              });
+              }, textScale);
             } else if (index == 2) {
               return buildListItem("RES_MAIN_SOCIAL".tr(), Colors.white,
                   "assets/backgrounds/social_resources.png", () {
@@ -62,7 +65,7 @@ class _ResourcePageState extends State<ResourcePage> {
                   currentPage: widget.currentPage,
                 );
                 widget.currentPage.pagePush(context.widget, itemHolder);
-              });
+              }, textScale);
             }
             return const SizedBox(); // 防止錯誤
           },
@@ -71,8 +74,8 @@ class _ResourcePageState extends State<ResourcePage> {
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, String imagePath, Function()? onTap) {
+  Widget buildListItem(String title, Color color, String imagePath,
+      Function()? onTap, double textScale) {
     return InkWell(
       onTap: onTap, // 調用傳入的 onTap 函數
       child: Card(
@@ -92,8 +95,8 @@ class _ResourcePageState extends State<ResourcePage> {
                   child: Center(
                     child: Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 24, // text size
+                      style: TextStyle(
+                        fontSize: 24 / textScale, // text size
                         color: Colors.black, //text color
                       ),
                     ),

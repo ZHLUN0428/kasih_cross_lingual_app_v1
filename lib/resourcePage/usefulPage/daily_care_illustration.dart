@@ -13,21 +13,14 @@ class DailyCareIllustration extends StatefulWidget {
 }
 
 class _DailyCareIllustrationState extends State<DailyCareIllustration> {
-  final double listMargin = 20.0.w;
-
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double listMargin = contextWidth * 0.05;
     // Sample phonebook data
-    final List<Map<String, String>> cardData = [
-      {
-        'name': 'General Care Skills',
-        'phone': '123-456-7890',
-      },
-      {
-        'name': 'Caring for Dementia Patients',
-        'phone': '987-654-3210',
-      },
-    ];
+
     return Container(
       margin:
           EdgeInsets.only(left: listMargin, right: listMargin, top: listMargin),
@@ -61,12 +54,13 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
               ),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 20), // 上下间距
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20), // 上下间距
             child: Text(
               'Examples',
               textAlign: TextAlign.left,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, fontSize: 20 / textScale),
             ),
           ),
           SizedBox(

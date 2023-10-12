@@ -19,6 +19,10 @@ class _CaringTipsState extends State<CaringTips> {
 
   @override
   Widget build(BuildContext context) {
+    // 你要用 text 的話用這個
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [
       [
@@ -94,8 +98,8 @@ class _CaringTipsState extends State<CaringTips> {
                     child: Center(
                       child: Text(
                         data[i][0],
-                        style: const TextStyle(
-                          fontSize: 24,
+                        style: TextStyle(
+                          fontSize: 24 / textScale,
                           color: Colors.white,
                         ),
                       ),

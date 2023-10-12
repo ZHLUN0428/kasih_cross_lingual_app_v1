@@ -28,6 +28,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.07;
     final double dropDownMenuHeight = contextHeight * 0.07;
     languageSet = _buildLanguageSet();
@@ -99,7 +100,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "LOGIN_SETLANG_SELECT_TITLE".tr(),
-                            style: TextStyle(fontSize: 24.sp),
+                            style: TextStyle(fontSize: 24 / textScale),
                           ),
                         ),
                       ),
@@ -113,7 +114,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
-                          style: TextStyle(fontSize: 18.sp),
+                          style: TextStyle(fontSize: 18 / textScale),
                         ),
                       ),
                       Container(
@@ -139,7 +140,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_TARG_LANG_TXT".tr(),
-                          style: TextStyle(fontSize: 18.sp),
+                          style: TextStyle(fontSize: 18 / textScale),
                         ),
                       ),
                       Container(
@@ -180,7 +181,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_CONTINUE_TXT".tr(),
-                              style: TextStyle(fontSize: 20.sp),
+                              style: TextStyle(fontSize: 20 / textScale),
                             ),
                           ),
                         ),

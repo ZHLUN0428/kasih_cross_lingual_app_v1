@@ -69,15 +69,18 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   //translate history page implementation
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     return Column(
       children: <Widget>[
         Container(
           margin: const EdgeInsets.only(top: 20.0, left: 10.0),
           alignment: Alignment.centerLeft,
-          child: const Text(
+          child: Text(
             'Translate History',
             style: TextStyle(
-              fontSize: 24.0,
+              fontSize: 24 / textScale,
             ),
           ),
         ),
@@ -85,9 +88,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
           child: Container(
             alignment: Alignment.center,
             child: Container(
-              margin: EdgeInsets.only(top: 20.0.h),
+              margin: EdgeInsets.only(top: contextHeight * 0.05),
               width: double.infinity,
-              height: MediaQuery.of(context).size.height * 0.65,
+              height: contextHeight * 0.65,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.0),
               ),
@@ -116,8 +119,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                               Text(
                                 record.translatedText,
                                 textAlign: TextAlign.start,
-                                style: const TextStyle(
-                                    fontSize: 16.0, color: Colors.black),
+                                style: TextStyle(
+                                    fontSize: 16 / textScale,
+                                    color: Colors.black),
                               ),
                               const Spacer(),
                               IconButton(

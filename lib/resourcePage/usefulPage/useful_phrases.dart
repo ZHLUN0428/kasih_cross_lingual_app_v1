@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_list.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/personal_list.dart';
-import '../resource_main_page.dart';
+
 import '../../controls/control_page_and_auth.dart';
 
 class UsefulPhrases extends StatefulWidget {
@@ -18,6 +18,9 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [
       [
@@ -93,8 +96,8 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
                     child: Center(
                       child: Text(
                         data[i][0],
-                        style: const TextStyle(
-                          fontSize: 24,
+                        style: TextStyle(
+                          fontSize: 24 / textScale,
                           color: Colors.white,
                         ),
                       ),

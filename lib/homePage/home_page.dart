@@ -33,7 +33,7 @@ class _HomePageState extends State<HomePage> {
     // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double carouselMargin = contextWidth * 0.05;
     final double carouselHeight = contextHeight * 0.3;
 
@@ -45,8 +45,8 @@ class _HomePageState extends State<HomePage> {
     const double carouselWidth = double.infinity;
     const int carouselItemCnt = 3; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
 
-    List<Widget> carouselItems = _buildCarousel(
-        carouselWidth, carouselHeight, bottomItemMargin, carouselMargin);
+    List<Widget> carouselItems = _buildCarousel(carouselWidth, carouselHeight,
+        bottomItemMargin, carouselMargin, textScale);
     List<Widget> carouselPages = _buildCarouselPage(carouselItemCnt);
     return Container(
       margin: EdgeInsets.only(left: carouselMargin, right: carouselMargin),
@@ -86,8 +86,9 @@ class _HomePageState extends State<HomePage> {
               // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "HOME_FEAT_TXT".tr(),
-                style: const TextStyle(
-                    fontFamily: "roboto", fontSize: 24), // TODO 改成 global 大小
+                style: TextStyle(
+                    fontFamily: "roboto",
+                    fontSize: 24 / textScale), // TODO 改成 global 大小
               ),
             ),
           ),
@@ -120,7 +121,7 @@ class _HomePageState extends State<HomePage> {
                                 "HOME_DAILY_CARE_TXT".tr(),
                                 style: TextStyle(
                                   color: const Color(0xFF3E454F),
-                                  fontSize: 24.sp,
+                                  fontSize: 24 / textScale,
                                   fontFamily: 'Roboto',
                                   fontWeight: FontWeight.w500,
                                   height: 0.05,
@@ -189,7 +190,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_WOUND_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24.sp,
+                                      fontSize: 24 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -249,7 +250,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_DEMENTIA_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24.sp,
+                                      fontSize: 24 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -270,7 +271,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   List<Widget> _buildCarousel(double carouselWidth, double carouselHeight,
-      double bottomItemMargin, double carouselMargin) {
+      double bottomItemMargin, double carouselMargin, double textScale) {
     // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
     return [
       for (var item in homepageCarouselItems)
@@ -293,7 +294,7 @@ class _HomePageState extends State<HomePage> {
                   item[0],
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 30.sp,
+                      fontSize: 30 / textScale,
                       fontWeight: FontWeight.w700),
                 ),
               )),

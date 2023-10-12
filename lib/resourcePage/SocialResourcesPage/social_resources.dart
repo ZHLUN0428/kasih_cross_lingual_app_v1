@@ -14,13 +14,14 @@ class SocialResources extends StatefulWidget {
 }
 
 class _SocialResourcesState extends State<SocialResources> {
-  final double listMargin = 20.0.w;
-  final double containerMargin = 4.0.w;
-
   // Sample phonebook data
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double listMargin = contextWidth * 0.05;
+
     //list
     List<Map<String, String>> cardData = [
       {
@@ -66,19 +67,22 @@ class _SocialResourcesState extends State<SocialResources> {
             padding: const EdgeInsets.only(top: 16.0),
             // Spacing between the first card and app bar
             child: buildListItem(
-              cardInfo['name'] ?? '', // Get name
-              Colors.white,
-              Icons.phone, // Red phone icon
-              cardInfo['phone'] ?? '', // Get phone number
-            ),
+                cardInfo['name'] ?? '', // Get name
+                Colors.white,
+                Icons.phone, // Red phone icon
+                cardInfo['phone'] ?? '', // Get phone number
+                context),
           );
         },
       ),
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, IconData icon, String phoneNumber) {
+  Widget buildListItem(String title, Color color, IconData icon,
+      String phoneNumber, BuildContext context) {
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double containerMargin = contextWidth * 0.01;
     return InkWell(
       onTap: () {
         _makePhoneCall(phoneNumber);
@@ -111,8 +115,8 @@ class _SocialResourcesState extends State<SocialResources> {
                     maxLines: 2, // Show at most 1 line of text
                     overflow: TextOverflow
                         .ellipsis, // Show ellipsis (...) if text overflows
-                    style: const TextStyle(
-                      fontSize: 18,
+                    style: TextStyle(
+                      fontSize: 18 / textScale,
                       color: Colors.black,
                     ),
                   ),

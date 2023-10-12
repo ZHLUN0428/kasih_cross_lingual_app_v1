@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_illustration.dart';
-import '../resource_main_page.dart';
+
 import '../../controls/control_page_and_auth.dart';
 
 class DailyCareList extends StatefulWidget {
@@ -19,6 +19,9 @@ class _DailyCareListState extends State<DailyCareList> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     //list
     final List<Map<String, String>> cardData = [
       {
@@ -42,6 +45,7 @@ class _DailyCareListState extends State<DailyCareList> {
             Colors.white,
             Icons.arrow_right,
             cardInfo['translate'] ?? '',
+            textScale,
             () {
               // 點擊卡片時，導航到目標頁面
               Widget itemHolder = DailyCareIllustration(
@@ -63,7 +67,7 @@ class _DailyCareListState extends State<DailyCareList> {
   }
 
   Widget buildListItem(String title, Color color, IconData icon,
-      String translate, Function()? onTap) {
+      String translate, double textScale, Function()? onTap) {
     return InkWell(
       onTap: onTap,
       child: Card(
@@ -87,16 +91,16 @@ class _DailyCareListState extends State<DailyCareList> {
                       maxLines: 2, // Show at most 1 line of text
                       overflow: TextOverflow
                           .ellipsis, // Show ellipsis (...) if text overflows
-                      style: const TextStyle(
-                        fontSize: 18,
+                      style: TextStyle(
+                        fontSize: 18 / textScale,
                         color: Colors.black,
                       ),
                     ),
                     const SizedBox(height: 8.0), // Vertical spacing
                     Text(
                       translate,
-                      style: const TextStyle(
-                        fontSize: 15,
+                      style: TextStyle(
+                        fontSize: 13 / textScale,
                         color: Colors.black, // or any other color
                       ),
                     ),
