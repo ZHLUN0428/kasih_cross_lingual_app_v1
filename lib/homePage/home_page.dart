@@ -219,9 +219,7 @@ class _HomePageState extends State<HomePage> {
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
-                        onPressed: () {
-                          throw Exception('測試 Exception');
-                        },
+                        onPressed: () {},
                         child: Stack(
                           children: [
                             Positioned(
