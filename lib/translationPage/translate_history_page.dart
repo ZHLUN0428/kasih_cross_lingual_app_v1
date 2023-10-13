@@ -1,7 +1,6 @@
 //below is the Translate History icon 's new page,it will show the all the translate history in new page
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'translate_main_page.dart';
 import '../controls/control_audio_player.dart';
 import '../controls/control_page_and_auth.dart';

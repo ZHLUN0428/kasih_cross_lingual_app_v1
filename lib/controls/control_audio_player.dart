@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -41,7 +43,11 @@ class TranslationRecordControl {
 
   void play(int index) async {
     final audioPlayer = AudioPlayer();
-    audioPlayer.play(UrlSource(translationHistory[index].audioPath));
+    if (Platform.isIOS) {
+      audioPlayer.play(DeviceFileSource(translationHistory[index].audioPath));
+    } else if (Platform.isAndroid) {
+      audioPlayer.play(UrlSource(translationHistory[index].audioPath));
+    }
   }
 
   TranslationRecord getItem(int index) {

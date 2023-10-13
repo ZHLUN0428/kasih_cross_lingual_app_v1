@@ -80,7 +80,10 @@ class Text2Speech {
         // write the data to file in byte
         await file.writeAsBytes(data, flush: true);
         // call back function
-        audioPlayer.play(UrlSource(pathToReadAudio));
+
+        audioPlayer.play(Platform.isIOS
+            ? DeviceFileSource(pathToReadAudio)
+            : UrlSource(pathToReadAudio));
       });
       // catch error
     }).catchError((e) {
