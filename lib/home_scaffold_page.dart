@@ -165,9 +165,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
           });
         },
         child: FloatingActionButton(
+          shape: const CircleBorder(),
+          backgroundColor: Colors.red,
           onPressed: () {},
           child: const Icon(
             Icons.mic_rounded,
+            color: Colors.white,
             size: 50.0,
           ),
         ),
@@ -182,6 +185,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         onWillPop: () async => false,
         child: Scaffold(
           appBar: AppBar(
+            backgroundColor: Colors.red,
             toolbarHeight: appbarHeight,
             flexibleSpace: SizedBox(
                 child: Row(

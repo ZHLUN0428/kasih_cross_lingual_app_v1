@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,9 +36,11 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: Platform.isIOS
+          ? null
+          : AppBar(
+              toolbarHeight: 0,
+            ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -163,7 +167,9 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             left: leftRightMargin * 2,
                             right: leftRightMargin * 2),
                         height: contextHeight * 0.065,
-                        child: FilledButton(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red),
                           onPressed: () async {
                             final navigator = Navigator.of(context);
                             await setPreference();
@@ -180,7 +186,9 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_CONTINUE_TXT".tr(),
-                              style: TextStyle(fontSize: 20 / textScale),
+                              style: TextStyle(
+                                  fontSize: 20 / textScale,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -216,7 +224,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomAppBar(),
+      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

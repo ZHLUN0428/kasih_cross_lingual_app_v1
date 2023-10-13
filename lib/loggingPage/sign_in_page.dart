@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -51,9 +53,11 @@ class _LoggingPageState extends State<LoggingPage> {
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: Platform.isIOS
+          ? null
+          : AppBar(
+              toolbarHeight: 0,
+            ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -220,13 +224,17 @@ class _LoggingPageState extends State<LoggingPage> {
                             left: leftRightMargin * 2,
                             right: leftRightMargin * 2),
                         height: contextHeight * 0.065,
-                        child: FilledButton(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red),
                           onPressed: signInWithEmailAndPassword,
-                          child: Align(
+                          child: Container(
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_LOGIN_BTN".tr(),
-                              style: TextStyle(fontSize: 20 / textScale),
+                              style: TextStyle(
+                                  fontSize: 20 / textScale,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -270,7 +278,7 @@ class _LoggingPageState extends State<LoggingPage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomAppBar(),
+      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

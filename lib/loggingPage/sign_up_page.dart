@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/loggingPage/sign_in_page.dart';
@@ -56,9 +58,11 @@ class _SignUpPageState extends State<SignUpPage> {
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: Platform.isIOS
+          ? null
+          : AppBar(
+              toolbarHeight: 0,
+            ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -318,13 +322,17 @@ class _SignUpPageState extends State<SignUpPage> {
                             left: leftRightMargin * 2,
                             right: leftRightMargin * 2),
                         height: contextHeight * 0.065,
-                        child: FilledButton(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red),
                           onPressed: createUserWithEmailAndPassword,
                           child: Align(
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_SIGNUP_REC_BTN".tr(),
-                              style: TextStyle(fontSize: 20 / textScale),
+                              style: TextStyle(
+                                  fontSize: 20 / textScale,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -368,7 +376,7 @@ class _SignUpPageState extends State<SignUpPage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomAppBar(),
+      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 
