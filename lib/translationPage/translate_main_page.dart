@@ -48,9 +48,14 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           widget.audioControl.getToLanguage());
 
       // 老師想要馬上撥放出來 = =
-      Text2Speech tts = Text2Speech();
-      String audioPath = await tts.connect(tempTranslated, toLanguage);
-
+      String audioPath = 'None';
+      // try {
+      //   Text2Speech tts = Text2Speech();
+      //   audioPath = await tts.connect(tempTranslated, toLanguage);
+      // } catch (error) {
+      //   debugPrint("socket unreachable")
+      //   audioPath = 'None';
+      // }
       TranslationRecord translationRecord = TranslationRecord(
           input: input,
           translatedText: tempTranslated,

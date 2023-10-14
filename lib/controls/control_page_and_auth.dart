@@ -91,7 +91,7 @@ class IndexControl {
   //                                context.widget, # 當前的物件
   //                                Widget               )
   bool canPop() {
-    return widgetStack.isEmpty;
+    return widgetStack.isNotEmpty;
   }
 
 // 因為所有 page 都會使用 currentPageControl，所以用這個 class 記錄下語音

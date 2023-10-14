@@ -34,6 +34,7 @@ class TranslationRecordControl {
   }
 
   void append(TranslationRecord record) {
+    print(translationHistory.length);
     translationHistory.add(record);
   }
 
