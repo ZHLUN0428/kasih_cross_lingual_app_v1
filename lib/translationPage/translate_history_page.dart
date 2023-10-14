@@ -83,71 +83,59 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
             ),
           ),
         ),
-        SingleChildScrollView(
-          child: Container(
-            alignment: Alignment.center,
-            child: Container(
-              margin: EdgeInsets.only(top: contextHeight * 0.05),
-              width: double.infinity,
-              height: contextHeight * 0.65,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10.0),
-              ),
-              child: ListView.builder(
-                  itemCount: widget.translationControl.length(),
-                  itemBuilder: (BuildContext context, int index) {
-                    int reverseIndex =
-                        (widget.translationControl.length() - 1) - index;
-                    TranslationRecord record =
-                        widget.translationControl.getItem(reverseIndex);
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8.0, horizontal: 16.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey),
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        child: ListTile(
-                          title: Text(
-                            record.input,
-                            textAlign: TextAlign.start,
-                          ),
-                          subtitle: Row(
-                            children: <Widget>[
-                              Text(
-                                record.translatedText,
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                    fontSize: 16 / textScale,
-                                    color: Colors.black),
-                              ),
-                              const Spacer(),
-                              IconButton(
-                                icon: const Icon(Icons.volume_up),
-                                onPressed: () {
-                                  widget.translationControl.play(reverseIndex);
-                                },
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.content_copy_outlined),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.delete_outline),
-                                onPressed: () {
-                                  showAlertDialog(context, reverseIndex);
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
+        Expanded(
+          child: ListView.builder(
+              itemCount: widget.translationControl.length(),
+              itemBuilder: (BuildContext context, int index) {
+                int reverseIndex =
+                    (widget.translationControl.length() - 1) - index;
+                TranslationRecord record =
+                    widget.translationControl.getItem(reverseIndex);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 16.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
+                    child: ListTile(
+                      title: Text(
+                        record.input,
+                        textAlign: TextAlign.start,
                       ),
-                    );
-                  }),
-            ),
-          ),
-        ),
+                      subtitle: Row(
+                        children: <Widget>[
+                          Text(
+                            record.translatedText,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                                fontSize: 16 / textScale, color: Colors.black),
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            icon: const Icon(Icons.volume_up),
+                            onPressed: () {
+                              widget.translationControl.play(reverseIndex);
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.content_copy_outlined),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () {
+                              showAlertDialog(context, reverseIndex);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }),
+        )
       ],
     );
   }
