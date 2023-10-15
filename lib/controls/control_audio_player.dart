@@ -29,8 +29,21 @@ class TranslationRecordControl {
   //use to change the star icon state
   void togglestarIcon(int index) {
     print(index);
-
     translationHistory[index].isStarred = !translationHistory[index].isStarred;
+  }
+
+  String currentInput() {
+    if (translationHistory.isEmpty) {
+      return "";
+    }
+    return translationHistory.last.input;
+  }
+
+  String currentTranslation() {
+    if (translationHistory.isEmpty) {
+      return "";
+    }
+    return translationHistory.last.translatedText;
   }
 
   void append(TranslationRecord record) {
@@ -44,9 +57,14 @@ class TranslationRecordControl {
 
   void play(int index) async {
     final audioPlayer = AudioPlayer();
+    // print("------------------------------");
+    // print(translationHistory[index].audioPath);
+    // print("------------------------------");
     if (Platform.isIOS) {
       audioPlayer.play(DeviceFileSource(translationHistory[index].audioPath));
     } else if (Platform.isAndroid) {
+      audioPlayer.play(UrlSource(translationHistory[index].audioPath));
+    } else {
       audioPlayer.play(UrlSource(translationHistory[index].audioPath));
     }
   }

@@ -47,15 +47,14 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           widget.audioControl.getFromLanguage(),
           widget.audioControl.getToLanguage());
 
-      // 老師想要馬上撥放出來 = =
       String audioPath = 'None';
-      // try {
-      //   Text2Speech tts = Text2Speech();
-      //   audioPath = await tts.connect(tempTranslated, toLanguage);
-      // } catch (error) {
-      //   debugPrint("socket unreachable")
-      //   audioPath = 'None';
-      // }
+      try {
+        Text2Speech tts = Text2Speech();
+        audioPath = await tts.connect(tempTranslated, toLanguage);
+      } catch (error) {
+        debugPrint("socket unreachable");
+        audioPath = 'None';
+      }
       TranslationRecord translationRecord = TranslationRecord(
           input: input,
           translatedText: tempTranslated,
@@ -75,8 +74,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     final double contextWidth = MediaQuery.of(context).size.width;
     final double textScale = MediaQuery.of(context).textScaleFactor;
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
-    final double translateTextMargin = contextWidth * 0.05;
+    // final double translateTextMargin = contextWidth * 0.05;
 
+    // TODO 目前就這樣寫，目標找到好的方法把他變更快
+    bottomTranslatedText = widget.translationControl.currentTranslation();
+    textTranslateTextController.text = widget.translationControl.currentInput();
     Map<String, String> languageListMap = {
       "id": 'TRANS_LANGUAGE_IDN'.tr(),
       "zh": 'TRANS_LANGUAGE_ZH'.tr(),
@@ -201,18 +203,15 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         )),
                     TextField(
                       controller: textTranslateTextController,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter Text here...',
+                      decoration: InputDecoration(
+                        hintText: 'TRANS_TXTINPUT'.tr(),
                         border: InputBorder.none,
-                        contentPadding: EdgeInsets.only(left: 15.0),
+                        contentPadding: const EdgeInsets.only(left: 15.0),
                       ),
                       style: TextStyle(fontSize: 16 / textScale),
                       focusNode: focusnode,
                       onSubmitted: (ui) async {
-                        await translatefun(ui).then((value) {
-                          bottomTranslatedText = value.toString();
-                        });
-                        refresh();
+                        translatefun(ui);
                       },
                     ),
                     Padding(
@@ -225,7 +224,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         )),
                     // 重新更改成，如果有翻譯的話，就會在這邊呈現，字串初始化會在 build method 中實現，所以不用擔心刪除字串
                     Container(
-                        margin: EdgeInsets.only(left: translateTextMargin),
+                        // margin: EdgeInsets.only(left: translateTextMargin),
+                        padding: const EdgeInsets.only(left: 15.0),
                         child: Text(bottomTranslatedText))
                   ],
                 ),
@@ -236,7 +236,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 child: Row(
                   children: <Widget>[
                     Text(
-                      'Translate History',
+                      'TRANS_HISTORY_TXT'.tr(),
                       style: TextStyle(fontSize: 20 / textScale),
                     ),
                     const Spacer(),

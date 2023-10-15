@@ -1,6 +1,7 @@
 //below is the Translate History icon 's new page,it will show the all the translate history in new page
 
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'translate_main_page.dart';
 import '../controls/control_audio_player.dart';
 import '../controls/control_page_and_auth.dart';
@@ -77,7 +78,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
           margin: const EdgeInsets.only(top: 20.0, left: 10.0),
           alignment: Alignment.centerLeft,
           child: Text(
-            'Translate History',
+            'TRANS_HISTORY_TXT'.tr(),
             style: TextStyle(
               fontSize: 24 / textScale,
             ),

@@ -24,8 +24,7 @@ class Text2Speech {
     String speaker = "";
     String outmsg = "";
     int port = 10000;
-    print("slkfdja;sldkfja;sldkfja;ldskfj;alskdfj");
-    print(language);
+
     if (language == "tai") {
       speaker = "F64";
       language = "tw_tl";
@@ -58,6 +57,7 @@ class Text2Speech {
     Directory tempDir = await path_provider.getTemporaryDirectory();
     // define file path
     String pathToReadAudio = '${tempDir.path}/SpeechSynthesis_$cnt.wav';
+    print(pathToReadAudio);
     cnt++;
     await Socket.connect(TTS_SERVER, port).then((socket) async {
       print('------Successfully connected------');
@@ -70,8 +70,11 @@ class Text2Speech {
         // Get dataByte from socket
         // 用於串接兩個byte[]
         data = byteconcate(data, dataByte);
+        print(data.toString());
+
         // print(data);
       }, onDone: () async {
+        print(data.toString());
         print("------Data form socket is done------");
         socket.destroy();
 

@@ -43,6 +43,8 @@
   "TRANS_RESULT_OUTPUT_DEFAULT_TXT": "This is the result",
   "TRANS_STAR_APPBAR_TXT": "",
   "TRANS_HISTORY_APPBAR_TXT": "",
+  "TRANS_HISTORY_TXT": "Translation History",
+  "TRANS_TXTINPUT": "Enter Text here...",
   "RES_APPBAR_TXT": "RESOURCE",
   "RES_CARINGTIP_TXT": "Caring Tips",
   "RES_USEFULPHRASE_TXT": "Useful Phrases",

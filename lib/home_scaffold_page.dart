@@ -6,6 +6,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:vibration/vibration.dart';
 
 // 控制用
 import 'controls/control_audio_player.dart';
@@ -24,7 +25,8 @@ class HomePageScaffold extends StatefulWidget {
   State<HomePageScaffold> createState() => _HomePageScaffoldState();
 }
 
-class _HomePageScaffoldState extends State<HomePageScaffold> {
+class _HomePageScaffoldState extends State<HomePageScaffold>
+    with TickerProviderStateMixin {
   // 錄音參數
   int recordNumber = 0;
   bool isRecord = false; //當前是否正在錄音
@@ -37,12 +39,15 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   late IndexControl currentPage;
   late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
-
   final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
     FloatingActionButtonLocation.centerDocked,
     offsetX: 0,
     offsetY: 15,
   );
+
+  // 動畫
+
+  bool _isLongPressed = false;
 
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
@@ -119,59 +124,85 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
 
-    final dynamic myFloatingButton = SizedBox(
-      height: contextWidth * 0.15,
-      width: contextWidth * 0.15,
-      child: GestureDetector(
-        onLongPressStart: (_) async {
-          if (await record.hasPermission()) {
-            Directory tempDir = await getTemporaryDirectory();
-            audioController
-                .setAudioPath('${tempDir.path}/record$recordNumber.wav');
-            recordNumber++;
-            debugPrint(audioController.getCurrentAudioPath());
+    final dynamic myFloatingButton = GestureDetector(
+      onLongPressStart: (_) async {
+        // 首先設定，為了使按鈕變白
+        setState(() {
+          isRecord = true;
+          _isLongPressed = true;
+        });
+        // 震動一下 讓你上天，等一下就好了喔寶貝
+        await Vibration.hasVibrator().then(
+          (value) {
+            if (value == true) {
+              Vibration.vibrate(duration: 10, amplitude: 255);
+            }
+          },
+        );
+        // 等意下要錄音
+        if (await record.hasPermission()) {
+          Directory tempDir = await getTemporaryDirectory();
+          audioController
+              .setAudioPath('${tempDir.path}/record$recordNumber.wav');
+          recordNumber++;
+          debugPrint(audioController.getCurrentAudioPath());
 
-            await record.start(
-              numChannels: 1,
-              path: audioController.getCurrentAudioPath(),
-              encoder: encoder,
-              bitRate: 128000,
-              samplingRate: 16000,
-            );
-            setState(() {
-              isRecord = true;
-            });
-          }
-        },
-        onLongPressEnd: (_) async {
-          await record.stop();
-          var fileBytes =
-              await File(audioController.getCurrentAudioPath()).readAsBytes();
-          audioController.setBase64String(base64Encode(fileBytes));
-          isRecord = false;
-
-          // 到翻譯頁面
-          currentPage.setPage(1);
-
-          List<String> value = await audioController.recognitionCurrentString();
-          TranslationRecord transLog = TranslationRecord(
-            input: value[0],
-            translatedText: value[1],
-            audioPath: value[2],
-            targetLanguage: value[3],
+          await record.start(
+            numChannels: 1,
+            path: audioController.getCurrentAudioPath(),
+            encoder: encoder,
+            bitRate: 128000,
+            samplingRate: 16000,
           );
-
           setState(() {
-            translationControl.append(transLog);
+            isRecord = true;
           });
-        },
+        }
+      },
+      onLongPressEnd: (_) async {
+        // 按鈕變回紅色
+        setState(() {
+          isRecord = false;
+          _isLongPressed = false;
+        });
+        // 震動一下，好色
+        await Vibration.hasVibrator().then(
+          (value) {
+            if (value == true) {
+              Vibration.vibrate(duration: 10, amplitude: 255);
+            }
+          },
+        );
+        await record.stop();
+        var fileBytes =
+            await File(audioController.getCurrentAudioPath()).readAsBytes();
+        audioController.setBase64String(base64Encode(fileBytes));
+        isRecord = false;
+
+        List<String> value = await audioController.recognitionCurrentString();
+        TranslationRecord transLog = TranslationRecord(
+          input: value[0],
+          translatedText: value[1],
+          audioPath: value[2],
+          targetLanguage: value[3],
+        );
+
+        translationControl.append(transLog);
+        // 到翻譯頁面
+
+        currentPage.setPage(1);
+      },
+      child: SizedBox(
+        // (contextWidth + _controller.value * 1000) * 0.18
+        height: contextWidth * 0.16,
+        width: contextWidth * 0.16,
         child: FloatingActionButton(
           shape: const CircleBorder(),
-          backgroundColor: Colors.red,
+          backgroundColor: _isLongPressed ? Colors.white : Colors.red,
           onPressed: () {},
-          child: const Icon(
+          child: Icon(
             Icons.mic_rounded,
-            color: Colors.white,
+            color: _isLongPressed ? Colors.red : Colors.white,
             size: 50.0,
           ),
         ),

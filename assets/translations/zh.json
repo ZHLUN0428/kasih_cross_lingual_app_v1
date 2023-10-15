@@ -66,6 +66,8 @@
   "TRANS_RESULT_INPUT_DEFAULT_TXT": "This is a sentence",
   "TRANS_RESULT_OUTPUT_DEFAULT_TXT": "This is the result",
   "TRANS_STAR_APPBAR_TXT": "",
+  "TRANS_HISTORY_TXT": "翻譯歷史紀錄",
+  "TRANS_TXTINPUT": "此處輸入文字...",
   "ALERT_ERROR_TITLE": "糟了個糕...",
   "ALERT_ERROR_CONTENT": "出錯了，等等再試試唄～",
   "ALERT_DELETE_TRANSLATION": "刪除此譯文？",
