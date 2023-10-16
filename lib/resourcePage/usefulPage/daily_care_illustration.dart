@@ -1,7 +1,7 @@
+// ignore_for_file: unused_local_variable, unused_import
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../resource_main_page.dart';
 import '../../controls/control_page_and_auth.dart';
 
 class DailyCareIllustration extends StatefulWidget {

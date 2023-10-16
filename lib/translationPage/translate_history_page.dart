@@ -1,5 +1,7 @@
 //below is the Translate History icon 's new page,it will show the all the translate history in new page
 
+// ignore_for_file: unused_local_variable
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'translate_main_page.dart';
