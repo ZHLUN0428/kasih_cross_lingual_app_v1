@@ -87,5 +87,6 @@
   "RES_CARE_SKILLS": "General Caring Skills",
   "RES_CARE_DEMENPATIENTS": "Taking Care of Dementia Patients",
   "RES_UESFUL_DAILY": "Daily Care",
-  "RES_UESFUL_PERSONAL": "Personal"
+  "RES_UESFUL_PERSONAL": "Personal",
+  "RES_DECREE_TXT":"Relevant Laws"
 }

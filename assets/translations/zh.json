@@ -88,5 +88,6 @@
   "RES_CARE_SKILLS": "一般護理技巧",
   "RES_CARE_DEMENPATIENTS": "照顧失智症患者",
   "RES_UESFUL_DAILY": "日常護理",
-  "RES_UESFUL_PERSONAL": "個人"
+  "RES_UESFUL_PERSONAL": "個人",
+  "RES_DECREE_TXT":"相關法令"
 }

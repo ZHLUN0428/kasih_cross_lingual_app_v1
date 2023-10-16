@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:vibration/vibration.dart';
 
 // 控制用
-import 'controls/control_audio_player.dart';
+import 'controls/control_audio_transHistory.dart';
 import 'controls/control_page_and_auth.dart';
 
 import 'homePage/home_page.dart'; // 主目錄
@@ -250,6 +250,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                             // TODO 改成相對應的字
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))),
+                // TODO starred page
                 Expanded(child: Container())
               ],
             )),

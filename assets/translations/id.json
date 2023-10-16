@@ -87,5 +87,6 @@
   "RES_CARE_SKILLS": "Keterampilan Merawat Umum",
   "RES_CARE_DEMENPATIENTS": "Merawat Pasien Demensia",
   "RES_UESFUL_DAILY": "Perawatan harian",
-  "RES_UESFUL_PERSONAL": "Pribadi"
+  "RES_UESFUL_PERSONAL": "Pribadi",
+  "RES_DECREE_TXT":"Hukum yang relevan"
 }

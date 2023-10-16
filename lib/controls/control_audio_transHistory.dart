@@ -27,6 +27,7 @@ class TranslationRecordControl {
   List<TranslationRecord> translationHistory = [];
 
   //use to change the star icon state
+  // TODO save to sql
   void togglestarIcon(int index) {
     print(index);
     translationHistory[index].isStarred = !translationHistory[index].isStarred;

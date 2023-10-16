@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../controls/control_page_and_auth.dart';
-import '../controls/control_audio_player.dart';
+import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/socket_tts.dart';
 import 'mi2sApis/translate.dart';

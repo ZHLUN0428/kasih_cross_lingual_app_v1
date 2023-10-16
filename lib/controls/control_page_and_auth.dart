@@ -94,6 +94,12 @@ class IndexControl {
     return widgetStack.isNotEmpty;
   }
 
+  void runToCertainPage(Widget pageWidget, Widget targetPage, int pageNo) {
+    setPage(pageNo);
+    pagePush(pageWidget, targetPage);
+    refresh();
+  }
+
 // 因為所有 page 都會使用 currentPageControl，所以用這個 class 記錄下語音
   String getB64String() {
     return b64String;

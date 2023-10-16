@@ -126,7 +126,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
               child: GestureDetector(
                 onTap: () async {
                   countdown++;
-                  print(countdown);
+                  // debugPrint(countdown);
                   if (countdown > 15) {
                     countdown = 0;
                     easterEgg(context);

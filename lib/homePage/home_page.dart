@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../resourcePage/resource_main_page.dart';
+import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../controls/control_page_and_auth.dart';
 
 class HomePage extends StatefulWidget {
@@ -15,19 +18,36 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int carouselIndex = 0;
   // [ItemTxt, ImagePosition, Url]
-  List<List<String>> homepageCarouselItems = [
-    // 以後可以新增 url 在最後一個欄位
-    ['HOME_NEWS_TXT'.tr(), 'assets/backgrounds/Home_news.png', ""],
-    [
-      'HOME_EMERG_TELEPHONE_TXT'.tr(),
-      'assets/backgrounds/Home_emerg_phoneList.png',
-      ""
-    ],
-    ['HOME_DISH_TXT'.tr(), 'assets/backgrounds/Home_dish.png', ""]
-  ];
 
   @override
   Widget build(BuildContext context) {
+    List<List<dynamic>> homepageCarouselItems = [
+      // 以後可以新增 url 在最後一個欄位
+      [
+        'HOME_NEWS_TXT'.tr(),
+        'assets/backgrounds/Home_news.png',
+        () async {
+          launchUrl(Uri.parse("https://www.bli.gov.tw/"));
+        }
+      ],
+      [
+        'HOME_EMERG_TELEPHONE_TXT'.tr(),
+        'assets/backgrounds/Home_emerg_phoneList.png',
+        () {
+          Widget widgetHolder = ResourcePage(currentPage: widget.currentPage);
+          widget.currentPage.runToCertainPage(widgetHolder,
+              SocialResources(currentPage: widget.currentPage), 2);
+        }
+      ],
+      [
+        'HOME_DISH_TXT'.tr(),
+        'assets/backgrounds/Home_dish.png',
+        () async {
+          launchUrl(Uri.parse(
+              "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+        }
+      ]
+    ];
     // context width and height
     // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
@@ -44,9 +64,17 @@ class _HomePageState extends State<HomePage> {
     const double carouselWidth = double.infinity;
     const int carouselItemCnt = 3; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
 
-    List<Widget> carouselItems = _buildCarousel(carouselWidth, carouselHeight,
-        bottomItemMargin, carouselMargin, textScale);
-    List<Widget> carouselPages = _buildCarouselPage(carouselItemCnt);
+    // carousel
+    List<Widget> carouselItems = _buildCarousel(
+        homepageCarouselItems,
+        carouselWidth,
+        carouselHeight,
+        bottomItemMargin,
+        carouselMargin,
+        textScale);
+    List<Widget> carouselPages =
+        _buildCarouselPage(homepageCarouselItems, carouselItemCnt);
+
     return Container(
       margin: EdgeInsets.only(left: carouselMargin, right: carouselMargin),
       child: Column(
@@ -267,9 +295,16 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  List<Widget> _buildCarousel(double carouselWidth, double carouselHeight,
-      double bottomItemMargin, double carouselMargin, double textScale) {
+  List<Widget> _buildCarousel(
+    dynamic homepageCarouselItems,
+    double carouselWidth,
+    double carouselHeight,
+    double bottomItemMargin,
+    double carouselMargin,
+    double textScale,
+  ) {
     // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
+
     return [
       for (var item in homepageCarouselItems)
         Container(
@@ -284,7 +319,7 @@ class _HomePageState extends State<HomePage> {
           width: carouselWidth,
           height: carouselHeight,
           child: TextButton(
-              onPressed: () {},
+              onPressed: item[2],
               child: Container(
                 alignment: Alignment.center,
                 child: Text(
@@ -300,7 +335,8 @@ class _HomePageState extends State<HomePage> {
     ];
   }
 
-  List<Widget> _buildCarouselPage(int carouselItemCnt) {
+  List<Widget> _buildCarouselPage(
+      dynamic homepageCarouselItems, int carouselItemCnt) {
     return [
       for (int i = 0; i < homepageCarouselItems.length; i++)
         Container(
