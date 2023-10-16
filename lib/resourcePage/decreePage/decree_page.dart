@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
+import 'package:easy_localization/easy_localization.dart';
+
 import '../../controls/control_page_and_auth.dart';
 
 class RelatedDecree extends StatefulWidget {
@@ -24,22 +26,22 @@ class _RelatedDecreeState extends State<RelatedDecree> {
   @override
   void initState() {
     super.initState();
-    fromAsset('assets/decree_id.pdf', 'corrupted.pdf').then((f) {
+    fromAsset('assets/decrees/decree_id.pdf', 'corrupted.pdf').then((f) {
       setState(() {
         decreeIdnPdf = f.path;
       });
     });
-    fromAsset('assets/decree_en.pdf', 'demo.pdf').then((f) {
+    fromAsset('assets/decrees/decree_en.pdf', 'demo.pdf').then((f) {
       setState(() {
         decreeEnPdf = f.path;
       });
     });
-    fromAsset('assets/decree_ti.pdf', 'landscape.pdf').then((f) {
+    fromAsset('assets/decrees/decree_ti.pdf', 'landscape.pdf').then((f) {
       setState(() {
         decreeTiPdf = f.path;
       });
     });
-    fromAsset('assets/decree_yue.pdf', 'demo.pdf').then((f) {
+    fromAsset('assets/decrees/decree_yue.pdf', 'demo.pdf').then((f) {
       setState(() {
         decreeYuePdf = f.path;
       });
@@ -48,22 +50,21 @@ class _RelatedDecreeState extends State<RelatedDecree> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TextButton(
-          child: Text("Open Landscape PDF"),
-          onPressed: () {
-            if (decreeIdnPdf.isNotEmpty) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PDFScreen(path: decreeIdnPdf),
-                ),
-              );
-            }
-          },
-        ),
-      ],
+    double contextHeight = MediaQuery.of(context).size.height;
+    List<List<dynamic>> pdfItems = [
+      ["RES_DECREE_IDN_BTN".tr(), decreeIdnPdf],
+      ["RES_DECREE_EN_BTN".tr(), decreeEnPdf],
+      ["RES_DECREE_TI_BTN".tr(), decreeTiPdf],
+      ["RES_DECREE_YUE_BTN".tr(), decreeYuePdf]
+    ];
+    return ListView.separated(
+      itemCount: pdfItems.length,
+      separatorBuilder: (context, index) {
+        return SizedBox(height: contextHeight * 0.02); // card space
+      },
+      itemBuilder: (context, index) {
+        return buildListItem(pdfItems[index][0], pdfItems[index][1]);
+      },
     );
   }
 
@@ -84,13 +85,51 @@ class _RelatedDecreeState extends State<RelatedDecree> {
 
     return completer.future;
   }
+
+  Widget buildListItem(String title, String decreeUrl) {
+    double contextWidth = MediaQuery.of(context).size.width;
+    double textScale = MediaQuery.of(context).textScaleFactor;
+    return Container(
+        margin: EdgeInsets.only(
+            left: contextWidth * 0.05, right: contextWidth * 0.05),
+        height: 120, // card height
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+              splashFactory: InkSparkle.splashFactory,
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.red[100]),
+          onPressed: () {
+            Widget widgetHolder = PDFScreen(path: decreeUrl);
+            widget.currentPage.pagePush(context.widget, widgetHolder);
+          },
+          child: Row(
+            children: [
+              // text config
+              Expanded(
+                child: Center(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 24 / textScale, // text size
+                      color: Colors.black, //text color
+                    ),
+                  ),
+                ),
+              ),
+              //image config
+            ],
+          ),
+        ));
+  }
 }
 
 class PDFScreen extends StatefulWidget {
   final String? path;
 
-  PDFScreen({Key? key, this.path}) : super(key: key);
+  const PDFScreen({Key? key, this.path}) : super(key: key);
 
+  @override
+  // ignore: library_private_types_in_public_api
   _PDFScreenState createState() => _PDFScreenState();
 }
 
@@ -105,15 +144,6 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Document"),
-        actions: <Widget>[
-          IconButton(
-            icon: Icon(Icons.share),
-            onPressed: () {},
-          ),
-        ],
-      ),
       body: Stack(
         children: <Widget>[
           PDFView(
@@ -127,9 +157,9 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
             fitPolicy: FitPolicy.BOTH,
             preventLinkNavigation:
                 false, // if set to true the link is handled in flutter
-            onRender: (_pages) {
+            onRender: (pages) {
               setState(() {
-                pages = _pages;
+                pages = pages;
                 isReady = true;
               });
             },
@@ -137,22 +167,17 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
               setState(() {
                 errorMessage = error.toString();
               });
-              print(error.toString());
             },
             onPageError: (page, error) {
               setState(() {
                 errorMessage = '$page: ${error.toString()}';
               });
-              print('$page: ${error.toString()}');
             },
             onViewCreated: (PDFViewController pdfViewController) {
               _controller.complete(pdfViewController);
             },
-            onLinkHandler: (String? uri) {
-              print('goto uri: $uri');
-            },
+            onLinkHandler: (String? uri) {},
             onPageChanged: (int? page, int? total) {
-              print('page change: $page/$total');
               setState(() {
                 currentPage = page;
               });
@@ -160,7 +185,7 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
           ),
           errorMessage.isEmpty
               ? !isReady
-                  ? Center(
+                  ? const Center(
                       child: CircularProgressIndicator(),
                     )
                   : Container()
@@ -168,21 +193,6 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
                   child: Text(errorMessage),
                 )
         ],
-      ),
-      floatingActionButton: FutureBuilder<PDFViewController>(
-        future: _controller.future,
-        builder: (context, AsyncSnapshot<PDFViewController> snapshot) {
-          if (snapshot.hasData) {
-            return FloatingActionButton.extended(
-              label: Text("Go to ${pages! ~/ 2}"),
-              onPressed: () async {
-                await snapshot.data!.setPage(pages! ~/ 2);
-              },
-            );
-          }
-
-          return Container();
-        },
       ),
     );
   }

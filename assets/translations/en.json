@@ -88,5 +88,9 @@
   "RES_CARE_DEMENPATIENTS": "Taking Care of Dementia Patients",
   "RES_UESFUL_DAILY": "Daily Care",
   "RES_UESFUL_PERSONAL": "Personal",
-  "RES_DECREE_TXT":"Relevant Laws"
+  "RES_DECREE_TXT":"Relevant Laws",
+  "RES_DECREE_IDN_BTN": "Chinese-Indonesian Decree",
+  "RES_DECREE_EN_BTN": "Chinese-English Decree",
+  "RES_DECREE_TI_BTN": "Chinese-Thai Decree",
+  "RES_DECREE_YUE_BTN": "Chinese-Vietnamese Decree"
 }

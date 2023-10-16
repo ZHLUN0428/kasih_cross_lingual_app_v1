@@ -89,5 +89,9 @@
   "RES_CARE_DEMENPATIENTS": "照顧失智症患者",
   "RES_UESFUL_DAILY": "日常護理",
   "RES_UESFUL_PERSONAL": "個人",
-  "RES_DECREE_TXT":"相關法令"
+  "RES_DECREE_TXT":"相關法令",
+  "RES_DECREE_IDN_BTN":"中、印法令",
+  "RES_DECREE_EN_BTN":"中、英法令",
+  "RES_DECREE_TI_BTN":"中、泰法令",
+  "RES_DECREE_YUE_BTN":"中、越法令"
 }

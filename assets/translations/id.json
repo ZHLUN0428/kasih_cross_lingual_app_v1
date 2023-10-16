@@ -88,5 +88,9 @@
   "RES_CARE_DEMENPATIENTS": "Merawat Pasien Demensia",
   "RES_UESFUL_DAILY": "Perawatan harian",
   "RES_UESFUL_PERSONAL": "Pribadi",
-  "RES_DECREE_TXT":"Hukum yang relevan"
+  "RES_DECREE_TXT":"Hukum yang relevan",
+  "RES_DECREE_IDN_BTN": "Peraturan Cina-India",
+  "RES_DECREE_EN_BTN": "Peraturan Cina-Inggris",
+  "RES_DECREE_TI_BTN": "Peraturan Cina-Thailand",
+  "RES_DECREE_YUE_BTN": "Peraturan Cina-Vietnam"
 }
