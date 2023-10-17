@@ -23,12 +23,56 @@ class FavoritePage extends StatefulWidget{
 
 class _FavoritePageState extends State<FavoritePage>{
   final TextEditingController textTranslateTextController = TextEditingController();
-
+  List<TranslationRecord> favoriteItems=[];
   @override
   void initState(){
     super.initState();
+    for (int i =0;i<widget.translationHistory.length;i++){
+      if(widget.staricon[i]){
+        favoriteItems.add(widget.translationHistory[i]);
+      }
+    }
   }
 
+  void deleteitem(int index) {
+    if (index >= 0 && index < favoriteItems.length) {
+      setState(() {
+        favoriteItems.removeAt(index);
+      });
+      // Navigator.pop(context, true);
+    }
+  }
+  showAlertDialog(BuildContext context, int index) {
+    // Init
+    AlertDialog dialog = AlertDialog(
+      title: const Text("Delete this translation?"),
+      content: const Text(
+          "Are you sure you want to delete this translation? You can't undo this action."),
+      actions: [
+        ElevatedButton(
+            child: const Text("CANCEL"),
+            onPressed: () {
+              Navigator.pop(context);
+            }),
+        ElevatedButton(
+            child: const Text("DELETE"),
+            onPressed: () {
+              deleteitem(index);
+              Navigator.pop(context);
+            }),
+      ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.0),
+      ),
+    );
+
+    // Show the dialog
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return dialog;
+        });
+  }
   @override
   Widget build(BuildContext context) {
     print('Translation History :${widget.translationHistory}');
@@ -61,9 +105,9 @@ class _FavoritePageState extends State<FavoritePage>{
                   borderRadius: BorderRadius.circular(10.0),
                 ),
                 child: ListView.builder(
-                    itemCount: widget.translationHistory.length,
+                    itemCount: favoriteItems.length,
                     itemBuilder: (BuildContext context, int index) {
-                      TranslationRecord record = widget.translationHistory[index];
+                      TranslationRecord record = favoriteItems[index];
                       return Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 8.0, horizontal: 16.0),
@@ -98,6 +142,7 @@ class _FavoritePageState extends State<FavoritePage>{
                                 IconButton(
                                   icon: const Icon(Icons.delete_outline),
                                   onPressed: () {
+                                    showAlertDialog(context, index);
                                   },
                                 ),
                               ],

@@ -75,6 +75,12 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
       appBar: AppBar(
         title: const Text('Translate'),
         centerTitle:true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.grade_outlined),
+            onPressed: (){},
+          ),
+        ],
       ),
       body: Column(
         children: <Widget>[
@@ -134,9 +140,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                     onPressed: () {},
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.delete_outline),
+                                    icon: const Icon(Icons.grade_outlined),
                                     onPressed: () {
-                                      showAlertDialog(context, index);
+                                      // showAlertDialog(context, index);
                                     },
                                   ),
                               ],
