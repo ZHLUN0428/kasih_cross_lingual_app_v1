@@ -6,8 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../controls/control_page_and_auth.dart';
 
-import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/daily_care_list.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/personal_list.dart';
+import '../../functions/PDFViewerPage.dart';
 
 class CaringTips extends StatefulWidget {
   const CaringTips({Key? key, required this.currentPage}) : super(key: key);
@@ -31,21 +30,19 @@ class _CaringTipsState extends State<CaringTips> {
         "RES_CARE_SKILLS".tr(),
         "assets/backgrounds/general_caring.png",
         () {
-          Widget itemHolder = DailyCareList(
-            //TODO: SHOW PDF
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Widget widgetHolder = const PDFViewerPage(
+              pdfAssetPath: 'assets/resource/general_caring_skills.pdf');
+          widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
       [
         "RES_CARE_DEMENPATIENTS".tr(),
         "assets/backgrounds/taking_care.png",
         () {
-          Widget itemHolder = PersonalList(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Widget widgetHolder = const PDFViewerPage(
+              pdfAssetPath:
+                  'assets/resource/taking_care _of _dementia_patients.pdf');
+          widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
     ];
@@ -90,7 +87,7 @@ class _CaringTipsState extends State<CaringTips> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          height: 120, // Card height
+                          height: contextHeight * 0.15, // Card height
                         ),
                       ),
                     ),

@@ -238,7 +238,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                 onPressed: () {
                                   currentPage.pagePop();
                                 },
-                                icon: const Icon(Icons.arrow_back_sharp))
+                                icon: const Icon(
+                                  Icons.arrow_back_sharp,
+                                  color: Colors.white,
+                                ))
                             : const SizedBox())),
                 Container(
                     margin: EdgeInsets.only(top: contextHeight * 0.02),

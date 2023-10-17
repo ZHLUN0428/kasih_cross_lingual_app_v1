@@ -98,6 +98,7 @@ class _ResourcePageState extends State<ResourcePage> {
   Widget buildListItem(
       String title, Color color, String imagePath, Function()? onTap) {
     double textScale = MediaQuery.of(context).textScaleFactor;
+    final double contextHeight = MediaQuery.of(context).size.height;
     return InkWell(
       onTap: onTap, // 調用傳入的 onTap 函數
       child: Card(
@@ -126,7 +127,7 @@ class _ResourcePageState extends State<ResourcePage> {
                 ),
                 //image config
                 Container(
-                  width: 100,
+                  width: contextHeight * 0.12,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage(imagePath),
