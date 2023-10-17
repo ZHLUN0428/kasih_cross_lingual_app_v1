@@ -25,7 +25,8 @@ class TranslationRecord {
 
 class TranslationRecordControl {
   List<TranslationRecord> translationHistory = [];
-
+  String currentInput = "";
+  String currentTranslation = "";
   //use to change the star icon state
   // TODO save to sql
   void togglestarIcon(int index) {
@@ -33,18 +34,20 @@ class TranslationRecordControl {
     translationHistory[index].isStarred = !translationHistory[index].isStarred;
   }
 
-  String currentInput() {
-    if (translationHistory.isEmpty) {
-      return "";
-    }
-    return translationHistory.last.input;
+  void setCurrentInput(String input) {
+    currentInput = input;
   }
 
-  String currentTranslation() {
-    if (translationHistory.isEmpty) {
-      return "";
-    }
-    return translationHistory.last.translatedText;
+  void setCurrentTranslation(String translation) {
+    currentTranslation = translation;
+  }
+
+  String getCurrentInput() {
+    return currentInput;
+  }
+
+  String getCurrentTranslation() {
+    return currentTranslation;
   }
 
   void append(TranslationRecord record) {

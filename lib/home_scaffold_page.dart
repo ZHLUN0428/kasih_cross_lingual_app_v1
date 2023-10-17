@@ -186,7 +186,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
           audioPath: value[2],
           targetLanguage: value[3],
         );
-
+        translationControl.setCurrentInput(value[0]);
+        translationControl.setCurrentTranslation(value[1]);
         translationControl.append(transLog);
         // 到翻譯頁面
 

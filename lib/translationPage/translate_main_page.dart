@@ -38,6 +38,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   //將輸入丟進translate function 做翻譯
   Future<String> translatefun(String input) async {
     String? tempTranslated;
+    // 在這邊 refresh 這樣讓使用這感覺很快
+    widget.translationControl.setCurrentInput(input);
+    refresh();
+
     if (fromLanguage == toLanguage) {
       tempTranslated = "";
     } else {
@@ -45,7 +49,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           input,
           widget.audioControl.getFromLanguage(),
           widget.audioControl.getToLanguage());
-
+// 等翻譯完之後也要refresh 一次
+      widget.translationControl.setCurrentTranslation(tempTranslated);
+      refresh();
       String audioPath = 'None';
       try {
         Text2Speech tts = Text2Speech();
@@ -62,7 +68,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
       widget.translationControl.append(translationRecord);
     }
-    refresh();
     return tempTranslated;
   }
 
@@ -76,8 +81,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     // final double translateTextMargin = contextWidth * 0.05;
 
     // TODO 目前就這樣寫，目標找到好的方法把他變更快
-    bottomTranslatedText = widget.translationControl.currentTranslation();
-    textTranslateTextController.text = widget.translationControl.currentInput();
+    bottomTranslatedText = widget.translationControl.getCurrentTranslation();
+    textTranslateTextController.text =
+        widget.translationControl.getCurrentInput();
     Map<String, String> languageListMap = {
       "id": 'TRANS_LANGUAGE_IDN'.tr(),
       "zh": 'TRANS_LANGUAGE_ZH'.tr(),
