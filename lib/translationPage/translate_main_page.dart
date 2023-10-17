@@ -2,7 +2,9 @@ import 'package:assorted_layout_widgets/assorted_layout_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+import 'package:kasih_cross_lingual_app/home_scaffold_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/translate.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import '/homePage/home_page.dart';
 import '../control_page_and_auth.dart';
@@ -11,22 +13,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/translate.dart';
+import 'package:kasih_cross_lingual_app/translation_record.dart';
 
-class TranslationRecord {
-  final String input;
-  String translatedText;
-  final String sourceLanguage;
-  final String targetLanguage;
-  bool isStarred;
-
-  TranslationRecord({
-    required this.input,
-    required this.translatedText,
-    required this.sourceLanguage,
-    required this.targetLanguage,
-    this.isStarred = false,
-  });
-}
 
 //initial dropdown_menu content,left right list are both same
 const List<String> leftList = <String>[
@@ -36,7 +24,6 @@ const List<String> leftList = <String>[
   'English'
 ];
 String? globalTranslatedText;
-// bool istranslating = false;
 
 class TranslateMainPage extends StatefulWidget {
   late IndexControl currentPage;
@@ -50,10 +37,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       TextEditingController();
   Future<String?>? translatedtext;
   FocusNode focusnode = FocusNode();
-  List<TranslationRecord> translationHistory = [];
+
   //用來儲存使用者輸入的歷史紀錄
   List<String> userinputlist = [];
-  List<bool> staricon = [];
+
   String selectedLanguage = 'English';
   String rightSelectedLanguage = 'Chinese';
   bool isIconGradle = false;
@@ -61,8 +48,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   //use to change the star icon state
   void togglestarIcon(int index) {
     setState(() {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
+    widget.currentPage.staricon[index] =
+          !widget.currentPage.staricon[index];
     });
   }
 
@@ -100,11 +87,19 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           sourceLanguage: selectedLanguage,
           targetLanguage: rightSelectedLanguage,
         );
-        translationHistory.add(translationRecord);
+        widget.currentPage.pushTranslationHistory(translationRecord);
       }
     }
   }
-
+  // void maintofavorite(BuildContext context) async {
+  //   await Navigator.of(context).push(
+  //     MaterialPageRoute(
+  //         builder: (context){
+  //           return FavoritePage();
+  //         },
+  //     ),
+  //   );
+  // }
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -224,6 +219,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           contentPadding: EdgeInsets.only(left: 15.0),
                         ),
                         style: const TextStyle(fontSize: 16.0),
+                        // onEditingComplete: (){
+                        //   final input = textTranslateTextController.text;
+                        //   if(input.isNotEmpty){
+                        //     translatefun(input);
+                        //   }
+                        // },
                         onSubmitted: (String ui){
                           if(ui!=null){
                             translatefun(ui);
@@ -284,7 +285,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               .push(
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    TranslateHistoryPage(translationHistory:translationHistory)),
+                                    TranslateHistoryPage(translationHistory:widget.currentPage.translationHistory)),
                           )
                               .then((value) {
                             //if (value == true) {
@@ -307,10 +308,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: ListView.builder(
-                        itemCount: translationHistory.length,
+                        itemCount: widget.currentPage.translationHistory.length,
                         itemBuilder: (BuildContext context, int index) {
-                          if (staricon.length <= index) {
-                            staricon.add(false);
+                          if (widget.currentPage.staricon.length <= index) {
+                            widget.currentPage.pushStarIcon(false);
                           }
                           return Padding(
                             padding: const EdgeInsets.symmetric(
@@ -322,7 +323,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               ),
                               child: ListTile(
                                 title: Text(
-                                  translationHistory[index].input,
+                                  widget.currentPage.translationHistory[index].input,
                                   textAlign: TextAlign.start,
                                 ),
                                 subtitle: Row(
@@ -331,7 +332,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   children: <Widget>[
                                     Expanded(
                                       child: Text(
-                                        translationHistory[index].translatedText,
+                                        widget.currentPage.translationHistory[index].translatedText,
                                         style: const TextStyle(
                                           fontSize: 16.0,
                                           color: Colors.black,
@@ -343,13 +344,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                     const Spacer(),
                                     IconButton(
                                       icon: const Icon(Icons.volume_up),
-                                      onPressed: () {},
+                                      onPressed: () {
+
+                                      },
                                     ),
                                     IconButton(
-                                      icon: staricon[index]
+                                      icon: widget.currentPage.staricon[index]
                                           ? const Icon(Icons.grade_sharp)
                                           : const Icon(Icons.grade_outlined),
                                       onPressed: () {
+                                        print("press star");
                                         togglestarIcon(index);
                                       },
                                     ),

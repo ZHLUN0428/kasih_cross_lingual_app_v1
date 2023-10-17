@@ -8,16 +8,20 @@ import 'control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
 import 'translationPage/translate_record_page.dart';
-
+import 'translationPage/translate_favorite.dart';
+import 'package:kasih_cross_lingual_app/translation_record.dart';
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
-  const HomePageScaffold({super.key});
+  const HomePageScaffold({
+    Key?key,
+  });
 
   @override
   State<HomePageScaffold> createState() => _HomePageScaffoldState();
 }
-
+// List<TranslationRecord> translationHistory = translationHistory;
+// List<bool> staricon = staricon;
 class _HomePageScaffoldState extends State<HomePageScaffold> {
   // NOTE all variable
   late IndexControl currentPage;
@@ -80,6 +84,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
     currentPage = IndexControl(0, refresh, false, context);
   }
 
+  void goToFavorite(translationHistory){
+
+  }
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
@@ -123,7 +130,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
             toolbarHeight: appbarHeight,
             flexibleSpace: SizedBox(
                 child: Row(
-              children: [
+                children: [
                 Expanded(
                     child: Container(
                         alignment: Alignment.centerLeft,
@@ -138,11 +145,38 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                 Container(
                     margin: EdgeInsets.only(top: contextHeight * 0.02),
                     alignment: Alignment.center,
+
                     child: currentPage.getCurrentPage() == 0
                         ? const Image(
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))
-                        : const Image(
+
+                    //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
+                        :  currentPage.getCurrentPage() == 1
+                            ?Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween ,
+                              children: [
+                                const Image(
+                                  image:AssetImage("assets/backgrounds/Home_KasihLogo.png"),
+                                ),
+                                IconButton(
+                                  icon:const Icon(Icons.grade_outlined),
+                                  onPressed: (){
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                          builder:(context){
+                                            return FavoritePage(
+                                              translationHistory: currentPage.translationHistory,
+                                              staricon: currentPage.staricon,
+                                            );
+                                          },
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            )
+                            :const Image(
                             // TODO 改成相對應的字
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))),

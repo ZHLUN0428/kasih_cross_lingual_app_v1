@@ -2,6 +2,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
+import '../translation_record.dart';
 import '/homePage/home_page.dart';
 import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -73,6 +74,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Translate'),
+        centerTitle:true,
       ),
       body: Column(
         children: <Widget>[
