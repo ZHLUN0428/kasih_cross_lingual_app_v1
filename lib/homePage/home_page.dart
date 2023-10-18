@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
     // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double carouselMargin = contextWidth * 0.05;
     final double carouselHeight = contextHeight * 0.3;
 
@@ -113,9 +113,8 @@ class _HomePageState extends State<HomePage> {
               // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "HOME_FEAT_TXT".tr(),
-                style: TextStyle(
-                    fontFamily: "roboto",
-                    fontSize: 24 / textScale), // TODO 改成 global 大小
+                style:
+                    TextStyle(fontFamily: "roboto", fontSize: 24 / textScale),
               ),
             ),
           ),
@@ -131,12 +130,15 @@ class _HomePageState extends State<HomePage> {
                       height: bottomTwoCardHeight,
                       margin: EdgeInsets.only(bottom: bottomItemMargin),
                       decoration: const BoxDecoration(
+                        shape: BoxShape.rectangle,
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(bottomBorderRadius),
+                              ),
                               splashFactory: InkSparkle.splashFactory,
                               backgroundColor: Colors.white,
                               foregroundColor: Colors.red[100]),
@@ -179,14 +181,16 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
                         // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
@@ -236,14 +240,16 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
                         // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
@@ -303,8 +309,6 @@ class _HomePageState extends State<HomePage> {
     double carouselMargin,
     double textScale,
   ) {
-    // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
-
     return [
       for (var item in homepageCarouselItems)
         Container(
@@ -362,9 +366,9 @@ class UnderConstructionWidget extends StatelessWidget {
       child: Text(
         "Under Construction",
         style: TextStyle(
-          fontSize: 24.0, // TODO 改成 global 大小
-          fontWeight: FontWeight.bold, // 自定义字体粗细
-          color: Colors.red, // 自定义文本颜色
+          fontSize: 24.0,
+          fontWeight: FontWeight.bold,
+          color: Colors.red,
         ),
       ),
     );

@@ -83,7 +83,7 @@ class _SocialResourcesState extends State<SocialResources> {
       String phoneNumber, BuildContext context) {
     final double contextWidth = MediaQuery.of(context).size.width;
     final double contextHeight = MediaQuery.of(context).size.height;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double containerMargin = contextWidth * 0.01;
     return InkWell(
       onTap: () {

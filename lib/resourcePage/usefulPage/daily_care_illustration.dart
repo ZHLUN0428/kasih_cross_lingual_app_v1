@@ -17,7 +17,7 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double listMargin = contextWidth * 0.05;
     // Sample phonebook data
 
@@ -47,7 +47,7 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
                       color: Colors.red,
                     ),
                     onPressed: () {
-                      print('click');
+                      debugPrint('click');
                     },
                   ),
                 ],
@@ -83,7 +83,7 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
                       color: Colors.red,
                     ),
                     onPressed: () {
-                      print('click');
+                      debugPrint('click');
                     },
                   ),
                 ],

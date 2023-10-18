@@ -13,6 +13,7 @@ class IndexControl {
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
+
   Widget poppedWiget = const Placeholder(); // 需要有 init 值，所以放 placeholder
   // 建構式
   IndexControl(
@@ -55,7 +56,7 @@ class IndexControl {
     // 推入 stack 中
     widgetStack.add(pushItem);
     debugPrint("type of widget");
-    print(pushItem.runtimeType);
+    debugPrint(pushItem.runtimeType.toString());
 
     // 把新的頁面附值給回傳的目標
     poppedWiget = newItem;

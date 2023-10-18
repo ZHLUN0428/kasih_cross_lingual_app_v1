@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:vibration/vibration.dart';
@@ -19,7 +20,9 @@ import 'package:record/record.dart';
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
-  const HomePageScaffold({super.key});
+  const HomePageScaffold({
+    super.key,
+  });
 
   @override
   State<HomePageScaffold> createState() => _HomePageScaffoldState();
@@ -60,8 +63,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         currentPage: currentPage,
         audioControl: audioController,
         translationControl: translationControl,
-      ), // TODO: 翻譯頁面
-
+      ),
       ResourcePage(
         currentPage: currentPage,
       ),
@@ -109,6 +111,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     audioController = AudioPlayRecordController(refresh);
   }
 
+  void goToFavorite(translationHistory) {}
   @override
   Widget build(BuildContext context) {
     // 錄音使用
@@ -117,7 +120,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // ignore: unused_local_variable
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
 
@@ -214,50 +217,72 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
 
-    return WillPopScope(
-        onWillPop: () async {
+    return PopScope(
+        canPop: false,
+        onPopInvoked: (_) async {
           if (currentPage.canPop()) {
             currentPage.pagePop();
           }
-
-          return false;
         },
         child: Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.red,
             toolbarHeight: appbarHeight,
-            flexibleSpace: SizedBox(
+            flexibleSpace: Container(
+                margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Row(
-              children: [
-                Expanded(
-                    child: Container(
-                        alignment: Alignment.centerLeft,
-                        margin: const EdgeInsets.only(left: 10),
-                        child: currentPage.isBackward
-                            ? IconButton(
-                                onPressed: () {
-                                  currentPage.pagePop();
-                                },
-                                icon: const Icon(
-                                  Icons.arrow_back_sharp,
-                                  color: Colors.white,
-                                ))
-                            : const SizedBox())),
-                Container(
-                    margin: EdgeInsets.only(top: contextHeight * 0.02),
-                    alignment: Alignment.center,
-                    child: currentPage.getCurrentPage() == 0
-                        ? const Image(
+                  children: [
+                    Expanded(
+                        child: Container(
+                            alignment: Alignment.centerLeft,
+                            margin: const EdgeInsets.only(left: 10),
+                            child: currentPage.isBackward
+                                ? IconButton(
+                                    onPressed: () {
+                                      currentPage.pagePop();
+                                    },
+                                    icon: const Icon(
+                                      Icons.arrow_back_sharp,
+                                      color: Colors.white,
+                                    ))
+                                : const SizedBox())),
+                    Container(
+                        alignment: Alignment.center,
+                        child: const Image(
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))
-                        : const Image(
-                            // TODO 改成相對應的字
-                            image: AssetImage(
-                                "assets/backgrounds/Home_KasihLogo.png"))),
-                // TODO starred page
-                Expanded(child: Container())
-              ],
-            )),
+                        //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
+                        ),
+                    // TODO starred page
+                    Expanded(
+                        child: (currentPage.getCurrentPage() == 1)
+                            ? Container(
+                                alignment: Alignment.centerRight,
+                                margin: EdgeInsets.only(
+                                    right: contextHeight * 0.02),
+                                child: IconButton(
+                                  icon: Icon(
+                                    Icons.star,
+                                    size: contextWidth * 0.07,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return FavoritePage(
+                                            translationControl:
+                                                translationControl,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                              )
+                            : const SizedBox())
+                  ],
+                )),
           ),
           backgroundColor: Colors.white,
           resizeToAvoidBottomInset: false,

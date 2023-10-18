@@ -88,13 +88,16 @@ class _RelatedDecreeState extends State<RelatedDecree> {
 
   Widget buildListItem(String title, String decreeUrl) {
     double contextWidth = MediaQuery.of(context).size.width;
-    double textScale = MediaQuery.of(context).textScaleFactor;
+    double textScale = MediaQuery.of(context).textScaler.scale(1);
     return Container(
         margin: EdgeInsets.only(
             left: contextWidth * 0.05, right: contextWidth * 0.05),
         height: 120, // card height
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.0),
+              ),
               splashFactory: InkSparkle.splashFactory,
               backgroundColor: Colors.white,
               foregroundColor: Colors.red[100]),

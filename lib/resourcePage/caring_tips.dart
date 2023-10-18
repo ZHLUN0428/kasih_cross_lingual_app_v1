@@ -18,7 +18,7 @@ class _CaringTipsState extends State<CaringTips> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -57,7 +57,7 @@ class _CaringTipsState extends State<CaringTips> {
       String title, Color color, String imagePath, double textScale) {
     return InkWell(
       onTap: () {
-        print("$title tapped!");
+        debugPrint("$title tapped!");
       },
       child: Card(
         elevation: 0, // 陰影效果
