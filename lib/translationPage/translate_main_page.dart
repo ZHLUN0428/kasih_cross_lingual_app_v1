@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-
+import '../controls/control_audio_transHistory.dart';
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
@@ -113,6 +113,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
               bottomTranslatedText = value.toString();
             });
           }
+          setState(() {
+            var sizedBoxHeight = 0.0;
+          });
         }
       },
       onPanCancel: () async {},
@@ -232,7 +235,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           decoration: InputDecoration(
                             hintText: 'TRANS_TXTINPUT'.tr(),
                             border: InputBorder.none,
-                            contentPadding: const EdgeInsets.only(left: 15.0),
+                            contentPadding: const EdgeInsets.only(left: 16.0),
                           ),
                           style: TextStyle(fontSize: 16 / textScale),
                           focusNode: focusnode,
@@ -251,14 +254,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                               fontSize: 16 / textScale, color: Colors.red),
                         )),
                     // 重新更改成，如果有翻譯的話，就會在這邊呈現，字串初始化會在 build method 中實現，所以不用擔心刪除字串
-                    Container(
-                        // margin: EdgeInsets.only(left: translateTextMargin),
-                        padding: const EdgeInsets.only(left: 15.0),
-                        height: contextHeight * 0.07,
-                        child: SingleChildScrollView(
+                    SizedBox(
+                      height: contextHeight * 0.07,
+                      child: SingleChildScrollView(
                           scrollDirection: Axis.vertical,
-                          child: Text(bottomTranslatedText),
-                        ))
+                          padding: EdgeInsets.only(left:16.0),
+                          child: Text(
+                              bottomTranslatedText,
+                          ),
+                        ),
+                    )
                   ],
                 ),
               ),
@@ -279,7 +284,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.schedule),
+                          icon: Image.asset('assets/backgrounds/history.png',width:26,height:26),
                           onPressed: () {
                             Widget itemHolder = TranslateHistoryPage(
                               translationControl: widget.translationControl,
@@ -299,7 +304,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 alignment: Alignment.center,
                 child: Container(
                   margin: EdgeInsets.only(
-                      left: contextWidth * 0.03, right: contextWidth * 0.03),
+                      top:contextHeight*0.02, left :contextWidth * 0.03, right: contextWidth * 0.03),
                   height: MediaQuery.of(context).size.height * 0.35,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
@@ -332,7 +337,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         .input,
                                     style: TextStyle(
                                         fontSize: 20.0 / textScale,
-                                        fontWeight: FontWeight.w900),
+                                        // fontWeight: FontWeight.w900
+                                    ),
                                   ),
                                   Container(
                                     margin: EdgeInsets.only(
@@ -365,6 +371,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                             Icons.volume_up,
                                             color: Colors.red[200],
                                           )),
+                                      // padding between two iconbuttons
+                                      const SizedBox(width:16),
                                       InkWell(
                                           customBorder: RoundedRectangleBorder(
                                             borderRadius:
