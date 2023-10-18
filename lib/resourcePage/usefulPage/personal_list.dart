@@ -15,7 +15,8 @@ class PersonalList extends StatefulWidget {
 class _PersonalListState extends State<PersonalList> {
   final double listMargin = 20.0.w;
 
-  // TODO: List
+  // TODO: List，這邊可以設計一功能讓使用者可以自己新增功能，egs.
+  // 匯款帳號、電話號碼、某某某功能等
   final List<Map<String, String>> cardData = [
     {
       'name': '匯錢',

@@ -6,7 +6,6 @@ import 'server.dart';
 
 Future<String> translate(
     String translation_text, String orgin, String trans) async {
-  // TODO: 這邊的表達式只是為了應急老師的要求處理的
   var model = 'zh2id_kevin';
   if (orgin == "zh") {
     if (trans == "en") {

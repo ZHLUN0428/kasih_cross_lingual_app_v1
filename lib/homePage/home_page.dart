@@ -113,9 +113,8 @@ class _HomePageState extends State<HomePage> {
               // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "HOME_FEAT_TXT".tr(),
-                style: TextStyle(
-                    fontFamily: "roboto",
-                    fontSize: 24 / textScale), // TODO 改成 global 大小
+                style:
+                    TextStyle(fontFamily: "roboto", fontSize: 24 / textScale),
               ),
             ),
           ),
@@ -310,8 +309,6 @@ class _HomePageState extends State<HomePage> {
     double carouselMargin,
     double textScale,
   ) {
-    // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
-
     return [
       for (var item in homepageCarouselItems)
         Container(
@@ -369,9 +366,9 @@ class UnderConstructionWidget extends StatelessWidget {
       child: Text(
         "Under Construction",
         style: TextStyle(
-          fontSize: 24.0, // TODO 改成 global 大小
-          fontWeight: FontWeight.bold, // 自定义字体粗细
-          color: Colors.red, // 自定义文本颜色
+          fontSize: 24.0,
+          fontWeight: FontWeight.bold,
+          color: Colors.red,
         ),
       ),
     );

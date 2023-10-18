@@ -97,7 +97,7 @@ class _ResourcePageState extends State<ResourcePage> {
 
   Widget buildListItem(
       String title, Color color, String imagePath, Function()? onTap) {
-    double textScale = MediaQuery.of(context).textScaleFactor;
+    double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
       onTap: onTap, // 調用傳入的 onTap 函數
       child: Card(

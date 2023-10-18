@@ -89,7 +89,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
     // final double translateTextMargin = contextWidth * 0.05;
 
-    // TODO 目前就這樣寫，目標找到好的方法把他變更快
     bottomTranslatedText = widget.translationControl.getCurrentTranslation();
     textTranslateTextController.text =
         widget.translationControl.getCurrentInput();

@@ -63,7 +63,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         currentPage: currentPage,
         audioControl: audioController,
         translationControl: translationControl,
-      ), // TODO: 翻譯頁面
+      ), 
 
       ResourcePage(
         currentPage: currentPage,
