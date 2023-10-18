@@ -24,7 +24,7 @@ class _CaringTipsState extends State<CaringTips> {
     // 你要用 text 的話用這個
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [
       [

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,18 +27,14 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double leftRightMargin = contextWidth * 0.07;
     final double dropDownMenuHeight = contextHeight * 0.07;
     languageSet = _buildLanguageSet();
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: Platform.isIOS
-          ? null
-          : AppBar(
-              toolbarHeight: 0,
-            ),
+
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -224,7 +218,6 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
           ],
         ),
       ),
-      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

@@ -84,7 +84,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     // ignore: unused_local_variable
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
     // final double translateTextMargin = contextWidth * 0.05;
@@ -126,7 +126,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
             children: <Widget>[
               //language translate icon
               Card(
-                elevation: 2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+                elevation: 1,
                 child: Container(
                   alignment: Alignment.center,
                   width: double.infinity,
@@ -203,7 +206,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 // alignment:Alignment.center,
                 margin: const EdgeInsets.only(top: 10),
                 width: double.infinity,
-                height: contextHeight * 0.24,
+                height: contextHeight * 0.28,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10.0),
                   color: Colors.grey[300],
@@ -226,7 +229,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         scrollDirection: Axis.vertical,
                         child: TextField(
                           keyboardType: TextInputType.multiline,
-                          maxLines: 5,
+                          // maxLines: 5,
                           minLines: 1,
                           controller: textTranslateTextController,
                           decoration: InputDecoration(

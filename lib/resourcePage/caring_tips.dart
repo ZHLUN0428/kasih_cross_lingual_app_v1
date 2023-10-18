@@ -18,7 +18,7 @@ class _CaringTipsState extends State<CaringTips> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,

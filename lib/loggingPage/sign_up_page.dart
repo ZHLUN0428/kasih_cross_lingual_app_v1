@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/loggingPage/sign_in_page.dart';
@@ -45,11 +43,11 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
-      loggingTextFieldHeight = contextHeight * 0.11;
+      loggingTextFieldHeight = contextHeight * 0.12;
     } else if (contextHeight < 750) {
       loggingTextFieldHeight = contextHeight * 0.105;
     } else {
@@ -58,11 +56,7 @@ class _SignUpPageState extends State<SignUpPage> {
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: Platform.isIOS
-          ? null
-          : AppBar(
-              toolbarHeight: 0,
-            ),
+
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -117,7 +111,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       Container(
                         // 放登入提醒
                         margin: EdgeInsets.only(
-                            top: contextHeight * 0.05,
+                            top: contextHeight * 0.03,
                             left: leftRightMargin,
                             right: leftRightMargin),
                         child: Align(
@@ -376,7 +370,6 @@ class _SignUpPageState extends State<SignUpPage> {
           ],
         ),
       ),
-      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

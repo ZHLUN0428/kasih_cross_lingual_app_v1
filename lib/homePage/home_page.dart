@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
     // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double carouselMargin = contextWidth * 0.05;
     final double carouselHeight = contextHeight * 0.3;
 
@@ -131,12 +131,15 @@ class _HomePageState extends State<HomePage> {
                       height: bottomTwoCardHeight,
                       margin: EdgeInsets.only(bottom: bottomItemMargin),
                       decoration: const BoxDecoration(
+                        shape: BoxShape.rectangle,
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(bottomBorderRadius),
+                              ),
                               splashFactory: InkSparkle.splashFactory,
                               backgroundColor: Colors.white,
                               foregroundColor: Colors.red[100]),
@@ -179,14 +182,16 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
                         // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
@@ -236,14 +241,16 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(
-                            Radius.circular(bottomBorderRadius)),
                       ),
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
                         // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),

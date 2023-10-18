@@ -82,7 +82,7 @@ class _SocialResourcesState extends State<SocialResources> {
   Widget buildListItem(String title, Color color, IconData icon,
       String phoneNumber, BuildContext context) {
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double containerMargin = contextWidth * 0.01;
     return InkWell(
       onTap: () {

@@ -121,7 +121,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // ignore: unused_local_variable
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
 
@@ -218,13 +218,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
 
-    return WillPopScope(
-        onWillPop: () async {
+    return PopScope(
+        canPop: false,
+        onPopInvoked: (_) async {
           if (currentPage.canPop()) {
             currentPage.pagePop();
           }
-
-          return false;
         },
         child: Scaffold(
           appBar: AppBar(

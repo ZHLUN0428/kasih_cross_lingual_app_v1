@@ -18,7 +18,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double leftRightMargin = contextWidth * 0.06;
     final double labelTextMargin = contextWidth * 0.08;
     int countdown = 0;
@@ -30,7 +30,11 @@ class _SetConfigPageState extends State<SetConfigPage> {
       child: Column(
         children: [
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
+            style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+                backgroundColor: Colors.grey[100]),
             onPressed: () {
               Widget widgetHolder =
                   SetLanguagePage(currentPage: widget.currentPage);
@@ -76,8 +80,11 @@ class _SetConfigPageState extends State<SetConfigPage> {
           Container(
             margin: EdgeInsets.only(top: contextHeight * 0.02),
             child: ElevatedButton(
-              style:
-                  ElevatedButton.styleFrom(backgroundColor: Colors.grey[100]),
+              style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10.0),
+                  ),
+                  backgroundColor: Colors.grey[100]),
               onPressed: _signOut, // 這裡進入設定頁面
               child: Container(
                   height: contextHeight * 0.1,
@@ -172,7 +179,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     final List<String> languageSettings = ['zh', 'id', 'en'];
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double leftRightMargin = contextWidth * 0.06;
 
     return Container(
