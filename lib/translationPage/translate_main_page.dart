@@ -9,8 +9,7 @@ import 'mi2sApis/translate.dart';
 
 //initial dropdown_menu content,left right list are both same
 
-String? globalTranslatedText;
-bool istranslating = false;
+
 
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -72,7 +71,15 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     }
     return tempTranslated;
   }
-
+  // void maintofavorite(BuildContext context) async {
+  //   await Navigator.of(context).push(
+  //     MaterialPageRoute(
+  //         builder: (context){
+  //           return FavoritePage();
+  //         },
+  //     ),
+  //   );
+  // }
   @override
   Widget build(BuildContext context) {
     // ignore: unused_local_variable

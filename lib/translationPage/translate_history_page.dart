@@ -4,16 +4,15 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'translate_main_page.dart';
 import '../controls/control_audio_transHistory.dart';
 import '../controls/control_page_and_auth.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
   final IndexControl currentPage;
   final TranslationRecordControl translationControl;
-  final String? translatedText = globalTranslatedText;
+  
   // TranslateHistoryPage(this.translationHistory, {super.key});
-  TranslateHistoryPage(
+  const TranslateHistoryPage(
       {Key? key, required this.translationControl, required this.currentPage})
       : super(key: key);
   @override

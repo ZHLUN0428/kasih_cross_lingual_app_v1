@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-
+import 'package:kasih_cross_lingual_app/translation_record.dart';
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   // currentIndex 只能給主頁使用
@@ -13,6 +13,10 @@ class IndexControl {
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
+
+  List<TranslationRecord> translationHistory = [];
+  List<bool> staricon = [];
+
   Widget poppedWiget = const Placeholder(); // 需要有 init 值，所以放 placeholder
   // 建構式
   IndexControl(
@@ -24,6 +28,14 @@ class IndexControl {
 
   int getCurrentPage() {
     return currentIndex;
+  }
+
+  void pushTranslationHistory(history){
+    translationHistory.add(history);
+  }
+
+  void pushStarIcon(icon){
+    staricon.add(icon);
   }
 
   void setPage(int dest) {
