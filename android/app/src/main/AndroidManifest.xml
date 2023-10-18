@@ -1,9 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" 
+        package="com.ilovetogether.kasih_cross_lingual_app">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
     
     <!-- Provide required visibility configuration for API level 30 and above -->
     <queries>
@@ -20,7 +22,7 @@
     </queries>
 
     <application
-        android:label="kasih_cross_lingual_app"
+        android:label="kasihCrossLingual"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity
