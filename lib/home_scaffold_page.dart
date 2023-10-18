@@ -21,7 +21,7 @@ import 'package:record/record.dart';
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
   const HomePageScaffold({
-    Key? key,
+    super.key,
   });
 
   @override

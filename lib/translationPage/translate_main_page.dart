@@ -9,8 +9,6 @@ import 'mi2sApis/translate.dart';
 
 //initial dropdown_menu content,left right list are both same
 
-
-
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
   final AudioPlayRecordController audioControl;
@@ -71,6 +69,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     }
     return tempTranslated;
   }
+
   // void maintofavorite(BuildContext context) async {
   //   await Navigator.of(context).push(
   //     MaterialPageRoute(
@@ -86,7 +85,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     final double textScale = MediaQuery.of(context).textScaleFactor;
-    final double iconSize = contextWidth * 0.01;
+
     List<DropdownMenuItem<String>> languageSet = _buildLanguageSet();
     // final double translateTextMargin = contextWidth * 0.05;
 

@@ -4,13 +4,13 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import '../controls/control_audio_transHistory.dart';
+import '../controls/control_audio_transhistory.dart';
 import '../controls/control_page_and_auth.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
   final IndexControl currentPage;
   final TranslationRecordControl translationControl;
-  
+
   // TranslateHistoryPage(this.translationHistory, {super.key});
   const TranslateHistoryPage(
       {Key? key, required this.translationControl, required this.currentPage})

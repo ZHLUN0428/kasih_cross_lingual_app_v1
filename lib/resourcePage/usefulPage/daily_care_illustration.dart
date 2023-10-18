@@ -47,7 +47,7 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
                       color: Colors.red,
                     ),
                     onPressed: () {
-                      print('click');
+                      debugPrint('click');
                     },
                   ),
                 ],
@@ -83,7 +83,7 @@ class _DailyCareIllustrationState extends State<DailyCareIllustration> {
                       color: Colors.red,
                     ),
                     onPressed: () {
-                      print('click');
+                      debugPrint('click');
                     },
                   ),
                 ],

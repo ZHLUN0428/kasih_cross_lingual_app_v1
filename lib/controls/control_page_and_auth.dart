@@ -56,7 +56,7 @@ class IndexControl {
     // 推入 stack 中
     widgetStack.add(pushItem);
     debugPrint("type of widget");
-    print(pushItem.runtimeType);
+    debugPrint(pushItem.runtimeType.toString());
 
     // 把新的頁面附值給回傳的目標
     poppedWiget = newItem;

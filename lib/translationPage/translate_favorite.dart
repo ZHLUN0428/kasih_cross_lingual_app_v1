@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../controls/control_audio_transHistory.dart';
+import '../controls/control_audio_transhistory.dart';
 
 class FavoritePage extends StatefulWidget {
   final TranslationRecordControl translationControl;
@@ -71,7 +71,7 @@ class _FavoritePageState extends State<FavoritePage> {
 
   @override
   Widget build(BuildContext context) {
-    print('Translation History :${widget.translationControl}');
+    debugPrint('Translation History :${widget.translationControl}');
 
     return Scaffold(
       appBar: AppBar(

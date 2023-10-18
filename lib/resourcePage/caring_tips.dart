@@ -57,7 +57,7 @@ class _CaringTipsState extends State<CaringTips> {
       String title, Color color, String imagePath, double textScale) {
     return InkWell(
       onTap: () {
-        print("$title tapped!");
+        debugPrint("$title tapped!");
       },
       child: Card(
         elevation: 0, // 陰影效果

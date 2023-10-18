@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'dart:io';
 // mi2s Api 在這邊把語音辨識弄好，然後把他丟到 beforeTranslatedString
 import '../translationPage/mi2sApis/http_stt.dart';
 import '../translationPage/mi2sApis/socket_tts.dart';
@@ -30,7 +29,7 @@ class TranslationRecordControl {
   //use to change the star icon state
   // TODO save to sql
   void togglestarIcon(int index) {
-    print(index);
+    debugPrint(index.toString());
     translationHistory[index].isStarred = !translationHistory[index].isStarred;
   }
 
@@ -51,7 +50,7 @@ class TranslationRecordControl {
   }
 
   void append(TranslationRecord record) {
-    print(translationHistory.length);
+    debugPrint(translationHistory.length.toString());
     translationHistory.add(record);
   }
 

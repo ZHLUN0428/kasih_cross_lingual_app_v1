@@ -66,7 +66,7 @@ class _PersonalListState extends State<PersonalList> {
       String translate, double textScale) {
     return InkWell(
       onTap: () {
-        print("$title tapped!");
+        debugPrint("$title tapped!");
       },
       child: Card(
         elevation: 4, // Adds elevation (shadow) to the card
