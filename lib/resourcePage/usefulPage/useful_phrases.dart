@@ -88,7 +88,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          height: 120, // Card height
+                          height: contextHeight * 0.15, // Card height
                         ),
                       ),
                     ),

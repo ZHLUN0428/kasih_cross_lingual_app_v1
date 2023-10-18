@@ -63,8 +63,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         currentPage: currentPage,
         audioControl: audioController,
         translationControl: translationControl,
-      ), 
-
+      ),
       ResourcePage(
         currentPage: currentPage,
       ),
@@ -242,7 +241,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                     onPressed: () {
                                       currentPage.pagePop();
                                     },
-                                    icon: const Icon(Icons.arrow_back_sharp))
+                                    icon: const Icon(
+                                      Icons.arrow_back_sharp,
+                                      color: Colors.white,
+                                    ))
                                 : const SizedBox())),
                     Container(
                         alignment: Alignment.center,
