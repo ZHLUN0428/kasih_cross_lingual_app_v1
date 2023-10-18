@@ -82,6 +82,7 @@ class _SocialResourcesState extends State<SocialResources> {
   Widget buildListItem(String title, Color color, IconData icon,
       String phoneNumber, BuildContext context) {
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double contextHeight = MediaQuery.of(context).size.height;
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double containerMargin = contextWidth * 0.01;
     return InkWell(
@@ -102,7 +103,7 @@ class _SocialResourcesState extends State<SocialResources> {
             ),
           ],
         ),
-        height: 100, // Container height
+        height: contextHeight * 0.11, // Container height
         child: Row(
           children: [
             Padding(
