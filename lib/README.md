@@ -20,3 +20,12 @@ Framework • revision cab21c213c (5 months ago) • 2023-05-28 18:58:12 -0400
 Engine • revision a03d5c9977
 Tools • Dart 3.1.0 (build 3.1.0-155.0.dev) • DevTools 2.23.1
 ```
+
+# 2023/10/18 -- 更新至 flutter 最新版本
+
+```bash
+Flutter 3.16.0-12.0.pre.118 • channel main • https://github.com/flutter/flutter.git
+Framework • revision 8a4c81b54a (2 hours ago) • 2023-10-18 01:56:30 -0400
+Engine • revision 1de09d13e7
+Tools • Dart 3.3.0 (build 3.3.0-35.0.dev) • DevTools 2.28.1
+```
