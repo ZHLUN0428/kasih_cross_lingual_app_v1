@@ -50,7 +50,7 @@ class _LoggingPageState extends State<LoggingPage> {
 
     return Scaffold(
       // 找不到更好的寫法了
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -100,172 +100,175 @@ class _LoggingPageState extends State<LoggingPage> {
                     borderRadius: BorderRadius.circular(40),
                     color: Colors.white,
                   ),
-                  child: Column(
-                    children: [
-                      Container(
-                        // 放登入提醒
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.03,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "LOGIN_LOGIN_TXT".tr(),
-                            style: TextStyle(fontSize: 24 / textScale),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Container(
+                          // 放登入提醒
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.03,
+                              left: leftRightMargin,
+                              right: leftRightMargin),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              "LOGIN_LOGIN_TXT".tr(),
+                              style: TextStyle(fontSize: 24 / textScale),
+                            ),
                           ),
                         ),
-                      ),
-                      Container(
-                        // 輸入帳號
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.04,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: loggingTextFieldHeight,
-                        child: Column(
-                          children: [
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "LOGIN_EMAIL_TXT".tr(),
-                                style: TextStyle(fontSize: 16 / textScale),
-                              ),
-                            ),
-                            TextField(
-                              decoration: const InputDecoration(
-                                prefixIcon: Icon(Icons.mail),
-                              ),
-                              cursorColor: Colors.red,
-                              controller: emailAddrController,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        // 輸入密碼
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.01,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: loggingTextFieldHeight,
-                        child: Column(
-                          children: [
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "LOGIN_PASSWORD_TXT".tr(),
-                                style: TextStyle(fontSize: 16 / textScale),
-                              ),
-                            ),
-                            TextField(
-                              onChanged: (_) {
-                                setState(() {
-                                  _passwdIsChanged = true;
-                                  _passwdIsViable = true;
-                                  if (passwdController.text.length < 6) {
-                                    _passwdIsTooShort = true;
-                                  } else {
-                                    _passwdIsTooShort = false;
-                                  }
-                                });
-                              },
-                              obscureText: _passwdIsVisible,
-                              decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.key),
-                                suffixIcon: IconButton(
-                                  icon: Icon(!_passwdIsVisible
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined),
-                                  onPressed: () {
-                                    // 傳換 password 是否可以被看到
-                                    setState(() {
-                                      _passwdIsVisible = !_passwdIsVisible;
-                                    });
-                                  },
+                        Container(
+                          // 輸入帳號
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.04,
+                              left: leftRightMargin,
+                              right: leftRightMargin),
+                          height: loggingTextFieldHeight,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "LOGIN_EMAIL_TXT".tr(),
+                                  style: TextStyle(fontSize: 16 / textScale),
                                 ),
                               ),
-                              cursorColor: Colors.red,
-                              controller: passwdController,
-                            ),
-                            // 這邊去偵測輸入的 email 是否正確
-                          ],
+                              TextField(
+                                decoration: const InputDecoration(
+                                  prefixIcon: Icon(Icons.mail),
+                                ),
+                                cursorColor: Colors.red,
+                                controller: emailAddrController,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Container(
-                        // 密碼是否正確
-                        alignment: Alignment.centerLeft,
-                        margin: EdgeInsets.only(
-                            left: leftRightMargin, right: leftRightMargin),
-                        height: contextHeight * 0.04,
-                        child: Text(
-                          !_passwdIsChanged
-                              ? ""
-                              : _passwdIsTooShort
-                                  ? "LOGIN_INVALID_PASSWD_NOTICE".tr()
-                                  : !_passwdIsViable
-                                      ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
-                                      : "",
-                          style: TextStyle(
-                              color: Colors.red, fontSize: 12 / textScale),
+                        Container(
+                          // 輸入密碼
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.01,
+                              left: leftRightMargin,
+                              right: leftRightMargin),
+                          height: loggingTextFieldHeight,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "LOGIN_PASSWORD_TXT".tr(),
+                                  style: TextStyle(fontSize: 16 / textScale),
+                                ),
+                              ),
+                              TextField(
+                                onChanged: (_) {
+                                  setState(() {
+                                    _passwdIsChanged = true;
+                                    _passwdIsViable = true;
+                                    if (passwdController.text.length < 6) {
+                                      _passwdIsTooShort = true;
+                                    } else {
+                                      _passwdIsTooShort = false;
+                                    }
+                                  });
+                                },
+                                obscureText: _passwdIsVisible,
+                                decoration: InputDecoration(
+                                  prefixIcon: const Icon(Icons.key),
+                                  suffixIcon: IconButton(
+                                    icon: Icon(!_passwdIsVisible
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined),
+                                    onPressed: () {
+                                      // 傳換 password 是否可以被看到
+                                      setState(() {
+                                        _passwdIsVisible = !_passwdIsVisible;
+                                      });
+                                    },
+                                  ),
+                                ),
+                                cursorColor: Colors.red,
+                                controller: passwdController,
+                              ),
+                              // 這邊去偵測輸入的 email 是否正確
+                            ],
+                          ),
                         ),
-                      ),
-                      Container(
-                        // 登入按鈕
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.07,
-                            left: leftRightMargin * 2,
-                            right: leftRightMargin * 2),
-                        height: contextHeight * 0.065,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.red),
-                          onPressed: signInWithEmailAndPassword,
-                          child: Container(
-                            alignment: Alignment.center,
-                            child: Text(
-                              "LOGIN_LOGIN_BTN".tr(),
-                              style: TextStyle(
-                                  fontSize: 20 / textScale,
-                                  color: Colors.white),
+                        Container(
+                          // 密碼是否正確
+                          alignment: Alignment.centerLeft,
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          height: contextHeight * 0.04,
+                          child: Text(
+                            !_passwdIsChanged
+                                ? ""
+                                : _passwdIsTooShort
+                                    ? "LOGIN_INVALID_PASSWD_NOTICE".tr()
+                                    : !_passwdIsViable
+                                        ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
+                                        : "",
+                            style: TextStyle(
+                                color: Colors.red, fontSize: 12 / textScale),
+                          ),
+                        ),
+                        Container(
+                          // 登入按鈕
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.07,
+                              left: leftRightMargin * 2,
+                              right: leftRightMargin * 2),
+                          height: contextHeight * 0.065,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red),
+                            onPressed: signInWithEmailAndPassword,
+                            child: Container(
+                              alignment: Alignment.center,
+                              child: Text(
+                                "LOGIN_LOGIN_BTN".tr(),
+                                style: TextStyle(
+                                    fontSize: 20 / textScale,
+                                    color: Colors.white),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      SizedBox(
-                        height: contextHeight * 0.04,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("LOGIN_SIGNUP_REC_TXT".tr(),
-                                style: TextStyle(fontSize: 14 / textScale)),
-                            Container(
-                              margin: const EdgeInsets.only(left: 10),
-                              child: TextButton(
-                                style: TextButton.styleFrom(
-                                    padding: const EdgeInsets.all(0)),
-                                onPressed: () {
-                                  if (Navigator.canPop(context)) {
-                                    Navigator.pop(context);
-                                  } else {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const SignUpPage()));
-                                  }
-                                },
-                                child: Text("LOGIN_SIGNUP_REC_BTN".tr(),
-                                    style: TextStyle(
-                                        fontSize: 15 / textScale,
-                                        color: loggingTextColor,
-                                        decoration: TextDecoration.underline)),
+                        SizedBox(
+                          height: contextHeight * 0.04,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text("LOGIN_SIGNUP_REC_TXT".tr(),
+                                  style: TextStyle(fontSize: 14 / textScale)),
+                              Container(
+                                margin: const EdgeInsets.only(left: 10),
+                                child: TextButton(
+                                  style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.all(0)),
+                                  onPressed: () {
+                                    if (Navigator.canPop(context)) {
+                                      Navigator.pop(context);
+                                    } else {
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const SignUpPage()));
+                                    }
+                                  },
+                                  child: Text("LOGIN_SIGNUP_REC_BTN".tr(),
+                                      style: TextStyle(
+                                          fontSize: 15 / textScale,
+                                          color: loggingTextColor,
+                                          decoration:
+                                              TextDecoration.underline)),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 )),
           ],

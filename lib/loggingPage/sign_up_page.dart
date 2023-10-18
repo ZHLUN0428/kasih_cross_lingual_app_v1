@@ -55,7 +55,7 @@ class _SignUpPageState extends State<SignUpPage> {
     }
     return Scaffold(
       // 找不到更好的寫法了
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
 
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
@@ -106,265 +106,270 @@ class _SignUpPageState extends State<SignUpPage> {
                     borderRadius: BorderRadius.circular(40),
                     color: Colors.white,
                   ),
-                  child: Column(
-                    children: [
-                      Container(
-                        // 放登入提醒
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.03,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "LOGIN_SIGNUP_TITLE".tr(),
-                            style: TextStyle(fontSize: 24 / textScale),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        // 輸入帳號
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.015,
-                            left: leftRightMargin,
-                            right: leftRightMargin),
-                        height: loggingTextFieldHeight,
-                        child: Column(
-                          children: [
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "LOGIN_EMAIL_TXT".tr(),
-                                style: TextStyle(fontSize: 18 / textScale),
-                              ),
-                            ),
-                            TextField(
-                              decoration: const InputDecoration(
-                                prefixIcon: Icon(Icons.mail),
-                              ),
-                              cursorColor: Colors.red,
-                              controller: signupEmailAddrController,
-                              onChanged: (_) {
-                                RegExp regex = RegExp(
-                                    "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}\$");
-                                setState(() {
-                                  emailErrorMessage = "";
-                                  if (signupEmailAddrController.text.isEmpty) {
-                                    return;
-                                  }
-                                  if (regex.hasMatch(
-                                      signupEmailAddrController.text)) {
-                                    _isValidEmailAddr = true;
-                                  } else {
-                                    _isValidEmailAddr = false;
-                                  }
-                                });
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        // 密碼是否正確
-                        alignment: Alignment.topLeft,
-                        margin: EdgeInsets.only(
-                            left: leftRightMargin, right: leftRightMargin),
-                        height: contextHeight * 0.02,
-                        child: Text(
-                          _isValidEmailAddr
-                              ? emailErrorMessage
-                              : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
-                          style: TextStyle(
-                              color: Colors.red, fontSize: 12 / textScale),
-                        ),
-                      ),
-                      Container(
-                        // 輸入密碼
-                        margin: EdgeInsets.only(
-                            left: leftRightMargin, right: leftRightMargin),
-                        height: loggingTextFieldHeight,
-                        child: Column(
-                          children: [
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "LOGIN_PASSWORD_TXT".tr(),
-                                style: TextStyle(fontSize: 18 / textScale),
-                              ),
-                            ),
-                            TextField(
-                              obscureText: false,
-                              decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.key),
-                                suffixIcon: _isPasswdTouched
-                                    ? _passwdIsOK
-                                        ? const Icon(
-                                            Icons.check_circle_outline,
-                                            color: Colors.green,
-                                          )
-                                        : Icon(
-                                            Icons.error_outline_outlined,
-                                            color: Colors.red[100],
-                                          )
-                                    : null,
-                              ),
-                              cursorColor: Colors.red,
-                              controller: signupPasswdController,
-                              onChanged: (_) {
-                                // print(signupPasswdController.text);
-                                // 比對 passwd 是否為正確
-                                RegExp regex = RegExp('^(?!.*[%~]).{6,}\$');
-                                setState(() {
-                                  _isPasswdTouched = true;
-                                  if (signupPasswdController.text.isEmpty) {
-                                    return;
-                                  }
-                                  if (!regex
-                                      .hasMatch(signupPasswdController.text)) {
-                                    _passwdIsOK = false;
-                                  } else {
-                                    _passwdIsOK = true;
-                                  }
-                                });
-                              },
-                            ),
-                            // 這邊去偵測輸入的 email 是否正確
-                          ],
-                        ),
-                      ),
-                      Container(
-                          // margin: EdgeInsets.only(top: .0.h),
-                          alignment: Alignment.topLeft,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Container(
+                          // 放登入提醒
                           margin: EdgeInsets.only(
-                              left: leftRightMargin, right: leftRightMargin),
-                          height: contextHeight * 0.02,
-                          child: Text(
-                            _passwdIsOK
-                                ? ""
-                                : "LOGIN_INVALID_PASSWD_NOTICE".tr(),
-                            style: TextStyle(
-                                color: Colors.red, fontSize: 12 / textScale),
-                          )),
-                      Container(
-                        margin: EdgeInsets.only(
-                            left: leftRightMargin, right: leftRightMargin),
-                        // 驗證密碼
-                        height: loggingTextFieldHeight,
-                        child: Column(
-                          children: [
-                            Align(
-                              alignment: Alignment.topLeft,
-                              child: Text(
-                                "LOGIN_PASSWORD_CONFIRM_TXT".tr(),
-                                style: TextStyle(fontSize: 18 / textScale),
-                              ),
-                            ),
-                            TextField(
-                              obscureText: false,
-                              decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.verified),
-                                suffixIcon: _isPasswdConfirmTouched
-                                    ? _passwdIsValidated
-                                        ? const Icon(
-                                            Icons.check_circle_outline,
-                                            color: Colors.green,
-                                          )
-                                        : Icon(
-                                            Icons.error_outline_outlined,
-                                            color: Colors.red[100],
-                                          )
-                                    : null,
-                              ),
-                              cursorColor: Colors.red,
-                              controller: signupConfirmPasswdController,
-                              onChanged: (_) {
-                                // 確認是否跟密碼完全相同
-                                setState(() {
-                                  _isPasswdConfirmTouched = true;
-                                  if (!_passwdIsOK) {
-                                    _passwdIsValidated = false;
-                                  }
-                                  if (signupPasswdController.text ==
-                                      signupConfirmPasswdController.text) {
-                                    _passwdIsValidated = true;
-                                  } else {
-                                    _passwdIsValidated = false;
-                                  }
-                                });
-                              },
-                            ),
-                            // 這邊去偵測輸入的 email 是否正確
-                          ],
-                        ),
-                      ),
-                      Container(
-                          alignment: Alignment.topLeft,
-                          margin: EdgeInsets.only(
-                              left: leftRightMargin, right: leftRightMargin),
-                          height: contextHeight * 0.02,
-                          child: Text(
-                            _passwdIsValidated
-                                ? ""
-                                : "LOGIN_INVALID_CONFIRMED_PASSWD_NOTICE".tr(),
-                            style: TextStyle(
-                                color: Colors.red, fontSize: 12 / textScale),
-                          )),
-                      Container(
-                        // 註冊／建立帳號
-                        margin: EdgeInsets.only(
-                            top: contextHeight * 0.005,
-                            left: leftRightMargin * 2,
-                            right: leftRightMargin * 2),
-                        height: contextHeight * 0.065,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.red),
-                          onPressed: createUserWithEmailAndPassword,
+                              top: contextHeight * 0.03,
+                              left: leftRightMargin,
+                              right: leftRightMargin),
                           child: Align(
-                            alignment: Alignment.center,
+                            alignment: Alignment.centerLeft,
                             child: Text(
-                              "LOGIN_SIGNUP_REC_BTN".tr(),
-                              style: TextStyle(
-                                  fontSize: 20 / textScale,
-                                  color: Colors.white),
+                              "LOGIN_SIGNUP_TITLE".tr(),
+                              style: TextStyle(fontSize: 24 / textScale),
                             ),
                           ),
                         ),
-                      ),
-                      SizedBox(
-                        height: contextHeight * 0.04,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("LOGIN_BACK_TO_LOGIN_TXT".tr(),
-                                style: TextStyle(fontSize: 14 / textScale)),
-                            Container(
-                              margin: const EdgeInsets.only(left: 5),
-                              child: TextButton(
-                                style: TextButton.styleFrom(
-                                    padding: const EdgeInsets.all(0)),
-                                onPressed: () {
-                                  if (Navigator.canPop(context)) {
-                                    Navigator.pop(context);
-                                  } else {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const LoggingPage()));
-                                  }
+                        Container(
+                          // 輸入帳號
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.015,
+                              left: leftRightMargin,
+                              right: leftRightMargin),
+                          height: loggingTextFieldHeight,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "LOGIN_EMAIL_TXT".tr(),
+                                  style: TextStyle(fontSize: 18 / textScale),
+                                ),
+                              ),
+                              TextField(
+                                decoration: const InputDecoration(
+                                  prefixIcon: Icon(Icons.mail),
+                                ),
+                                cursorColor: Colors.red,
+                                controller: signupEmailAddrController,
+                                onChanged: (_) {
+                                  RegExp regex = RegExp(
+                                      "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}\$");
+                                  setState(() {
+                                    emailErrorMessage = "";
+                                    if (signupEmailAddrController
+                                        .text.isEmpty) {
+                                      return;
+                                    }
+                                    if (regex.hasMatch(
+                                        signupEmailAddrController.text)) {
+                                      _isValidEmailAddr = true;
+                                    } else {
+                                      _isValidEmailAddr = false;
+                                    }
+                                  });
                                 },
-                                child: Text("LOGIN_LOGIN_BTN".tr(),
-                                    style: TextStyle(
-                                        fontSize: 15 / textScale,
-                                        color: signupTextColor,
-                                        decoration: TextDecoration.underline)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          // 密碼是否正確
+                          alignment: Alignment.topLeft,
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          height: contextHeight * 0.02,
+                          child: Text(
+                            _isValidEmailAddr
+                                ? emailErrorMessage
+                                : "LOGIN_INVALID_EMAIL_NOTICE".tr(),
+                            style: TextStyle(
+                                color: Colors.red, fontSize: 12 / textScale),
+                          ),
+                        ),
+                        Container(
+                          // 輸入密碼
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          height: loggingTextFieldHeight,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "LOGIN_PASSWORD_TXT".tr(),
+                                  style: TextStyle(fontSize: 18 / textScale),
+                                ),
+                              ),
+                              TextField(
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  prefixIcon: const Icon(Icons.key),
+                                  suffixIcon: _isPasswdTouched
+                                      ? _passwdIsOK
+                                          ? const Icon(
+                                              Icons.check_circle_outline,
+                                              color: Colors.green,
+                                            )
+                                          : Icon(
+                                              Icons.error_outline_outlined,
+                                              color: Colors.red[100],
+                                            )
+                                      : null,
+                                ),
+                                cursorColor: Colors.red,
+                                controller: signupPasswdController,
+                                onChanged: (_) {
+                                  // print(signupPasswdController.text);
+                                  // 比對 passwd 是否為正確
+                                  RegExp regex = RegExp('^(?!.*[%~]).{6,}\$');
+                                  setState(() {
+                                    _isPasswdTouched = true;
+                                    if (signupPasswdController.text.isEmpty) {
+                                      return;
+                                    }
+                                    if (!regex.hasMatch(
+                                        signupPasswdController.text)) {
+                                      _passwdIsOK = false;
+                                    } else {
+                                      _passwdIsOK = true;
+                                    }
+                                  });
+                                },
+                              ),
+                              // 這邊去偵測輸入的 email 是否正確
+                            ],
+                          ),
+                        ),
+                        Container(
+                            // margin: EdgeInsets.only(top: .0.h),
+                            alignment: Alignment.topLeft,
+                            margin: EdgeInsets.only(
+                                left: leftRightMargin, right: leftRightMargin),
+                            height: contextHeight * 0.02,
+                            child: Text(
+                              _passwdIsOK
+                                  ? ""
+                                  : "LOGIN_INVALID_PASSWD_NOTICE".tr(),
+                              style: TextStyle(
+                                  color: Colors.red, fontSize: 12 / textScale),
+                            )),
+                        Container(
+                          margin: EdgeInsets.only(
+                              left: leftRightMargin, right: leftRightMargin),
+                          // 驗證密碼
+                          height: loggingTextFieldHeight,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.topLeft,
+                                child: Text(
+                                  "LOGIN_PASSWORD_CONFIRM_TXT".tr(),
+                                  style: TextStyle(fontSize: 18 / textScale),
+                                ),
+                              ),
+                              TextField(
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  prefixIcon: const Icon(Icons.verified),
+                                  suffixIcon: _isPasswdConfirmTouched
+                                      ? _passwdIsValidated
+                                          ? const Icon(
+                                              Icons.check_circle_outline,
+                                              color: Colors.green,
+                                            )
+                                          : Icon(
+                                              Icons.error_outline_outlined,
+                                              color: Colors.red[100],
+                                            )
+                                      : null,
+                                ),
+                                cursorColor: Colors.red,
+                                controller: signupConfirmPasswdController,
+                                onChanged: (_) {
+                                  // 確認是否跟密碼完全相同
+                                  setState(() {
+                                    _isPasswdConfirmTouched = true;
+                                    if (!_passwdIsOK) {
+                                      _passwdIsValidated = false;
+                                    }
+                                    if (signupPasswdController.text ==
+                                        signupConfirmPasswdController.text) {
+                                      _passwdIsValidated = true;
+                                    } else {
+                                      _passwdIsValidated = false;
+                                    }
+                                  });
+                                },
+                              ),
+                              // 這邊去偵測輸入的 email 是否正確
+                            ],
+                          ),
+                        ),
+                        Container(
+                            alignment: Alignment.topLeft,
+                            margin: EdgeInsets.only(
+                                left: leftRightMargin, right: leftRightMargin),
+                            height: contextHeight * 0.02,
+                            child: Text(
+                              _passwdIsValidated
+                                  ? ""
+                                  : "LOGIN_INVALID_CONFIRMED_PASSWD_NOTICE"
+                                      .tr(),
+                              style: TextStyle(
+                                  color: Colors.red, fontSize: 12 / textScale),
+                            )),
+                        Container(
+                          // 註冊／建立帳號
+                          margin: EdgeInsets.only(
+                              top: contextHeight * 0.005,
+                              left: leftRightMargin * 2,
+                              right: leftRightMargin * 2),
+                          height: contextHeight * 0.065,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red),
+                            onPressed: createUserWithEmailAndPassword,
+                            child: Align(
+                              alignment: Alignment.center,
+                              child: Text(
+                                "LOGIN_SIGNUP_REC_BTN".tr(),
+                                style: TextStyle(
+                                    fontSize: 20 / textScale,
+                                    color: Colors.white),
                               ),
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ],
+                        SizedBox(
+                          height: contextHeight * 0.04,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text("LOGIN_BACK_TO_LOGIN_TXT".tr(),
+                                  style: TextStyle(fontSize: 14 / textScale)),
+                              Container(
+                                margin: const EdgeInsets.only(left: 5),
+                                child: TextButton(
+                                  style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.all(0)),
+                                  onPressed: () {
+                                    if (Navigator.canPop(context)) {
+                                      Navigator.pop(context);
+                                    } else {
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const LoggingPage()));
+                                    }
+                                  },
+                                  child: Text("LOGIN_LOGIN_BTN".tr(),
+                                      style: TextStyle(
+                                          fontSize: 15 / textScale,
+                                          color: signupTextColor,
+                                          decoration:
+                                              TextDecoration.underline)),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 )),
           ],
