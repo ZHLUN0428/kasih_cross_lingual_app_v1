@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../controls/control_audio_transhistory.dart';
+import '../controls/control_audio_transHistory.dart';
 
 class FavoritePage extends StatefulWidget {
   final TranslationRecordControl translationControl;

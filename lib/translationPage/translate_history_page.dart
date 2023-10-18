@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import '../controls/control_audio_transhistory.dart';
+import '../controls/control_audio_transHistory.dart';
 import '../controls/control_page_and_auth.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
