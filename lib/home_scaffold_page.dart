@@ -21,7 +21,7 @@ import 'package:record/record.dart';
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
   const HomePageScaffold({
-    Key?key,
+    Key? key,
   });
 
   @override
@@ -112,9 +112,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     audioController = AudioPlayRecordController(refresh);
   }
 
-  void goToFavorite(translationHistory){
-
-  }
+  void goToFavorite(translationHistory) {}
   @override
   Widget build(BuildContext context) {
     // 錄音使用
@@ -232,62 +230,58 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
           appBar: AppBar(
             backgroundColor: Colors.red,
             toolbarHeight: appbarHeight,
-            flexibleSpace: SizedBox(
+            flexibleSpace: Container(
+                margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Row(
-                children: [
-                Expanded(
-                    child: Container(
-                        alignment: Alignment.centerLeft,
-                        margin: const EdgeInsets.only(left: 10),
-                        child: currentPage.isBackward
-                            ? IconButton(
-                                onPressed: () {
-                                  currentPage.pagePop();
-                                },
-                                icon: const Icon(Icons.arrow_back_sharp))
-                            : const SizedBox())),
-                Container(
-                    margin: EdgeInsets.only(top: contextHeight * 0.02),
-                    alignment: Alignment.center,
-
-                    child: currentPage.getCurrentPage() == 0
-                        ? const Image(
+                  children: [
+                    Expanded(
+                        child: Container(
+                            alignment: Alignment.centerLeft,
+                            margin: const EdgeInsets.only(left: 10),
+                            child: currentPage.isBackward
+                                ? IconButton(
+                                    onPressed: () {
+                                      currentPage.pagePop();
+                                    },
+                                    icon: const Icon(Icons.arrow_back_sharp))
+                                : const SizedBox())),
+                    Container(
+                        alignment: Alignment.center,
+                        child: const Image(
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))
-
-                    //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
-                        :  currentPage.getCurrentPage() == 1
-                            ?Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween ,
-                              children: [
-                                const Image(
-                                  image:AssetImage("assets/backgrounds/Home_KasihLogo.png"),
-                                ),
-                                IconButton(
-                                  icon:const Icon(Icons.grade_outlined),
-                                  onPressed: (){
+                        //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
+                        ),
+                    // TODO starred page
+                    Expanded(
+                        child: (currentPage.getCurrentPage() == 1)
+                            ? Container(
+                                alignment: Alignment.centerRight,
+                                margin: EdgeInsets.only(
+                                    right: contextHeight * 0.02),
+                                child: IconButton(
+                                  icon: Icon(
+                                    Icons.star,
+                                    size: contextWidth * 0.07,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
-                                          builder:(context){
-                                            return FavoritePage(
-                                              translationHistory: currentPage.translationHistory,
-                                              staricon: currentPage.staricon,
-                                            );
-                                          },
+                                        builder: (context) {
+                                          return FavoritePage(
+                                            translationControl:
+                                                translationControl,
+                                          );
+                                        },
                                       ),
                                     );
                                   },
                                 ),
-                              ],
-                            )
-                            :const Image(
-                            // TODO 改成相對應的字
-                            image: AssetImage(
-                                "assets/backgrounds/Home_KasihLogo.png"))),
-                // TODO starred page
-                Expanded(child: Container())
-              ],
-            )),
+                              )
+                            : const SizedBox())
+                  ],
+                )),
           ),
           backgroundColor: Colors.white,
           resizeToAvoidBottomInset: false,

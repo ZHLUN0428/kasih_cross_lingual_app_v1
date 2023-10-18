@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../translation_record.dart';
+import '../controls/control_audio_transHistory.dart';
 
+class FavoritePage extends StatefulWidget {
+  final TranslationRecordControl translationControl;
 
-class FavoritePage extends StatefulWidget{
-  final List<TranslationRecord> translationHistory;
-  
-  final List<bool> staricon;
-  const FavoritePage({super.key,required this.translationHistory, required this.staricon});
+  const FavoritePage({super.key, required this.translationControl});
   // const FavoritePage({super.key});
   @override
   State<FavoritePage> createState() => _FavoritePageState();
 }
 
-class _FavoritePageState extends State<FavoritePage>{
-  final TextEditingController textTranslateTextController = TextEditingController();
-  List<TranslationRecord> favoriteItems=[];
+class _FavoritePageState extends State<FavoritePage> {
+  final TextEditingController textTranslateTextController =
+      TextEditingController();
+  List<TranslationRecord> favoriteItems = [];
   @override
-  void initState(){
+  void initState() {
     super.initState();
-    for (int i =0;i<widget.translationHistory.length;i++){
-      if(widget.staricon[i]){
-        favoriteItems.add(widget.translationHistory[i]);
+    for (int i = 0;
+        i < widget.translationControl.translationHistory.length;
+        i++) {
+      if (widget.translationControl.isStarred(i)) {
+        favoriteItems.add(widget.translationControl.translationHistory[i]);
       }
     }
   }
@@ -35,6 +36,7 @@ class _FavoritePageState extends State<FavoritePage>{
       // Navigator.pop(context, true);
     }
   }
+
   showAlertDialog(BuildContext context, int index) {
     // Init
     AlertDialog dialog = AlertDialog(
@@ -66,15 +68,16 @@ class _FavoritePageState extends State<FavoritePage>{
           return dialog;
         });
   }
+
   @override
   Widget build(BuildContext context) {
-    print('Translation History :${widget.translationHistory}');
-    print('Star icon:${widget.staricon}');
+    print('Translation History :${widget.translationControl}');
+
     return Scaffold(
-        appBar:AppBar(
-          title: const Text('Translate'),
-          centerTitle:true,
-        ),
+      appBar: AppBar(
+        title: const Text('Translate'),
+        centerTitle: true,
+      ),
       body: Column(
         children: <Widget>[
           // Container(
@@ -120,8 +123,7 @@ class _FavoritePageState extends State<FavoritePage>{
                                   record.translatedText,
                                   textAlign: TextAlign.start,
                                   style: const TextStyle(
-                                      fontSize: 16.0,
-                                      color: Colors.black),
+                                      fontSize: 16.0, color: Colors.black),
                                 ),
                                 const Spacer(),
                                 IconButton(
