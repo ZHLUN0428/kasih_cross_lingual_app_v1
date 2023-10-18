@@ -1,12 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 // firebase
 
 import 'set_language_page.dart';
 import 'sign_up_page.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class LoggingPage extends StatefulWidget {
   const LoggingPage({super.key});
@@ -38,19 +39,25 @@ class _LoggingPageState extends State<LoggingPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.07;
-    double loggingTextFieldHeight;
+    double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
       loggingTextFieldHeight = contextHeight * 0.11;
+    } else if (contextHeight < 750) {
+      loggingTextFieldHeight = contextHeight * 0.105;
     } else {
       loggingTextFieldHeight = contextHeight * 0.09;
     }
+
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: Platform.isIOS
+          ? null
+          : AppBar(
+              toolbarHeight: 0,
+            ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -112,7 +119,7 @@ class _LoggingPageState extends State<LoggingPage> {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "LOGIN_LOGIN_TXT".tr(),
-                            style: TextStyle(fontSize: 24.sp),
+                            style: TextStyle(fontSize: 24 / textScale),
                           ),
                         ),
                       ),
@@ -129,7 +136,7 @@ class _LoggingPageState extends State<LoggingPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_EMAIL_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 16 / textScale),
                               ),
                             ),
                             TextField(
@@ -155,7 +162,7 @@ class _LoggingPageState extends State<LoggingPage> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 "LOGIN_PASSWORD_TXT".tr(),
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 16 / textScale),
                               ),
                             ),
                             TextField(
@@ -206,7 +213,8 @@ class _LoggingPageState extends State<LoggingPage> {
                                   : !_passwdIsViable
                                       ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
                                       : "",
-                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                          style: TextStyle(
+                              color: Colors.red, fontSize: 12 / textScale),
                         ),
                       ),
                       Container(
@@ -216,13 +224,17 @@ class _LoggingPageState extends State<LoggingPage> {
                             left: leftRightMargin * 2,
                             right: leftRightMargin * 2),
                         height: contextHeight * 0.065,
-                        child: FilledButton(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red),
                           onPressed: signInWithEmailAndPassword,
-                          child: Align(
+                          child: Container(
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_LOGIN_BTN".tr(),
-                              style: TextStyle(fontSize: 20.sp),
+                              style: TextStyle(
+                                  fontSize: 20 / textScale,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -233,7 +245,7 @@ class _LoggingPageState extends State<LoggingPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text("LOGIN_SIGNUP_REC_TXT".tr(),
-                                style: TextStyle(fontSize: 14.sp)),
+                                style: TextStyle(fontSize: 14 / textScale)),
                             Container(
                               margin: const EdgeInsets.only(left: 10),
                               child: TextButton(
@@ -252,7 +264,7 @@ class _LoggingPageState extends State<LoggingPage> {
                                 },
                                 child: Text("LOGIN_SIGNUP_REC_BTN".tr(),
                                     style: TextStyle(
-                                        fontSize: 15.sp,
+                                        fontSize: 15 / textScale,
                                         color: loggingTextColor,
                                         decoration: TextDecoration.underline)),
                               ),
@@ -266,7 +278,7 @@ class _LoggingPageState extends State<LoggingPage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomAppBar(),
+      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

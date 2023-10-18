@@ -1,21 +1,14 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import '../translation_record.dart';
-import '/homePage/home_page.dart';
-import '../control_page_and_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import 'translate_main_page.dart';
-import 'package:flutter/foundation.dart';
+
+import '../translation_record.dart';
 
 
 class FavoritePage extends StatefulWidget{
   final List<TranslationRecord> translationHistory;
-  final String? translatedText = globalTranslatedText;
+  
   final List<bool> staricon;
-  FavoritePage({super.key,required this.translationHistory, required this.staricon});
+  const FavoritePage({super.key,required this.translationHistory, required this.staricon});
   // const FavoritePage({super.key});
   @override
   State<FavoritePage> createState() => _FavoritePageState();

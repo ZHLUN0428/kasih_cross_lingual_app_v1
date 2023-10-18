@@ -1,13 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import '/homePage/home_page.dart';
-import '../control_page_and_auth.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import 'translate_main_page.dart';
-import 'package:flutter/foundation.dart';
+
 
 const List<String> dropDownList = <String>[
   'Indonesian',
@@ -26,14 +19,6 @@ class _RecordPageState extends State<RecordPage>{
   final TextEditingController textTranslateTextController = TextEditingController();
   String dropDownLeft = "English";
   String dropDownRight = "Chinese";
-  @override
-  void initState(){
-    super.initState();
-    String temp = textTranslateTextController.text;
-    setState(() {
-
-    });
-  }
   void swapLanguage(){
     setState(() {
       final temp = dropDownLeft;

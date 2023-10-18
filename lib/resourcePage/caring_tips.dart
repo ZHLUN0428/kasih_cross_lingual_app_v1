@@ -1,8 +1,8 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class CaringTips extends StatefulWidget {
   const CaringTips({Key? key, required this.currentPage}) : super(key: key);
@@ -16,6 +16,9 @@ class _CaringTipsState extends State<CaringTips> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -34,11 +37,14 @@ class _CaringTipsState extends State<CaringTips> {
                 padding: const EdgeInsets.only(top: 16.0),
                 // 第一個card和appbar之間的間距
                 child: buildListItem("General Caring Skills", Colors.white,
-                    "assets/backgrounds/general_caring.png"),
+                    "assets/backgrounds/general_caring.png", textScale),
               );
             } else if (index == 1) {
-              return buildListItem("    Taking Care of \nDementia Patients",
-                  Colors.white, "assets/backgrounds/taking_care.png");
+              return buildListItem(
+                  "    Taking Care of \nDementia Patients",
+                  Colors.white,
+                  "assets/backgrounds/taking_care.png",
+                  textScale);
             }
             return const SizedBox(); // 防止錯誤
           },
@@ -47,7 +53,8 @@ class _CaringTipsState extends State<CaringTips> {
     );
   }
 
-  Widget buildListItem(String title, Color color, String imagePath) {
+  Widget buildListItem(
+      String title, Color color, String imagePath, double textScale) {
     return InkWell(
       onTap: () {
         print("$title tapped!");
@@ -74,12 +81,13 @@ class _CaringTipsState extends State<CaringTips> {
                 height: 120, // card height
               ),
             ),
-            Positioned.fill( //position a child widget in a stack
+            Positioned.fill(
+              //position a child widget in a stack
               child: Center(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 24,
+                  style: TextStyle(
+                    fontSize: 24 / textScale,
                     color: Colors.white,
                   ),
                 ),

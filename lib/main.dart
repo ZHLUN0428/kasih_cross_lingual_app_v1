@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; // 頁面多語言
@@ -7,7 +9,6 @@ import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'diverse_flow.dart';
-import 'control_page_and_auth.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
@@ -43,8 +44,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // TODO: 安卓上面可以，之後去其他設定看看
-
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    if (Platform.isAndroid) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    } else if (Platform.isIOS) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarBrightness: Brightness.light,
       statusBarIconBrightness: Brightness.dark,
@@ -61,6 +65,7 @@ class MyApp extends StatelessWidget {
           locale: context.locale,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
+            primaryColor: Colors.red,
             primarySwatch: Colors.red,
           ),
           // 根據有沒有登入，會進入一個分流頁面，這個分流頁面將會寫在最外面
@@ -69,4 +74,25 @@ class MyApp extends StatelessWidget {
       },
     );
   }
+}
+
+void errorAlertPopOut() async {
+  return showDialog<void>(
+    context: navigatorKey.currentContext!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("ALERT_ERROR_TITLE".tr()),
+        content: Text("ALERT_ERROR_CONTENT".tr()),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
+              Navigator.of(context).pop();
+            },
+            child: Text("ALERT_ACCEPT".tr()),
+          ),
+        ],
+      );
+    },
+  );
 }

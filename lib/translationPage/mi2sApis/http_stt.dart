@@ -3,19 +3,20 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'translate.dart';
-import 'package:easy_localization/easy_localization.dart';
+
 import 'server.dart';
 
 Future<List<String>> speech2text(
     String base64String, String origin, String trans) async {
   var serviceId = "";
-  if (origin == '中文'.tr()) {
+
+  if (origin == "zh") {
     serviceId = 'A004';
-  } else if (origin == '英文'.tr()) {
+  } else if (origin == "en") {
     serviceId = 'A006';
-  } else if (origin == '印尼文'.tr()) {
+  } else if (origin == "id") {
     serviceId = 'A007';
-  } else if (origin == '台語'.tr()) {
+  } else if (origin == "tai") {
     serviceId = 'A005';
   }
 
@@ -31,7 +32,7 @@ Future<List<String>> speech2text(
       "service_id": serviceId,
     }),
   );
-
+  print(response.body);
   if (response.statusCode == 200) {
     print(response.statusCode.toString());
     var textResponse = jsonDecode(response.body);

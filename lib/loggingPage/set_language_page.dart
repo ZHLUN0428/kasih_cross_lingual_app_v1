@@ -1,5 +1,6 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,22 +23,24 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
   @override
   void initState() {
     super.initState();
-    languageSet = _buildLanguageSet();
   }
 
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.07;
     final double dropDownMenuHeight = contextHeight * 0.07;
-
+    languageSet = _buildLanguageSet();
     return Scaffold(
       // 找不到更好的寫法了
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: Platform.isIOS
+          ? null
+          : AppBar(
+              toolbarHeight: 0,
+            ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -100,7 +103,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "LOGIN_SETLANG_SELECT_TITLE".tr(),
-                            style: TextStyle(fontSize: 24.sp),
+                            style: TextStyle(fontSize: 24 / textScale),
                           ),
                         ),
                       ),
@@ -114,7 +117,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_ORIG_LANG_TXT".tr(),
-                          style: TextStyle(fontSize: 18.sp),
+                          style: TextStyle(fontSize: 18 / textScale),
                         ),
                       ),
                       Container(
@@ -140,7 +143,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                         height: contextHeight * 0.04,
                         child: Text(
                           "LOGIN_SETLANG_TARG_LANG_TXT".tr(),
-                          style: TextStyle(fontSize: 18.sp),
+                          style: TextStyle(fontSize: 18 / textScale),
                         ),
                       ),
                       Container(
@@ -164,7 +167,9 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             left: leftRightMargin * 2,
                             right: leftRightMargin * 2),
                         height: contextHeight * 0.065,
-                        child: FilledButton(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red),
                           onPressed: () async {
                             final navigator = Navigator.of(context);
                             await setPreference();
@@ -181,7 +186,9 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             alignment: Alignment.center,
                             child: Text(
                               "LOGIN_CONTINUE_TXT".tr(),
-                              style: TextStyle(fontSize: 20.sp),
+                              style: TextStyle(
+                                  fontSize: 20 / textScale,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -207,7 +214,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                             style: TextStyle(
                                 color: Colors.red,
                                 decoration: TextDecoration.underline,
-                                fontSize: 15.sp),
+                                fontSize: 15 / textScale),
                           ),
                         ),
                       )
@@ -217,7 +224,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomAppBar(),
+      bottomNavigationBar: Platform.isIOS ? null : const BottomAppBar(),
     );
   }
 

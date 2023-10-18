@@ -1,21 +1,20 @@
-//below is the Translate History new page,it will show the all the translate history in new page
-import 'package:easy_localization/easy_localization.dart';
+//below is the Translate History icon 's new page,it will show the all the translate history in new page
+
+// ignore_for_file: unused_local_variable
+
 import 'package:flutter/material.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import '../translation_record.dart';
-import '/homePage/home_page.dart';
-import '../control_page_and_auth.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:gzx_dropdown_menu/gzx_dropdown_menu.dart';
-import 'translate_main_page.dart';
-import 'package:flutter/foundation.dart';
+import '../controls/control_audio_transHistory.dart';
+import '../controls/control_page_and_auth.dart';
 
 class TranslateHistoryPage extends StatefulWidget {
-  final List<TranslationRecord> translationHistory;
-  final String? translatedText = globalTranslatedText;
+  final IndexControl currentPage;
+  final TranslationRecordControl translationControl;
+  
   // TranslateHistoryPage(this.translationHistory, {super.key});
-  TranslateHistoryPage({Key? key, required this.translationHistory}) : super(key: key);
+  const TranslateHistoryPage(
+      {Key? key, required this.translationControl, required this.currentPage})
+      : super(key: key);
   @override
   State<TranslateHistoryPage> createState() => _TranslateHistoryPageState();
 }
@@ -27,9 +26,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   }
 
   void deleteitem(int index) {
-    if (index >= 0 && index < widget.translationHistory.length) {
+    if (index >= 0 && index < widget.translationControl.length()) {
       setState(() {
-        widget.translationHistory.removeAt(index);
+        widget.translationControl.remove(index);
       });
       // Navigator.pop(context, true);
     }
@@ -71,91 +70,75 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   //translate history page implementation
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Translate'),
-        centerTitle:true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.grade_outlined),
-            onPressed: (){},
-          ),
-        ],
-      ),
-      body: Column(
-        children: <Widget>[
-          Container(
-            margin: const EdgeInsets.only(top: 20.0, left: 10.0),
-            alignment: Alignment.centerLeft,
-            child: const Text(
-              'Translate History',
-              style: TextStyle(
-                fontSize: 24.0,
-              ),
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
+    return Column(
+      children: <Widget>[
+        Container(
+          margin: const EdgeInsets.only(top: 20.0, left: 10.0),
+          alignment: Alignment.centerLeft,
+          child: Text(
+            'TRANS_HISTORY_TXT'.tr(),
+            style: TextStyle(
+              fontSize: 24 / textScale,
             ),
           ),
-          SingleChildScrollView(
-            child: Container(
-              alignment: Alignment.center,
-              child: Container(
-                margin: EdgeInsets.only(top: 20.0.h),
-                width: double.infinity,
-                height: MediaQuery.of(context).size.height * 0.8,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.0),
-                ),
-                child: ListView.builder(
-                    itemCount: widget.translationHistory.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      TranslationRecord record = widget.translationHistory[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 8.0, horizontal: 16.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey),
-                            borderRadius: BorderRadius.circular(10.0),
+        ),
+        Expanded(
+          child: ListView.builder(
+              itemCount: widget.translationControl.length(),
+              itemBuilder: (BuildContext context, int index) {
+                int reverseIndex =
+                    (widget.translationControl.length() - 1) - index;
+                TranslationRecord record =
+                    widget.translationControl.getItem(reverseIndex);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 16.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
+                    child: ListTile(
+                      title: Text(
+                        record.input,
+                        textAlign: TextAlign.start,
+                      ),
+                      subtitle: Row(
+                        children: <Widget>[
+                          Text(
+                            record.translatedText,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                                fontSize: 16 / textScale, color: Colors.black),
                           ),
-                          child: ListTile(
-                            title: Text(
-                              record.input,
-                              textAlign: TextAlign.start,
-                            ),
-                            subtitle: Row(
-                              children: <Widget>[
-                                 Text(
-                                  record.translatedText,
-                                  textAlign: TextAlign.start,
-                                  style: const TextStyle(
-                                      fontSize: 16.0,
-                                    color: Colors.black),
-                                  ),
-                                  const Spacer(),
-                                  IconButton(
-                                    icon: const Icon(Icons.volume_up),
-                                    onPressed: () {},
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.content_copy_outlined),
-                                    onPressed: () {},
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.grade_outlined),
-                                    onPressed: () {
-                                      // showAlertDialog(context, index);
-                                    },
-                                  ),
-                              ],
-                            ),
+                          const Spacer(),
+                          IconButton(
+                            icon: const Icon(Icons.volume_up),
+                            onPressed: () {
+                              widget.translationControl.play(reverseIndex);
+                            },
                           ),
-                        ),
-                      );
-                    }),
-              ),
-            ),
-          ),
-        ],
-      ),
+                          IconButton(
+                            icon: const Icon(Icons.content_copy_outlined),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () {
+                              showAlertDialog(context, reverseIndex);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }),
+        )
+      ],
     );
   }
 }

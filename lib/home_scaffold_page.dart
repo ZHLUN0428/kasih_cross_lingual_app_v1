@@ -1,15 +1,22 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
-import 'package:circle_flags/circle_flags.dart';
-import 'package:kasih_cross_lingual_app/translationPage/translate_record_page.dart';
-import 'control_page_and_auth.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:vibration/vibration.dart';
+
+// 控制用
+import 'controls/control_audio_transHistory.dart';
+import 'controls/control_page_and_auth.dart';
+
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
-import 'translationPage/translate_record_page.dart';
-import 'translationPage/translate_favorite.dart';
-import 'package:kasih_cross_lingual_app/translation_record.dart';
+import 'package:record/record.dart';
+
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
 class HomePageScaffold extends StatefulWidget {
@@ -20,35 +27,49 @@ class HomePageScaffold extends StatefulWidget {
   @override
   State<HomePageScaffold> createState() => _HomePageScaffoldState();
 }
-// List<TranslationRecord> translationHistory = translationHistory;
-// List<bool> staricon = staricon;
-class _HomePageScaffoldState extends State<HomePageScaffold> {
+
+class _HomePageScaffoldState extends State<HomePageScaffold>
+    with TickerProviderStateMixin {
+  // 錄音參數
+  int recordNumber = 0;
+  bool isRecord = false; //當前是否正在錄音
+  late AudioPlayRecordController audioController;
+  final TranslationRecordControl translationControl =
+      TranslationRecordControl();
+  AudioEncoder encoder = AudioEncoder.wav;
+  final audioPlayer = AudioPlayer();
   // NOTE all variable
   late IndexControl currentPage;
   late Widget _body;
   // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
-
   final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
     FloatingActionButtonLocation.centerDocked,
     offsetX: 0,
     offsetY: 15,
   );
 
+  // 動畫
+
+  bool _isLongPressed = false;
+
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
     return [
       HomePage(
+        // 主頁
         currentPage: currentPage,
       ),
       TranslateMainPage(
         currentPage: currentPage,
+        audioControl: audioController,
+        translationControl: translationControl,
       ), // TODO: 翻譯頁面
 
       ResourcePage(
         currentPage: currentPage,
       ),
-
       SetConfigPage(
+        // 設定葉面
         currentPage: currentPage,
       )
     ];
@@ -81,7 +102,14 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   void initState() {
     super.initState();
 
+    if (Platform.isIOS) {
+      encoder = AudioEncoder.pcm16bit;
+    } else {
+      encoder = AudioEncoder.wav;
+    }
+
     currentPage = IndexControl(0, refresh, false, context);
+    audioController = AudioPlayRecordController(refresh);
   }
 
   void goToFavorite(translationHistory){
@@ -89,30 +117,99 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
   }
   @override
   Widget build(BuildContext context) {
+    // 錄音使用
+
+    final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    // ignore: unused_local_variable
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
+
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    final dynamic myFloatingButton = SizedBox(
-      height: contextWidth * 0.15,
-      width: contextWidth * 0.15,
-      child: GestureDetector(
-        onLongPress: () {
-          // ignore: avoid_print
-          print(1); // TODO 錄音按鈕設置放這邊
-          // animation Here
-        },
-        child: FloatingActionButton(
-          onPressed: () {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                  builder: (context) => RecordPage()),
-            );
+
+    final dynamic myFloatingButton = GestureDetector(
+      onLongPressStart: (_) async {
+        // 首先設定，為了使按鈕變白
+        setState(() {
+          isRecord = true;
+          _isLongPressed = true;
+        });
+        // 震動一下 讓你上天，等一下就好了喔寶貝
+        await Vibration.hasVibrator().then(
+          (value) {
+            if (value == true) {
+              Vibration.vibrate(duration: 10, amplitude: 255);
+            }
           },
-          child: const Icon(
+        );
+        // 等意下要錄音
+        if (await record.hasPermission()) {
+          Directory tempDir = await getTemporaryDirectory();
+          audioController
+              .setAudioPath('${tempDir.path}/record$recordNumber.wav');
+          recordNumber++;
+          debugPrint(audioController.getCurrentAudioPath());
+
+          await record.start(
+            numChannels: 1,
+            path: audioController.getCurrentAudioPath(),
+            encoder: encoder,
+            bitRate: 128000,
+            samplingRate: 16000,
+          );
+          setState(() {
+            isRecord = true;
+          });
+        }
+      },
+      onLongPressEnd: (_) async {
+        // 按鈕變回紅色
+        setState(() {
+          isRecord = false;
+          _isLongPressed = false;
+        });
+        // 震動一下，好色
+        await Vibration.hasVibrator().then(
+          (value) {
+            if (value == true) {
+              Vibration.vibrate(duration: 10, amplitude: 255);
+            }
+          },
+        );
+        await record.stop();
+        var fileBytes =
+            await File(audioController.getCurrentAudioPath()).readAsBytes();
+        audioController.setBase64String(base64Encode(fileBytes));
+        isRecord = false;
+
+        List<String> value = await audioController.recognitionCurrentString();
+        TranslationRecord transLog = TranslationRecord(
+          input: value[0],
+          translatedText: value[1],
+          audioPath: value[2],
+          targetLanguage: value[3],
+        );
+        translationControl.setCurrentInput(value[0]);
+        translationControl.setCurrentTranslation(value[1]);
+        translationControl.append(transLog);
+        // 到翻譯頁面
+
+        currentPage.setPage(1);
+      },
+      child: SizedBox(
+        // (contextWidth + _controller.value * 1000) * 0.18
+        height: contextWidth * 0.16,
+        width: contextWidth * 0.16,
+        child: FloatingActionButton(
+          shape: const CircleBorder(),
+          backgroundColor: _isLongPressed ? Colors.white : Colors.red,
+          onPressed: () {},
+          child: Icon(
             Icons.mic_rounded,
+            color: _isLongPressed ? Colors.red : Colors.white,
             size: 50.0,
           ),
         ),
@@ -124,9 +221,16 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
         : differentPages[currentPage.getCurrentPage()];
 
     return WillPopScope(
-        onWillPop: () async => false,
+        onWillPop: () async {
+          if (currentPage.canPop()) {
+            currentPage.pagePop();
+          }
+
+          return false;
+        },
         child: Scaffold(
           appBar: AppBar(
+            backgroundColor: Colors.red,
             toolbarHeight: appbarHeight,
             flexibleSpace: SizedBox(
                 child: Row(
@@ -180,6 +284,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold> {
                             // TODO 改成相對應的字
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))),
+                // TODO starred page
                 Expanded(child: Container())
               ],
             )),

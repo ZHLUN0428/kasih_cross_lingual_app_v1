@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/social_resources.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/useful_phrases.dart';
-import 'caring_tips.dart';
-import '../control_page_and_auth.dart';
+
+import 'socialResourcesPage/social_resources.dart';
+import 'usefulPage/useful_phrases.dart';
+import 'caringTipsPage/caring_tips.dart';
+import 'decreePage/decree_page.dart';
+import '../controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({Key? key, required this.currentPage}) : super(key: key);
@@ -15,10 +16,64 @@ class ResourcePage extends StatefulWidget {
 }
 
 class _ResourcePageState extends State<ResourcePage> {
-  final double listMargin = 20.0.w;
-
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    // final double textScale = MediaQuery.of(context).textScaleFactor;
+    final double listMargin = contextWidth * 0.04;
+    //buildListItem(String title, Color color, String imagePath,
+    //Function()? onTap, double textScale)
+    // 改成用這邊新增
+    List<List<dynamic>> cardItems = [
+      [
+        "RES_MAIN_CARE".tr(),
+        Colors.white,
+        "assets/backgrounds/caring_tips.png",
+        () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = CaringTips(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_MAIN_PHRASES".tr(),
+        Colors.white,
+        "assets/backgrounds/useful_phrases.png",
+        () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = UsefulPhrases(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_MAIN_SOCIAL".tr(),
+        Colors.white,
+        "assets/backgrounds/social_resources.png",
+        () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = SocialResources(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_DECREE_TXT".tr(),
+        Colors.white,
+        "assets/backgrounds/law_icon.png",
+        () {
+          Widget itemHolder = RelatedDecree(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ]
+    ];
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -26,45 +81,14 @@ class _ResourcePageState extends State<ResourcePage> {
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),
         child: ListView.separated(
-          itemCount: 3, // card number
+          itemCount: cardItems.length, // card number
           separatorBuilder: (context, index) {
-            return const SizedBox(height: 16.0); // card space
+            return SizedBox(height: contextHeight * 0.01); // card space
           },
           // build card(名稱，顏色，圖片路徑)
           itemBuilder: (context, index) {
-            if (index == 0) {
-              return Padding(
-                padding: const EdgeInsets.only(top: 16.0),
-                // 第一個card和appbar之間的間距
-                child: buildListItem("Caring Tips", Colors.white,
-                    "assets/backgrounds/caring_tips.png", () {
-                  // 點擊卡片時，導航到目標頁面
-                  Widget itemHolder = CaringTips(
-                    currentPage: widget.currentPage,
-                  );
-                  widget.currentPage.pagePush(context.widget, itemHolder);
-                }),
-              );
-            } else if (index == 1) {
-              return buildListItem("Useful Phrases", Colors.white,
-                  "assets/backgrounds/useful_phrases.png", () {
-                // 點擊卡片時，導航到目標頁面
-                Widget itemHolder = UsefulPhrases(
-                  currentPage: widget.currentPage,
-                );
-                widget.currentPage.pagePush(context.widget, itemHolder);
-              });
-            } else if (index == 2) {
-              return buildListItem("Social Resources", Colors.white,
-                  "assets/backgrounds/social_resources.png", () {
-                // 點擊卡片時，導航到目標頁面
-                Widget itemHolder = SocialResources(
-                  currentPage: widget.currentPage,
-                );
-                widget.currentPage.pagePush(context.widget, itemHolder);
-              });
-            }
-            return const SizedBox(); // 防止錯誤
+            return buildListItem(cardItems[index][0], cardItems[index][1],
+                cardItems[index][2], cardItems[index][3]);
           },
         ),
       ),
@@ -73,6 +97,7 @@ class _ResourcePageState extends State<ResourcePage> {
 
   Widget buildListItem(
       String title, Color color, String imagePath, Function()? onTap) {
+    double textScale = MediaQuery.of(context).textScaleFactor;
     return InkWell(
       onTap: onTap, // 調用傳入的 onTap 函數
       child: Card(
@@ -92,8 +117,8 @@ class _ResourcePageState extends State<ResourcePage> {
                   child: Center(
                     child: Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 24, // text size
+                      style: TextStyle(
+                        fontSize: 24 / textScale, // text size
                         color: Colors.black, //text color
                       ),
                     ),

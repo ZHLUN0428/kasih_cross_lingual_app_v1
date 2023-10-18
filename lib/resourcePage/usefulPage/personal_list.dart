@@ -1,12 +1,12 @@
+// ignore_for_file: unused_local_variable, unused_import
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'resource_main_page.dart';
-import '../control_page_and_auth.dart';
+import '../../controls/control_page_and_auth.dart';
 
 class PersonalList extends StatefulWidget {
-  const PersonalList({Key? key, required this.currentPage})
-      : super(key: key);
+  const PersonalList({Key? key, required this.currentPage}) : super(key: key);
   final IndexControl currentPage;
   @override
   State<PersonalList> createState() => _PersonalListState();
@@ -29,6 +29,9 @@ class _PersonalListState extends State<PersonalList> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -47,11 +50,11 @@ class _PersonalListState extends State<PersonalList> {
               padding: const EdgeInsets.only(top: 16.0),
               // Spacing between the first card and app bar
               child: buildListItem(
-                cardInfo['name'] ?? '', // Get name
-                Colors.white,
-                Icons.arrow_right,
-                cardInfo['translate'] ?? '',
-              ),
+                  cardInfo['name'] ?? '', // Get name
+                  Colors.white,
+                  Icons.arrow_right,
+                  cardInfo['translate'] ?? '',
+                  textScale),
             );
           },
         ),
@@ -59,8 +62,8 @@ class _PersonalListState extends State<PersonalList> {
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, IconData icon, String translate) {
+  Widget buildListItem(String title, Color color, IconData icon,
+      String translate, double textScale) {
     return InkWell(
       onTap: () {
         print("$title tapped!");
@@ -86,16 +89,16 @@ class _PersonalListState extends State<PersonalList> {
                       maxLines: 2, // Show at most 1 line of text
                       overflow: TextOverflow
                           .ellipsis, // Show ellipsis (...) if text overflows
-                      style: const TextStyle(
-                        fontSize: 18,
+                      style: TextStyle(
+                        fontSize: 18 / textScale,
                         color: Colors.black,
                       ),
                     ),
                     const SizedBox(height: 8.0), // Vertical spacing
                     Text(
                       translate,
-                      style: const TextStyle(
-                        fontSize: 15,
+                      style: TextStyle(
+                        fontSize: 15 / textScale,
                         color: Colors.black, // or any other color
                       ),
                     ),

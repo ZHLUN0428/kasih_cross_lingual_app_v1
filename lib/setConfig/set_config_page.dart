@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // 用來調整高度
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
 
-import '../control_page_and_auth.dart';
+import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
   final IndexControl currentPage;
@@ -19,6 +18,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.06;
     final double labelTextMargin = contextWidth * 0.08;
     int countdown = 0;
@@ -57,13 +57,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
                     Expanded(
                       child: Text(
                         "ACC_HOME_LANG_BTN".tr(),
-                        style:
-                            TextStyle(fontSize: 28.sp, color: Colors.black54),
+                        style: TextStyle(
+                            fontSize: 28 / textScale, color: Colors.black54),
                       ),
                     ),
                     Container(
-                      margin: EdgeInsets.only(left: 16.w),
-                      width: 24.w,
+                      margin: const EdgeInsets.only(left: 16),
+                      width: 24,
                       child: const Icon(
                         Icons.arrow_right,
                         color: Colors.black54,
@@ -97,13 +97,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
                       Expanded(
                         child: Text(
                           "ACC_LOGOUT_BTN".tr(),
-                          style:
-                              TextStyle(fontSize: 28.sp, color: Colors.black54),
+                          style: TextStyle(
+                              fontSize: 28 / textScale, color: Colors.black54),
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(left: 16.w),
-                        width: 24.w,
+                        margin: const EdgeInsets.only(left: 16),
+                        width: 24,
                         child: const Icon(
                           Icons.arrow_right,
                           color: Colors.black54,
@@ -126,7 +126,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
               child: GestureDetector(
                 onTap: () async {
                   countdown++;
-                  print(countdown);
+                  // debugPrint(countdown);
                   if (countdown > 15) {
                     countdown = 0;
                     easterEgg(context);
@@ -172,6 +172,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     final List<String> languageSettings = ['zh', 'id', 'en'];
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double leftRightMargin = contextWidth * 0.06;
 
     return Container(
@@ -182,10 +183,10 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
       child: Column(children: [
         Container(
           alignment: Alignment.centerLeft,
-          margin: EdgeInsets.only(bottom: 20.0.h),
+          margin: EdgeInsets.only(bottom: contextHeight * 0.05),
           child: Text(
             "ACC_HOME_LANG_BTN".tr(),
-            style: TextStyle(fontSize: 20.sp),
+            style: TextStyle(fontSize: 20 / textScale),
           ),
         ),
         Expanded(
@@ -214,7 +215,8 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                           child: Text(
                             languages[index],
                             style: TextStyle(
-                                fontSize: 18.sp, color: Colors.black54),
+                                fontSize: 18 / textScale,
+                                color: Colors.black54),
                           ),
                         ),
                       ],

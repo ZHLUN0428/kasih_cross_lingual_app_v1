@@ -2,10 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/translation_record.dart';
-import 'package:path/path.dart';
-
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   // currentIndex 只能給主頁使用
@@ -13,6 +9,7 @@ class IndexControl {
   VoidCallback refresh;
   bool isBackward;
   BuildContext context;
+  String b64String = "";
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
@@ -69,6 +66,8 @@ class IndexControl {
 
     // 推入 stack 中
     widgetStack.add(pushItem);
+    debugPrint("type of widget");
+    print(pushItem.runtimeType);
 
     // 把新的頁面附值給回傳的目標
     poppedWiget = newItem;
@@ -99,11 +98,27 @@ class IndexControl {
 
   // 使用方法：
   // 首先如果要在某一個頁面 push 的話
+  // by Nelson: 要加在 onclick function 喔 ～ <3
   // widget.(IndexControl).pagePush(
   //                                context.widget, # 當前的物件
   //                                Widget               )
   bool canPop() {
-    return widgetStack.isEmpty;
+    return widgetStack.isNotEmpty;
+  }
+
+  void runToCertainPage(Widget pageWidget, Widget targetPage, int pageNo) {
+    setPage(pageNo);
+    pagePush(pageWidget, targetPage);
+    refresh();
+  }
+
+// 因為所有 page 都會使用 currentPageControl，所以用這個 class 記錄下語音
+  String getB64String() {
+    return b64String;
+  }
+
+  void setB64String(String inputString) {
+    b64String = inputString;
   }
 
   void setLanguage(String value) {
@@ -137,27 +152,6 @@ class Auth {
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
   }
-}
-
-void errorAlertPopOut() async {
-  return showDialog<void>(
-    context: navigatorKey.currentContext!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text("ALERT_ERROR_TITLE".tr()),
-        content: Text("ALERT_ERROR_CONTENT".tr()),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () {
-              // 在这里可以添加对话框中按钮的逻辑
-              Navigator.of(context).pop();
-            },
-            child: Text("ALERT_ACCEPT".tr()),
-          ),
-        ],
-      );
-    },
-  );
 }
 
 Future<void> deleteThisTranslationAlert(BuildContext context) async {

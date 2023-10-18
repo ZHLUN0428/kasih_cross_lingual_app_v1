@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-import '../control_page_and_auth.dart';
+import '../resourcePage/resource_main_page.dart';
+import '../resourcePage/SocialResourcesPage/social_resources.dart';
+import '../controls/control_page_and_auth.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -16,24 +18,41 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int carouselIndex = 0;
   // [ItemTxt, ImagePosition, Url]
-  List<List<String>> homepageCarouselItems = [
-    // 以後可以新增 url 在最後一個欄位
-    ['HOME_NEWS_TXT'.tr(), 'assets/backgrounds/Home_news.png', ""],
-    [
-      'HOME_EMERG_TELEPHONE_TXT'.tr(),
-      'assets/backgrounds/Home_emerg_phoneList.png',
-      ""
-    ],
-    ['HOME_DISH_TXT'.tr(), 'assets/backgrounds/Home_dish.png', ""]
-  ];
 
   @override
   Widget build(BuildContext context) {
+    List<List<dynamic>> homepageCarouselItems = [
+      // 以後可以新增 url 在最後一個欄位
+      [
+        'HOME_NEWS_TXT'.tr(),
+        'assets/backgrounds/Home_news.png',
+        () async {
+          launchUrl(Uri.parse("https://www.bli.gov.tw/"));
+        }
+      ],
+      [
+        'HOME_EMERG_TELEPHONE_TXT'.tr(),
+        'assets/backgrounds/Home_emerg_phoneList.png',
+        () {
+          Widget widgetHolder = ResourcePage(currentPage: widget.currentPage);
+          widget.currentPage.runToCertainPage(widgetHolder,
+              SocialResources(currentPage: widget.currentPage), 2);
+        }
+      ],
+      [
+        'HOME_DISH_TXT'.tr(),
+        'assets/backgrounds/Home_dish.png',
+        () async {
+          launchUrl(Uri.parse(
+              "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+        }
+      ]
+    ];
     // context width and height
     // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double carouselMargin = contextWidth * 0.05;
     final double carouselHeight = contextHeight * 0.3;
 
@@ -45,9 +64,17 @@ class _HomePageState extends State<HomePage> {
     const double carouselWidth = double.infinity;
     const int carouselItemCnt = 3; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
 
+    // carousel
     List<Widget> carouselItems = _buildCarousel(
-        carouselWidth, carouselHeight, bottomItemMargin, carouselMargin);
-    List<Widget> carouselPages = _buildCarouselPage(carouselItemCnt);
+        homepageCarouselItems,
+        carouselWidth,
+        carouselHeight,
+        bottomItemMargin,
+        carouselMargin,
+        textScale);
+    List<Widget> carouselPages =
+        _buildCarouselPage(homepageCarouselItems, carouselItemCnt);
+
     return Container(
       margin: EdgeInsets.only(left: carouselMargin, right: carouselMargin),
       child: Column(
@@ -62,8 +89,6 @@ class _HomePageState extends State<HomePage> {
               enlargeCenterPage: true,
               onPageChanged: (index, reason) {
                 setState(() {
-                  // ignore: avoid_print
-                  print(index);
                   carouselIndex = index;
                 });
               },
@@ -88,8 +113,9 @@ class _HomePageState extends State<HomePage> {
               // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "HOME_FEAT_TXT".tr(),
-                style: const TextStyle(
-                    fontFamily: "roboto", fontSize: 24), // TODO 改成 global 大小
+                style: TextStyle(
+                    fontFamily: "roboto",
+                    fontSize: 24 / textScale), // TODO 改成 global 大小
               ),
             ),
           ),
@@ -122,7 +148,7 @@ class _HomePageState extends State<HomePage> {
                                 "HOME_DAILY_CARE_TXT".tr(),
                                 style: TextStyle(
                                   color: const Color(0xFF3E454F),
-                                  fontSize: 24.sp,
+                                  fontSize: 24 / textScale,
                                   fontFamily: 'Roboto',
                                   fontWeight: FontWeight.w500,
                                   height: 0.05,
@@ -191,7 +217,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_WOUND_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24.sp,
+                                      fontSize: 24 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -221,9 +247,7 @@ class _HomePageState extends State<HomePage> {
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
-                        onPressed: () {
-                          throw Exception('測試 Exception');
-                        },
+                        onPressed: () {},
                         child: Stack(
                           children: [
                             Positioned(
@@ -251,7 +275,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_DEMENTIA_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24.sp,
+                                      fontSize: 24 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -271,9 +295,16 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  List<Widget> _buildCarousel(double carouselWidth, double carouselHeight,
-      double bottomItemMargin, double carouselMargin) {
+  List<Widget> _buildCarousel(
+    dynamic homepageCarouselItems,
+    double carouselWidth,
+    double carouselHeight,
+    double bottomItemMargin,
+    double carouselMargin,
+    double textScale,
+  ) {
     // TODO 在這邊新增你想要的圖片＜主業旋轉木馬＞
+
     return [
       for (var item in homepageCarouselItems)
         Container(
@@ -288,14 +319,14 @@ class _HomePageState extends State<HomePage> {
           width: carouselWidth,
           height: carouselHeight,
           child: TextButton(
-              onPressed: () {},
+              onPressed: item[2],
               child: Container(
                 alignment: Alignment.center,
                 child: Text(
                   item[0],
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 30.sp,
+                      fontSize: 30 / textScale,
                       fontWeight: FontWeight.w700),
                 ),
               )),
@@ -304,7 +335,8 @@ class _HomePageState extends State<HomePage> {
     ];
   }
 
-  List<Widget> _buildCarouselPage(int carouselItemCnt) {
+  List<Widget> _buildCarouselPage(
+      dynamic homepageCarouselItems, int carouselItemCnt) {
     return [
       for (int i = 0; i < homepageCarouselItems.length; i++)
         Container(
