@@ -31,20 +31,20 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  http: ^0.13.5
+  http: ^1.1.0
   path_provider: ^2.0.11
   easy_localization: ^3.0.0
-  easy_localization_loader: ^1.0.1
+  easy_localization_loader: ^2.0.0
   flutter_screenutil: ^5.7.0
   gzx_dropdown_menu: ^3.1.0
-  provider: ^5.0.0
+  provider: ^6.0.5
   #  easy_localization_loader:
   #    git: https://github.com/aissat/easy_localization_loader.git
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
-  persistent_bottom_nav_bar: ^4.0.2
+  persistent_bottom_nav_bar: ^5.0.2
   # 用來處理第一頁兩個物件重疊
   assorted_layout_widgets: ^8.0.4
   # 用來紀錄 app 內部設定，好讓下次登入的時候會記錄當前設定
@@ -69,7 +69,7 @@ dependencies:
   # 他們想要左右滑動
   flutter_swipe_detector: ^2.0.0
   flutter_launcher_icons: ^0.13.1
-  record: ^4.4.4
+  record: ^5.0.1
   audioplayers: ^5.2.0
   vibration: ^1.8.3
   flutter_pdfview: ^1.3.2
@@ -104,7 +104,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^3.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -120,7 +120,7 @@ flutter:
   assets:
     - assets/translations/ # i18n 的翻譯資料放在這
     - assets/resource/ # resource頁面資料
-    - assets/backgrounds/ # for different backgrounds
+    - assets/backgrounds/ # ffor different backgrounds
     - assets/decrees/ # 相關法令
 
   # An image asset can refer to one or more resolution-specific "variants", see
