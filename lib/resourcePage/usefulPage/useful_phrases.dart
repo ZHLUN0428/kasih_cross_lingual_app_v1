@@ -61,7 +61,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_USEFUL_WORDCARD".tr(),
-        "assets/backgrounds/personal.png",
+        "assets/backgrounds/word_card.png",
         () {
           Widget itemHolder = SwipableCards(
             currentPage: widget.currentPage,

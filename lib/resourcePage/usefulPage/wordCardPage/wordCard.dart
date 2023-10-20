@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:swipable_stack/swipable_stack.dart';
-import '../wordCardPage/Wcard.dart';
 
-class WordCard extends StatefulWidget {
-  final WCard wCard;
+class WordCard extends StatelessWidget {
+  final String urlImage;
 
-  const WordCard({super.key, required this.wCard});
+  const WordCard({required this.urlImage, super.key});
 
-  @override
-  State<WordCard> createState() => _WordCardState();
-}
-
-class _WordCardState extends State<WordCard> {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: Container(
         decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5),
+              blurRadius: 5,
+              offset: const Offset(0, 0),
+              spreadRadius: 1,
+            )
+          ],
           image: DecorationImage(
-            image: NetworkImage(widget.wCard.urlImage),
-            fit: BoxFit.cover,
-            alignment: const Alignment(-0.3, 0),
+            image: AssetImage(urlImage), // the path to get image
+            fit: BoxFit.contain,
+            alignment: const Alignment(0.5, 0),
           ),
         ),
       ),
