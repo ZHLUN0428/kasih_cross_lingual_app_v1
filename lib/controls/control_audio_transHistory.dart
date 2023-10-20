@@ -153,6 +153,9 @@ class AudioPlayRecordController {
       debugPrint(value[1]);
     });
 
+    setBeforeString(beforeTranslatedString);
+    setAfterString(afterTranslatedString);
+    refresh();
     // 翻譯完成之後立刻拿去合成
     final Text2Speech tts = Text2Speech();
     await tts.connect(afterTranslatedString, trans).then((value) {

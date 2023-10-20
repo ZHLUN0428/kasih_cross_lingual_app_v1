@@ -183,18 +183,15 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         isRecord = false;
 
         List<String> value = await audioController.recognitionCurrentString();
+        currentPage.setPage(1);
         TranslationRecord transLog = TranslationRecord(
           input: value[0],
           translatedText: value[1],
           audioPath: value[2],
           targetLanguage: value[3],
         );
-        translationControl.setCurrentInput(value[0]);
-        translationControl.setCurrentTranslation(value[1]);
         translationControl.append(transLog);
         // 到翻譯頁面
-
-        currentPage.setPage(1);
       },
       child: SizedBox(
         // (contextWidth + _controller.value * 1000) * 0.18

@@ -41,7 +41,7 @@ class _PDFViewerPageState extends State<PDFViewerPage> {
               autoSpacing: false,
               pageFling: false,
             )
-          : CircularProgressIndicator(),
+          : const CircularProgressIndicator(),
     );
   }
 
