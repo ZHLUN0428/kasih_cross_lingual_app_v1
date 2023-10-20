@@ -82,4 +82,7 @@ android {
     defaultConfig {
         multiDexEnabled true
     }
+    packagingOptions {
+        exclude 'lib/arm64-v8a/libc++_shared.so'
+    }
 }
