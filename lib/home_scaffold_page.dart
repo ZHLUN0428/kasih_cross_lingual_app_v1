@@ -168,6 +168,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
           isRecord = false;
           _isLongPressed = false;
         });
+        // 到翻譯頁面
+        currentPage.setPage(1);
         // 震動一下，好色
         await Vibration.hasVibrator().then(
           (value) {
@@ -182,8 +184,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         audioController.setBase64String(base64Encode(fileBytes));
         isRecord = false;
 
-        List<String> value = await audioController.recognitionCurrentString();
-        currentPage.setPage(1);
+        List<String> value =
+            await audioController.recognitionCurrentString(translationControl);
+
         TranslationRecord transLog = TranslationRecord(
           input: value[0],
           translatedText: value[1],
@@ -191,7 +194,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
           targetLanguage: value[3],
         );
         translationControl.append(transLog);
-        // 到翻譯頁面
+        refresh();
       },
       child: SizedBox(
         // (contextWidth + _controller.value * 1000) * 0.18

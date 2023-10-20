@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -176,6 +178,8 @@ Future<void> easterEgg(BuildContext context) async {
   // 可以 input 啥東東，或回傳啥東東
   return showDialog<void>(
     context: context,
+    barrierDismissible: false, // 阻止点击外部关闭对话框
+
     builder: (BuildContext context) {
       return AlertDialog(
         title: const Text("以三為多、懂嗎？"),
@@ -185,11 +189,17 @@ Future<void> easterEgg(BuildContext context) async {
         actions: <Widget>[
           TextButton(
             onPressed: () {
+              exit(0);
+            },
+            child: const Text("不懂"),
+          ),
+          TextButton(
+            onPressed: () {
               // 在这里可以添加对话框中按钮的逻辑
               Navigator.of(context).pop();
             },
             child: const Text("懂了！"),
-          ),
+          )
         ],
       );
     },
