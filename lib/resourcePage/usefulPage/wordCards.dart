@@ -1,1 +1,0 @@
-// https://medium.com/codechai/flutter-tinder-like-swipe-cards-2c189ca516eb
