@@ -1,8 +1,10 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../functions/PDFViewerPage.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../controls/control_page_and_auth.dart';
@@ -142,7 +144,12 @@ class _HomePageState extends State<HomePage> {
                               splashFactory: InkSparkle.splashFactory,
                               backgroundColor: Colors.white,
                               foregroundColor: Colors.red[100]),
-                          onPressed: () {}, // TODO 放置 url
+                          onPressed: () {
+                            Widget widgetHolder = const PDFViewerPage(
+                                pdfAssetPath: 'assets/resource/daily_care.pdf');
+                            widget.currentPage
+                                .pagePush(context.widget, widgetHolder);
+                          },
                           child: Row(
                             children: [
                               Expanded(
@@ -194,7 +201,12 @@ class _HomePageState extends State<HomePage> {
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
-                        onPressed: () {},
+                        onPressed: () {
+                          Widget widgetHolder = const PDFViewerPage(
+                              pdfAssetPath: 'assets/resource/wound_care.pdf');
+                          widget.currentPage
+                              .pagePush(context.widget, widgetHolder);
+                        },
                         child: Stack(
                           children: [
                             Positioned(
@@ -253,7 +265,13 @@ class _HomePageState extends State<HomePage> {
                             splashFactory: InkSparkle.splashFactory,
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
-                        onPressed: () {},
+                        onPressed: () {
+                          Widget widgetHolder = const PDFViewerPage(
+                              pdfAssetPath:
+                                  'assets/resource/dementia_care.pdf');
+                          widget.currentPage
+                              .pagePush(context.widget, widgetHolder);
+                        },
                         child: Stack(
                           children: [
                             Positioned(
