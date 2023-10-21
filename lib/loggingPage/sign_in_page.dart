@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'set_language_page.dart';
 import 'sign_up_page.dart';
+import 'validate_functions.dart';
 import '../controls/control_page_and_auth.dart';
 
 class LoggingPage extends StatefulWidget {
@@ -41,11 +42,11 @@ class _LoggingPageState extends State<LoggingPage> {
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
-      loggingTextFieldHeight = contextHeight * 0.12;
+      loggingTextFieldHeight = contextHeight * 0.13;
     } else if (contextHeight < 750) {
-      loggingTextFieldHeight = contextHeight * 0.105;
+      loggingTextFieldHeight = contextHeight * 0.12;
     } else {
-      loggingTextFieldHeight = contextHeight * 0.09;
+      loggingTextFieldHeight = contextHeight * 0.13;
     }
 
     return Scaffold(
@@ -133,12 +134,16 @@ class _LoggingPageState extends State<LoggingPage> {
                                   style: TextStyle(fontSize: 16 / textScale),
                                 ),
                               ),
-                              TextField(
-                                decoration: const InputDecoration(
-                                  prefixIcon: Icon(Icons.mail),
+                              Form(
+                                autovalidateMode: AutovalidateMode.always,
+                                child: TextFormField(
+                                  validator: validateEmail,
+                                  decoration: const InputDecoration(
+                                    prefixIcon: Icon(Icons.mail),
+                                  ),
+                                  cursorColor: Colors.red,
+                                  controller: emailAddrController,
                                 ),
-                                cursorColor: Colors.red,
-                                controller: emailAddrController,
                               ),
                             ],
                           ),
@@ -159,62 +164,47 @@ class _LoggingPageState extends State<LoggingPage> {
                                   style: TextStyle(fontSize: 16 / textScale),
                                 ),
                               ),
-                              TextField(
-                                onChanged: (_) {
-                                  setState(() {
-                                    _passwdIsChanged = true;
-                                    _passwdIsViable = true;
-                                    if (passwdController.text.length < 6) {
-                                      _passwdIsTooShort = true;
-                                    } else {
-                                      _passwdIsTooShort = false;
-                                    }
-                                  });
-                                },
-                                obscureText: _passwdIsVisible,
-                                decoration: InputDecoration(
-                                  prefixIcon: const Icon(Icons.key),
-                                  suffixIcon: IconButton(
-                                    icon: Icon(!_passwdIsVisible
-                                        ? Icons.visibility_outlined
-                                        : Icons.visibility_off_outlined),
-                                    onPressed: () {
-                                      // 傳換 password 是否可以被看到
-                                      setState(() {
-                                        _passwdIsVisible = !_passwdIsVisible;
-                                      });
-                                    },
+                              Form(
+                                autovalidateMode: AutovalidateMode.always,
+                                child: TextFormField(
+                                  validator: validatePasswd,
+                                  onChanged: (_) {
+                                    setState(() {
+                                      _passwdIsChanged = true;
+                                      _passwdIsViable = true;
+                                      if (passwdController.text.length < 6) {
+                                        _passwdIsTooShort = true;
+                                      } else {
+                                        _passwdIsTooShort = false;
+                                      }
+                                    });
+                                  },
+                                  obscureText: _passwdIsVisible,
+                                  decoration: InputDecoration(
+                                    prefixIcon: const Icon(Icons.key),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(!_passwdIsVisible
+                                          ? Icons.visibility_outlined
+                                          : Icons.visibility_off_outlined),
+                                      onPressed: () {
+                                        // 傳換 password 是否可以被看到
+                                        setState(() {
+                                          _passwdIsVisible = !_passwdIsVisible;
+                                        });
+                                      },
+                                    ),
                                   ),
+                                  cursorColor: Colors.red,
+                                  controller: passwdController,
                                 ),
-                                cursorColor: Colors.red,
-                                controller: passwdController,
                               ),
-                              // 這邊去偵測輸入的 email 是否正確
                             ],
-                          ),
-                        ),
-                        Container(
-                          // 密碼是否正確
-                          alignment: Alignment.centerLeft,
-                          margin: EdgeInsets.only(
-                              left: leftRightMargin, right: leftRightMargin),
-                          height: contextHeight * 0.04,
-                          child: Text(
-                            !_passwdIsChanged
-                                ? ""
-                                : _passwdIsTooShort
-                                    ? "LOGIN_INVALID_PASSWD_NOTICE".tr()
-                                    : !_passwdIsViable
-                                        ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
-                                        : "",
-                            style: TextStyle(
-                                color: Colors.red, fontSize: 12 / textScale),
                           ),
                         ),
                         Container(
                           // 登入按鈕
                           margin: EdgeInsets.only(
-                              top: contextHeight * 0.07,
+                              top: contextHeight * 0.05,
                               left: leftRightMargin * 2,
                               right: leftRightMargin * 2),
                           height: contextHeight * 0.065,
@@ -275,6 +265,16 @@ class _LoggingPageState extends State<LoggingPage> {
         ),
       ),
     );
+  }
+
+  String? validatePasswd(String? value) {
+    return !_passwdIsChanged
+        ? ""
+        : _passwdIsTooShort
+            ? "LOGIN_INVALID_PASSWD_NOTICE".tr()
+            : !_passwdIsViable
+                ? "LOGIN_PASSWDORD_NOT_VIABLE".tr()
+                : "";
   }
 
   Future<void> signInWithEmailAndPassword() async {
