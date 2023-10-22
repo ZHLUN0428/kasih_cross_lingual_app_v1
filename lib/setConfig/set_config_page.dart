@@ -132,16 +132,9 @@ class _SetConfigPageState extends State<SetConfigPage> {
               width: contextHeight * 0.1,
               child: GestureDetector(
                 onTap: () async {
-                  await Vibration.hasVibrator().then(
-                    (value) {
-                      if (value == true) {
-                        Vibration.vibrate(duration: 10, amplitude: 25);
-                      }
-                    },
-                  );
                   countdown++;
                   // debugPrint(countdown);
-                  if (countdown > 15) {
+                  if (countdown > 50) {
                     countdown = 0;
                     easterEgg(context);
                   }
