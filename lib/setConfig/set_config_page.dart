@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
-
+import 'package:vibration/vibration.dart';
 import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
@@ -132,6 +132,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
               width: contextHeight * 0.1,
               child: GestureDetector(
                 onTap: () async {
+                  await Vibration.hasVibrator().then(
+                    (value) {
+                      if (value == true) {
+                        Vibration.vibrate(duration: 10, amplitude: 25);
+                      }
+                    },
+                  );
                   countdown++;
                   // debugPrint(countdown);
                   if (countdown > 15) {
