@@ -1,9 +1,9 @@
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'book_selection.dart';
 import '../functions/PDFViewerPage.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
@@ -247,7 +247,7 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: bottomItemMargin,
                   ),
-                  // 右邊
+                  // 右邊 right
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -266,9 +266,9 @@ class _HomePageState extends State<HomePage> {
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
                         onPressed: () {
-                          Widget widgetHolder = const PDFViewerPage(
-                              pdfAssetPath:
-                                  'assets/resource/dementia_care.pdf');
+                          Widget widgetHolder = BookSelect(
+                            currentPage: widget.currentPage,
+                          );
                           widget.currentPage
                               .pagePush(context.widget, widgetHolder);
                         },

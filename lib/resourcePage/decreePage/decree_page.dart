@@ -26,22 +26,22 @@ class _RelatedDecreeState extends State<RelatedDecree> {
   @override
   void initState() {
     super.initState();
-    fromAsset('assets/decrees/decree_id.pdf', 'corrupted.pdf').then((f) {
+    fromAsset('assets/decrees/decree_id.pdf', 'decree_id.pdf').then((f) {
       setState(() {
         decreeIdnPdf = f.path;
       });
     });
-    fromAsset('assets/decrees/decree_en.pdf', 'demo.pdf').then((f) {
+    fromAsset('assets/decrees/decree_en.pdf', 'decree_en.pdf').then((f) {
       setState(() {
         decreeEnPdf = f.path;
       });
     });
-    fromAsset('assets/decrees/decree_ti.pdf', 'landscape.pdf').then((f) {
+    fromAsset('assets/decrees/decree_ti.pdf', 'decree_ti.pdf').then((f) {
       setState(() {
         decreeTiPdf = f.path;
       });
     });
-    fromAsset('assets/decrees/decree_yue.pdf', 'demo.pdf').then((f) {
+    fromAsset('assets/decrees/decree_yue.pdf', 'decree_yue.pdf').then((f) {
       setState(() {
         decreeYuePdf = f.path;
       });
