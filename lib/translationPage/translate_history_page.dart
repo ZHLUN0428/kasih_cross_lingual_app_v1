@@ -85,58 +85,157 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
             ),
           ),
         ),
-        Expanded(
-          child: ListView.builder(
-              itemCount: widget.translationControl.length(),
-              itemBuilder: (BuildContext context, int index) {
-                int reverseIndex =
-                    (widget.translationControl.length() - 1) - index;
-                TranslationRecord record =
-                    widget.translationControl.getItem(reverseIndex);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 8.0, horizontal: 16.0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    child: ListTile(
-                      title: Text(
-                        record.input,
-                        textAlign: TextAlign.start,
+        Container(
+          alignment:Alignment.center,
+          child: Container(
+            margin: EdgeInsets.only(
+              left:contextWidth * 0.03,right: contextWidth * 0.03,top:contextHeight*0.02),
+            height: MediaQuery.of(context).size.height * 0.35,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10.0),
+            ),
+            child: ListView.separated(
+                separatorBuilder: (context,index) => SizedBox(
+                  height:contextHeight*0.02,
+                ),
+                itemCount: widget.translationControl.length(),
+                itemBuilder: (BuildContext context, int index) {
+                  int reverseIndex =
+                      (widget.translationControl.length() - 1) - index;
+                  return IntrinsicHeight(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border:Border.all(color:Colors.grey),
+                        borderRadius: BorderRadius.circular(10.0),
                       ),
-                      subtitle: Row(
-                        children: <Widget>[
+                      padding: EdgeInsets.only(
+                        top:contextHeight * 0.01,
+                        bottom: contextHeight * 0.01,
+                        left:contextWidth * 0.05,
+                        right:contextWidth * 0.05),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            record.translatedText,
-                            textAlign: TextAlign.start,
+                            widget.translationControl
+                                .getItem(reverseIndex)
+                                .input,
                             style: TextStyle(
-                                fontSize: 16 / textScale, color: Colors.black),
+                              fontSize: 20.0/textScale,
+                              fontWeight:FontWeight.w900),
                           ),
-                          const Spacer(),
-                          IconButton(
-                            icon: const Icon(Icons.volume_up),
-                            onPressed: () {
-                              widget.translationControl.play(reverseIndex);
-                            },
+                          Container(
+                            margin:EdgeInsets.only(
+                              top:contextHeight*0.01),
+                            child:Text(
+                              widget.translationControl
+                                  .getItem(reverseIndex)
+                                  .translatedText,
+                              style: TextStyle(
+                                fontSize: 16.0/textScale,
+                                color:Colors.black,
+                              ),
+                            ),
                           ),
-                          IconButton(
-                            icon: const Icon(Icons.content_copy_outlined),
-                            onPressed: () {},
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: () {
-                              showAlertDialog(context, reverseIndex);
-                            },
+                          Row(
+                            children: [
+                              const Spacer(),
+                              InkWell(
+                                customBorder: RoundedRectangleBorder(
+                                  borderRadius:
+                                    BorderRadius.circular(10),
+                                ),
+                                onTap:(){
+                                  widget.translationControl
+                                    .play(reverseIndex);
+                                },
+                                splashColor:Colors.pink[50],
+                                child: Icon(
+                                  Icons.volume_up,
+                                  color:Colors.red[200],
+                                )),
+                              SizedBox(width:10),
+                              InkWell(
+                                  customBorder: RoundedRectangleBorder(
+                                    borderRadius:
+                                    BorderRadius.circular(10),
+                                  ),
+                                  onTap: () {
+                                  },
+                                  child: Icon(
+                                    Icons.copy,
+                                    color: Colors.red[200],
+                                  )),
+                              SizedBox(width:10),
+                              InkWell(
+                                customBorder: RoundedRectangleBorder(
+                                  borderRadius:
+                                    BorderRadius.circular(10),
+                                ),
+                                onTap:(){
+                                  setState(() {
+                                    widget.translationControl
+                                        .togglestarIcon(reverseIndex);
+                                  });
+                                },
+                                child: Icon(
+                                  widget.translationControl
+                                      .isStarred(reverseIndex)
+                                      ?Icons.grade_sharp
+                                      :Icons.grade_outlined,
+                                  color:Colors.red[200],
+                                )),
+                            ],
                           ),
                         ],
                       ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                  // return Padding(
+                  //   padding: const EdgeInsets.symmetric(
+                  //       vertical: 8.0, horizontal: 16.0),
+                  //   child: Container(
+                  //     decoration: BoxDecoration(
+                  //       border: Border.all(color: Colors.grey),
+                  //       borderRadius: BorderRadius.circular(10.0),
+                  //     ),
+                  //     child: ListTile(
+                  //       title: Text(
+                  //         record.input,
+                  //         textAlign: TextAlign.start,
+                  //       ),
+                  //       subtitle: Row(
+                  //         children: <Widget>[
+                  //           Text(
+                  //             record.translatedText,
+                  //             textAlign: TextAlign.start,
+                  //             style: TextStyle(
+                  //                 fontSize: 16 / textScale, color: Colors.black),
+                  //           ),
+                  //           const Spacer(),
+                  //           IconButton(
+                  //             icon: const Icon(Icons.volume_up),
+                  //             onPressed: () {
+                  //               widget.translationControl.play(reverseIndex);
+                  //             },
+                  //           ),
+                  //           IconButton(
+                  //             icon: const Icon(Icons.content_copy_outlined),
+                  //             onPressed: () {},
+                  //           ),
+                  //           IconButton(
+                  //             icon: const Icon(Icons.delete_outline),
+                  //             onPressed: () {
+                  //               showAlertDialog(context, reverseIndex);
+                  //             },
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ),
+                  // );
+                }),
+          ),
         )
       ],
     );
