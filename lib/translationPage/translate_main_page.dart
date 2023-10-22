@@ -70,15 +70,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     return tempTranslated;
   }
 
-  // void maintofavorite(BuildContext context) async {
-  //   await Navigator.of(context).push(
-  //     MaterialPageRoute(
-  //         builder: (context){
-  //           return FavoritePage();
-  //         },
-  //     ),
-  //   );
-  // }
   @override
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
