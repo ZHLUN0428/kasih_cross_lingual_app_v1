@@ -72,9 +72,7 @@ dependencies:
   audioplayers: ^5.2.0
   vibration: ^1.8.3
   flutter_pdfview: ^1.3.2
-
-  
-  
+  card_swiper: ^3.0.1
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -122,6 +120,7 @@ flutter:
     - assets/resource/ # resource頁面資料
     - assets/backgrounds/ # for different backgrounds
     - assets/decrees/ # 相關法令
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
