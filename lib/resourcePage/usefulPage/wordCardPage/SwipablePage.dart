@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:kasih_cross_lingual_app/resourcePage/usefulPage/wordCardPage/wordCard.dart';
 import '../../../controls/control_page_and_auth.dart';
@@ -40,7 +39,7 @@ class _SwipableCardsState extends State<SwipableCards> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+    // final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final textToSpeech = Text2Speech();
 
     return Column(
@@ -65,7 +64,7 @@ class _SwipableCardsState extends State<SwipableCards> {
                   onPressed: () {
                     int currentIndex = swiperController
                         .index; //TODO: CAN'T GET THE CURRENT CARD'S INDEX
-                    print(currentIndex);
+                    debugPrint(currentIndex.toString());
                     final imageUrl = cards[currentIndex]['urlImage']!;
                     final fileNameWithoutExtension =
                         path.basenameWithoutExtension(imageUrl);
@@ -77,11 +76,11 @@ class _SwipableCardsState extends State<SwipableCards> {
                     textToSpeech
                         .connect(chineseText, language)
                         .then((audioFilePath) {
-                      print("生成的路徑：$audioFilePath");
+                      debugPrint("生成的路徑：$audioFilePath");
                     }).catchError(
                       (error) {
                         // if error
-                        print("TTS 合成失敗: $error");
+                        debugPrint("TTS 合成失敗: $error");
                       },
                     );
                   },
