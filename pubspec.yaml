@@ -57,6 +57,9 @@ dependencies:
   #打電話
   url_launcher: ^6.1.14
 
+  # path
+  path: ^1.8.0
+
   # 用來管控登入
   firebase_core: ^2.16.0
   firebase_auth: ^4.10.0
