@@ -267,8 +267,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                     color: Colors.white,
                                   ),
                                   onPressed: () {
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute(
+                                     Navigator.of(context).push(
+                                       MaterialPageRoute(
                                         builder: (context) {
                                           return FavoritePage(
                                             translationControl:

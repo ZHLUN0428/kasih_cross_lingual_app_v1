@@ -325,7 +325,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         .input,
                                     style: TextStyle(
                                         fontSize: 20.0 / textScale,
-                                        fontWeight: FontWeight.w900),
+                                        // fontWeight: FontWeight.w900
+                                    ),
                                   ),
                                   Container(
                                     margin: EdgeInsets.only(

@@ -90,7 +90,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
           child: Container(
             margin: EdgeInsets.only(
               left:contextWidth * 0.03,right: contextWidth * 0.03,top:contextHeight*0.02),
-            height: MediaQuery.of(context).size.height * 0.35,
+            height: MediaQuery.of(context).size.height * 0.7,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.0),
             ),
@@ -121,8 +121,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                 .getItem(reverseIndex)
                                 .input,
                             style: TextStyle(
-                              fontSize: 20.0/textScale,
-                              fontWeight:FontWeight.w900),
+                              fontSize: 20.0 / textScale,
+                              // fontWeight:FontWeight.w900
+                            ),
                           ),
                           Container(
                             margin:EdgeInsets.only(
@@ -191,49 +192,6 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                       ),
                     ),
                   );
-                  // return Padding(
-                  //   padding: const EdgeInsets.symmetric(
-                  //       vertical: 8.0, horizontal: 16.0),
-                  //   child: Container(
-                  //     decoration: BoxDecoration(
-                  //       border: Border.all(color: Colors.grey),
-                  //       borderRadius: BorderRadius.circular(10.0),
-                  //     ),
-                  //     child: ListTile(
-                  //       title: Text(
-                  //         record.input,
-                  //         textAlign: TextAlign.start,
-                  //       ),
-                  //       subtitle: Row(
-                  //         children: <Widget>[
-                  //           Text(
-                  //             record.translatedText,
-                  //             textAlign: TextAlign.start,
-                  //             style: TextStyle(
-                  //                 fontSize: 16 / textScale, color: Colors.black),
-                  //           ),
-                  //           const Spacer(),
-                  //           IconButton(
-                  //             icon: const Icon(Icons.volume_up),
-                  //             onPressed: () {
-                  //               widget.translationControl.play(reverseIndex);
-                  //             },
-                  //           ),
-                  //           IconButton(
-                  //             icon: const Icon(Icons.content_copy_outlined),
-                  //             onPressed: () {},
-                  //           ),
-                  //           IconButton(
-                  //             icon: const Icon(Icons.delete_outline),
-                  //             onPressed: () {
-                  //               showAlertDialog(context, reverseIndex);
-                  //             },
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ),
-                  // );
                 }),
           ),
         )
