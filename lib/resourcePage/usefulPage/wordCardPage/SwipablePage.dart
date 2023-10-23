@@ -32,7 +32,7 @@ class _SwipableCardsState extends State<SwipableCards> {
   ];
 
   //get current index
-  SwiperController swiperController = SwiperController();
+  final SwiperController swiperController = SwiperController();
 
 //swipable card, for more config chack out 'card_swiper' package
   @override
@@ -64,12 +64,16 @@ class _SwipableCardsState extends State<SwipableCards> {
                   onPressed: () {
                     int currentIndex = swiperController
                         .index; //TODO: CAN'T GET THE CURRENT CARD'S INDEX
+
                     debugPrint(currentIndex.toString());
                     final imageUrl = cards[currentIndex]['urlImage']!;
+
                     final fileNameWithoutExtension =
                         path.basenameWithoutExtension(imageUrl);
+
                     final chineseText =
                         fileNameWithoutExtension; // input zh text
+
                     const language = "zh";
 
                     // tts api

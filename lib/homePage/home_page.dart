@@ -136,34 +136,38 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.white,
                       ),
                       child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(bottomBorderRadius),
-                              ),
-                              splashFactory: InkSparkle.splashFactory,
-                              backgroundColor: Colors.white,
-                              foregroundColor: Colors.red[100]),
-                          onPressed: () {
-                            Widget widgetHolder = const PDFViewerPage(
-                                pdfAssetPath: 'assets/resource/daily_care.pdf');
-                            widget.currentPage
-                                .pagePush(context.widget, widgetHolder);
-                          },
-                          child: Row(
-                            children: [
-                              Expanded(
-                                  child: Text(
-                                "HOME_DAILY_CARE_TXT".tr(),
-                                style: TextStyle(
-                                  color: const Color(0xFF3E454F),
-                                  fontSize: 24 / textScale,
-                                  fontFamily: 'Roboto',
-                                  fontWeight: FontWeight.w500,
-                                  height: 0.05,
-                                ),
-                              )),
-                              Container(
+                        style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
+                            splashFactory: InkSparkle.splashFactory,
+                            backgroundColor: Colors.white,
+                            foregroundColor: Colors.red[100]),
+                        onPressed: () {
+                          Widget widgetHolder = const PDFViewerPage(
+                              pdfAssetPath: 'assets/resource/daily_care.pdf');
+                          widget.currentPage
+                              .pagePush(context.widget, widgetHolder);
+                        },
+                        child: Stack(
+                          children: [
+                            Positioned(
+                                top: bottomTwoCardHeight * 0.5,
+                                left: 0,
+                                child: Text(
+                                  "HOME_DAILY_CARE_TXT".tr(),
+                                  style: TextStyle(
+                                    color: const Color(0xFF3E454F),
+                                    fontSize: 22 / textScale,
+                                    fontFamily: 'Roboto',
+                                    fontWeight: FontWeight.w500,
+                                    height: 0.05,
+                                  ),
+                                )),
+                            Positioned(
+                              right: 0,
+                              child: Container(
                                 margin:
                                     EdgeInsets.only(right: contextWidth * 0.1),
                                 child: const Opacity(
@@ -175,8 +179,10 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 ),
                               ),
-                            ],
-                          )),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   )
                 ],
@@ -233,7 +239,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_WOUND_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24 / textScale,
+                                      fontSize: 22 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -299,7 +305,7 @@ class _HomePageState extends State<HomePage> {
                                     "HOME_DEMENTIA_CARE_TXT".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
-                                      fontSize: 24 / textScale,
+                                      fontSize: 22 / textScale,
                                       fontFamily: 'Roboto',
                                       fontWeight: FontWeight.w500,
                                     ),
