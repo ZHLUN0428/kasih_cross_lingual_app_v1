@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
+import 'package:url_launcher/url_launcher.dart';
 import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
@@ -75,6 +76,54 @@ class _SetConfigPageState extends State<SetConfigPage> {
                     ),
                   ],
                 )),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: contextHeight * 0.02),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10.0),
+                  ),
+                  backgroundColor: Colors.grey[100]),
+              onPressed: () async {
+                // TODO 改成他們給的表單
+                launchUrl(Uri.parse(
+                    "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
+              }, // 這裡進入設定頁面
+              child: Container(
+                  height: contextHeight * 0.1,
+                  padding: EdgeInsets.only(
+                      top: contextHeight * 0.01, bottom: contextHeight * 0.01),
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(right: labelTextMargin),
+                        width: contextWidth * 0.06,
+                        child: const Icon(
+                          Icons.perm_device_information_rounded,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          "ACC_FAQ_BTN".tr(),
+                          style: TextStyle(
+                              fontSize: 28 / textScale, color: Colors.black54),
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(left: 16),
+                        width: 24,
+                        child: const Icon(
+                          Icons.arrow_right,
+                          color: Colors.black54,
+                          size: 40,
+                        ),
+                      ),
+                    ],
+                  )),
+            ),
           ),
           Container(
             margin: EdgeInsets.only(top: contextHeight * 0.02),
