@@ -31,6 +31,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
   String fromLanguage = "id";
   String toLanguage = "tai";
+  @override
+  void initState() {
+    super.initState();
+    fromLanguage = widget.audioControl.getFromLanguage();
+    toLanguage = widget.audioControl.getToLanguage();
+  }
 
   //將輸入丟進translate function 做翻譯
   Future<String> translatefun(String input) async {
