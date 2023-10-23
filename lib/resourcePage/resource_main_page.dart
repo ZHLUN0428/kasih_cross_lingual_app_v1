@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import 'socialResourcesPage/social_resources.dart';
-import 'usefulPage/useful_phrases.dart';
+import 'phrasesPage/useful_phrases.dart';
 import 'caringTipsPage/caring_tips.dart';
 import 'decreePage/decree_page.dart';
 import '../controls/control_page_and_auth.dart';
@@ -40,6 +40,18 @@ class _ResourcePageState extends State<ResourcePage> {
       ],
       [
         "RES_MAIN_PHRASES".tr(),
+        Colors.white,
+        "assets/backgrounds/useful_phrases.png",
+        () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = UsefulPhrases(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_SENTENCE_TXT".tr(),
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {

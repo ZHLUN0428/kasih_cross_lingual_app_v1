@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'book_selection.dart';
-import '../functions/PDFViewerPage.dart';
+import '../functions/PDF_viewer_page.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../controls/control_page_and_auth.dart';

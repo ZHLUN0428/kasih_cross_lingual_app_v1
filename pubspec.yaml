@@ -123,6 +123,10 @@ flutter:
     - assets/resource/ # resource頁面資料
     - assets/backgrounds/ # for different backgrounds
     - assets/decrees/ # 相關法令
+    - assets/resource/phrases/daily/
+    - assets/resource/phrases/medical/
+    - assets/resource/sentences/daily/
+    - assets/resource/sentences/medical/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
