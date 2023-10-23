@@ -41,8 +41,8 @@ class _BookSelectState extends State<BookSelect> {
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
-    final double contextWidth = MediaQuery.of(context).size.height;
-    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+    // final double contextWidth = MediaQuery.of(context).size.height;
+    // final double textScale = MediaQuery.of(context).textScaler.scale(1);
     List<List<dynamic>> pdfItems = [
       ["TRANS_LANGUAGE_ZH".tr(), careZh],
       ["TRANS_LANGUAGE_IDN".tr(), careIdn],

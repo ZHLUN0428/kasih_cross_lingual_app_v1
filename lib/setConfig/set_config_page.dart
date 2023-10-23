@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
-import 'package:vibration/vibration.dart';
 import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
