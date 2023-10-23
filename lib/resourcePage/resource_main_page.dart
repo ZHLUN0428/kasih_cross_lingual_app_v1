@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 import 'socialResourcesPage/social_resources.dart';
 import 'phrasesPage/useful_phrases.dart';
+import 'sentencePage/sentece_page.dart';
 import 'caringTipsPage/caring_tips.dart';
 import 'decreePage/decree_page.dart';
 import '../controls/control_page_and_auth.dart';
@@ -56,7 +57,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "assets/backgrounds/useful_phrases.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = UsefulPhrases(
+          Widget itemHolder = Sentences(
             currentPage: widget.currentPage,
           );
           widget.currentPage.pagePush(context.widget, itemHolder);

@@ -47,7 +47,7 @@ class _SentencesState extends State<Sentences> {
           Widget itemHolder = DailySentences(
             currentPage: widget.currentPage,
           );
-
+          print(itemHolder.toString());
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
