@@ -89,7 +89,7 @@
   "RES_MAIN_SOCIAL": "社會資源",
   "RES_CARE_SKILLS": "一般護理技巧",
   "RES_CARE_DEMENPATIENTS": "照顧失智症患者",
-  "RES_UESFUL_MEDICAL": "醫療片語",
+  "RES_UESFUL_MEDICAL": "照服片語",
   "RES_UESFUL_DAILY": "日常片語",
   "RES_DECREE_TXT":"相關法令",
   "RES_DECREE_IDN_BTN":"中、印法令",
@@ -97,5 +97,5 @@
   "RES_DECREE_TI_BTN":"中、泰法令",
   "RES_DECREE_YUE_BTN":"中、越法令",
   "RES_SENTENCES_DAILY": "日常句子",
-  "RES_SENTENCES_MEDICAL": "醫療句子"
+  "RES_SENTENCES_MEDICAL": "照服句子"
 }
