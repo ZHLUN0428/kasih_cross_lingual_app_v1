@@ -76,15 +76,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     return tempTranslated;
   }
 
-  // void maintofavorite(BuildContext context) async {
-  //   await Navigator.of(context).push(
-  //     MaterialPageRoute(
-  //         builder: (context){
-  //           return FavoritePage();
-  //         },
-  //     ),
-  //   );
-  // }
   @override
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
@@ -340,7 +331,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         .input,
                                     style: TextStyle(
                                         fontSize: 20.0 / textScale,
-                                        fontWeight: FontWeight.w900),
+                                        // fontWeight: FontWeight.w900
+                                    ),
                                   ),
                                   Container(
                                     margin: EdgeInsets.only(
