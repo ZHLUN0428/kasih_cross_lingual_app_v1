@@ -85,16 +85,17 @@
   "PHONE_POLICE": "警察",
   "PHONE_EMERGENCY": "緊急救難專線",
   "RES_MAIN_CARE": "照顧技巧",
-  "RES_MAIN_PHRASES": "常用單字",
+  "RES_MAIN_PHRASES": "常用片語",
   "RES_MAIN_SOCIAL": "社會資源",
   "RES_CARE_SKILLS": "一般護理技巧",
   "RES_CARE_DEMENPATIENTS": "照顧失智症患者",
-  "RES_UESFUL_DAILY": "日常護理",
-  "RES_UESFUL_PERSONAL": "個人",
-  "RES_USEFUL_WORDCARD": "字卡",
+  "RES_UESFUL_MEDICAL": "醫療片語",
+  "RES_UESFUL_DAILY": "日常片語",
   "RES_DECREE_TXT":"相關法令",
   "RES_DECREE_IDN_BTN":"中、印法令",
   "RES_DECREE_EN_BTN":"中、英法令",
   "RES_DECREE_TI_BTN":"中、泰法令",
-  "RES_DECREE_YUE_BTN":"中、越法令"
+  "RES_DECREE_YUE_BTN":"中、越法令",
+  "RES_SENTENCES_DAILY": "日常句子",
+  "RES_SENTENCES_MEDICAL": "醫療句子"
 }

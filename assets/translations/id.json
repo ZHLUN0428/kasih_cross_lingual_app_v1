@@ -88,12 +88,13 @@
   "RES_MAIN_SOCIAL": "Sumber Daya Sosial",
   "RES_CARE_SKILLS": "Keterampilan Merawat Umum",
   "RES_CARE_DEMENPATIENTS": "Merawat Pasien Demensia",
-  "RES_UESFUL_DAILY": "Perawatan harian",
-  "RES_UESFUL_PERSONAL": "Pribadi",
-  "RES_USEFUL_WORDCARD": "Kartu Kata",
+  "RES_UESFUL_MEDICAL": "Rasa medis",
+  "RES_UESFUL_DAILY": "Frasa sehari-hari",
   "RES_DECREE_TXT":"Hukum yang relevan",
   "RES_DECREE_IDN_BTN": "Peraturan Cina-India",
   "RES_DECREE_EN_BTN": "Peraturan Cina-Inggris",
   "RES_DECREE_TI_BTN": "Peraturan Cina-Thailand",
-  "RES_DECREE_YUE_BTN": "Peraturan Cina-Vietnam"
+  "RES_DECREE_YUE_BTN": "Peraturan Cina-Vietnam",
+  "RES_SENTENCES_MEDICAL": "Kalimat medis",
+  "RES_SENTENCES_DAILY": "Kalimat sehari-hari"
 }

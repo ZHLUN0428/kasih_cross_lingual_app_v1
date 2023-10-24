@@ -36,7 +36,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
     List<List<dynamic>> data = [
       [
-        "RES_UESFUL_DAILY".tr(),
+        "RES_UESFUL_MEDICAL".tr(),
         "assets/backgrounds/daily_care.png",
         () {
           Widget itemHolder = CarePhrases(
@@ -47,7 +47,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         }
       ],
       [
-        "RES_UESFUL_PERSONAL".tr(),
+        "RES_UESFUL_DAILY".tr(),
         "assets/backgrounds/personal.png",
         () {
           Widget itemHolder = DailyPhrases(

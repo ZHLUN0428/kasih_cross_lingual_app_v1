@@ -30,7 +30,7 @@ class _SentencesState extends State<Sentences> {
 
     List<List<dynamic>> data = [
       [
-        "RES_UESFUL_DAILY".tr(),
+        "RES_SENTENCES_MEDICAL".tr(),
         "assets/backgrounds/daily_care.png",
         () {
           Widget itemHolder = CareSentences(
@@ -41,7 +41,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_UESFUL_PERSONAL".tr(),
+        "RES_SENTENCES_DAILY".tr(),
         "assets/backgrounds/personal.png",
         () {
           Widget itemHolder = DailySentences(
