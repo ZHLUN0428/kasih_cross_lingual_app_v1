@@ -51,28 +51,17 @@ class _DailySentencesState extends State<DailySentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {
-                    int currentIndex = swiperController.index;
-                    print(currentIndex);
+                  onPressed: () async{
+                     Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController
+                        .index; 
                     debugPrint(currentIndex.toString());
-                    final imageUrl = cards[currentIndex]['urlImage']!;
-                    final fileNameWithoutExtension =
-                        path.basenameWithoutExtension(imageUrl);
-                    final chineseText =
-                        fileNameWithoutExtension; // input zh text
-                    const language = "zh";
-
+                    final String zhCardString = cards[currentIndex]['zh'].toString();
                     // tts api
-                    textToSpeech
-                        .connect(chineseText, language)
-                        .then((audioFilePath) {
-                      debugPrint("生成的路徑：$audioFilePath");
-                    }).catchError(
-                      (error) {
-                        // if error
-                        debugPrint("TTS 合成失敗: $error");
-                      },
-                    );
+                    await textToSpeech
+                        .connect(zhCardString, "zh");
+                        
+                     
                   },
                   icon: const Icon(
                     Icons.volume_up,
@@ -86,7 +75,18 @@ class _DailySentencesState extends State<DailySentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController
+                        .index; 
+                    debugPrint(currentIndex.toString());
+                    final String idCardString = cards[currentIndex]['id'].toString();
+                    // tts api
+                  
+                    await textToSpeech
+                        .connect(idCardString, "id");
+                      
+                  },
                   icon: const Icon(
                     Icons.volume_up,
                     color: Colors.red,

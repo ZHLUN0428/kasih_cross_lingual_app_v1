@@ -74,7 +74,7 @@ class Text2Speech {
 
         // print(data);
       }, onDone: () async {
-        print(data.toString());
+        // print(data.toString());
         print("------Data form socket is done------");
         socket.destroy();
 

@@ -29,7 +29,6 @@ class _CareSentencesState extends State<CareSentences> {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // final double textScale = MediaQuery.of(context).textScaler.scale(1);
-    final textToSpeech = Text2Speech();
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -51,25 +50,16 @@ class _CareSentencesState extends State<CareSentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {
-                    int currentIndex = swiperController.index;
+                  onPressed: () async{
+                    Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController
+                        .index;
                     debugPrint(currentIndex.toString());
-                    final imageUrl = cards[currentIndex]['urlImage']!;
-                    final fileNameWithoutExtension =
-                        path.basenameWithoutExtension(imageUrl);
-                    final chineseText =
-                        fileNameWithoutExtension; // input zh text
+                    final String zhCardString = cards[currentIndex]['zh'].toString();
                     // tts api
-                    textToSpeech
-                        .connect(chineseText, "zh")
-                        .then((audioFilePath) {
-                      debugPrint("生成的路徑：$audioFilePath");
-                    }).catchError(
-                      (error) {
-                        // if error
-                        debugPrint("TTS 合成失敗: $error");
-                      },
-                    );
+                    await textToSpeech
+                        .connect(zhCardString, "zh");
+                        
                   },
                   icon: const Icon(
                     Icons.volume_up,
@@ -83,7 +73,17 @@ class _CareSentencesState extends State<CareSentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async{
+                    Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController
+                        .index; 
+                    debugPrint(currentIndex.toString());
+                    final String idCardString = cards[currentIndex]['id'].toString();
+                    // tts api
+                  
+                    await textToSpeech
+                        .connect(idCardString, "id");
+                  },
                   icon: const Icon(
                     Icons.volume_up,
                     color: Colors.red,

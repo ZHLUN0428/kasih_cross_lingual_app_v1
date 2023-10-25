@@ -19,7 +19,7 @@ class CarePhrases extends StatefulWidget {
 class _CarePhrasesState extends State<CarePhrases> {
   // TODO: data list storage
   final List<Map<String, String>> cards = _buildCard();
-
+  
   //get current index
   SwiperController swiperController = SwiperController();
 
@@ -29,7 +29,7 @@ class _CarePhrasesState extends State<CarePhrases> {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // final double textScale = MediaQuery.of(context).textScaler.scale(1);
-    final textToSpeech = Text2Speech();
+    
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -51,28 +51,18 @@ class _CarePhrasesState extends State<CarePhrases> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {
+                  onPressed: ()  async{
+                    Text2Speech textToSpeech = Text2Speech();
                     int currentIndex = swiperController
-                        .index; //TODO: CAN'T GET THE CURRENT CARD'S INDEX
+                        .index; 
                     debugPrint(currentIndex.toString());
-                    final imageUrl = cards[currentIndex]['urlImage']!;
-                    final fileNameWithoutExtension =
-                        path.basenameWithoutExtension(imageUrl);
-                    final chineseText =
-                        fileNameWithoutExtension; // input zh text
-                    const language = "zh";
-
+                    final String zhCardString = cards[currentIndex]['zh'].toString();
                     // tts api
-                    textToSpeech
-                        .connect(chineseText, language)
-                        .then((audioFilePath) {
-                      debugPrint("生成的路徑：$audioFilePath");
-                    }).catchError(
-                      (error) {
-                        // if error
-                        debugPrint("TTS 合成失敗: $error");
-                      },
-                    );
+                    await textToSpeech
+                        .connect(zhCardString, "zh");
+                        
+                     
+                  
                   },
                   icon: const Icon(
                     Icons.volume_up,
@@ -86,7 +76,18 @@ class _CarePhrasesState extends State<CarePhrases> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController
+                        .index; 
+                    debugPrint(currentIndex.toString());
+                    final String idCardString = cards[currentIndex]['id'].toString();
+                    // tts api
+                  
+                    await textToSpeech
+                        .connect(idCardString, "id");
+                      
+                  },
                   icon: const Icon(
                     Icons.volume_up,
                     color: Colors.red,
@@ -108,182 +109,182 @@ List<Map<String, String>> _buildCard() {
     {
       "urlImage": "assets/resource/phrases/medical/ok蹦.png",
       "zh": "ok蹦",
-      "id": ""
+      "id": "plester"
     },
     {
       "urlImage": "assets/resource/phrases/medical/中醫.png",
       "zh": "中醫",
-      "id": ""
+      "id": "Dokter tradisional Cina"
     },
     {
       "urlImage": "assets/resource/phrases/medical/便壺.png",
       "zh": "便壺",
-      "id": ""
+      "id": "pispot"
     },
     {
       "urlImage": "assets/resource/phrases/medical/健保卡.png",
       "zh": "健保卡",
-      "id": ""
+      "id": "Kartu asuransi kesehatan"
     },
     {
       "urlImage": "assets/resource/phrases/medical/免洗褲.png",
       "zh": "免洗褲",
-      "id": ""
+      "id": "Celana sekali pakai"
     },
     {
       "urlImage": "assets/resource/phrases/medical/口罩.png",
       "zh": "口罩",
-      "id": ""
+      "id": "masker"
     },
     {
       "urlImage": "assets/resource/phrases/medical/吃藥.png",
       "zh": "吃藥",
-      "id": ""
+      "id": "Minum obot"
     },
     {
       "urlImage": "assets/resource/phrases/medical/噎到.png",
       "zh": "噎到",
-      "id": ""
+      "id": "Tersedak"
     },
     {
       "urlImage": "assets/resource/phrases/medical/尿壺.png",
       "zh": "尿壺",
-      "id": ""
+      "id": "tempolong"
     },
     {
       "urlImage": "assets/resource/phrases/medical/尿布.png",
       "zh": "尿布",
-      "id": ""
+      "id": "popok"
     },
     {
       "urlImage": "assets/resource/phrases/medical/復健中心.png",
       "zh": "復健中心",
-      "id": ""
+      "id": "pusat rehabilitasi"
     },
     {
       "urlImage": "assets/resource/phrases/medical/急診室.png",
       "zh": "急診室",
-      "id": ""
+      "id": "Gawat darurat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/打點滴.png",
       "zh": "打點滴",
-      "id": ""
+      "id": "Infus"
     },
     {
       "urlImage": "assets/resource/phrases/medical/抬腿.png",
       "zh": "抬腿",
-      "id": ""
+      "id": "angkat kaki"
     },
     {
       "urlImage": "assets/resource/phrases/medical/抽筋.png",
       "zh": "抽筋",
-      "id": ""
+      "id": "Kram"
     },
     {
       "urlImage": "assets/resource/phrases/medical/拍痰.png",
       "zh": "拍痰",
-      "id": ""
+      "id": "Menepuk Dahak"
     },
     {
       "urlImage": "assets/resource/phrases/medical/拍背.png",
       "zh": "拍背",
-      "id": ""
+      "id": "tepuk punggung"
     },
     {
       "urlImage": "assets/resource/phrases/medical/拐杖.png",
       "zh": "拐杖",
-      "id": ""
+      "id": "tongkat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/拿藥.png",
       "zh": "拿藥",
-      "id": ""
+      "id": "Mengambil Obat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/按摩.png",
       "zh": "按摩",
-      "id": ""
+      "id": "pijat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/擦藥.png",
       "zh": "擦藥",
-      "id": ""
+      "id": "Mengoles obat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/救護車.png",
       "zh": "救護車",
-      "id": ""
+      "id": "Mobil Ambulan"
     },
     {
       "urlImage": "assets/resource/phrases/medical/昏倒.png",
       "zh": "昏倒",
-      "id": ""
+      "id": "Pingsan"
     },
     {
       "urlImage": "assets/resource/phrases/medical/測血糖.png",
       "zh": "測血糖",
-      "id": ""
+      "id": "Mengukur Gula Darah"
     },
     {
       "urlImage": "assets/resource/phrases/medical/碘酒.png",
       "zh": "碘酒",
-      "id": ""
+      "id": "Yodium"
     },
     {
       "urlImage": "assets/resource/phrases/medical/翻身.png",
       "zh": "翻身",
-      "id": ""
+      "id": "balik badan"
     },
     {
       "urlImage": "assets/resource/phrases/medical/藥品.png",
       "zh": "藥品",
-      "id": ""
+      "id": "Obat-obatan"
     },
     {
       "urlImage": "assets/resource/phrases/medical/跌倒.png",
       "zh": "跌倒",
-      "id": ""
+      "id": "Jatuh"
     },
     {
       "urlImage": "assets/resource/phrases/medical/身分證.png",
       "zh": "身分證",
-      "id": ""
+      "id": "KTP"
     },
     {
       "urlImage": "assets/resource/phrases/medical/身障證明.png",
       "zh": "身障證明",
-      "id": ""
+      "id": "Kartu Orang Cacat"
     },
     {
       "urlImage": "assets/resource/phrases/medical/輪椅.png",
       "zh": "輪椅",
-      "id": ""
+      "id": "kursi roda"
     },
     {
       "urlImage": "assets/resource/phrases/medical/醫院.png",
       "zh": "醫院",
-      "id": ""
+      "id": "rumah sakit"
     },
     {
       "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
       "zh": "重大傷病卡",
-      "id": ""
+      "id": "Kartu sakit cidera besar"
     },
     {
       "urlImage": "assets/resource/phrases/medical/量體溫.png",
       "zh": "量體溫",
-      "id": ""
+      "id": "Mengukur suhu tubuh"
     },
     {
       "urlImage": "assets/resource/phrases/medical/骨折.png",
       "zh": "骨折",
-      "id": ""
+      "id": "Patah Tulang"
     },
     {
       "urlImage": "assets/resource/phrases/medical/麻麻的.png",
       "zh": "麻麻的",
-      "id": ""
+      "id": "Kesemutan"
     },
   ];
 }
