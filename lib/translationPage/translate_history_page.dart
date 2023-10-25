@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import '../controls/control_audio_transHistory.dart';
 import '../controls/control_page_and_auth.dart';
 
@@ -55,7 +56,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
             }),
       ],
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(20.0),
       ),
     );
 
@@ -72,7 +73,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     return Column(
       children: <Widget>[
         Container(
@@ -87,53 +88,47 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
         ),
         Container(
           alignment:Alignment.center,
-          child: Container(
+          child:Container(
             margin: EdgeInsets.only(
-              left:contextWidth * 0.03,right: contextWidth * 0.03,top:contextHeight*0.02),
-            height: MediaQuery.of(context).size.height * 0.7,
+              top: contextHeight*0.02,left:contextWidth*0.03,right:contextWidth*0.03),
+            height: MediaQuery.of(context).size.height*0.35,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10.0),
+              borderRadius:BorderRadius.circular(10.0),
             ),
-            child: ListView.separated(
-                separatorBuilder: (context,index) => SizedBox(
-                  height:contextHeight*0.02,
+            child:ListView.separated(
+                separatorBuilder: (context, index) => SizedBox(
+                  height: contextHeight * 0.02,
                 ),
                 itemCount: widget.translationControl.length(),
-                itemBuilder: (BuildContext context, int index) {
-                  int reverseIndex =
-                      (widget.translationControl.length() - 1) - index;
+                itemBuilder: (BuildContext context, int index){
+                  int reverseIndex = (widget.translationControl.length()-1)-index;
                   return IntrinsicHeight(
-                    child: Container(
+                    child:Container(
                       decoration: BoxDecoration(
-                        border:Border.all(color:Colors.grey),
+                        border:Border.all(color: Colors.grey),
                         borderRadius: BorderRadius.circular(10.0),
                       ),
-                      padding: EdgeInsets.only(
-                        top:contextHeight * 0.01,
+                      padding:EdgeInsets.only(
+                        top:contextHeight*0.01,
                         bottom: contextHeight * 0.01,
-                        left:contextWidth * 0.05,
-                        right:contextWidth * 0.05),
-                      child: Column(
+                        left: contextWidth * 0.05,
+                        right: contextWidth * 0.05),
+                      child:Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.translationControl
-                                .getItem(reverseIndex)
-                                .input,
-                            style: TextStyle(
-                              fontSize: 20.0 / textScale,
-                              // fontWeight:FontWeight.w900
+                            widget.translationControl.getItem(reverseIndex).input,
+                            style:TextStyle(
+                              fontSize:20.0 / textScale,
                             ),
                           ),
                           Container(
-                            margin:EdgeInsets.only(
+                            margin: EdgeInsets.only(
                               top:contextHeight*0.01),
                             child:Text(
-                              widget.translationControl
-                                  .getItem(reverseIndex)
-                                  .translatedText,
-                              style: TextStyle(
-                                fontSize: 16.0/textScale,
+                              widget.translationControl.getItem(reverseIndex).translatedText,
+                              style:TextStyle(
+                                fontSize: 16.0  / textScale,
                                 color:Colors.black,
                               ),
                             ),
@@ -146,55 +141,110 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                   borderRadius:
                                     BorderRadius.circular(10),
                                 ),
-                                onTap:(){
-                                  widget.translationControl
-                                    .play(reverseIndex);
+                                onTap: (){
+                                  widget.translationControl.play(reverseIndex);
                                 },
-                                splashColor:Colors.pink[50],
-                                child: Icon(
+                                splashColor: Colors.pink[50],
+                                child:Icon(
                                   Icons.volume_up,
                                   color:Colors.red[200],
                                 )),
-                              SizedBox(width:10),
+                              const SizedBox(width:16),
                               InkWell(
                                   customBorder: RoundedRectangleBorder(
                                     borderRadius:
                                     BorderRadius.circular(10),
                                   ),
-                                  onTap: () {
+                                  onTap: (){
+                                    final copytext = widget.translationControl.getItem(reverseIndex).translatedText;
+                                    Clipboard.setData(ClipboardData(text: copytext));
                                   },
                                   child: Icon(
-                                    Icons.copy,
+                                    Icons.content_copy,
                                     color: Colors.red[200],
                                   )),
-                              SizedBox(width:10),
+                              const SizedBox(width:16),
                               InkWell(
-                                customBorder: RoundedRectangleBorder(
-                                  borderRadius:
+                                  customBorder: RoundedRectangleBorder(
+                                    borderRadius:
                                     BorderRadius.circular(10),
-                                ),
-                                onTap:(){
-                                  setState(() {
+                                  ),
+                                  onTap: (){
+                                    setState(() {
+                                      widget.translationControl
+                                          .togglestarIcon(reverseIndex);
+                                    });
+                                  },
+                                  child: Icon(
                                     widget.translationControl
-                                        .togglestarIcon(reverseIndex);
-                                  });
-                                },
-                                child: Icon(
-                                  widget.translationControl
-                                      .isStarred(reverseIndex)
-                                      ?Icons.grade_sharp
-                                      :Icons.grade_outlined,
-                                  color:Colors.red[200],
-                                )),
+                                        .isStarred(reverseIndex)
+                                        ? Icons.grade_sharp
+                                        :Icons.grade_outlined,
+                                    color: Colors.red[200],
+                                  )),
                             ],
-                          ),
+                          )
                         ],
-                      ),
+                      )
                     ),
                   );
-                }),
+                }
+            ),
           ),
-        )
+        ),
+        // Expanded(
+        //   child: ListView.builder(
+        //       itemCount: widget.translationControl.length(),
+        //       itemBuilder: (BuildContext context, int index) {
+        //         int reverseIndex =
+        //             (widget.translationControl.length() - 1) - index;
+        //         TranslationRecord record =
+        //             widget.translationControl.getItem(reverseIndex);
+        //         return Padding(
+        //           padding: const EdgeInsets.symmetric(
+        //               vertical: 8.0, horizontal: 16.0),
+        //           child: Container(
+        //             decoration: BoxDecoration(
+        //               border: Border.all(color: Colors.grey),
+        //               borderRadius: BorderRadius.circular(10.0),
+        //             ),
+        //             child: ListTile(
+        //               title: Text(
+        //                 record.input,
+        //                 textAlign: TextAlign.start,
+        //               ),
+        //               subtitle: Row(
+        //                 children: <Widget>[
+        //                   Text(
+        //                     record.translatedText,
+        //                     textAlign: TextAlign.start,
+        //                     style: TextStyle(
+        //                         fontSize: 16 / textScale, color: Colors.black),
+        //                   ),
+        //                   const Spacer(),
+        //                   IconButton(
+        //                     icon: const Icon(Icons.volume_up),
+        //                     onPressed: () {
+        //                       widget.translationControl.play(reverseIndex);
+        //                     },
+        //                   ),
+        //                   IconButton(
+        //                     icon: const Icon(Icons.content_copy_outlined),
+        //                     onPressed: () {},
+        //                   ),
+        //                   Icon(
+        //                     widget.translationControl
+        //                         .isStarred(reverseIndex)
+        //                         ? Icons.grade_sharp
+        //                         : Icons.grade_outlined,
+        //                   )
+        //                 ],
+        //               ),
+        //             ),
+        //           ),
+        //         );
+        //       }),
+        // )
       ],
     );
   }

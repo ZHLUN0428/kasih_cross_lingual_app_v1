@@ -6,7 +6,6 @@ import '../../../../controls/control_page_and_auth.dart';
 import 'package:card_swiper/card_swiper.dart';
 
 import '../../../../translationPage/mi2sApis/socket_tts.dart';
-import 'package:path/path.dart' as path;
 
 class CareSentences extends StatefulWidget {
   const CareSentences({Key? key, required this.currentPage}) : super(key: key);
@@ -50,16 +49,14 @@ class _CareSentencesState extends State<CareSentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () async{
+                  onPressed: () async {
                     Text2Speech textToSpeech = Text2Speech();
-                    int currentIndex = swiperController
-                        .index;
+                    int currentIndex = swiperController.index;
                     debugPrint(currentIndex.toString());
-                    final String zhCardString = cards[currentIndex]['zh'].toString();
+                    final String zhCardString =
+                        cards[currentIndex]['zh'].toString();
                     // tts api
-                    await textToSpeech
-                        .connect(zhCardString, "zh");
-                        
+                    await textToSpeech.connect(zhCardString, "zh");
                   },
                   icon: const Icon(
                     Icons.volume_up,
@@ -73,16 +70,15 @@ class _CareSentencesState extends State<CareSentences> {
             Column(
               children: [
                 IconButton(
-                  onPressed: () async{
+                  onPressed: () async {
                     Text2Speech textToSpeech = Text2Speech();
-                    int currentIndex = swiperController
-                        .index; 
+                    int currentIndex = swiperController.index;
                     debugPrint(currentIndex.toString());
-                    final String idCardString = cards[currentIndex]['id'].toString();
+                    final String idCardString =
+                        cards[currentIndex]['id'].toString();
                     // tts api
-                  
-                    await textToSpeech
-                        .connect(idCardString, "id");
+
+                    await textToSpeech.connect(idCardString, "id");
                   },
                   icon: const Icon(
                     Icons.volume_up,
