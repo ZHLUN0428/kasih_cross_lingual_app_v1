@@ -97,10 +97,13 @@ class IndexControl {
     return widgetStack.isNotEmpty;
   }
 
-  void runToCertainPage(Widget pageWidget, Widget targetPage, int pageNo) {
-    setPage(pageNo);
-    pagePush(pageWidget, targetPage);
-    refresh();
+  void runToCertainPage(Widget pushItem, Widget newItem, int pageNo) {
+    debugPrint(pushItem.toString());
+    currentIndex = pageNo;
+    // 因為邏輯是當 0 的時候會直接回傳 currentIndex 的目錄
+    // 我不想去改上面的邏輯，所以先放一個東西進去
+    pagePush(const Placeholder(), const Placeholder());
+    pagePush(pushItem, newItem);
   }
 
 // 因為所有 page 都會使用 currentPageControl，所以用這個 class 記錄下語音

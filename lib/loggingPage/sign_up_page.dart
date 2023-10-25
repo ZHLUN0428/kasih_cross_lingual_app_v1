@@ -19,6 +19,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final signupConfirmPasswdController = TextEditingController();
   Color signupTextColor = Colors.red;
   final String backgroundPosition = "assets/backgrounds/";
+  bool canSignUp = true;
   // 密碼
   // late bool _passwdIsVisible;
   late bool _passwdIsOK;
@@ -322,7 +323,9 @@ class _SignUpPageState extends State<SignUpPage> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.red),
-                            onPressed: createUserWithEmailAndPassword,
+                            onPressed: canSignUp
+                                ? createUserWithEmailAndPassword
+                                : null,
                             child: Align(
                               alignment: Alignment.center,
                               child: Text(
@@ -380,6 +383,10 @@ class _SignUpPageState extends State<SignUpPage> {
 
   Future<void> createUserWithEmailAndPassword() async {
     final navigator = Navigator.of(context);
+    setState(() {
+      canSignUp = false;
+    });
+
     if (_isValidEmailAddr && _passwdIsValidated && _passwdIsOK) {
       try {
         await Auth().createUserWithEmailAndPassword(
@@ -387,11 +394,15 @@ class _SignUpPageState extends State<SignUpPage> {
           password: signupPasswdController.text.trim(),
         );
         signInWithEmailAndPassword();
+        setState(() {
+          canSignUp = true;
+        });
         navigator.pop();
       } on FirebaseAuthException catch (e) {
         if (e.code == "email-already-in-use") {
           setState(() {
             emailErrorMessage = "LOGIN_EMAIL_ALREADY_IN_USE".tr();
+            canSignUp = true;
           });
         }
         return;
@@ -401,6 +412,9 @@ class _SignUpPageState extends State<SignUpPage> {
     // 會寫在這邊的理由為，等登入了之後要自動跳轉
     navigator
         .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
+    setState(() {
+      canSignUp = true;
+    });
   }
 
   Future<void> signInWithEmailAndPassword() async {

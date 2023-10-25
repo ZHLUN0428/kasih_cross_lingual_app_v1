@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'translate_main_page.dart';
+
 class FavoritePage extends StatefulWidget {
   final TranslationRecordControl translationControl;
   const FavoritePage({super.key, required this.translationControl});
@@ -23,14 +24,13 @@ class _FavoritePageState extends State<FavoritePage> {
       if (widget.translationControl.isStarred(i)) {
         favoriteItems.add(widget.translationControl.translationHistory[i]);
       }
-      setState(() {
-      });
+      setState(() {});
     }
   }
 
   void deleteitem(int index) {
     if (index >= 0 && index < favoriteItems.length) {
-      widget.translationControl.setStarred(index,false);
+      widget.translationControl.setStarred(index, false);
       setState(() {
         favoriteItems.removeAt(index);
       });
@@ -80,8 +80,8 @@ class _FavoritePageState extends State<FavoritePage> {
       appBar: AppBar(
         title: const Text(
           'Translate',
-          style:TextStyle(
-            color:Colors.white,
+          style: TextStyle(
+            color: Colors.white,
           ),
         ),
         centerTitle: true,
@@ -90,7 +90,7 @@ class _FavoritePageState extends State<FavoritePage> {
       body: Column(
         children: <Widget>[
           Container(
-            margin:const EdgeInsets.only(top:20.0,left:10.0),
+            margin: const EdgeInsets.only(top: 20.0, left: 10.0),
             alignment: Alignment.centerLeft,
             child: Text(
               'Favorites',
@@ -103,15 +103,17 @@ class _FavoritePageState extends State<FavoritePage> {
             alignment: Alignment.center,
             child: Container(
               margin: EdgeInsets.only(
-                  left: contextWidth * 0.03, right: contextWidth * 0.03,top: contextHeight*0.02),
+                  left: contextWidth * 0.03,
+                  right: contextWidth * 0.03,
+                  top: contextHeight * 0.02),
               height: MediaQuery.of(context).size.height * 0.7,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.0),
               ),
               child: ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(
-                    height: contextHeight * 0.02,
-                  ),
+                        height: contextHeight * 0.02,
+                      ),
                   itemCount: favoriteItems.length,
                   itemBuilder: (BuildContext context, int index) {
                     TranslationRecord record = favoriteItems[index];
@@ -137,8 +139,8 @@ class _FavoritePageState extends State<FavoritePage> {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.only(
-                                    top: contextHeight * 0.01),
+                                margin:
+                                    EdgeInsets.only(top: contextHeight * 0.01),
                                 child: Text(
                                   record.translatedText,
                                   style: TextStyle(
@@ -153,44 +155,39 @@ class _FavoritePageState extends State<FavoritePage> {
                                   const Spacer(),
                                   InkWell(
                                       customBorder: RoundedRectangleBorder(
-                                        borderRadius:
-                                        BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(10),
                                       ),
                                       onTap: () {
-                                        widget.translationControl
-                                            .play(index);
+                                        widget.translationControl.play(index);
                                       },
                                       splashColor: Colors.pink[50],
                                       child: Icon(
                                         Icons.volume_up,
                                         color: Colors.red[200],
                                       )),
-                                  SizedBox(width:10),
+                                  const SizedBox(width: 10),
                                   InkWell(
                                       customBorder: RoundedRectangleBorder(
-                                        borderRadius:
-                                        BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(10),
                                       ),
-                                      onTap: () {
-                                      },
+                                      onTap: () {},
                                       child: Icon(
                                         Icons.copy,
                                         color: Colors.red[200],
                                       )),
-                                  SizedBox(width:10),
+                                  const SizedBox(width: 10),
                                   InkWell(
-                                    customBorder:RoundedRectangleBorder(
-                                      borderRadius:
-                                        BorderRadius.circular(10),
+                                    customBorder: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
                                     ),
-                                    onTap:(){
+                                    onTap: () {
                                       setState(() {
                                         showAlertDialog(context, index);
                                       });
                                     },
                                     child: Icon(
                                       Icons.delete_outline,
-                                      color:Colors.red[200],
+                                      color: Colors.red[200],
                                     ),
                                   ),
                                 ],

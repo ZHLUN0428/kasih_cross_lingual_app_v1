@@ -19,6 +19,7 @@ class _LoggingPageState extends State<LoggingPage> {
   final emailAddrController = TextEditingController();
   final passwdController = TextEditingController();
   final String backgroundPosition = "assets/backgrounds/";
+  bool canLogin = true;
   late bool _passwdIsVisible;
   late bool _passwdIsChanged;
   late bool _passwdIsViable;
@@ -211,14 +212,16 @@ class _LoggingPageState extends State<LoggingPage> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.red),
-                            onPressed: signInWithEmailAndPassword,
+                            onPressed:
+                                canLogin ? signInWithEmailAndPassword : null,
                             child: Container(
                               alignment: Alignment.center,
                               child: Text(
                                 "LOGIN_LOGIN_BTN".tr(),
                                 style: TextStyle(
                                     fontSize: 20 / textScale,
-                                    color: Colors.white),
+                                    color:
+                                        const Color.fromARGB(255, 26, 25, 25)),
                               ),
                             ),
                           ),
@@ -279,13 +282,15 @@ class _LoggingPageState extends State<LoggingPage> {
 
   Future<void> signInWithEmailAndPassword() async {
     final navigator = Navigator.of(context);
-
+    canLogin = false;
+    refresh();
     try {
       await Auth().signInWithEmailAndPassword(
           email: emailAddrController.text.trim(),
           password: passwdController.text.trim());
     } on FirebaseAuthException catch (_) {
       _passwdIsViable = false;
+      canLogin = true;
       refresh();
       return;
     }
@@ -293,6 +298,7 @@ class _LoggingPageState extends State<LoggingPage> {
     // 會寫在這邊的理由為，等登入了之後要自動跳轉
     navigator
         .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
+    canLogin = true;
   }
 
   refresh() {

@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-import '../controls/control_page_and_auth.dart';
+import '../../controls/control_page_and_auth.dart';
 
 class BookSelect extends StatefulWidget {
   final IndexControl currentPage;

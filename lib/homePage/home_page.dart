@@ -3,11 +3,12 @@ import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'book_selection.dart';
+import '../controls/control_page_and_auth.dart';
 import '../functions/PDF_viewer_page.dart';
+import '../resourcePage/caringTipsPage/caring_tips.dart';
+import '../resourcePage/caringTipsPage/book_selection.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
-import '../controls/control_page_and_auth.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -145,10 +146,14 @@ class _HomePageState extends State<HomePage> {
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
                         onPressed: () {
-                          Widget widgetHolder = const PDFViewerPage(
-                              pdfAssetPath: 'assets/resource/daily_care.pdf');
-                          widget.currentPage
-                              .pagePush(context.widget, widgetHolder);
+                          Widget widgetHolder =
+                              CaringTips(currentPage: widget.currentPage);
+                          widget.currentPage.runToCertainPage(
+                              widgetHolder,
+                              const PDFViewerPage(
+                                  pdfAssetPath:
+                                      'assets/resource/daily_care.pdf'),
+                              2);
                         },
                         child: Stack(
                           children: [
@@ -208,10 +213,14 @@ class _HomePageState extends State<HomePage> {
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
                         onPressed: () {
-                          Widget widgetHolder = const PDFViewerPage(
-                              pdfAssetPath: 'assets/resource/wound_care.pdf');
-                          widget.currentPage
-                              .pagePush(context.widget, widgetHolder);
+                          Widget widgetHolder =
+                              CaringTips(currentPage: widget.currentPage);
+                          widget.currentPage.runToCertainPage(
+                              widgetHolder,
+                              const PDFViewerPage(
+                                  pdfAssetPath:
+                                      'assets/resource/wound_care.pdf'),
+                              2);
                         },
                         child: Stack(
                           children: [
@@ -272,11 +281,10 @@ class _HomePageState extends State<HomePage> {
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
                         onPressed: () {
-                          Widget widgetHolder = BookSelect(
-                            currentPage: widget.currentPage,
-                          );
-                          widget.currentPage
-                              .pagePush(context.widget, widgetHolder);
+                          Widget widgetHolder =
+                              CaringTips(currentPage: widget.currentPage);
+                          widget.currentPage.runToCertainPage(widgetHolder,
+                              BookSelect(currentPage: widget.currentPage), 2);
                         },
                         child: Stack(
                           children: [

@@ -19,21 +19,81 @@ class CareSentences extends StatefulWidget {
 class _CareSentencesState extends State<CareSentences> {
   // TODO: data list storage
   final List<Map<String, String>> cards = [
-    {"urlImage": "assets/resource/sentences/medical/不舒服嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/今天吃藥了嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/休息一下.png"},
-    {"urlImage": "assets/resource/sentences/medical/你還好嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/傷口還在痛嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/受傷了嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/吃藥要配水喝.png"},
-    {"urlImage": "assets/resource/sentences/medical/太硬了咬不動.png"},
-    {"urlImage": "assets/resource/sentences/medical/希望去看醫生.png"},
-    {"urlImage": "assets/resource/sentences/medical/我幫你擦點藥.png"},
-    {"urlImage": "assets/resource/sentences/medical/擦一下止癢藥.png"},
-    {"urlImage": "assets/resource/sentences/medical/被蚊蟲咬到了嗎.png"},
-    {"urlImage": "assets/resource/sentences/medical/要不要看醫生.png"},
-    {"urlImage": "assets/resource/sentences/medical/身體感到疲倦.png"},
-    {"urlImage": "assets/resource/sentences/medical/麻煩帶我去看醫生.png"},
+    {
+      "urlImage": "assets/resource/sentences/medical/不舒服嗎.png",
+      "zh": "不舒服嗎",
+      "id": "Apakah anda badan tidak enak"
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/今天吃藥了嗎.png",
+      "zh": "今天吃藥了嗎",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/休息一下.png",
+      "zh": "休息一下",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/你還好嗎.png",
+      "zh": "你還好嗎",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/傷口還在痛嗎.png",
+      "zh": "傷口還在痛嗎",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/受傷了嗎.png",
+      "zh": "受傷了嗎",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/吃藥要配水喝.png",
+      "zh": "吃藥要配水喝",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/太硬了咬不動.png",
+      "zh": "太硬了咬不動",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/希望去看醫生.png",
+      "zh": "希望去看醫生",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/我幫你擦點藥.png",
+      "zh": "我幫你擦點藥",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/擦一下止癢藥.png",
+      "zh": "擦一下止癢藥",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/被蚊蟲咬到了嗎.png",
+      "zh": "被蚊蟲咬到了嗎",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/要不要看醫生.png",
+      "zh": "要不要看醫生",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/身體感到疲倦.png",
+      "zh": "身體感到疲倦",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/sentences/medical/麻煩帶我去看醫生.png",
+      "zh": "麻煩帶我去看醫生",
+      "id": ""
+    },
   ];
 
   //get current index
@@ -57,6 +117,7 @@ class _CareSentencesState extends State<CareSentences> {
           itemBuilder: (BuildContext context, int index) {
             return WordCard(urlImage: cards[index]['urlImage']!);
           },
+          onIndexChanged: (index) => swiperController.index = index,
           itemCount: cards.length,
           layout: SwiperLayout.STACK,
         ),
@@ -67,23 +128,16 @@ class _CareSentencesState extends State<CareSentences> {
               children: [
                 IconButton(
                   onPressed: () {
-                    int currentIndex = swiperController
-                        .index; //TODO: CAN'T GET THE CURRENT CARD'S INDEX
-
+                    int currentIndex = swiperController.index;
                     debugPrint(currentIndex.toString());
                     final imageUrl = cards[currentIndex]['urlImage']!;
-
                     final fileNameWithoutExtension =
                         path.basenameWithoutExtension(imageUrl);
-
                     final chineseText =
                         fileNameWithoutExtension; // input zh text
-
-                    const language = "zh";
-
                     // tts api
                     textToSpeech
-                        .connect(chineseText, language)
+                        .connect(chineseText, "zh")
                         .then((audioFilePath) {
                       debugPrint("生成的路徑：$audioFilePath");
                     }).catchError(
