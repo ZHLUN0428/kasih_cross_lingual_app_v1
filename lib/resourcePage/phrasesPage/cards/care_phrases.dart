@@ -73,6 +73,7 @@ class _CarePhrasesState extends State<CarePhrases> {
       children: [
         Swiper(
           controller: swiperController,
+          onIndexChanged: (index) => swiperController.index = index,
           itemWidth: contextWidth * 0.80,
           itemHeight: contextHeight * 0.22,
           itemBuilder: (BuildContext context, int index) {
