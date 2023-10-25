@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_flags/circle_flags.dart'; // 圓形的國旗
 import 'package:url_launcher/url_launcher.dart';
+
+import 'about_us.dart';
 import '../controls/control_page_and_auth.dart';
 
 class SetConfigPage extends StatefulWidget {
@@ -18,9 +20,9 @@ class _SetConfigPageState extends State<SetConfigPage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+
     final double leftRightMargin = contextWidth * 0.06;
-    final double labelTextMargin = contextWidth * 0.08;
+
     int countdown = 0;
     return Container(
       margin: EdgeInsets.only(
@@ -29,146 +31,25 @@ class _SetConfigPageState extends State<SetConfigPage> {
           right: leftRightMargin),
       child: Column(
         children: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.0),
-                ),
-                backgroundColor: Colors.grey[100]),
-            onPressed: () {
-              Widget widgetHolder =
-                  SetLanguagePage(currentPage: widget.currentPage);
-              widget.currentPage.pagePush(
-                  context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
+          _buildBtn("ACC_HOME_LANG_BTN".tr(), () {
+            Widget widgetHolder =
+                SetLanguagePage(currentPage: widget.currentPage);
+            widget.currentPage.pagePush(
+                context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
+            widget.currentPage.refresh();
+          }, Icons.language_rounded),
 
-              widget.currentPage.refresh();
-            }, // 這裡進入設定頁面
-            child: Container(
-                height: contextHeight * 0.1,
-                padding: EdgeInsets.only(
-                    top: contextHeight * 0.01, bottom: contextHeight * 0.01),
-                child: Row(
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(right: labelTextMargin),
-                      width: contextWidth * 0.06,
-                      child: const Icon(
-                        Icons.language_rounded,
-                        color: Colors.black54,
-                        size: 40,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        "ACC_HOME_LANG_BTN".tr(),
-                        style: TextStyle(
-                            fontSize: 28 / textScale, color: Colors.black54),
-                      ),
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(left: 16),
-                      width: 24,
-                      child: const Icon(
-                        Icons.arrow_right,
-                        color: Colors.black54,
-                        size: 40,
-                      ),
-                    ),
-                  ],
-                )),
-          ),
-          Container(
-            margin: EdgeInsets.only(top: contextHeight * 0.02),
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  backgroundColor: Colors.grey[100]),
-              onPressed: () async {
-                // TODO 改成他們給的表單
-                launchUrl(Uri.parse(
-                    "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
-              }, // 這裡進入設定頁面
-              child: Container(
-                  height: contextHeight * 0.1,
-                  padding: EdgeInsets.only(
-                      top: contextHeight * 0.01, bottom: contextHeight * 0.01),
-                  child: Row(
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(right: labelTextMargin),
-                        width: contextWidth * 0.06,
-                        child: const Icon(
-                          Icons.perm_device_information_rounded,
-                          color: Colors.black54,
-                          size: 40,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "ACC_FAQ_BTN".tr(),
-                          style: TextStyle(
-                              fontSize: 28 / textScale, color: Colors.black54),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(left: 16),
-                        width: 24,
-                        child: const Icon(
-                          Icons.arrow_right,
-                          color: Colors.black54,
-                          size: 40,
-                        ),
-                      ),
-                    ],
-                  )),
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.only(top: contextHeight * 0.02),
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  backgroundColor: Colors.grey[100]),
-              onPressed: _signOut, // 這裡進入設定頁面
-              child: Container(
-                  height: contextHeight * 0.1,
-                  padding: EdgeInsets.only(
-                      top: contextHeight * 0.01, bottom: contextHeight * 0.01),
-                  child: Row(
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(right: labelTextMargin),
-                        width: contextWidth * 0.06,
-                        child: const Icon(
-                          Icons.logout,
-                          color: Colors.black54,
-                          size: 40,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          "ACC_LOGOUT_BTN".tr(),
-                          style: TextStyle(
-                              fontSize: 28 / textScale, color: Colors.black54),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(left: 16),
-                        width: 24,
-                        child: const Icon(
-                          Icons.arrow_right,
-                          color: Colors.black54,
-                          size: 40,
-                        ),
-                      ),
-                    ],
-                  )),
-            ),
-          ),
+          _buildBtn("ACC_FAQ_BTN".tr(), () async {
+            // TODO 改成他們給的表單
+            launchUrl(Uri.parse(
+                "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
+          }, Icons.question_answer),
+
+          _buildBtn("ACC_ABOUT_US".tr(), () {
+            Widget widgetHolder = AboutUs(currentPage: widget.currentPage);
+            widget.currentPage.pagePush(context.widget, widgetHolder);
+          }, Icons.add_box_outlined),
+          _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
           // 以下為彩蛋，請自行刪除
           const Expanded(
             child: SizedBox(),
@@ -191,6 +72,63 @@ class _SetConfigPageState extends State<SetConfigPage> {
             ),
           )
         ],
+      ),
+    );
+  }
+
+  // AboutUs(
+  // 主頁
+  // currentPage: currentPage,
+  // ),
+  Widget _buildBtn(String btnTitle, dynamic onpressFunction, IconData icon) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+
+    final double labelTextMargin = contextWidth * 0.08;
+    return Container(
+      margin: EdgeInsets.only(top: contextHeight * 0.02),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.0),
+            ),
+            backgroundColor: Colors.grey[100]),
+        onPressed: onpressFunction,
+        child: Container(
+          height: contextHeight * 0.1,
+          padding: EdgeInsets.only(
+              top: contextHeight * 0.01, bottom: contextHeight * 0.01),
+          child: Row(
+            children: [
+              Container(
+                margin: EdgeInsets.only(right: labelTextMargin),
+                width: contextWidth * 0.06,
+                child: Icon(
+                  icon,
+                  color: Colors.black54,
+                  size: 40,
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  btnTitle,
+                  style: TextStyle(
+                      fontSize: 28 / textScale, color: Colors.black54),
+                ),
+              ),
+              Container(
+                margin: const EdgeInsets.only(left: 16),
+                width: 24,
+                child: const Icon(
+                  Icons.arrow_right,
+                  color: Colors.black54,
+                  size: 40,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
