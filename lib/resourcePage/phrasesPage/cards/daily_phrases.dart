@@ -644,7 +644,9 @@ List<Map<String, String>> _buildCard() {
       "zh": "鹽巴",
       "id": "Garam"
     },
-    {"urlImage": "assets/resource/phrases/daily/麵.png", "zh": "麵", "id": "mie"},
+    {"urlImage": "assets/resource/phrases/daily/麵.png",
+     "zh": "麵", 
+     "id": "mie"},
     {
       "urlImage": "assets/resource/phrases/daily/麵包.png",
       "zh": "麵包",

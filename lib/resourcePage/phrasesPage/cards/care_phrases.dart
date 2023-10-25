@@ -6,6 +6,7 @@ import '../../../../controls/control_page_and_auth.dart';
 import 'package:card_swiper/card_swiper.dart';
 
 import '../../../../translationPage/mi2sApis/socket_tts.dart';
+import '../../../translationPage/mi2sApis/translate.dart';
 
 class CarePhrases extends StatefulWidget {
   const CarePhrases({Key? key, required this.currentPage}) : super(key: key);
@@ -87,6 +88,31 @@ class _CarePhrasesState extends State<CarePhrases> {
                   ),
                 ),
                 Text("TRANS_LANGUAGE_IDN".tr())
+              ],
+            ),
+            Column(
+              children: [
+                IconButton(
+                  onPressed: () async {
+                    Text2Speech textToSpeech = Text2Speech();
+                    int currentIndex = swiperController.index;
+                    debugPrint(currentIndex.toString());
+                    final String zhCardString =
+                        cards[currentIndex]['zh'].toString();
+                    // tts api
+          
+                    String taiText = await translate(zhCardString,'zh','tai');
+                    
+                    await textToSpeech.connect(taiText, "tai");
+                    
+                  },
+                  icon: const Icon(
+                    Icons.volume_up,
+                    color: Colors.red,
+                    size: 36,
+                  ),
+                ),
+                Text("TRANS_LANGUAGE_TAI".tr())
               ],
             ),
           ],
