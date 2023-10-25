@@ -7,7 +7,7 @@ import 'package:card_swiper/card_swiper.dart';
 
 import '../../../../translationPage/mi2sApis/socket_tts.dart';
 import '../../../translationPage/mi2sApis/translate.dart';
-
+import '../../../controls/control_audio_transHistory.dart';
 class CarePhrases extends StatefulWidget {
   const CarePhrases({Key? key, required this.currentPage}) : super(key: key);
   final IndexControl currentPage;
@@ -78,7 +78,7 @@ class _CarePhrasesState extends State<CarePhrases> {
                     final String idCardString =
                         cards[currentIndex]['id'].toString();
                     // tts api
-
+          
                     await textToSpeech.connect(idCardString, "id");
                   },
                   icon: const Icon(
@@ -94,17 +94,19 @@ class _CarePhrasesState extends State<CarePhrases> {
               children: [
                 IconButton(
                   onPressed: () async {
-                    Text2Speech textToSpeech = Text2Speech();
+
                     int currentIndex = swiperController.index;
                     debugPrint(currentIndex.toString());
                     final String zhCardString =
                         cards[currentIndex]['zh'].toString();
                     // tts api
-          
-                    String taiText = await translate(zhCardString,'zh','tai');
-                    
-                    await textToSpeech.connect(taiText, "tai");
-                    
+                    String taiText = await translate(zhCardString,"zh","tai");
+                    try{
+                      Text2Speech textToSpeech = Text2Speech();
+                      await textToSpeech.connect(taiText, "tai");
+                    }catch (e){
+                      debugPrint("socket unreachable");
+                    }
                   },
                   icon: const Icon(
                     Icons.volume_up,
