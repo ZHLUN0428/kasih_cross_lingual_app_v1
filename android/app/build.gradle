@@ -88,10 +88,16 @@ android {
     defaultConfig {
         multiDexEnabled true
     }
+<<<<<<< HEAD
      packagingOptions {
       pickFirst 'lib/x86/libc++_shared.so'
       pickFirst 'lib/x86_64/libc++_shared.so'
       pickFirst 'lib/armeabi-v7a/libc++_shared.so'
       pickFirst 'lib/arm64-v8a/libc++_shared.so'
   }
+=======
+    packagingOptions {
+        exclude 'lib/arm64-v8a/libc++_shared.so'
+    }
+>>>>>>> db344350f5289fdd1e57a256ebda5de5a9d598ad
 }
