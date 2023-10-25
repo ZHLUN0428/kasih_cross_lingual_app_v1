@@ -55,14 +55,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
     return [
-      AboutUs(
+      HomePage(
         // 主頁
         currentPage: currentPage,
       ),
-      //       HomePage(
-      //   // 主頁
-      //   currentPage: currentPage,
-      // ),
       TranslateMainPage(
         currentPage: currentPage,
         audioControl: audioController,
