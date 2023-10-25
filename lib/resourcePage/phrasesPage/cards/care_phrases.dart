@@ -18,44 +18,7 @@ class CarePhrases extends StatefulWidget {
 
 class _CarePhrasesState extends State<CarePhrases> {
   // TODO: data list storage
-  final List<Map<String, String>> cards = [
-    {"urlImage": "assets/resource/phrases/medical/ok蹦.png"},
-    {"urlImage": "assets/resource/phrases/medical/中醫.png"},
-    {"urlImage": "assets/resource/phrases/medical/便壺.png"},
-    {"urlImage": "assets/resource/phrases/medical/健保卡.png"},
-    {"urlImage": "assets/resource/phrases/medical/免洗褲.png"},
-    {"urlImage": "assets/resource/phrases/medical/口罩.png"},
-    {"urlImage": "assets/resource/phrases/medical/吃藥.png"},
-    {"urlImage": "assets/resource/phrases/medical/噎到.png"},
-    {"urlImage": "assets/resource/phrases/medical/尿壺.png"},
-    {"urlImage": "assets/resource/phrases/medical/尿布.png"},
-    {"urlImage": "assets/resource/phrases/medical/復健中心.png"},
-    {"urlImage": "assets/resource/phrases/medical/急診室.png"},
-    {"urlImage": "assets/resource/phrases/medical/打點滴.png"},
-    {"urlImage": "assets/resource/phrases/medical/抬腿.png"},
-    {"urlImage": "assets/resource/phrases/medical/抽筋.png"},
-    {"urlImage": "assets/resource/phrases/medical/拍痰.png"},
-    {"urlImage": "assets/resource/phrases/medical/拍背.png"},
-    {"urlImage": "assets/resource/phrases/medical/拐杖.png"},
-    {"urlImage": "assets/resource/phrases/medical/拿藥.png"},
-    {"urlImage": "assets/resource/phrases/medical/按摩.png"},
-    {"urlImage": "assets/resource/phrases/medical/擦藥.png"},
-    {"urlImage": "assets/resource/phrases/medical/救護車.png"},
-    {"urlImage": "assets/resource/phrases/medical/昏倒.png"},
-    {"urlImage": "assets/resource/phrases/medical/測血糖.png"},
-    {"urlImage": "assets/resource/phrases/medical/碘酒.png"},
-    {"urlImage": "assets/resource/phrases/medical/翻身.png"},
-    {"urlImage": "assets/resource/phrases/medical/藥品.png"},
-    {"urlImage": "assets/resource/phrases/medical/跌倒.png"},
-    {"urlImage": "assets/resource/phrases/medical/身分證.png"},
-    {"urlImage": "assets/resource/phrases/medical/身障證明.png"},
-    {"urlImage": "assets/resource/phrases/medical/輪椅.png"},
-    {"urlImage": "assets/resource/phrases/medical/醫院.png"},
-    {"urlImage": "assets/resource/phrases/medical/重大傷病卡.png"},
-    {"urlImage": "assets/resource/phrases/medical/量體溫.png"},
-    {"urlImage": "assets/resource/phrases/medical/骨折.png"},
-    {"urlImage": "assets/resource/phrases/medical/麻麻的.png"},
-  ];
+  final List<Map<String, String>> cards = _buildCard();
 
   //get current index
   SwiperController swiperController = SwiperController();
@@ -138,4 +101,189 @@ class _CarePhrasesState extends State<CarePhrases> {
       ],
     );
   }
+}
+
+List<Map<String, String>> _buildCard() {
+  return [
+    {
+      "urlImage": "assets/resource/phrases/medical/ok蹦.png",
+      "zh": "ok蹦",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/中醫.png",
+      "zh": "中醫",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/便壺.png",
+      "zh": "便壺",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/健保卡.png",
+      "zh": "健保卡",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/免洗褲.png",
+      "zh": "免洗褲",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/口罩.png",
+      "zh": "口罩",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/吃藥.png",
+      "zh": "吃藥",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/噎到.png",
+      "zh": "噎到",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/尿壺.png",
+      "zh": "尿壺",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/尿布.png",
+      "zh": "尿布",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/復健中心.png",
+      "zh": "復健中心",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/急診室.png",
+      "zh": "急診室",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/打點滴.png",
+      "zh": "打點滴",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/抬腿.png",
+      "zh": "抬腿",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/抽筋.png",
+      "zh": "抽筋",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/拍痰.png",
+      "zh": "拍痰",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/拍背.png",
+      "zh": "拍背",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/拐杖.png",
+      "zh": "拐杖",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/拿藥.png",
+      "zh": "拿藥",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/按摩.png",
+      "zh": "按摩",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/擦藥.png",
+      "zh": "擦藥",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/救護車.png",
+      "zh": "救護車",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/昏倒.png",
+      "zh": "昏倒",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/測血糖.png",
+      "zh": "測血糖",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/碘酒.png",
+      "zh": "碘酒",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/翻身.png",
+      "zh": "翻身",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/藥品.png",
+      "zh": "藥品",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/跌倒.png",
+      "zh": "跌倒",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/身分證.png",
+      "zh": "身分證",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/身障證明.png",
+      "zh": "身障證明",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/輪椅.png",
+      "zh": "輪椅",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/醫院.png",
+      "zh": "醫院",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
+      "zh": "重大傷病卡",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/量體溫.png",
+      "zh": "量體溫",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/骨折.png",
+      "zh": "骨折",
+      "id": ""
+    },
+    {
+      "urlImage": "assets/resource/phrases/medical/麻麻的.png",
+      "zh": "麻麻的",
+      "id": ""
+    },
+  ];
 }
