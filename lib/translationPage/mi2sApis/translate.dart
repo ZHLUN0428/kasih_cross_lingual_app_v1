@@ -51,10 +51,12 @@ Future<String> translate(
   );
 
   if (response.statusCode == 200) {
+    print("wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww");
     var trans_response = jsonDecode(response.body);
     print(trans_response['after_translation']);
     return trans_response['after_translation'];
   } else {
+    print("ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
     print(response.statusCode.toString());
     throw Exception('Failed to request server.');
   }
