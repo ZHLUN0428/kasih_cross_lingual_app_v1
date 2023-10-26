@@ -8,7 +8,6 @@ import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart'
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:vibration/vibration.dart';
-import 'setConfig/about_us.dart';
 // 控制用
 import 'controls/control_audio_transHistory.dart';
 import 'controls/control_page_and_auth.dart';
