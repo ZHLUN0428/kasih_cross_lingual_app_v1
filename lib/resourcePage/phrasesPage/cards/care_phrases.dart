@@ -145,7 +145,7 @@ List<Map<String, String>> _buildCard() {
       "zh": "ok蹦",
       "id": "plester",
       "en": "band-aid",
-      "tai": "ok蹦"
+      "tai": "o kei páng"
     },
     {
       "urlImage": "assets/resource/phrases/medical/中醫.png",
