@@ -6,10 +6,9 @@ import '../../../../controls/control_page_and_auth.dart';
 import 'package:card_swiper/card_swiper.dart';
 
 import '../../../../translationPage/mi2sApis/socket_tts.dart';
-import '../../../translationPage/mi2sApis/translate.dart';
-import '../../../controls/control_audio_transHistory.dart';
+
 class CarePhrases extends StatefulWidget {
-  const CarePhrases({Key? key, required this.currentPage}) : super(key: key);
+  const CarePhrases({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override
@@ -78,7 +77,7 @@ class _CarePhrasesState extends State<CarePhrases> {
                     final String idCardString =
                         cards[currentIndex]['id'].toString();
                     // tts api
-          
+
                     await textToSpeech.connect(idCardString, "id");
                   },
                   icon: const Icon(

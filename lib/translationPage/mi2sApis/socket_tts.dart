@@ -24,11 +24,11 @@ class Text2Speech {
   Future<String> connect(String strings, String language) async {
     String speaker = "";
     String outmsg = "";
-    int port = 10001;
+    int port = 10002;
 
     if (language == "tai") {
       speaker = "F77";
-      language = "tw_tl";
+      language = "tw_ctl";
     } else if (language == "zh") {
       speaker = "podF01";
       language = 'zh';
