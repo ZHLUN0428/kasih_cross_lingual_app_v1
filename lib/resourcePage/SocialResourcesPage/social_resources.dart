@@ -118,7 +118,7 @@ class _SocialResourcesState extends State<SocialResources> {
                     overflow: TextOverflow
                         .ellipsis, // Show ellipsis (...) if text overflows
                     style: TextStyle(
-                      fontSize: 18 / textScale,
+                      fontSize: 15 / textScale,
                       color: Colors.black,
                     ),
                   ),
