@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:audioplayers/audioplayers.dart';
+
 import 'server.dart';
 
 int cnt = 0;
@@ -23,16 +24,16 @@ class Text2Speech {
   Future<String> connect(String strings, String language) async {
     String speaker = "";
     String outmsg = "";
-    int port = 10000;
+    int port = 10001;
 
     if (language == "tai") {
-      speaker = "F64";
+      speaker = "F77";
       language = "tw_tl";
     } else if (language == "zh") {
-      speaker = "F64";
+      speaker = "podF01";
       language = 'zh';
     } else if (language == "en") {
-      speaker = "en10";
+      speaker = "enF10";
       language = 'en';
     }
     /* 印尼文的時候會有不同的呼叫方法 */
@@ -53,11 +54,11 @@ class Text2Speech {
     g[1] = ((outbyte.length & 0x00ff0000) >>> 16);
     g[2] = ((outbyte.length & 0x0000ff00) >>> 8);
     g[3] = ((outbyte.length & 0x000000ff));
-    // getTemporaryDirectory(): 取得暫存資料夾，這個資料夾隨時可能被系統或使用者操作清除
+
     Directory tempDir = await path_provider.getTemporaryDirectory();
     // define file path
     String pathToReadAudio = '${tempDir.path}/SpeechSynthesis_$cnt.wav';
-    print(pathToReadAudio);
+
     cnt++;
     await Socket.connect(TTS_SERVER, port).then((socket) async {
       print('------Successfully connected------');
@@ -70,18 +71,30 @@ class Text2Speech {
         // Get dataByte from socket
         // 用於串接兩個byte[]
         data = byteconcate(data, dataByte);
-        print(data.toString());
 
         // print(data);
       }, onDone: () async {
-        // print(data.toString());
         print("------Data form socket is done------");
         socket.destroy();
+        late String jsonString;
+        late Map<String, dynamic> jsonData;
+        late List<int> audioBytes;
+        if (language == "id") {
+          audioBytes = data;
+        } else {
+          jsonString = utf8.decode(data);
+          jsonData = json.decode(jsonString);
+          if (jsonData['status'] == false) {
+            return;
+          }
+          audioBytes = base64.decode(jsonData['bytes']);
+        }
 
         // create file
         var file = File(pathToReadAudio);
         // write the data to file in byte
-        await file.writeAsBytes(data, flush: true);
+
+        await file.writeAsBytes(audioBytes, flush: true);
         // call back function
 
         audioPlayer.play(Platform.isIOS
