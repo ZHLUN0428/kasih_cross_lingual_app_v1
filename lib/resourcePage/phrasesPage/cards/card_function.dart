@@ -12,39 +12,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/ok蹦_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/ok蹦.png",
-      "zh": "ok蹦",
-      "id": "plester",
-      "en": "band-aid",
-      "tai": "o kei páng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/ok蹦_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/ok蹦_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/ok蹦_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/ok蹦_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/ok蹦.png",
-      "zh": "ok蹦",
-      "id": "plester",
-      "en": "band-aid",
-      "tai": "o kei páng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/ok蹦_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/ok蹦_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/ok蹦_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/ok蹦_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/ok蹦.png",
-      "zh": "ok蹦",
-      "id": "plester",
-      "en": "band-aid",
-      "tai": "o kei páng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/ok蹦_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/ok蹦_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/ok蹦_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/ok蹦_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/中醫.png",
       "zh": "中醫",
       "id": "Dokter tradisional Cina",
@@ -54,72 +21,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/中醫_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/中醫_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/中醫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/中醫.png",
-      "zh": "中醫",
-      "id": "Dokter tradisional Cina",
-      "en": "Chinese medicine clinic",
-      "tai": "tiong-i",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/中醫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/中醫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/中醫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/中醫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/中醫.png",
-      "zh": "中醫",
-      "id": "Dokter tradisional Cina",
-      "en": "Chinese medicine clinic",
-      "tai": "tiong-i",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/中醫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/中醫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/中醫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/中醫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/中醫.png",
-      "zh": "中醫",
-      "id": "Dokter tradisional Cina",
-      "en": "Chinese medicine clinic",
-      "tai": "tiong-i",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/中醫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/中醫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/中醫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/中醫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/便壺.png",
-      "zh": "便壺",
-      "id": "pispot",
-      "en": "bedpan",
-      "tai": "piān hôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/便壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/便壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/便壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/便壺.png",
-      "zh": "便壺",
-      "id": "pispot",
-      "en": "bedpan",
-      "tai": "piān hôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/便壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/便壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/便壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/便壺.png",
-      "zh": "便壺",
-      "id": "pispot",
-      "en": "bedpan",
-      "tai": "piān hôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/便壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/便壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/便壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/便壺.png",
@@ -144,39 +45,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/健保卡.png",
-      "zh": "健保卡",
-      "id": "Kartu asuransi kesehatan",
-      "en": "health insurance IC card",
-      "tai": "kiān-pó-khah",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/健保卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/健保卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/健保卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/健保卡.png",
-      "zh": "健保卡",
-      "id": "Kartu asuransi kesehatan",
-      "en": "health insurance IC card",
-      "tai": "kiān-pó-khah",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/健保卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/健保卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/健保卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/健保卡.png",
-      "zh": "健保卡",
-      "id": "Kartu asuransi kesehatan",
-      "en": "health insurance IC card",
-      "tai": "kiān-pó-khah",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/健保卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/健保卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/健保卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/免洗褲.png",
       "zh": "免洗褲",
       "id": "Celana sekali pakai",
@@ -186,72 +54,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/免洗褲.png",
-      "zh": "免洗褲",
-      "id": "Celana sekali pakai",
-      "en": "disposable underwear",
-      "tai": "bián sé-khòo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/免洗褲_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/免洗褲.png",
-      "zh": "免洗褲",
-      "id": "Celana sekali pakai",
-      "en": "disposable underwear",
-      "tai": "bián sé-khòo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/免洗褲_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/免洗褲.png",
-      "zh": "免洗褲",
-      "id": "Celana sekali pakai",
-      "en": "disposable underwear",
-      "tai": "bián sé-khòo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/免洗褲_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/口罩.png",
-      "zh": "口罩",
-      "id": "masker",
-      "en": "mask",
-      "tai": "tshuì-am",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/口罩.png",
-      "zh": "口罩",
-      "id": "masker",
-      "en": "mask",
-      "tai": "tshuì-am",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/口罩.png",
-      "zh": "口罩",
-      "id": "masker",
-      "en": "mask",
-      "tai": "tshuì-am",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/口罩.png",
@@ -276,39 +78,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/吃藥_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/吃藥.png",
-      "zh": "吃藥",
-      "id": "Minum obot",
-      "en": "take medicine",
-      "tai": "tsia̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/吃藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/吃藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/吃藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/吃藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/吃藥.png",
-      "zh": "吃藥",
-      "id": "Minum obot",
-      "en": "take medicine",
-      "tai": "tsia̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/吃藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/吃藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/吃藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/吃藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/吃藥.png",
-      "zh": "吃藥",
-      "id": "Minum obot",
-      "en": "take medicine",
-      "tai": "tsia̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/吃藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/吃藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/吃藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/吃藥_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/噎到.png",
       "zh": "噎到",
       "id": "Tersedak",
@@ -318,72 +87,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/噎到_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/噎到_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/噎到_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/噎到.png",
-      "zh": "噎到",
-      "id": "Tersedak",
-      "en": "choke",
-      "tai": "uh kàu",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/噎到_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/噎到_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/噎到_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/噎到_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/噎到.png",
-      "zh": "噎到",
-      "id": "Tersedak",
-      "en": "choke",
-      "tai": "uh kàu",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/噎到_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/噎到_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/噎到_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/噎到_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/噎到.png",
-      "zh": "噎到",
-      "id": "Tersedak",
-      "en": "choke",
-      "tai": "uh kàu",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/噎到_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/噎到_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/噎到_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/噎到_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/尿壺.png",
-      "zh": "尿壺",
-      "id": "tempolong",
-      "en": "urine bottle",
-      "tai": "jiō-ôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿壺_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/尿壺.png",
-      "zh": "尿壺",
-      "id": "tempolong",
-      "en": "urine bottle",
-      "tai": "jiō-ôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿壺_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/尿壺.png",
-      "zh": "尿壺",
-      "id": "tempolong",
-      "en": "urine bottle",
-      "tai": "jiō-ôo",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿壺_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿壺_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿壺_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/尿壺.png",
@@ -408,39 +111,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/尿布_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/尿布.png",
-      "zh": "尿布",
-      "id": "popok",
-      "en": "diaper",
-      "tai": "jiō-phè-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿布_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿布_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿布_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿布_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/尿布.png",
-      "zh": "尿布",
-      "id": "popok",
-      "en": "diaper",
-      "tai": "jiō-phè-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿布_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿布_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿布_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿布_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/尿布.png",
-      "zh": "尿布",
-      "id": "popok",
-      "en": "diaper",
-      "tai": "jiō-phè-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/尿布_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/尿布_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/尿布_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/尿布_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/復健中心.png",
       "zh": "復健中心",
       "id": "pusat rehabilitasi",
@@ -450,72 +120,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/復健中心_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/復健中心_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/復健中心_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/復健中心.png",
-      "zh": "復健中心",
-      "id": "pusat rehabilitasi",
-      "en": "rehabilitation center",
-      "tai": "ho̍k-kiān tiong-sim",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/復健中心_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/復健中心_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/復健中心_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/復健中心_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/復健中心.png",
-      "zh": "復健中心",
-      "id": "pusat rehabilitasi",
-      "en": "rehabilitation center",
-      "tai": "ho̍k-kiān tiong-sim",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/復健中心_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/復健中心_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/復健中心_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/復健中心_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/復健中心.png",
-      "zh": "復健中心",
-      "id": "pusat rehabilitasi",
-      "en": "rehabilitation center",
-      "tai": "ho̍k-kiān tiong-sim",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/復健中心_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/復健中心_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/復健中心_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/復健中心_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/急診室.png",
-      "zh": "急診室",
-      "id": "Gawat darurat",
-      "en": "emergency room",
-      "tai": "kip-tsín-sik",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/急診室_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/急診室_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/急診室_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/急診室_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/急診室.png",
-      "zh": "急診室",
-      "id": "Gawat darurat",
-      "en": "emergency room",
-      "tai": "kip-tsín-sik",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/急診室_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/急診室_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/急診室_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/急診室_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/急診室.png",
-      "zh": "急診室",
-      "id": "Gawat darurat",
-      "en": "emergency room",
-      "tai": "kip-tsín-sik",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/急診室_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/急診室_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/急診室_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/急診室_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/急診室.png",
@@ -540,39 +144,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/打點滴_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/打點滴.png",
-      "zh": "打點滴",
-      "id": "Infus",
-      "en": "have IV drip",
-      "tai": "tiàu tuā-tâng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/打點滴_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/打點滴_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/打點滴_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/打點滴_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/打點滴.png",
-      "zh": "打點滴",
-      "id": "Infus",
-      "en": "have IV drip",
-      "tai": "tiàu tuā-tâng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/打點滴_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/打點滴_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/打點滴_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/打點滴_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/打點滴.png",
-      "zh": "打點滴",
-      "id": "Infus",
-      "en": "have IV drip",
-      "tai": "tiàu tuā-tâng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/打點滴_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/打點滴_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/打點滴_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/打點滴_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/抬腿.png",
       "zh": "抬腿",
       "id": "angkat kaki",
@@ -582,72 +153,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/抬腿_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/抬腿_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/抬腿_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抬腿.png",
-      "zh": "抬腿",
-      "id": "angkat kaki",
-      "en": "leg lift",
-      "tai": "kng kha-thuí",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抬腿_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抬腿_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抬腿_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抬腿_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抬腿.png",
-      "zh": "抬腿",
-      "id": "angkat kaki",
-      "en": "leg lift",
-      "tai": "kng kha-thuí",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抬腿_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抬腿_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抬腿_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抬腿_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抬腿.png",
-      "zh": "抬腿",
-      "id": "angkat kaki",
-      "en": "leg lift",
-      "tai": "kng kha-thuí",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抬腿_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抬腿_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抬腿_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抬腿_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抽筋.png",
-      "zh": "抽筋",
-      "id": "Kram",
-      "en": "cramp",
-      "tai": "kiù-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抽筋_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抽筋_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抽筋_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抽筋_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抽筋.png",
-      "zh": "抽筋",
-      "id": "Kram",
-      "en": "cramp",
-      "tai": "kiù-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抽筋_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抽筋_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抽筋_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抽筋_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/抽筋.png",
-      "zh": "抽筋",
-      "id": "Kram",
-      "en": "cramp",
-      "tai": "kiù-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/抽筋_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/抽筋_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/抽筋_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/抽筋_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/抽筋.png",
@@ -672,39 +177,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/拍痰_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/拍痰.png",
-      "zh": "拍痰",
-      "id": "Menepuk Dahak",
-      "en": "Back patting(to remove phlegm)",
-      "tai": "puānn thâm",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍痰_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍痰_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍痰_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍痰_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拍痰.png",
-      "zh": "拍痰",
-      "id": "Menepuk Dahak",
-      "en": "Back patting(to remove phlegm)",
-      "tai": "puānn thâm",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍痰_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍痰_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍痰_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍痰_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拍痰.png",
-      "zh": "拍痰",
-      "id": "Menepuk Dahak",
-      "en": "Back patting(to remove phlegm)",
-      "tai": "puānn thâm",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍痰_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍痰_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍痰_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍痰_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/拍背.png",
       "zh": "拍背",
       "id": "tepuk punggung",
@@ -714,72 +186,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/拍背_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/拍背_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/拍背_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拍背.png",
-      "zh": "拍背",
-      "id": "tepuk punggung",
-      "en": "tap back",
-      "tai": "puānn puē",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍背_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍背_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍背_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍背_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拍背.png",
-      "zh": "拍背",
-      "id": "tepuk punggung",
-      "en": "tap back",
-      "tai": "puānn puē",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍背_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍背_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍背_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍背_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拍背.png",
-      "zh": "拍背",
-      "id": "tepuk punggung",
-      "en": "tap back",
-      "tai": "puānn puē",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拍背_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拍背_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拍背_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拍背_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拐杖.png",
-      "zh": "拐杖",
-      "id": "tongkat",
-      "en": "crutch",
-      "tai": "kuái-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拐杖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拐杖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拐杖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拐杖_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拐杖.png",
-      "zh": "拐杖",
-      "id": "tongkat",
-      "en": "crutch",
-      "tai": "kuái-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拐杖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拐杖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拐杖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拐杖_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拐杖.png",
-      "zh": "拐杖",
-      "id": "tongkat",
-      "en": "crutch",
-      "tai": "kuái-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拐杖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拐杖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拐杖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拐杖_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/拐杖.png",
@@ -804,39 +210,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/拿藥_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/拿藥.png",
-      "zh": "拿藥",
-      "id": "Mengambil Obat",
-      "en": "pick up medicine",
-      "tai": "the̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拿藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拿藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拿藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拿藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拿藥.png",
-      "zh": "拿藥",
-      "id": "Mengambil Obat",
-      "en": "pick up medicine",
-      "tai": "the̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拿藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拿藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拿藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拿藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/拿藥.png",
-      "zh": "拿藥",
-      "id": "Mengambil Obat",
-      "en": "pick up medicine",
-      "tai": "the̍h io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/拿藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/拿藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/拿藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/拿藥_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/按摩.png",
       "zh": "按摩",
       "id": "pijat",
@@ -846,72 +219,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/按摩_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/按摩_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/按摩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/按摩.png",
-      "zh": "按摩",
-      "id": "pijat",
-      "en": "massage",
-      "tai": "lia̍h-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/按摩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/按摩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/按摩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/按摩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/按摩.png",
-      "zh": "按摩",
-      "id": "pijat",
-      "en": "massage",
-      "tai": "lia̍h-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/按摩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/按摩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/按摩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/按摩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/按摩.png",
-      "zh": "按摩",
-      "id": "pijat",
-      "en": "massage",
-      "tai": "lia̍h-kin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/按摩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/按摩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/按摩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/按摩_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/擦藥.png",
-      "zh": "擦藥",
-      "id": "Mengoles obat",
-      "en": "apply medicine",
-      "tai": "tshat io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/擦藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/擦藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/擦藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/擦藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/擦藥.png",
-      "zh": "擦藥",
-      "id": "Mengoles obat",
-      "en": "apply medicine",
-      "tai": "tshat io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/擦藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/擦藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/擦藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/擦藥_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/擦藥.png",
-      "zh": "擦藥",
-      "id": "Mengoles obat",
-      "en": "apply medicine",
-      "tai": "tshat io̍h-á",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/擦藥_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/擦藥_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/擦藥_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/擦藥_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/擦藥.png",
@@ -936,39 +243,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/救護車_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/救護車.png",
-      "zh": "救護車",
-      "id": "Mobil Ambulan",
-      "en": "ambulance",
-      "tai": "kiù-hōo-tshia",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/救護車_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/救護車_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/救護車_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/救護車_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/救護車.png",
-      "zh": "救護車",
-      "id": "Mobil Ambulan",
-      "en": "ambulance",
-      "tai": "kiù-hōo-tshia",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/救護車_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/救護車_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/救護車_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/救護車_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/救護車.png",
-      "zh": "救護車",
-      "id": "Mobil Ambulan",
-      "en": "ambulance",
-      "tai": "kiù-hōo-tshia",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/救護車_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/救護車_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/救護車_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/救護車_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/昏倒.png",
       "zh": "昏倒",
       "id": "Pingsan",
@@ -978,72 +252,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/昏倒_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/昏倒_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/昏倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/昏倒.png",
-      "zh": "昏倒",
-      "id": "Pingsan",
-      "en": "faint",
-      "tai": "hūn--khì",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/昏倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/昏倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/昏倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/昏倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/昏倒.png",
-      "zh": "昏倒",
-      "id": "Pingsan",
-      "en": "faint",
-      "tai": "hūn--khì",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/昏倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/昏倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/昏倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/昏倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/昏倒.png",
-      "zh": "昏倒",
-      "id": "Pingsan",
-      "en": "faint",
-      "tai": "hūn--khì",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/昏倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/昏倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/昏倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/昏倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/測血糖.png",
-      "zh": "測血糖",
-      "id": "Mengukur Gula Darah",
-      "en": "measure blood sugar",
-      "tai": "tshik hueh-thn̂g",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/測血糖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/測血糖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/測血糖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/測血糖_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/測血糖.png",
-      "zh": "測血糖",
-      "id": "Mengukur Gula Darah",
-      "en": "measure blood sugar",
-      "tai": "tshik hueh-thn̂g",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/測血糖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/測血糖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/測血糖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/測血糖_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/測血糖.png",
-      "zh": "測血糖",
-      "id": "Mengukur Gula Darah",
-      "en": "measure blood sugar",
-      "tai": "tshik hueh-thn̂g",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/測血糖_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/測血糖_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/測血糖_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/測血糖_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/測血糖.png",
@@ -1068,39 +276,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/碘酒.png",
-      "zh": "碘酒",
-      "id": "Yodium",
-      "en": "iodine",
-      "tai": "tián-tsiú",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/碘酒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/碘酒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/碘酒.png",
-      "zh": "碘酒",
-      "id": "Yodium",
-      "en": "iodine",
-      "tai": "tián-tsiú",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/碘酒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/碘酒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/碘酒.png",
-      "zh": "碘酒",
-      "id": "Yodium",
-      "en": "iodine",
-      "tai": "tián-tsiú",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/碘酒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/碘酒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/翻身.png",
       "zh": "翻身",
       "id": "balik badan",
@@ -1110,72 +285,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/翻身_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/翻身_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/翻身_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/翻身.png",
-      "zh": "翻身",
-      "id": "balik badan",
-      "en": "turn over",
-      "tai": "huan-sin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/翻身_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/翻身_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/翻身_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/翻身_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/翻身.png",
-      "zh": "翻身",
-      "id": "balik badan",
-      "en": "turn over",
-      "tai": "huan-sin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/翻身_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/翻身_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/翻身_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/翻身_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/翻身.png",
-      "zh": "翻身",
-      "id": "balik badan",
-      "en": "turn over",
-      "tai": "huan-sin",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/翻身_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/翻身_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/翻身_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/翻身_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/藥品.png",
-      "zh": "藥品",
-      "id": "Obat-obatan",
-      "en": "medicines",
-      "tai": "io̍h-phín",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/藥品_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/藥品_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/藥品_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/藥品_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/藥品.png",
-      "zh": "藥品",
-      "id": "Obat-obatan",
-      "en": "medicines",
-      "tai": "io̍h-phín",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/藥品_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/藥品_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/藥品_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/藥品_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/藥品.png",
-      "zh": "藥品",
-      "id": "Obat-obatan",
-      "en": "medicines",
-      "tai": "io̍h-phín",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/藥品_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/藥品_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/藥品_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/藥品_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/藥品.png",
@@ -1200,39 +309,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/跌倒_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/跌倒.png",
-      "zh": "跌倒",
-      "id": "Jatuh",
-      "en": "fall",
-      "tai": "pua̍h-tó",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/跌倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/跌倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/跌倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/跌倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/跌倒.png",
-      "zh": "跌倒",
-      "id": "Jatuh",
-      "en": "fall",
-      "tai": "pua̍h-tó",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/跌倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/跌倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/跌倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/跌倒_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/跌倒.png",
-      "zh": "跌倒",
-      "id": "Jatuh",
-      "en": "fall",
-      "tai": "pua̍h-tó",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/跌倒_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/跌倒_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/跌倒_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/跌倒_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/身分證.png",
       "zh": "身分證",
       "id": "KTP",
@@ -1242,72 +318,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/身分證_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/身分證_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/身分證_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身分證.png",
-      "zh": "身分證",
-      "id": "KTP",
-      "en": "ID card",
-      "tai": "sin-hūn-tsìng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身分證_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身分證_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身分證_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身分證_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身分證.png",
-      "zh": "身分證",
-      "id": "KTP",
-      "en": "ID card",
-      "tai": "sin-hūn-tsìng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身分證_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身分證_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身分證_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身分證_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身分證.png",
-      "zh": "身分證",
-      "id": "KTP",
-      "en": "ID card",
-      "tai": "sin-hūn-tsìng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身分證_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身分證_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身分證_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身分證_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身障證明.png",
-      "zh": "身障證明",
-      "id": "Kartu Orang Cacat",
-      "en": "disability identification",
-      "tai": "sin-tsiòng tsìng-bîng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身障證明_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身障證明_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身障證明_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身障證明_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身障證明.png",
-      "zh": "身障證明",
-      "id": "Kartu Orang Cacat",
-      "en": "disability identification",
-      "tai": "sin-tsiòng tsìng-bîng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身障證明_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身障證明_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身障證明_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身障證明_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/身障證明.png",
-      "zh": "身障證明",
-      "id": "Kartu Orang Cacat",
-      "en": "disability identification",
-      "tai": "sin-tsiòng tsìng-bîng",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/身障證明_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/身障證明_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/身障證明_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/身障證明_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/身障證明.png",
@@ -1332,39 +342,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/輪椅_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/輪椅.png",
-      "zh": "輪椅",
-      "id": "kursi roda",
-      "en": "wheelchair",
-      "tai": "lûn-í",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/輪椅_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/輪椅_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/輪椅_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/輪椅_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/輪椅.png",
-      "zh": "輪椅",
-      "id": "kursi roda",
-      "en": "wheelchair",
-      "tai": "lûn-í",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/輪椅_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/輪椅_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/輪椅_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/輪椅_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/輪椅.png",
-      "zh": "輪椅",
-      "id": "kursi roda",
-      "en": "wheelchair",
-      "tai": "lûn-í",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/輪椅_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/輪椅_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/輪椅_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/輪椅_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/醫院.png",
       "zh": "醫院",
       "id": "rumah sakit",
@@ -1374,72 +351,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/醫院_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/醫院_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/醫院_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/醫院.png",
-      "zh": "醫院",
-      "id": "rumah sakit",
-      "en": "hospital",
-      "tai": "pēnn-īnn",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/醫院_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/醫院_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/醫院_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/醫院_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/醫院.png",
-      "zh": "醫院",
-      "id": "rumah sakit",
-      "en": "hospital",
-      "tai": "pēnn-īnn",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/醫院_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/醫院_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/醫院_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/醫院_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/醫院.png",
-      "zh": "醫院",
-      "id": "rumah sakit",
-      "en": "hospital",
-      "tai": "pēnn-īnn",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/醫院_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/醫院_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/醫院_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/醫院_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
-      "zh": "重大傷病卡",
-      "id": "Kartu sakit cidera besar",
-      "en": "severe illness card",
-      "tai": "tiōng-tāi siong-pēnn-kha̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
-      "zh": "重大傷病卡",
-      "id": "Kartu sakit cidera besar",
-      "en": "severe illness card",
-      "tai": "tiōng-tāi siong-pēnn-kha̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
-      "zh": "重大傷病卡",
-      "id": "Kartu sakit cidera besar",
-      "en": "severe illness card",
-      "tai": "tiōng-tāi siong-pēnn-kha̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/重大傷病卡_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/重大傷病卡.png",
@@ -1464,39 +375,6 @@ List<Map<String, String>> buildCareCard() {
       "tai_voice": "assets/resource/phrases_voice_data/medical/量體溫_tai.wav"
     },
     {
-      "urlImage": "assets/resource/phrases/medical/量體溫.png",
-      "zh": "量體溫",
-      "id": "Mengukur suhu tubuh",
-      "en": "take one's temperature",
-      "tai": "niû thé-un",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/量體溫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/量體溫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/量體溫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/量體溫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/量體溫.png",
-      "zh": "量體溫",
-      "id": "Mengukur suhu tubuh",
-      "en": "take one's temperature",
-      "tai": "niû thé-un",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/量體溫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/量體溫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/量體溫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/量體溫_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/量體溫.png",
-      "zh": "量體溫",
-      "id": "Mengukur suhu tubuh",
-      "en": "take one's temperature",
-      "tai": "niû thé-un",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/量體溫_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/量體溫_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/量體溫_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/量體溫_tai.wav"
-    },
-    {
       "urlImage": "assets/resource/phrases/medical/骨折.png",
       "zh": "骨折",
       "id": "Patah Tulang",
@@ -1506,72 +384,6 @@ List<Map<String, String>> buildCareCard() {
       "id_voice": "assets/resource/phrases_voice_data/medical/骨折_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/骨折_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/骨折_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/骨折.png",
-      "zh": "骨折",
-      "id": "Patah Tulang",
-      "en": "broken bone",
-      "tai": "kut-tsi̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/骨折_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/骨折_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/骨折_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/骨折_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/骨折.png",
-      "zh": "骨折",
-      "id": "Patah Tulang",
-      "en": "broken bone",
-      "tai": "kut-tsi̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/骨折_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/骨折_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/骨折_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/骨折_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/骨折.png",
-      "zh": "骨折",
-      "id": "Patah Tulang",
-      "en": "broken bone",
-      "tai": "kut-tsi̍h",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/骨折_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/骨折_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/骨折_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/骨折_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/麻麻的.png",
-      "zh": "麻麻的",
-      "id": "Kesemutan",
-      "en": "numb",
-      "tai": "bâ-bâ ê",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/麻麻的_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/麻麻的_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/麻麻的_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/麻麻的_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/麻麻的.png",
-      "zh": "麻麻的",
-      "id": "Kesemutan",
-      "en": "numb",
-      "tai": "bâ-bâ ê",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/麻麻的_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/麻麻的_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/麻麻的_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/麻麻的_tai.wav"
-    },
-    {
-      "urlImage": "assets/resource/phrases/medical/麻麻的.png",
-      "zh": "麻麻的",
-      "id": "Kesemutan",
-      "en": "numb",
-      "tai": "bâ-bâ ê",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/麻麻的_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/麻麻的_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/麻麻的_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/麻麻的_tai.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/麻麻的.png",
