@@ -119,37 +119,38 @@ class _ResourcePageState extends State<ResourcePage> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Container(
-            color: color,
-            height: 120, // card height
-            child: Row(
-              children: [
-                // text config
-                Expanded(
-                  child: Center(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 24 / textScale, // text size
-                        color: Colors.black, //text color
-                      ),
+        child: Container(
+          padding: const EdgeInsets.only(left: 10, right: 10),
+          decoration: BoxDecoration(
+              color: color,
+              borderRadius: const BorderRadius.all(Radius.circular(10))),
+
+          height: 120, // card height
+          child: Row(
+            children: [
+              // text config
+              Expanded(
+                child: Center(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 24 / textScale, // text size
+                      color: Colors.black, //text color
                     ),
                   ),
                 ),
-                //image config
-                Container(
-                  width: contextHeight * 0.12,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(imagePath),
-                      fit: BoxFit.contain,
-                    ),
+              ),
+              //image config
+              Container(
+                width: contextHeight * 0.12,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(imagePath),
+                    fit: BoxFit.contain,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
