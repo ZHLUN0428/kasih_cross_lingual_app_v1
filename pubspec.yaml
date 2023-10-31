@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.0.5+8
+version: 2.5.6+13
 environment:
   sdk: ">=3.1.0-155.0.dev <4.0.0"
 
@@ -128,6 +128,10 @@ flutter:
     - assets/resource/phrases/medical/
     - assets/resource/sentences/daily/
     - assets/resource/sentences/medical/
+    - assets/resource/phrases_voice_data/medical/
+    - assets/resource/phrases_voice_data/daily/
+    - assets/resource/sentences_voice_data/medical/
+    - assets/resource/sentences_voice_data/daily/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

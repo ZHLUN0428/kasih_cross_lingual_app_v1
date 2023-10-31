@@ -143,6 +143,17 @@ class Auth {
         email: email, password: password);
   }
 
+  Future<void> deleteUserAccount() async {
+    try {
+      await FirebaseAuth.instance.currentUser!.delete();
+    } on FirebaseAuthException catch (e) {
+      debugPrint(e.toString());
+    } catch (e) {
+      debugPrint(e.toString());
+      // Handle general exception
+    }
+  }
+
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
   }
