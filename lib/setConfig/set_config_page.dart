@@ -136,6 +136,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
   }
 
   Future<void> _deleteUser() async {
+    // 在正式 submit 之前要先確認
     bool confirmed = await showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -145,13 +146,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
           actions: <Widget>[
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(false); // 用户取消登出
+                Navigator.of(context).pop(false);
               },
               child: Text('ALERT_CANCEL'.tr()),
             ),
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(true); // 用户确认登出
+                Navigator.of(context).pop(true);
               },
               child: Text('ALERT_ACCEPT'.tr()),
             ),
@@ -176,13 +177,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
           actions: <Widget>[
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(false); // 用户取消登出
+                Navigator.of(context).pop(false);
               },
               child: Text('ALERT_CANCEL'.tr()),
             ),
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(true); // 用户确认登出
+                Navigator.of(context).pop(true);
               },
               child: Text('ALERT_ACCEPT'.tr()),
             ),
