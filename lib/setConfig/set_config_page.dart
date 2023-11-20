@@ -50,6 +50,8 @@ class _SetConfigPageState extends State<SetConfigPage> {
             widget.currentPage.pagePush(context.widget, widgetHolder);
           }, Icons.add_box_outlined),
           _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
+          _buildBtn(
+              "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
           // 以下為彩蛋，請自行刪除
           const Expanded(
             child: SizedBox(),
@@ -133,9 +135,66 @@ class _SetConfigPageState extends State<SetConfigPage> {
     );
   }
 
+  Future<void> _deleteUser() async {
+    // 在正式 submit 之前要先確認
+    bool confirmed = await showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('ALERT_DELETE_ACCOUNT_TITLE'.tr()),
+          content: Text('ALERT_DELETE_ACCOUNT_BODY'.tr()),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              },
+              child: Text('ALERT_CANCEL'.tr()),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(true);
+              },
+              child: Text('ALERT_ACCEPT'.tr()),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed == true) {
+      await Auth().deleteUserAccount();
+      // await Auth().signOut();
+    }
+  }
+
   Future<void> _signOut() async {
-    // TODO 可以做一個 alert
-    await Auth().signOut();
+    bool confirmed = await showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('ALERT_LOGOUT_TITLE'.tr()),
+          content: Text('ALERT_LOGOUT_BODY'.tr()),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              },
+              child: Text('ALERT_CANCEL'.tr()),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(true);
+              },
+              child: Text('ALERT_ACCEPT'.tr()),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed == true) {
+      await Auth().signOut();
+    }
   }
 }
 

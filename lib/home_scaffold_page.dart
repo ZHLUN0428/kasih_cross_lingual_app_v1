@@ -197,8 +197,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
       },
       child: SizedBox(
         // (contextWidth + _controller.value * 1000) * 0.18
-        height: contextWidth * 0.16,
-        width: contextWidth * 0.16,
+        height: _isLongPressed ? contextWidth * 0.25 : contextWidth * 0.16,
+        width: _isLongPressed ? contextWidth * 0.25 : contextWidth * 0.16,
         child: FloatingActionButton(
           shape: const CircleBorder(),
           backgroundColor: _isLongPressed ? Colors.white : Colors.red,
