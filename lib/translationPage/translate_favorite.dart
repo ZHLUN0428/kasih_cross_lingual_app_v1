@@ -12,25 +12,37 @@ class FavoritePage extends StatefulWidget {
 class _FavoritePageState extends State<FavoritePage> {
   final TextEditingController textTranslateTextController =
       TextEditingController();
+
   List<TranslationRecord> favoriteItems = [];
+
+  Map <int,TranslationRecord> mymap = {};
+
   @override
   void initState() {
+
     super.initState();
-    for (int i = 0;
-        i < widget.translationControl.translationHistory.length;
-        i++) {
+
+    favoriteItems = [];
+
+    for (int i = 0; i < widget.translationControl.translationHistory.length; i++) {
       if (widget.translationControl.isStarred(i)) {
         favoriteItems.add(widget.translationControl.translationHistory[i]);
       }
-      setState(() {});
     }
+    mymap = favoriteItems.asMap();
   }
 
   void deleteitem(int index) {
-    if (index >= 0 && index < favoriteItems.length) {
-      widget.translationControl.setStarred(index, false);
+    if (index >= 0) {
       setState(() {
-        favoriteItems.removeAt(index);
+
+        try {
+          mymap[index]?.isStarred = false;
+          mymap = Map.fromEntries(mymap.entries.where((entry) => entry.key != index));
+        }
+        catch (e) {
+          print(e);
+        }
       });
       // Navigator.pop(context, true);
     }
@@ -51,8 +63,10 @@ class _FavoritePageState extends State<FavoritePage> {
         ElevatedButton(
             child: const Text("DELETE"),
             onPressed: () {
-              deleteitem(index);
-              Navigator.pop(context);
+                // widget.translationControl.isStarred(index) == false;
+                deleteitem(index);
+                Navigator.pop(context);
+
             }),
       ],
       shape: RoundedRectangleBorder(
@@ -65,7 +79,9 @@ class _FavoritePageState extends State<FavoritePage> {
         context: context,
         builder: (BuildContext context) {
           return dialog;
-        });
+        }).then((_){
+
+    });
   }
 
   @override
@@ -74,6 +90,7 @@ class _FavoritePageState extends State<FavoritePage> {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -114,7 +131,19 @@ class _FavoritePageState extends State<FavoritePage> {
                       ),
                   itemCount: favoriteItems.length,
                   itemBuilder: (BuildContext context, int index) {
-                    TranslationRecord record = favoriteItems[index];
+
+                    if (!mymap.containsKey(index)) {
+
+                      return Container(
+                        height: 0,
+                        padding: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        color: Colors.transparent
+                      );
+
+                    }
+
+                    TranslationRecord? record = mymap[index];
                     return IntrinsicHeight(
                       child: Container(
                           decoration: BoxDecoration(
@@ -130,7 +159,7 @@ class _FavoritePageState extends State<FavoritePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                record.input,
+                                record!.input,
                                 style: TextStyle(
                                   fontSize: 20.0 / textScale,
                                   // fontWeight: FontWeight.w900

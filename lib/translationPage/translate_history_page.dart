@@ -13,6 +13,7 @@ class TranslateHistoryPage extends StatefulWidget {
   final TranslationRecordControl translationControl;
 
   // TranslateHistoryPage(this.translationHistory, {super.key});
+
   const TranslateHistoryPage(
       {Key? key, required this.translationControl, required this.currentPage})
       : super(key: key);

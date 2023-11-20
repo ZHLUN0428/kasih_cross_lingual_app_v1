@@ -30,11 +30,10 @@ class TranslationRecordControl {
   String currentTranslation = "";
   //use to change the star icon state
   // TODO save to sql
-
   void setStarred(int index,bool isStarred){
     if(index >= 0 && index < translationHistory.length){
       translationHistory[index].isStarred = isStarred;
-      print(translationHistory[index].isStarred);
+      print("haha");
     }
   }
   void togglestarIcon(int index) {

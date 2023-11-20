@@ -301,7 +301,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 child: Container(
                   margin: EdgeInsets.only(
                       left: contextWidth * 0.03, right: contextWidth * 0.03),
-                  height: MediaQuery.of(context).size.height * 0.35,
+                  height: MediaQuery.of(context).size.height * 0.3,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
                   ),

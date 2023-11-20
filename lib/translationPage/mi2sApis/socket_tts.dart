@@ -8,10 +8,12 @@ import 'package:audioplayers/audioplayers.dart';
 
 import 'server.dart';
 
+
 int cnt = 0;
 
 class Text2Speech {
   final audioPlayer = AudioPlayer();
+
   // initialize data
   List<int> data = [];
   // socket state
@@ -100,6 +102,7 @@ class Text2Speech {
         audioPlayer.play(Platform.isIOS
             ? DeviceFileSource(pathToReadAudio)
             : UrlSource(pathToReadAudio));
+
       });
       // catch error
     }).catchError((e) {
