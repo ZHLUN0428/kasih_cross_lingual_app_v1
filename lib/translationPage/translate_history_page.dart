@@ -13,6 +13,7 @@ class TranslateHistoryPage extends StatefulWidget {
   final TranslationRecordControl translationControl;
 
   // TranslateHistoryPage(this.translationHistory, {super.key});
+
   const TranslateHistoryPage(
       {Key? key, required this.translationControl, required this.currentPage})
       : super(key: key);
@@ -91,7 +92,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
           child:Container(
             margin: EdgeInsets.only(
               top: contextHeight*0.02,left:contextWidth*0.03,right:contextWidth*0.03),
-            height: MediaQuery.of(context).size.height*0.35,
+            height: MediaQuery.of(context).size.height*0.65,
             decoration: BoxDecoration(
               borderRadius:BorderRadius.circular(10.0),
             ),
@@ -101,7 +102,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                 ),
                 itemCount: widget.translationControl.length(),
                 itemBuilder: (BuildContext context, int index){
-                  int reverseIndex = (widget.translationControl.length()-1)-index;
+                  // int reverseIndex = (widget.translationControl.length()-1)-index;
                   return IntrinsicHeight(
                     child:Container(
                       decoration: BoxDecoration(
@@ -117,7 +118,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.translationControl.getItem(reverseIndex).input,
+                            widget.translationControl.getItem(index).input,
                             style:TextStyle(
                               fontSize:20.0 / textScale,
                             ),
@@ -126,7 +127,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                             margin: EdgeInsets.only(
                               top:contextHeight*0.01),
                             child:Text(
-                              widget.translationControl.getItem(reverseIndex).translatedText,
+                              widget.translationControl.getItem(index).translatedText,
                               style:TextStyle(
                                 fontSize: 16.0  / textScale,
                                 color:Colors.black,
@@ -142,7 +143,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                     BorderRadius.circular(10),
                                 ),
                                 onTap: (){
-                                  widget.translationControl.play(reverseIndex);
+                                  widget.translationControl.play(index);
                                 },
                                 splashColor: Colors.pink[50],
                                 child:Icon(
@@ -156,7 +157,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                     BorderRadius.circular(10),
                                   ),
                                   onTap: (){
-                                    final copytext = widget.translationControl.getItem(reverseIndex).translatedText;
+                                    final copytext = widget.translationControl.getItem(index).translatedText;
                                     Clipboard.setData(ClipboardData(text: copytext));
                                   },
                                   child: Icon(
@@ -172,12 +173,12 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                   onTap: (){
                                     setState(() {
                                       widget.translationControl
-                                          .togglestarIcon(reverseIndex);
+                                          .togglestarIcon(index);
                                     });
                                   },
                                   child: Icon(
                                     widget.translationControl
-                                        .isStarred(reverseIndex)
+                                        .isStarred(index)
                                         ? Icons.grade_sharp
                                         :Icons.grade_outlined,
                                     color: Colors.red[200],

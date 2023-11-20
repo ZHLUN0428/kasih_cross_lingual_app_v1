@@ -275,7 +275,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                           );
                                         },
                                       ),
-                                    );
+                                    ).then((value) => {
+                                      setState(() {})
+                                    });
                                   },
                                 ),
                               )
