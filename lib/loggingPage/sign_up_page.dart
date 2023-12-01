@@ -48,11 +48,11 @@ class _SignUpPageState extends State<SignUpPage> {
     final double leftRightMargin = contextWidth * 0.07;
     double loggingTextFieldHeight = 0;
     if (contextHeight < 700) {
-      loggingTextFieldHeight = contextHeight * 0.12;
+      loggingTextFieldHeight = contextHeight * 0.11;
     } else if (contextHeight < 750) {
       loggingTextFieldHeight = contextHeight * 0.105;
     } else {
-      loggingTextFieldHeight = contextHeight * 0.09;
+      loggingTextFieldHeight = contextHeight * 0.1;
     }
     return Scaffold(
       // 找不到更好的寫法了
@@ -113,7 +113,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         Container(
                           // 放登入提醒
                           margin: EdgeInsets.only(
-                              top: contextHeight * 0.03,
+                              top: contextHeight * 0.02,
                               left: leftRightMargin,
                               right: leftRightMargin),
                           child: Align(
