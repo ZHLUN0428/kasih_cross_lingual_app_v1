@@ -29,7 +29,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
           top: contextHeight * 0.02,
           left: leftRightMargin,
           right: leftRightMargin),
-      child: Column(
+      child: ListView(
         children: [
           _buildBtn("ACC_HOME_LANG_BTN".tr(), () {
             Widget widgetHolder =
@@ -49,9 +49,13 @@ class _SetConfigPageState extends State<SetConfigPage> {
             Widget widgetHolder = AboutUs(currentPage: widget.currentPage);
             widget.currentPage.pagePush(context.widget, widgetHolder);
           }, Icons.add_box_outlined),
-          _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
+          _buildBtn("RES_PRESSURE_TEST".tr(), () {
+            launchUrl(Uri.parse(
+                "https://docs.google.com/forms/d/e/1FAIpQLSdzecwASZq7IPDfnXUd5BF9AWHAPEjnZiM9jy7C_NTqUOZh2Q/viewform?usp=sf_link"));
+          }, Icons.forum_rounded),
           _buildBtn(
               "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
+          _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
           // 以下為彩蛋，請自行刪除
           const Expanded(
             child: SizedBox(),
@@ -109,14 +113,14 @@ class _SetConfigPageState extends State<SetConfigPage> {
                 child: Icon(
                   icon,
                   color: Colors.black54,
-                  size: 40,
+                  size: 40 / textScale,
                 ),
               ),
               Expanded(
                 child: Text(
                   btnTitle,
                   style: TextStyle(
-                      fontSize: 28 / textScale, color: Colors.black54),
+                      fontSize: 25 / textScale, color: Colors.black54),
                 ),
               ),
               Container(
