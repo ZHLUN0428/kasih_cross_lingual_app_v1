@@ -23,12 +23,12 @@ class _SetConfigPageState extends State<SetConfigPage> {
 
     final double leftRightMargin = contextWidth * 0.06;
 
-    int countdown = 0;
     return Container(
       margin: EdgeInsets.only(
           top: contextHeight * 0.02,
           left: leftRightMargin,
-          right: leftRightMargin),
+          right: leftRightMargin,
+          bottom: contextHeight * 0.02),
       child: ListView(
         children: [
           _buildBtn("ACC_HOME_LANG_BTN".tr(), () {
@@ -57,26 +57,6 @@ class _SetConfigPageState extends State<SetConfigPage> {
               "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
           _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
           // 以下為彩蛋，請自行刪除
-          const Expanded(
-            child: SizedBox(),
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: SizedBox(
-              height: contextHeight * 0.1,
-              width: contextHeight * 0.1,
-              child: GestureDetector(
-                onTap: () async {
-                  countdown++;
-                  // debugPrint(countdown);
-                  if (countdown > 50) {
-                    countdown = 0;
-                    easterEgg(context);
-                  }
-                },
-              ),
-            ),
-          )
         ],
       ),
     );
