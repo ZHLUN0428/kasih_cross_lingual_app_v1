@@ -50,8 +50,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
             widget.currentPage.pagePush(context.widget, widgetHolder);
           }, Icons.add_box_outlined),
           _buildBtn("RES_PRESSURE_TEST".tr(), () {
-            launchUrl(Uri.parse(
-                "https://docs.google.com/forms/d/e/1FAIpQLSdzecwASZq7IPDfnXUd5BF9AWHAPEjnZiM9jy7C_NTqUOZh2Q/viewform?usp=sf_link"));
+            launchUrl(Uri.parse("ACC_QUESTIONFOURM".tr()));
           }, Icons.forum_rounded),
           _buildBtn(
               "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
