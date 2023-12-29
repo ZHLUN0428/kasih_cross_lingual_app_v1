@@ -166,6 +166,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         onPressed: () {
                           setState(() {
                             widget.audioControl.swapLanguage();
+                            // 記得是存在這裡
+
+                            widget.translationControl.setCurrentInput("");
+                            widget.translationControl.setCurrentTranslation("");
                           });
                         },
                       ),
