@@ -122,92 +122,90 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
+    final double floatBtnSize = contextHeight * 0.08;
+    final double floatBtnActionSize = contextHeight * 0.1;
 
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
 
-    final dynamic myFloatingButton = GestureDetector(
-      onLongPressStart: (_) async {
-        // 首先設定，為了使按鈕變白
-        setState(() {
-          isRecord = true;
-          _isLongPressed = true;
-        });
-        // 震動一下 讓你上天，等一下就好了喔寶貝
-        await Vibration.hasVibrator().then(
-          (value) {
-            if (value == true) {
-              Vibration.vibrate(duration: 10, amplitude: 255);
+    final dynamic myFloatingButton = SizedBox(
+      height: !isRecord ? floatBtnSize : floatBtnActionSize,
+      width: !isRecord ? floatBtnSize : floatBtnActionSize,
+      child: FloatingActionButton(
+        shape: const CircleBorder(),
+        backgroundColor: _isLongPressed ? Colors.white : Colors.red,
+        onPressed: () async {
+          if (isRecord == false) {
+            // 首先設定，為了使按鈕變白
+            setState(() {
+              isRecord = true;
+              _isLongPressed = true;
+            });
+            // 震動一下 讓你上天，等一下就好了喔寶貝
+            await Vibration.hasVibrator().then(
+              (value) {
+                if (value == true) {
+                  Vibration.vibrate(duration: 10, amplitude: 255);
+                }
+              },
+            );
+            // 等意下要錄音
+            if (await record.hasPermission()) {
+              Directory tempDir = await getTemporaryDirectory();
+              audioController
+                  .setAudioPath('${tempDir.path}/record$recordNumber.wav');
+              recordNumber++;
+              debugPrint(audioController.getCurrentAudioPath());
+
+              await record.start(
+                numChannels: 1,
+                path: audioController.getCurrentAudioPath(),
+                encoder: encoder,
+                bitRate: 128000,
+                samplingRate: 16000,
+              );
+              setState(() {
+                isRecord = true;
+              });
             }
-          },
-        );
-        // 等意下要錄音
-        if (await record.hasPermission()) {
-          Directory tempDir = await getTemporaryDirectory();
-          audioController
-              .setAudioPath('${tempDir.path}/record$recordNumber.wav');
-          recordNumber++;
-          debugPrint(audioController.getCurrentAudioPath());
+          } else {
+            setState(() {
+              isRecord = false;
+              _isLongPressed = false;
+            });
+            // 到翻譯頁面
+            currentPage.setPage(1);
+            // 震動一下，好色
+            await Vibration.hasVibrator().then(
+              (value) {
+                if (value == true) {
+                  Vibration.vibrate(duration: 10, amplitude: 255);
+                }
+              },
+            );
+            await record.stop();
+            var fileBytes =
+                await File(audioController.getCurrentAudioPath()).readAsBytes();
+            audioController.setBase64String(base64Encode(fileBytes));
+            isRecord = false;
 
-          await record.start(
-            numChannels: 1,
-            path: audioController.getCurrentAudioPath(),
-            encoder: encoder,
-            bitRate: 128000,
-            samplingRate: 16000,
-          );
-          setState(() {
-            isRecord = true;
-          });
-        }
-      },
-      onLongPressEnd: (_) async {
-        // 按鈕變回紅色
-        setState(() {
-          isRecord = false;
-          _isLongPressed = false;
-        });
-        // 到翻譯頁面
-        currentPage.setPage(1);
-        // 震動一下，好色
-        await Vibration.hasVibrator().then(
-          (value) {
-            if (value == true) {
-              Vibration.vibrate(duration: 10, amplitude: 255);
-            }
-          },
-        );
-        await record.stop();
-        var fileBytes =
-            await File(audioController.getCurrentAudioPath()).readAsBytes();
-        audioController.setBase64String(base64Encode(fileBytes));
-        isRecord = false;
+            List<String> value = await audioController
+                .recognitionCurrentString(translationControl);
 
-        List<String> value =
-            await audioController.recognitionCurrentString(translationControl);
-
-        TranslationRecord transLog = TranslationRecord(
-          input: value[0],
-          translatedText: value[1],
-          audioPath: value[2],
-          targetLanguage: value[3],
-        );
-        translationControl.append(transLog);
-        refresh();
-      },
-      child: SizedBox(
-        // (contextWidth + _controller.value * 1000) * 0.18
-        height: _isLongPressed ? contextWidth * 0.25 : contextWidth * 0.16,
-        width: _isLongPressed ? contextWidth * 0.25 : contextWidth * 0.16,
-        child: FloatingActionButton(
-          shape: const CircleBorder(),
-          backgroundColor: _isLongPressed ? Colors.white : Colors.red,
-          onPressed: () {},
-          child: Icon(
-            Icons.mic_rounded,
-            color: _isLongPressed ? Colors.red : Colors.white,
-            size: 50.0,
-          ),
+            TranslationRecord transLog = TranslationRecord(
+              input: value[0],
+              translatedText: value[1],
+              audioPath: value[2],
+              targetLanguage: value[3],
+            );
+            translationControl.append(transLog);
+            refresh();
+          }
+        },
+        child: Icon(
+          Icons.mic_rounded,
+          color: _isLongPressed ? Colors.red : Colors.white,
+          size: 50.0,
         ),
       ),
     );
@@ -275,9 +273,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                           );
                                         },
                                       ),
-                                    ).then((value) => {
-                                      setState(() {})
-                                    });
+                                    ).then((value) => {setState(() {})});
                                   },
                                 ),
                               )
