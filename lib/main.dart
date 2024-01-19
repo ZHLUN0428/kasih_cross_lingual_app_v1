@@ -1,5 +1,5 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; // 頁面多語言
 import 'package:flutter/services.dart';
@@ -53,22 +53,20 @@ class MyApp extends StatelessWidget {
       systemNavigationBarColor: Colors.transparent,
     ));
 
-    return ScreenUtilInit(
-      designSize: const Size(412.0, 852.0),
-      builder: (context, child) {
-        return MaterialApp(
-          localizationsDelegates: context.localizationDelegates,
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            primaryColor: Colors.red,
-            primarySwatch: Colors.red,
-          ),
-          // 根據有沒有登入，會進入一個分流頁面，這個分流頁面將會寫在最外面
-          home: const DiverseHomeLogin(),
-        );
-      },
+    return MaterialApp(
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primaryColor: Colors.red,
+        primarySwatch: Colors.red,
+      ),
+      // 根據有沒有登入，會進入一個分流頁面，這個分流頁面將會寫在最外面
+      home: UpgradeAlert(
+        dialogStyle: UpgradeDialogStyle.cupertino,
+        child: const DiverseHomeLogin(),
+      ),
     );
   }
 }

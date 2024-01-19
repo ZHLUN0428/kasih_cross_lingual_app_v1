@@ -1,18 +1,18 @@
 // ignore_for_file: unused_local_variable
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../controls/control_page_and_auth.dart';
 
 class CaringTips extends StatefulWidget {
-  const CaringTips({Key? key, required this.currentPage}) : super(key: key);
+  const CaringTips({super.key, required this.currentPage});
   final IndexControl currentPage;
   @override
   State<CaringTips> createState() => _CaringTipsState();
 }
 
 class _CaringTipsState extends State<CaringTips> {
-  final double listMargin = 20.0.w;
+  final double listMargin = 20.0;
 
   @override
   Widget build(BuildContext context) {

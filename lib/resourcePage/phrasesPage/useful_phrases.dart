@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/care_phrases.dart';
 
 import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phrases.dart';
@@ -13,7 +11,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phr
 import '../../controls/control_page_and_auth.dart';
 
 class UsefulPhrases extends StatefulWidget {
-  const UsefulPhrases({Key? key, required this.currentPage}) : super(key: key);
+  const UsefulPhrases({super.key, required this.currentPage});
 
   final IndexControl currentPage;
 
@@ -22,7 +20,7 @@ class UsefulPhrases extends StatefulWidget {
 }
 
 class _UsefulPhrasesState extends State<UsefulPhrases> {
-  final double listMargin = 20.0.w;
+  final double listMargin = 20.0;
 
   @override
   Widget build(BuildContext context) {

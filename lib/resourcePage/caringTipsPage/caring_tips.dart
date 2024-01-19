@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:kasih_cross_lingual_app/resourcePage/caringTipsPage/book_selection.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -10,7 +10,7 @@ import '../../controls/control_page_and_auth.dart';
 import '../../functions/PDF_viewer_page.dart';
 
 class CaringTips extends StatefulWidget {
-  const CaringTips({Key? key, required this.currentPage}) : super(key: key);
+  const CaringTips({super.key, required this.currentPage});
 
   final IndexControl currentPage;
 
@@ -19,7 +19,7 @@ class CaringTips extends StatefulWidget {
 }
 
 class _CaringTipsState extends State<CaringTips> {
-  final double listMargin = 20.0.w;
+  final double listMargin = 20.0;
 
   @override
   Widget build(BuildContext context) {
