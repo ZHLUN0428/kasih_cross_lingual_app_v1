@@ -3,7 +3,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 // firebase
 
-import 'set_language_page.dart';
 import 'sign_up_page.dart';
 import 'validate_functions.dart';
 import '../controls/control_page_and_auth.dart';
@@ -281,7 +280,7 @@ class _LoggingPageState extends State<LoggingPage> {
   }
 
   Future<void> signInWithEmailAndPassword() async {
-    final navigator = Navigator.of(context);
+    // final navigator = Navigator.of(context);
     canLogin = false;
     refresh();
     try {
