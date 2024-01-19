@@ -296,8 +296,8 @@ class _LoggingPageState extends State<LoggingPage> {
     }
     // 設定語言頁面，因為使用 push method，所以在 set_language_page 要使用 pop method
     // 會寫在這邊的理由為，等登入了之後要自動跳轉
-    navigator
-        .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
+    // navigator
+    // .push(MaterialPageRoute(builder: (context) => const SetLanguagePage()));
     canLogin = true;
   }
 

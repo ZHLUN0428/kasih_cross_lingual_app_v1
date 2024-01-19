@@ -90,7 +90,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
       ),
       NavigationDestination(
-        icon: const Icon(Icons.person),
+        icon: const Icon(Icons.settings),
         label: "MAIN_BOTTOMBAR_ACCOUNT_BTN".tr(),
       ),
     ];

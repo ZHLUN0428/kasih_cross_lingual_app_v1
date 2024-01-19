@@ -125,18 +125,87 @@ class _HomePageState extends State<HomePage> {
           Expanded(
               child: Column(
             children: [
+              // 原本的設計是上面有一條大的按鈕，現在老師要求把壓力量表放到首頁
+              // 看看之後有沒有要改，兩個版本之後刪除
+              // Row(
+              //   children: [
+              //     Expanded(
+              //       child: Container(
+              //         width: contextWidth - 2 * carouselMargin, // 讓他延展
+              //         height: bottomTwoCardHeight,
+              //         margin: EdgeInsets.only(bottom: bottomItemMargin),
+              //         decoration: const BoxDecoration(
+              //           shape: BoxShape.rectangle,
+              //           color: Colors.white,
+              //         ),
+              //         child: ElevatedButton(
+              //           style: ElevatedButton.styleFrom(
+              //               shape: RoundedRectangleBorder(
+              //                 borderRadius:
+              //                     BorderRadius.circular(bottomBorderRadius),
+              //               ),
+              //               splashFactory: InkSparkle.splashFactory,
+              //               backgroundColor: Colors.white,
+              //               foregroundColor: Colors.red[100]),
+              //           onPressed: () {
+              //             Widget widgetHolder =
+              //                 CaringTips(currentPage: widget.currentPage);
+              //             widget.currentPage.runToCertainPage(
+              //                 widgetHolder,
+              //                 const PDFViewerPage(
+              //                     pdfAssetPath:
+              //                         'assets/resource/daily_care.pdf'),
+              //                 2);
+              //           },
+              //           child: Stack(
+              //             children: [
+              //               Positioned(
+              //                   top: bottomTwoCardHeight * 0.5,
+              //                   left: 0,
+              //                   child: Text(
+              //                     "HOME_DAILY_CARE_TXT".tr(),
+              //                     style: TextStyle(
+              //                       color: const Color(0xFF3E454F),
+              //                       fontSize: 22 / textScale,
+              //                       fontFamily: 'Roboto',
+              //                       fontWeight: FontWeight.w500,
+              //                       height: 0.05,
+              //                     ),
+              //                   )),
+              //               Positioned(
+              //                 right: 0,
+              //                 child: Container(
+              //                   margin:
+              //                       EdgeInsets.only(right: contextWidth * 0.1),
+              //                   child: const Opacity(
+              //                     opacity: 0.5,
+              //                     child: Image(
+              //                       fit: BoxFit.fill,
+              //                       image: AssetImage(
+              //                           "assets/backgrounds/Home_dailyCare.png"),
+              //                     ),
+              //                   ),
+              //                 ),
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       ),
+              //     )
+              //   ],
+              // ),
               Row(
                 children: [
+                  // topLeft
                   Expanded(
                     child: Container(
-                      width: contextWidth - 2 * carouselMargin, // 讓他延展
-                      height: bottomTwoCardHeight,
-                      margin: EdgeInsets.only(bottom: bottomItemMargin),
                       decoration: const BoxDecoration(
-                        shape: BoxShape.rectangle,
                         color: Colors.white,
                       ),
+                      width: bottomTwoCardWidth,
+                      height: bottomTwoCardHeight,
                       child: ElevatedButton(
+                        // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius:
@@ -158,43 +227,110 @@ class _HomePageState extends State<HomePage> {
                         child: Stack(
                           children: [
                             Positioned(
-                                top: bottomTwoCardHeight * 0.5,
-                                left: 0,
-                                child: Text(
-                                  "HOME_DAILY_CARE_TXT".tr(),
-                                  style: TextStyle(
-                                    color: const Color(0xFF3E454F),
-                                    fontSize: 22 / textScale,
-                                    fontFamily: 'Roboto',
-                                    fontWeight: FontWeight.w500,
-                                    height: 0.05,
+                                bottom: bottomTwoCardHeight * 0.05,
+                                right: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.5,
+                                  child: const Opacity(
+                                    opacity: 0.5,
+                                    child: Image(
+                                      image: AssetImage(
+                                          "assets/backgrounds/Home_dailyCare.png"),
+                                    ),
                                   ),
                                 )),
                             Positioned(
-                              right: 0,
-                              child: Container(
-                                margin:
-                                    EdgeInsets.only(right: contextWidth * 0.1),
-                                child: const Opacity(
-                                  opacity: 0.5,
-                                  child: Image(
-                                    fit: BoxFit.fill,
-                                    image: AssetImage(
-                                        "assets/backgrounds/Home_dailyCare.png"),
+                                top: bottomTwoCardHeight * 0.1,
+                                left: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.8,
+                                  child: Text(
+                                    "HOME_DAILY_CARE_TXT".tr(),
+                                    style: TextStyle(
+                                      color: const Color(0xFF3E454F),
+                                      fontSize: 22 / textScale,
+                                      fontFamily: 'Roboto',
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
-                                ),
-                              ),
-                            ),
+                                )),
                           ],
                         ),
                       ),
                     ),
-                  )
+                  ),
+                  SizedBox(
+                    width: bottomItemMargin,
+                  ),
+                  // top right
+                  Expanded(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                      ),
+                      width: bottomTwoCardWidth,
+                      height: bottomTwoCardHeight,
+                      child: ElevatedButton(
+                        // 按鈕外觀設定
+                        style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(bottomBorderRadius),
+                            ),
+                            splashFactory: InkSparkle.splashFactory,
+                            backgroundColor: Colors.white,
+                            foregroundColor: Colors.red[100]),
+                        onPressed: () {
+                          launchUrl(Uri.parse("ACC_QUESTIONFOURM".tr()));
+                        },
+                        child: Stack(
+                          children: [
+                            Positioned(
+                                bottom: bottomTwoCardHeight * 0.05,
+                                right: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.5,
+                                  child: const Opacity(
+                                    opacity: 0.5,
+                                    child: Image(
+                                      colorBlendMode: BlendMode.darken,
+                                      image: AssetImage(
+                                          "assets/backgrounds/home_pressuretest.png"),
+                                    ),
+                                  ),
+                                )),
+                            Positioned(
+                                top: bottomTwoCardHeight * 0.1,
+                                left: 0,
+                                child: SizedBox(
+                                  height: bottomTwoCardHeight * 0.6,
+                                  width: bottomTwoCardWidth * 0.8,
+                                  child: Text(
+                                    "HOME_PRESSURE_TEST_TXT".tr(),
+                                    style: TextStyle(
+                                      color: const Color(0xFF3E454F),
+                                      fontSize: 22 / textScale,
+                                      fontFamily: 'Roboto',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                )),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
+              ),
+              SizedBox(
+                height: contextHeight * 0.02,
               ),
               Row(
                 children: [
-                  // 左邊
+                  // bot left
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -262,7 +398,7 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: bottomItemMargin,
                   ),
-                  // 右邊 right
+                  // bot right
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(

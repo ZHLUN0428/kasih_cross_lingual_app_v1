@@ -38,9 +38,7 @@ class _SetConfigPageState extends State<SetConfigPage> {
                 context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
             widget.currentPage.refresh();
           }, Icons.language_rounded),
-          _buildBtn("RES_PRESSURE_TEST".tr(), () {
-            launchUrl(Uri.parse("ACC_QUESTIONFOURM".tr()));
-          }, Icons.forum_rounded),
+
           _buildBtn("ACC_FAQ_BTN".tr(), () async {
             // TODO 改成他們給的表單
             launchUrl(Uri.parse(

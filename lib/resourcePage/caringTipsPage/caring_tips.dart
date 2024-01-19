@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/caringTipsPage/book_selection.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controls/control_page_and_auth.dart';
 import '../../functions/PDF_viewer_page.dart';
@@ -59,6 +60,14 @@ class _CaringTipsState extends State<CaringTips> {
           Widget widgetHolder = const PDFViewerPage(
               pdfAssetPath: 'assets/resource/wound_care.pdf');
           widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
+      [
+        "HOME_DISH_TXT".tr(),
+        "assets/backgrounds/Home_dish.png",
+        () async {
+          launchUrl(Uri.parse(
+              "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
         }
       ]
     ];
