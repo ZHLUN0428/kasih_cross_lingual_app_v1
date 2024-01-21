@@ -13,60 +13,157 @@ class AboutUs extends StatefulWidget {
 }
 
 class _AboutUsState extends State<AboutUs> {
+  List<Map<String, String>> mi2sContact = [
+    {
+      'Name': "盧文祥",
+      "PictUrl": "assets/developers/prof.jpg",
+      "Position": "教授／計畫主持人",
+      "Introduction": "",
+      "Email": "whlu@mail.ncku.edu.tw"
+    },
+    {
+      'Name': "李熙堃",
+      "PictUrl": "assets/developers/default.jpg",
+      "Position": "PM／程式設計師",
+      "Introduction": "",
+      "Email": "whlu@mail.ncku.edu.tw"
+    },
+    {
+      'Name': "李宗翰",
+      "PictUrl": "assets/developers/default.jpg",
+      "Position": "程式設計師",
+      "Introduction": "",
+      "Email": "whlu@mail.ncku.edu.tw"
+    },
+    {
+      'Name': "傅孟楷",
+      "PictUrl": "assets/developers/default.jpg",
+      "Position": "程式設計師",
+      "Introduction": "",
+      "Email": "whlu@mail.ncku.edu.tw"
+    },
+  ];
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(children: [
+    double contextHeight = MediaQuery.of(context).size.height;
+    double contextWidth = MediaQuery.of(context).size.width;
+    return Column(
+      children: [
         Container(
-            decoration: const BoxDecoration(color: Colors.blue),
-            child: IconButton(
-              icon: Image.asset("assets/backgrounds/mi2sLogo.png"),
-              onPressed: () {
-                launchUrl(Uri.parse("https://wmmks.csie.ncku.edu.tw/"));
-              },
-            )),
-        const Text(
-          """
-2004年由盧文祥老師成立
-「網路探勘暨跨語知識系統實驗室」
-2017更名為「多語心智服務實驗室」
-至今主要的研究方向如下:
-．自然語言處理/對話系統
-．多語語音辨識 (台語/客語/華語)
-．文件探勘
-．網路探勘
-．醫學資訊探勘
-．資訊檢索
-．跨語資訊檢索
-．醫學資訊檢索
-．機器翻譯
-需要任何合作以及邀約請點選以下按鈕
-            """,
-          style: TextStyle(fontSize: 18),
-        ),
-        SizedBox(
-          height: MediaQuery.of(context).size.width * 0.15,
-          width: MediaQuery.of(context).size.width,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-                splashFactory: InkSparkle.splashFactory,
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white),
-            onPressed: _sendEmail,
-            child: const Text(
-              "Contact Us",
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
-            ),
+          margin: EdgeInsets.only(left: contextWidth * 0.03),
+          height: contextWidth * 0.15,
+          child: const Align(
+            alignment: Alignment.centerLeft,
+            child: Text("設計團隊"),
           ),
-        )
-      ]),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(children: buildContectList(mi2sContact)),
+        ),
+      ],
     );
   }
 
-  void _sendEmail() {
+  List<Widget> buildContectList(List<Map<String, String>> contactList) {
+    double contextHeight = MediaQuery.of(context).size.height;
+    double contextWidth = MediaQuery.of(context).size.width;
+    return [
+      // contactsList 在這邊做更改
+      for (Map<String, String> item in contactList)
+        Container(
+          margin: EdgeInsets.only(
+            left: contextWidth * 0.05,
+          ),
+          decoration: BoxDecoration(border: Border.all(color: Colors.black)),
+          height: contextHeight * 0.25,
+          width: contextWidth * 0.3,
+          child: InkWell(
+            onTap: () {
+              _alertDescriptionAndContact(item);
+            },
+            child: Column(
+              children: [
+                // 人頭
+                Container(
+                  margin: EdgeInsets.only(
+                    top: contextHeight * 0.01,
+                  ),
+                  child: CircleAvatar(
+                    maxRadius: contextWidth * 0.1,
+                    backgroundImage: AssetImage(item['PictUrl'] ?? ""),
+                  ),
+                ),
+                // 人名
+                Container(
+                  height: contextHeight * 0.05,
+                  margin: EdgeInsets.only(top: contextHeight * 0.02),
+                  child: Center(
+                    child: Text(item['Name'] ?? ""),
+                  ),
+                )
+                // 按鈕 contact button
+              ],
+            ),
+          ),
+        ),
+    ];
+  }
+
+  void _alertDescriptionAndContact(Map<String, String> contact) {
+    double contextHeight = MediaQuery.of(context).size.height;
+    double contextWidth = MediaQuery.of(context).size.width;
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('個人資料'),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: contextHeight * 0.05,
+                margin: EdgeInsets.only(top: contextHeight * 0.02),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(contact['Name']!),
+                ),
+              ),
+              Container(
+                height: contextHeight * 0.05,
+                margin: EdgeInsets.only(top: contextHeight * 0.02),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text("目前為此計畫：${contact['Position']!}"),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // 關閉對話框
+              },
+              child: const Text('取消'),
+            ),
+            TextButton(
+              onPressed: () {
+                _sendEmail(contact["Email"]!);
+                Navigator.of(context).pop(); // 關閉對話框
+              },
+              child: const Text('聯繫'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _sendEmail(String path) {
     final Uri emailLaunchUri = Uri(
       scheme: 'mailto',
-      path: 'whlu@mail.ncku.edu.tw',
+      path: path,
       queryParameters: {
         'subject': 'CallOut user Profile',
         'body': widget.userModel?.username ?? ''
