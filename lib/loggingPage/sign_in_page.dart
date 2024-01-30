@@ -24,6 +24,13 @@ class _LoggingPageState extends State<LoggingPage> {
   late bool _passwdIsViable;
   late bool _passwdIsTooShort;
   Color loggingTextColor = Colors.red;
+
+  bool _isValidPhoneNumber(String input) {
+    RegExp phoneRegex = RegExp(r'(?:0|886-?)9\d{2}-?\d{6}');
+    return phoneRegex.hasMatch(input);
+  }
+
+
   @override
   void initState() {
     super.initState();
@@ -284,9 +291,16 @@ class _LoggingPageState extends State<LoggingPage> {
     canLogin = false;
     refresh();
     try {
+      String emailToLogin = emailAddrController.text.trim();
+
+      // 如果是电话号码，加上"@gmail.com"
+      if (_isValidPhoneNumber(emailToLogin)) {
+        emailToLogin += "@gmail.com";
+      }
       await Auth().signInWithEmailAndPassword(
-          email: emailAddrController.text.trim(),
-          password: passwdController.text.trim());
+          email: emailToLogin,
+          password: passwdController.text.trim()
+      );
     } on FirebaseAuthException catch (_) {
       _passwdIsViable = false;
       canLogin = true;
