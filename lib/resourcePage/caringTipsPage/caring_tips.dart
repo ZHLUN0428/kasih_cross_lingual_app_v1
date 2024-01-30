@@ -20,6 +20,23 @@ class CaringTips extends StatefulWidget {
 
 class _CaringTipsState extends State<CaringTips> {
   final double listMargin = 20.0;
+  String woundCarePdf = "";
+  String dailyCarePdf = "";
+
+  @override
+  void initState() {
+    super.initState();
+    fromAsset('assets/resource/daily_care.pdf', 'daily_care.pdf').then((f) {
+      setState(() {
+        woundCarePdf = f.path;
+      });
+    });
+    fromAsset('assets/resource/wound_care.pdf', 'wound_care.pdf').then((f) {
+      setState(() {
+        dailyCarePdf = f.path;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +55,9 @@ class _CaringTipsState extends State<CaringTips> {
         "RES_CARE_SKILLS".tr(),
         "assets/backgrounds/general_caring.png",
         () {
-          Widget widgetHolder = const PDFViewerPage(
-              pdfAssetPath: 'assets/resource/daily_care.pdf');
-
+          // Widget widgetHolder = const PDFViewerPage(
+          // pdfAssetPath: 'assets/resource/daily_care.pdf');
+          Widget widgetHolder = PDFScreen(path: woundCarePdf);
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
@@ -57,8 +74,9 @@ class _CaringTipsState extends State<CaringTips> {
         "HOME_WOUND_CARE_TXT".tr(),
         "assets/backgrounds/wound_care.jpg",
         () {
-          Widget widgetHolder = const PDFViewerPage(
-              pdfAssetPath: 'assets/resource/wound_care.pdf');
+          // Widget widgetHolder = const PDFViewerPage(
+          //     pdfAssetPath: 'assets/resource/wound_care.pdf');
+          Widget widgetHolder = PDFScreen(path: dailyCarePdf);
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
