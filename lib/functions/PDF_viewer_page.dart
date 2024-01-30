@@ -38,8 +38,9 @@ class _PDFViewerPageState extends State<PDFViewerPage> {
               filePath: pdfAssetPath,
               enableSwipe: true,
               swipeHorizontal: true,
-              autoSpacing: false,
+              autoSpacing: true,
               pageFling: false,
+              pageSnap: true,
             )
           : const CircularProgressIndicator(),
     );
