@@ -30,7 +30,6 @@ class _LoggingPageState extends State<LoggingPage> {
     return phoneRegex.hasMatch(input);
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -146,7 +145,8 @@ class _LoggingPageState extends State<LoggingPage> {
                                 child: TextFormField(
                                   validator: validateEmail,
                                   decoration: const InputDecoration(
-                                    prefixIcon: Icon(Icons.mail),
+                                    prefixIcon:
+                                        Icon(Icons.account_circle_rounded),
                                   ),
                                   cursorColor: Colors.red,
                                   controller: emailAddrController,
@@ -298,9 +298,7 @@ class _LoggingPageState extends State<LoggingPage> {
         emailToLogin += "@gmail.com";
       }
       await Auth().signInWithEmailAndPassword(
-          email: emailToLogin,
-          password: passwdController.text.trim()
-      );
+          email: emailToLogin, password: passwdController.text.trim());
     } on FirebaseAuthException catch (_) {
       _passwdIsViable = false;
       canLogin = true;

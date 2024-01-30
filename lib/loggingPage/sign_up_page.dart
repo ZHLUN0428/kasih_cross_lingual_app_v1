@@ -31,6 +31,7 @@ class _SignUpPageState extends State<SignUpPage> {
     RegExp phoneRegex = RegExp(r'(?:0|886-?)9\d{2}-?\d{6}');
     return phoneRegex.hasMatch(input);
   }
+
   String emailErrorMessage = '';
 
   @override
@@ -146,7 +147,8 @@ class _SignUpPageState extends State<SignUpPage> {
                               ),
                               TextField(
                                 decoration: const InputDecoration(
-                                  prefixIcon: Icon(Icons.mail),
+                                  prefixIcon:
+                                      Icon(Icons.account_circle_rounded),
                                 ),
                                 cursorColor: Colors.red,
                                 controller: signupEmailAddrController,
@@ -402,6 +404,7 @@ class _SignUpPageState extends State<SignUpPage> {
         String emailToRegister = signupEmailAddrController.text.trim();
 
         // 如果是电话号码，加上"@gmail.com"
+        // 還敢用 chatGPT 啊，簡體都露餡了
         if (_isValidPhoneNumber(emailToRegister)) {
           emailToRegister += "@gmail.com";
         }
