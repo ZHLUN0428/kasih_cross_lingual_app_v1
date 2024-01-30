@@ -163,12 +163,10 @@ class _SignUpPageState extends State<SignUpPage> {
                                         .text.isEmpty) {
                                       return;
                                     }
-                                    if (regex.hasMatch(
-                                        signupEmailAddrController.text)) {
-                                      _isValidEmailAddr = true;
-                                    }
                                     if (phoneRegex.hasMatch(
-                                        signupEmailAddrController.text)) {
+                                            signupEmailAddrController.text) ||
+                                        regex.hasMatch(
+                                            signupEmailAddrController.text)) {
                                       _isValidEmailAddr = true;
                                     } else {
                                       _isValidEmailAddr = false;
