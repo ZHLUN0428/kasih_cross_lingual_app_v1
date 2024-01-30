@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kasih_cross_lingual_app/functions/PDF_viewer_page.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../controls/control_page_and_auth.dart';
-import 'package:kasih_cross_lingual_app/functions/PDF_viewer_widget.dart';
 
 class BookSelect extends StatefulWidget {
   final IndexControl currentPage;
@@ -93,7 +93,7 @@ class _BookSelectState extends State<BookSelect> {
               backgroundColor: Colors.white,
               foregroundColor: Colors.red[100]),
           onPressed: () {
-            Widget widgetHolder = PDFViewerWidget(path: decreeUrl);
+            Widget widgetHolder = PDFScreen(path: decreeUrl);
             widget.currentPage.pagePush(context.widget, widgetHolder);
           },
           child: Row(

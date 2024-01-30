@@ -19,6 +19,7 @@ class _SignUpPageState extends State<SignUpPage> {
   Color signupTextColor = Colors.red;
   final String backgroundPosition = "assets/backgrounds/";
   bool canSignUp = true;
+
   // 密碼
   // late bool _passwdIsVisible;
   late bool _passwdIsOK;
@@ -26,8 +27,13 @@ class _SignUpPageState extends State<SignUpPage> {
   late bool _isValidEmailAddr;
   late bool _isPasswdTouched;
   late bool _isPasswdConfirmTouched;
+  bool _isValidPhoneNumber(String input) {
+    RegExp phoneRegex = RegExp(r'(?:0|886-?)9\d{2}-?\d{6}');
+    return phoneRegex.hasMatch(input);
+  }
 
   String emailErrorMessage = '';
+
   @override
   void initState() {
     super.initState();
@@ -141,13 +147,16 @@ class _SignUpPageState extends State<SignUpPage> {
                               ),
                               TextField(
                                 decoration: const InputDecoration(
-                                  prefixIcon: Icon(Icons.mail),
+                                  prefixIcon:
+                                      Icon(Icons.account_circle_rounded),
                                 ),
                                 cursorColor: Colors.red,
                                 controller: signupEmailAddrController,
                                 onChanged: (_) {
                                   RegExp regex = RegExp(
                                       "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}\$");
+                                  RegExp phoneRegex =
+                                      RegExp(r'(?:0|886-?)9\d{2}-?\d{6}');
                                   setState(() {
                                     emailErrorMessage = "";
                                     if (signupEmailAddrController
@@ -155,6 +164,10 @@ class _SignUpPageState extends State<SignUpPage> {
                                       return;
                                     }
                                     if (regex.hasMatch(
+                                        signupEmailAddrController.text)) {
+                                      _isValidEmailAddr = true;
+                                    }
+                                    if (phoneRegex.hasMatch(
                                         signupEmailAddrController.text)) {
                                       _isValidEmailAddr = true;
                                     } else {
@@ -388,8 +401,15 @@ class _SignUpPageState extends State<SignUpPage> {
 
     if (_isValidEmailAddr && _passwdIsValidated && _passwdIsOK) {
       try {
+        String emailToRegister = signupEmailAddrController.text.trim();
+
+        // 如果是电话号码，加上"@gmail.com"
+        // 還敢用 chatGPT 啊，簡體都露餡了
+        if (_isValidPhoneNumber(emailToRegister)) {
+          emailToRegister += "@gmail.com";
+        }
         await Auth().createUserWithEmailAndPassword(
-          email: signupEmailAddrController.text.trim(),
+          email: emailToRegister,
           password: signupPasswdController.text.trim(),
         );
         signInWithEmailAndPassword();

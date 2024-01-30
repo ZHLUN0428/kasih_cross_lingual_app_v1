@@ -157,21 +157,24 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           ),
                         ),
                       ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.compare_arrows_sharp,
-                          color: Colors.red[200],
-                          size: 30 / textScale,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            widget.audioControl.swapLanguage();
-                            // 記得是存在這裡
+                      SizedBox(
+                        child: IconButton(
+                          icon: Icon(
+                            Icons.compare_arrows_sharp,
+                            color: Colors.red[200],
+                            size: 30 / textScale,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              widget.audioControl.swapLanguage();
+                              // 記得是存在這裡
 
-                            widget.translationControl.setCurrentInput("");
-                            widget.translationControl.setCurrentTranslation("");
-                          });
-                        },
+                              widget.translationControl.setCurrentInput("");
+                              widget.translationControl
+                                  .setCurrentTranslation("");
+                            });
+                          },
+                        ),
                       ),
                       //右邊下拉式選單
                       Expanded(
