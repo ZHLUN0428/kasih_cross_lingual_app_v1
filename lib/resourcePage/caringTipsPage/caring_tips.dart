@@ -1,11 +1,8 @@
 // ignore_for_file: unused_local_variable
-
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-
 import 'package:kasih_cross_lingual_app/resourcePage/caringTipsPage/book_selection.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../controls/control_page_and_auth.dart';
 import '../../functions/PDF_viewer_page.dart';
 
@@ -164,8 +161,10 @@ class _CaringTipsState extends State<CaringTips> {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: body,
+      child: SingleChildScrollView(
+        child: Column(
+          children: body,
+        ),
       ),
     );
   }

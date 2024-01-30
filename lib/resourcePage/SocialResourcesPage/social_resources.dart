@@ -26,6 +26,18 @@ class _SocialResourcesState extends State<SocialResources> {
     //list
     List<Map<String, String>> cardData = [
       {
+        'name': 'PHONE_POLICE'.tr(),
+        'phone': '110',
+      },
+      {
+        'name': 'PHONE_EMERGENCY'.tr(),
+        'phone': '119',
+      },
+      {
+        'name': 'PHONE_113'.tr(),
+        'phone': '113',
+      },
+      {
         'name': 'PHONE_1955LABOR'.tr(),
         'phone': '1955',
       },
@@ -42,16 +54,8 @@ class _SocialResourcesState extends State<SocialResources> {
         'phone': '02-2571-5591',
       },
       {
-        'name': 'PHONE_113'.tr(),
-        'phone': '113',
-      },
-      {
-        'name': 'PHONE_POLICE'.tr(),
-        'phone': '110',
-      },
-      {
-        'name': 'PHONE_EMERGENCY'.tr(),
-        'phone': '119',
+        'name': 'PHONE_HELPLINE'.tr(),
+        'phone': '1999',
       },
     ];
     return Container(
