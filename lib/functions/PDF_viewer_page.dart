@@ -65,9 +65,13 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
   int? currentPage = 0;
   bool isReady = false;
   String errorMessage = '';
+  int? totalPage = 0;
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+
     return Scaffold(
       body: Stack(
         children: <Widget>[
@@ -105,6 +109,7 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
             onPageChanged: (int? page, int? total) {
               setState(() {
                 currentPage = page;
+                totalPage = total;
               });
             },
           ),
@@ -116,7 +121,20 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
                   : Container()
               : Center(
                   child: Text(errorMessage),
-                )
+                ),
+          // page numbers
+          Positioned(
+            bottom: contextHeight * 0.03,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Text(
+                "${currentPage! + 1} / ${totalPage!}",
+                style: TextStyle(
+                    fontSize: 24 / textScale, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
         ],
       ),
     );
