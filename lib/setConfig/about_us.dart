@@ -19,7 +19,7 @@ class _AboutUsState extends State<AboutUs> {
     {
       'Name': "盧文祥",
       "PictUrl": "assets/developers/prof.jpg",
-      "Position": "教授／計畫主持人",
+      "Position": "教授／App顧問",
       "Introduction": "",
       "Email": "whlu@mail.ncku.edu.tw"
     },
@@ -45,6 +45,30 @@ class _AboutUsState extends State<AboutUs> {
       "Email": "whlu@mail.ncku.edu.tw"
     },
   ];
+  List<Map<String, String>> nckuMedicContacts = [
+    {
+      'Name': "邱靜如",
+      "PictUrl": "assets/developers/chiu.png",
+      "Position": "教授／計畫主持人",
+      "Introduction":
+          "研究領域 : 高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
+      "Email": "cjchiu@mail.ncku.edu.tw"
+    },
+    {
+      'Name': "林淑慧",
+      "PictUrl": "assets/developers/shiu.jpg",
+      "Position": "系主任",
+      "Introduction": "專長領域:人力資源管理、組織行為、就業與訓練、勞動市場",
+      "Email": "imlisa.shlin@gmail.com"
+    },
+    {
+      'Name': "胡芳文",
+      "PictUrl": "assets/developers/profiles_get_avatar.jpg",
+      "Position": "副教授",
+      "Introduction": "高齡照護及教育、長期照顧、急重症護理、實證護理、社區護理學",
+      "Email": "kokojhlin@kmu.edu.tw"
+    },
+  ];
   @override
   Widget build(BuildContext context) {
     double contextHeight = MediaQuery.of(context).size.height;
@@ -56,7 +80,19 @@ class _AboutUsState extends State<AboutUs> {
           height: contextWidth * 0.15,
           child: const Align(
             alignment: Alignment.centerLeft,
-            child: Text("設計團隊"),
+            child: Text("計畫主持人／研究團隊"),
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(children: buildContectList(nckuMedicContacts)),
+        ),
+        Container(
+          margin: EdgeInsets.only(left: contextWidth * 0.03),
+          height: contextWidth * 0.15,
+          child: const Align(
+            alignment: Alignment.centerLeft,
+            child: Text("APP/後端團隊"),
           ),
         ),
         SingleChildScrollView(
@@ -103,8 +139,11 @@ class _AboutUsState extends State<AboutUs> {
                   child: Center(
                     child: Text(item['Name'] ?? ""),
                   ),
-                )
+                ),
                 // 按鈕 contact button
+                const Center(
+                  child: Text("Click me"),
+                )
               ],
             ),
           ),
