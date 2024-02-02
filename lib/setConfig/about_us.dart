@@ -43,7 +43,7 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/36613.jpg",
       "Position": "程式設計師",
       "Introduction": "前端開發",
-      "Email": "whlu@mail.ncku.edu.tw"
+      "Email": "nelson10812137@gmail.com"
     },
   ];
   List<Map<String, String>> nckuMedicContacts = [
