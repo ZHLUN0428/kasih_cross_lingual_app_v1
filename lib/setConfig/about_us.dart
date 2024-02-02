@@ -20,28 +20,29 @@ class _AboutUsState extends State<AboutUs> {
       'Name': "盧文祥",
       "PictUrl": "assets/developers/prof.jpg",
       "Position": "教授／App顧問",
-      "Introduction": "",
+      "Introduction":
+          "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
       "Email": "whlu@mail.ncku.edu.tw"
     },
     {
       'Name': "李熙堃",
-      "PictUrl": "assets/developers/default.jpg",
+      "PictUrl": "assets/developers/IMG_4320.JPG",
       "Position": "PM／程式設計師",
-      "Introduction": "",
-      "Email": "whlu@mail.ncku.edu.tw"
+      "Introduction": "後端開發、前端開發、機器翻譯",
+      "Email": "joshualee032190@gmail.com"
     },
     {
       'Name': "李宗翰",
-      "PictUrl": "assets/developers/default.jpg",
+      "PictUrl": "assets/developers/194113.jpg",
       "Position": "程式設計師",
-      "Introduction": "",
-      "Email": "whlu@mail.ncku.edu.tw"
+      "Introduction": "前端開發",
+      "Email": "P76121429@gs.ncku.edu.tw"
     },
     {
       'Name': "傅孟楷",
-      "PictUrl": "assets/developers/default.jpg",
+      "PictUrl": "assets/developers/36613.jpg",
       "Position": "程式設計師",
-      "Introduction": "",
+      "Introduction": "前端開發",
       "Email": "whlu@mail.ncku.edu.tw"
     },
   ];
@@ -168,7 +169,7 @@ class _AboutUsState extends State<AboutUs> {
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(contact['Name']!),
+                  child: Text("我叫做：${contact['Name']!}"),
                 ),
               ),
               Container(
@@ -177,6 +178,17 @@ class _AboutUsState extends State<AboutUs> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text("目前為此計畫：${contact['Position']!}"),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.vertical,
+                child: Container(
+                  // height: contextHeight * 0.05,
+                  margin: EdgeInsets.only(top: contextHeight * 0.02),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text("專長： ${contact['Introduction']!}"),
+                  ),
                 ),
               ),
             ],
