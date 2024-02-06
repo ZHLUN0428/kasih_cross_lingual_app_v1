@@ -67,7 +67,8 @@ class IndexControl {
     widgetStack.add(pushItem);
     debugPrint("type of widget");
     debugPrint(pushItem.runtimeType.toString());
-
+    // 紀錄使用的 widget
+    _sendAnalyticsEvent(newItem.toString());
     // 把新的頁面附值給回傳的目標
     poppedWiget = newItem;
     refresh();
@@ -131,9 +132,9 @@ class IndexControl {
 
   Future<void> _sendAnalyticsEvent(String event) async {
     await analytics.logEvent(
-      name: 'widgetOpen',
+      name: 'screenID',
       parameters: <String, dynamic>{
-        'widgetName': event,
+        'firebase_screen_id': event,
       },
     );
 
