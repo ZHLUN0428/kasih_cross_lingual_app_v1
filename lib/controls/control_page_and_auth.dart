@@ -140,6 +140,17 @@ class IndexControl {
 
     debugPrint('logEvent succeeded');
   }
+
+  Future<void> sendAnalyticTranslation(String event) async {
+    await analytics.logEvent(
+      name: 'translate',
+      parameters: <String, dynamic>{
+        'translation_id': event,
+      },
+    );
+    debugPrint(event.toString());
+    debugPrint('log translation event succeeded');
+  }
 }
 
 class Auth {
