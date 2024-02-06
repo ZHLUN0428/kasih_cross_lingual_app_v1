@@ -256,7 +256,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                 "assets/backgrounds/Home_KasihLogo.png"))
                         //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
                         ),
-                    // TODO starred page
                     Expanded(
                         child: (currentPage.getCurrentPage() == 1)
                             ? Container(

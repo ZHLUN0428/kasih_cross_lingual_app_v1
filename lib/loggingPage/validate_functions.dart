@@ -30,7 +30,7 @@ String? validateEmail(String? value) {
   //
   // return null;
 
-  return value!.isNotEmpty && !regex.hasMatch(value)
+  return value.isNotEmpty && !regex.hasMatch(value)
       ? 'LOGIN_INVALID_EMAIL_NOTICE'.tr()
       : null;
 }
