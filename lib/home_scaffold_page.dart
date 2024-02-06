@@ -192,10 +192,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
             List<String> value = await audioController
                 .recognitionCurrentString(translationControl);
             // 如果 value 沒有值的話，就要跳過
-            // if (value.length == 0) {
-
-            //   return;
-            // }
+            if (value.isEmpty) {
+              translationControl.setCurrentInput("Empty, please try again");
+              refresh();
+              return;
+            }
 
             TranslationRecord transLog = TranslationRecord(
               input: value[0],

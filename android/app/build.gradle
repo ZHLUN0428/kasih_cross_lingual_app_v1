@@ -83,6 +83,8 @@ flutter {
 dependencies {
   implementation 'com.android.support:multidex:2.0.1' //enter the latest multidex version
   implementation 'com.google.android.play:integrity:1.1.0'
+
+  
 }
 android {
     defaultConfig {
@@ -95,3 +97,4 @@ android {
       pickFirst 'lib/arm64-v8a/libc++_shared.so'
   }
 }
+apply plugin: 'com.google.gms.google-services'

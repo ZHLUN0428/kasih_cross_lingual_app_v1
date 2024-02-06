@@ -1,8 +1,11 @@
 import 'dart:io';
 
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+// firebase
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+// 文字翻譯
+import 'package:easy_localization/easy_localization.dart';
 
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
@@ -12,6 +15,11 @@ class IndexControl {
   bool isBackward;
   BuildContext context;
   String b64String = "";
+
+  // 用來記錄 firebase 的使用量
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
@@ -103,6 +111,7 @@ class IndexControl {
     // 因為邏輯是當 0 的時候會直接回傳 currentIndex 的目錄
     // 我不想去改上面的邏輯，所以先放一個東西進去
     pagePush(const Placeholder(), const Placeholder());
+    _sendAnalyticsEvent(newItem.toString());
     pagePush(pushItem, newItem);
   }
 
@@ -119,10 +128,22 @@ class IndexControl {
     context.setLocale(Locale(value));
     refresh();
   }
+
+  Future<void> _sendAnalyticsEvent(String event) async {
+    await analytics.logEvent(
+      name: 'widgetOpen',
+      parameters: <String, dynamic>{
+        'widgetName': event,
+      },
+    );
+
+    debugPrint('logEvent succeeded');
+  }
 }
 
 class Auth {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   User? get currentUser => _firebaseAuth.currentUser;
   Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
