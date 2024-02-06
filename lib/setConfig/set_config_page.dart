@@ -38,22 +38,21 @@ class _SetConfigPageState extends State<SetConfigPage> {
                 context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
             widget.currentPage.refresh();
           }, Icons.language_rounded),
-
           _buildBtn("ACC_FAQ_BTN".tr(), () async {
             // TODO 改成他們給的表單
             launchUrl(Uri.parse(
                 "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
           }, Icons.question_answer),
-
+          _buildBtn("ACC_INVESTIGATE".tr(), () {
+            launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
+          }, Icons.important_devices_outlined),
           _buildBtn("ACC_ABOUT_US".tr(), () {
             Widget widgetHolder = AboutUs(currentPage: widget.currentPage);
             widget.currentPage.pagePush(context.widget, widgetHolder);
           }, Icons.add_box_outlined),
-
           _buildBtn(
               "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
           _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
-          // 以下為彩蛋，請自行刪除
         ],
       ),
     );

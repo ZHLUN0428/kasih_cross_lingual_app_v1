@@ -71,6 +71,8 @@
   "ACC_ABOUT_US":"About Us",
   "ACC_DELETE_ACCOUNT":"Delete account",
   "ACC_QUESTIONFOURM":"https://docs.google.com/forms/d/e/1FAIpQLScDms5Z87VbjCHImnzmeSMjGwCiLrTnKVQ6LqDlniudZjT-1A/viewform",
+  "ACC_COLLECTFOURM":"https://docs.google.com/forms/d/e/1FAIpQLSeR0k_wR4nl-JJXpqQskbWY2pTWV_fWeAsfIoqdmVJhDese8g/viewform",
+  "ACC_INVESTIGATE":"User Investigation",
   "MAIN_BOTTOMBAR_HOME_BTN": "Home",
   "MAIN_BOTTOMBAR_TRANSLATE_BTN": "Translate",
   "MAIN_BOTTOMBAR_RESOURCE_BTN": "Resource",

@@ -34,6 +34,13 @@ class _HomePageState extends State<HomePage> {
         }
       ],
       [
+        'ACC_INVESTIGATE'.tr(),
+        'assets/backgrounds/Home_Survey.jpg',
+        () async {
+          launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
+        }
+      ],
+      [
         'HOME_EMERG_TELEPHONE_TXT'.tr(),
         'assets/backgrounds/Home_emerg_phoneList.png',
         () {
