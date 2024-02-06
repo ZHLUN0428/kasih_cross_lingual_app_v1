@@ -17,7 +17,7 @@ class AboutUs extends StatefulWidget {
 class _AboutUsState extends State<AboutUs> {
   List<Map<String, String>> mi2sContact = [
     {
-      'Name': "盧文祥",
+      'Name': "盧文祥老師",
       "PictUrl": "assets/developers/prof.jpg",
       "Position": "教授／App顧問",
       "Introduction":
@@ -55,16 +55,23 @@ class _AboutUsState extends State<AboutUs> {
       "Email": "p76111652@gs.ncku.edu.tw"
     },
     {
-      'Name': "傅孟楷",
-      "PictUrl": "assets/developers/36613.jpg",
-      "Position": "程式設計師",
-      "Introduction": "前端開發",
-      "Email": "nelson10812137@gmail.com"
+      'Name': "侯佳典",
+      "PictUrl": "assets/developers/dian.png",
+      "Position": "語音辨識工程師",
+      "Introduction": "語音辨識技術開發",
+      "Email": "p761111686@gs.ncku.edu.tw"
+    },
+    {
+      'Name': "張凱量",
+      "PictUrl": "assets/developers/liang.jpg",
+      "Position": "印尼語、馬來語語音辨識引擎",
+      "Introduction": "全端開發、平行程式設計",
+      "Email": "cklkailiang@gmail.com"
     },
   ];
   List<Map<String, String>> nckuMedicContacts = [
     {
-      'Name': "邱靜如",
+      'Name': "邱靜如老師",
       "PictUrl": "assets/developers/chiu.png",
       "Position": "教授／計畫主持人",
       "Introduction":
@@ -72,14 +79,14 @@ class _AboutUsState extends State<AboutUs> {
       "Email": "cjchiu@mail.ncku.edu.tw"
     },
     {
-      'Name': "林淑慧",
+      'Name': "林淑慧老師",
       "PictUrl": "assets/developers/shiu.jpg",
       "Position": "系主任",
       "Introduction": "專長領域:人力資源管理、組織行為、就業與訓練、勞動市場",
       "Email": "imlisa.shlin@gmail.com"
     },
     {
-      'Name': "胡芳文",
+      'Name': "胡芳文老師",
       "PictUrl": "assets/developers/profiles_get_avatar.jpg",
       "Position": "副教授",
       "Introduction": "高齡照護及教育、長期照顧、急重症護理、實證護理、社區護理學",
@@ -90,33 +97,48 @@ class _AboutUsState extends State<AboutUs> {
   Widget build(BuildContext context) {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
-    return Column(
-      children: [
-        Container(
-          margin: EdgeInsets.only(left: contextWidth * 0.03),
-          height: contextWidth * 0.15,
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text("計畫主持人／研究團隊"),
+    return SingleChildScrollView(
+      scrollDirection: Axis.vertical,
+      child: Column(
+        children: [
+          Container(
+            margin: EdgeInsets.only(left: contextWidth * 0.03),
+            height: contextWidth * 0.15,
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              child: Text("計畫主持人／研究團隊"),
+            ),
           ),
-        ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(children: buildContectList(nckuMedicContacts)),
-        ),
-        Container(
-          margin: EdgeInsets.only(left: contextWidth * 0.03),
-          height: contextWidth * 0.15,
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text("APP/後端團隊"),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: buildContectList(nckuMedicContacts)),
           ),
-        ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(children: buildContectList(mi2sContact)),
-        ),
-      ],
+          Container(
+            margin: EdgeInsets.only(left: contextWidth * 0.03),
+            height: contextWidth * 0.15,
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              child: Text("APP/後端團隊"),
+            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: buildContectList(mi2sContact)),
+          ),
+          Container(
+            margin: EdgeInsets.only(left: contextWidth * 0.03),
+            height: contextWidth * 0.15,
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              child: Text("合成／辨識後端團隊"),
+            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: buildContectList(mi2sTechContact)),
+          ),
+        ],
+      ),
     );
   }
 
