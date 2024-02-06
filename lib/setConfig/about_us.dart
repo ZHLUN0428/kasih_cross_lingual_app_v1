@@ -46,6 +46,22 @@ class _AboutUsState extends State<AboutUs> {
       "Email": "nelson10812137@gmail.com"
     },
   ];
+  List<Map<String, String>> mi2sTechContact = [
+    {
+      'Name': "丁竟烽",
+      "PictUrl": "assets/developers/ding.jpg",
+      "Position": "程式設計師",
+      "Introduction": "語音合成相關",
+      "Email": "p76111652@gs.ncku.edu.tw"
+    },
+    {
+      'Name': "傅孟楷",
+      "PictUrl": "assets/developers/36613.jpg",
+      "Position": "程式設計師",
+      "Introduction": "前端開發",
+      "Email": "nelson10812137@gmail.com"
+    },
+  ];
   List<Map<String, String>> nckuMedicContacts = [
     {
       'Name': "邱靜如",
