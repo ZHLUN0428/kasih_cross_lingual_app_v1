@@ -55,17 +55,17 @@ List<Map<String, String>> buildCareCard() {
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
     },
-    {
-      "urlImage": "assets/resource/phrases/medical/口罩.png",
-      "zh": "口罩",
-      "id": "masker",
-      "en": "mask",
-      "tai": "tshuì-am",
-      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
-    },
+    // {
+    //   "urlImage": "assets/resource/phrases/medical/口罩.png",
+    //   "zh": "口罩",
+    //   "id": "masker",
+    //   "en": "mask",
+    //   "tai": "tshuì-am",
+    //   "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
+    //   "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
+    //   "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
+    //   "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
+    // },
     {
       "urlImage": "assets/resource/phrases/medical/吃藥.png",
       "zh": "吃藥",
