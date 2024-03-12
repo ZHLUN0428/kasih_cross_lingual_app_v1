@@ -264,17 +264,17 @@ List<Map<String, String>> buildCareCard() {
       "en_voice": "assets/resource/phrases_voice_data/medical/測血糖_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/測血糖_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/medical/碘酒.png",
-    //   "zh": "碘酒",
-    //   "id": "Yodium",
-    //   "en": "iodine",
-    //   "tai": "tián-tsiú",
-    //   "zh_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/medical/碘酒_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/medical/碘酒_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/medical/碘酒.png",
+      "zh": "碘酒",
+      "id": "Yodium",
+      "en": "iodine",
+      "tai": "tián-tsiú",
+      "zh_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/medical/碘酒_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/medical/碘酒_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/medical/碘酒_zh.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/medical/翻身.png",
       "zh": "翻身",
