@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "466783629835",
+    "project_id": "kasihcroingual",
+    "storage_bucket": "kasihcroingual.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466783629835:android:56adf686d11565733e0d0e",
+        "android_client_info": {
+          "package_name": "com.ilovetogether.kasih_cross_lingual_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "466783629835-netk3b3ftb6vti4gvgbvm6sgpmgbtvc5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqcUXsD4FW2uRD2h-He99AGr4Wk71IvUw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "466783629835-netk3b3ftb6vti4gvgbvm6sgpmgbtvc5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "466783629835-4cbpg1436t1ibfhrcml4j2eqdmjoo8is.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ilovetogether.kasihCrossLingual.RunnerTests"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
