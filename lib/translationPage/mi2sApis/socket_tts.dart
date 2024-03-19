@@ -33,13 +33,10 @@ class Text2Speech {
       language = "tw_tl";
     } else if (language == "zh") {
       speaker = "2775";
-      language = 'zh';
     } else if (language == "en") {
       speaker = "2792";
-      language = 'en';
     } else if (language == "id") {
       speaker = "2859";
-      language = 'id';
     }
 
     outmsg = "41@@@" +
