@@ -55,17 +55,17 @@ List<Map<String, String>> buildCareCard() {
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/medical/口罩.png",
-    //   "zh": "口罩",
-    //   "id": "masker",
-    //   "en": "mask",
-    //   "tai": "tshuì-am",
-    //   "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/medical/口罩.png",
+      "zh": "口罩", // 這個一定要喔 TODO
+      "id": "masker",
+      "en": "mask",
+      "tai": "tshuì-am",
+      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/medical/吃藥.png",
       "zh": "吃藥",
@@ -647,7 +647,7 @@ List<Map<String, String>> buildDailyCard() {
     //   "urlImage": "assets/resource/phrases/daily/子母車.png",
     //   "zh": "子母車",
     //   "id": "Gerobak sampah",
-    //   "en": "wheelie bin",
+    //   "en": "wheelie bin", // 英文無法合成，先當作沒這回事
     //   "tai": "tsú-bió-tshia",
     //   "zh_voice": "assets/resource/phrases_voice_data/daily/子母車_zh.wav",
     //   "id_voice": "assets/resource/phrases_voice_data/daily/子母車_id.wav",
