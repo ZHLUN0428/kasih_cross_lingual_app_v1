@@ -55,17 +55,17 @@ List<Map<String, String>> buildCareCard() {
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/medical/口罩.png",
-    //   "zh": "口罩",
-    //   "id": "masker",
-    //   "en": "mask",
-    //   "tai": "tshuì-am",
-    //   "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/medical/口罩.png",
+      "zh": "口罩",
+      "id": "masker",
+      "en": "mask",
+      "tai": "tshuì-am",
+      "zh_voice": "assets/resource/phrases_voice_data/medical/口罩_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/medical/口罩_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/medical/口罩_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/medical/口罩_tai.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/medical/吃藥.png",
       "zh": "吃藥",
@@ -445,17 +445,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/下雨_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/下雨_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/保麗龍.png",
-    //   "zh": "保麗龍",
-    //   "id": "styrofoam",
-    //   "en": "styrofoam",
-    //   "tai": "pó-lê-liông",
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/保麗龍_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/保麗龍_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/保麗龍_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/保麗龍_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/保麗龍.png",
+      "zh": "保麗龍",
+      "id": "styrofoam",
+      "en": "styrofoam",
+      "tai": "pó-lê-liông",
+      "zh_voice": "assets/resource/phrases_voice_data/daily/保麗龍_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/保麗龍_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/保麗龍_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/保麗龍_tai.wav"
+    },
     // {
     //   "urlImage": "assets/resource/phrases/daily/內搭褲.png",
     //   "zh": "內搭褲",
@@ -566,17 +566,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/吸塵器_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/吸塵器_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/地震.png",
-    //   "zh": "地震",
-    //   "id": "Gempa bumi",
-    //   "en": "earthquake",
-    //   "tai": "tē-tāng",
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/地震_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/地震_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/地震_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/地震_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/地震.png",
+      "zh": "地震",
+      "id": "Gempa bumi",
+      "en": "earthquake",
+      "tai": "tē-tāng",
+      "zh_voice": "assets/resource/phrases_voice_data/daily/地震_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/地震_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/地震_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/地震_tai.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/daily/垃圾袋.png",
       "zh": "垃圾袋",
@@ -643,17 +643,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/失火_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/失火_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/子母車.png",
-    //   "zh": "子母車",
-    //   "id": "Gerobak sampah",
-    //   "en": "wheelie bin",
-    //   "tai": "tsú-bió-tshia",
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/子母車_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/子母車_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/子母車_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/子母車_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/子母車.png",
+      "zh": "子母車",
+      "id": "Gerobak sampah",
+      "en": "wheelie bin",
+      "tai": "tsú-bió-tshia",
+      "zh_voice": "assets/resource/phrases_voice_data/daily/子母車_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/子母車_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/子母車_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/子母車_zh.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/daily/安全帽.png",
       "zh": "安全帽",
@@ -676,17 +676,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/客廳_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/客廳_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/小白菜.png",
-    //   "zh": "小白菜",
-    //   "id": "Kubis Cina",
-    //   "en": "Bok-choy",
-    //   "tai": "suann-tang-pe̍h",
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/小白菜_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/小白菜_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/小白菜_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/小白菜_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/小白菜.png",
+      "zh": "小白菜",
+      "id": "Kubis Cina",
+      "en": "Bok-choy",
+      "tai": "suann-tang-pe̍h",
+      "zh_voice": "assets/resource/phrases_voice_data/daily/小白菜_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/小白菜_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/小白菜_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/小白菜_tai.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/daily/廢電線.png",
       "zh": "廢電線",
@@ -709,17 +709,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/微波爐_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/微波爐_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/悠遊卡.png",
-    //   "zh": "悠遊卡",
-    //   "id": "easycard",
-    //   "en": "easycard",
-    //   "tai": "io͘-ioô-khâ",// 無法合成
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/悠遊卡.png",
+      "zh": "悠遊卡",
+      "id": "easycard",
+      "en": "easycard",
+      "tai": "io͘-ioô-khâ",// 無法合成
+      "zh_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/daily/手套.png",
       "zh": "手套",
