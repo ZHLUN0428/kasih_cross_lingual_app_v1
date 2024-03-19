@@ -8,7 +8,6 @@ import 'package:audioplayers/audioplayers.dart';
 
 import 'server.dart';
 
-
 int cnt = 0;
 
 class Text2Speech {
@@ -19,32 +18,39 @@ class Text2Speech {
   // socket state
   bool socketStatus = false;
   // service token
-  final String token = "mi2stts";
+  final String token =
+      "btRkfZr5Ndy2tkpnRfZ3b9ER9ndEC6rxYEg5Vu8XCCuK85KRDKw9cFhcYQ3VdXBQAAA";
   // Connect to socket
   // parameter: call back function, speech synthesized text, speech language
   // default model is man
   Future<String> connect(String strings, String language) async {
     String speaker = "";
     String outmsg = "";
-    int port = 10002;
+    int port = 9998;
 
     if (language == "tai") {
-      speaker = "F77";
-      language = "tw_ctl";
+      speaker = "2859";
+      language = "tw_tl";
     } else if (language == "zh") {
-      speaker = "podF01";
+      speaker = "2775";
       language = 'zh';
     } else if (language == "en") {
-      speaker = "enF10";
+      speaker = "2792";
       language = 'en';
+    } else if (language == "id") {
+      speaker = "2859";
+      language = 'id';
     }
-    /* 印尼文的時候會有不同的呼叫方法 */
-    if (language == "id") {
-      outmsg = token + "@@@" + strings;
-      port = 10018;
-    } else {
-      outmsg = token + "@@@" + strings + "@@@" + speaker + "@@@" + language;
-    }
+
+    outmsg = "41@@@" +
+        token +
+        "@@@" +
+        language +
+        "@@@" +
+        speaker +
+        "@@@" +
+        strings +
+        "EOT";
 
     //將outmsg轉成byte[]
     List<int> outbyte = utf8.encode(outmsg);
@@ -81,16 +87,13 @@ class Text2Speech {
         late String jsonString;
         late Map<String, dynamic> jsonData;
         late List<int> audioBytes;
-        if (language == "id") {
-          audioBytes = data;
-        } else {
-          jsonString = utf8.decode(data);
-          jsonData = json.decode(jsonString);
-          if (jsonData['status'] == false) {
-            return;
-          }
-          audioBytes = base64.decode(jsonData['bytes']);
+
+        jsonString = utf8.decode(data);
+        jsonData = json.decode(jsonString);
+        if (jsonData['status'] == false) {
+          return;
         }
+        audioBytes = base64.decode(jsonData['bytes']);
 
         // create file
         var file = File(pathToReadAudio);
@@ -102,7 +105,6 @@ class Text2Speech {
         audioPlayer.play(Platform.isIOS
             ? DeviceFileSource(pathToReadAudio)
             : UrlSource(pathToReadAudio));
-
       });
       // catch error
     }).catchError((e) {
