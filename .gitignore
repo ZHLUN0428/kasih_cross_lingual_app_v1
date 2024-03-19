@@ -1,5 +1,6 @@
 ### ------------------------- Flutter.gitignore ------------------------ ###
 
+pubspec.lock
 # Miscellaneous
 *.class
 #*.lock
