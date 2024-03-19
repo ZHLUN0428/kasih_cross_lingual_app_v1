@@ -709,17 +709,17 @@ List<Map<String, String>> buildDailyCard() {
       "en_voice": "assets/resource/phrases_voice_data/daily/微波爐_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/微波爐_tai.wav"
     },
-    // {
-    //   "urlImage": "assets/resource/phrases/daily/悠遊卡.png",
-    //   "zh": "悠遊卡",
-    //   "id": "easycard",
-    //   "en": "easycard",
-    //   "tai": "io͘-ioô-khâ",// 無法合成
-    //   "zh_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav",
-    //   "id_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_id.wav",
-    //   "en_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_en.wav",
-    //   "tai_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_tai.wav"
-    // },
+    {
+      "urlImage": "assets/resource/phrases/daily/悠遊卡.png",
+      "zh": "悠遊卡",
+      "id": "easycard",
+      "en": "easycard",
+      "tai": "io͘-ioô-khâ", // 無法合成
+      "zh_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav"
+    },
     {
       "urlImage": "assets/resource/phrases/daily/手套.png",
       "zh": "手套",
