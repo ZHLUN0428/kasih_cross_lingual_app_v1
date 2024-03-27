@@ -407,10 +407,10 @@ List<Map<String, String>> buildDailyCard() {
       "id": "Sepeda Ubike",
       "en": "u bike",
       "tai": "u bike",
-      "zh_voice": "assets/resource/phrases_voice_data/daily/u-bike_zh.wav",
+      "zh_voice": "assets/resource/phrases_voice_data/daily/u-bike_en.wav",
       "id_voice": "assets/resource/phrases_voice_data/daily/u-bike_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/daily/u-bike_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/daily/u-bike_zh.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/daily/u-bike_en.wav"
     },
     {
       "urlImage": "assets/resource/phrases/daily/上廁所.png",
@@ -714,7 +714,7 @@ List<Map<String, String>> buildDailyCard() {
       "zh": "悠遊卡",
       "id": "easycard",
       "en": "easycard",
-      "tai": "io͘-ioô-khâ",// 無法合成
+      "tai": "io͘-ioô-khâ", // 無法合成
       "zh_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/daily/悠遊卡_en.wav",
