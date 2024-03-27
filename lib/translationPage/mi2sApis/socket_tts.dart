@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:audioplayers/audioplayers.dart';
 
@@ -18,28 +19,28 @@ class Text2Speech {
   // socket state
   bool socketStatus = false;
   // service token
-  final String token =
-      "btRkfZr5Ndy2tkpnRfZ3b9ER9ndEC6rxYEg5Vu8XCCuK85KRDKw9cFhcYQ3VdXBQAAA";
+  final String token = "mi2stts";
   // Connect to socket
   // parameter: call back function, speech synthesized text, speech language
   // default model is man
   Future<String> connect(String strings, String language) async {
     String speaker = "";
     String outmsg = "";
-    int port = 9998;
+    int port = 9996;
 
     if (language == "tai") {
-      speaker = "2859";
+      speaker = "147";
       language = "tw_tl";
     } else if (language == "zh") {
-      speaker = "2775";
-    } else if (language == "en") {
+      port = 9998;
       speaker = "2792";
+    } else if (language == "en") {
+      speaker = "147";
     } else if (language == "id") {
-      speaker = "2859";
+      speaker = "147";
     }
 
-    outmsg = "41@@@" +
+    outmsg = "10012@@@" +
         token +
         "@@@" +
         language +
@@ -48,10 +49,10 @@ class Text2Speech {
         "@@@" +
         strings +
         "EOT";
-
+    debugPrint(outmsg);
     //將outmsg轉成byte[]
     List<int> outbyte = utf8.encode(outmsg);
-
+    debugPrint(outbyte.toString());
     //用於計算outmsg和語音檔案串接後的byte數
     var g = Uint32List(4);
     // little endian 轉 big endian
@@ -66,21 +67,24 @@ class Text2Speech {
 
     cnt++;
     await Socket.connect(TTS_SERVER, port).then((socket) async {
-      print('------Successfully connected------');
+      debugPrint('------Successfully connected------');
       // 向socket傳送資料
-      socket.add(byteconcate(g, outbyte));
+      if (language == "zh") {
+        socket.add(byteconcate(g, outbyte));
+      } else {
+        socket.add(outbyte);
+      }
       socket.flush();
       // socket監聽
       socket.listen((dataByte) async {
-        print('------Data from socket------');
+        debugPrint('------Data from socket------');
         // Get dataByte from socket
         // 用於串接兩個byte[]
         data = byteconcate(data, dataByte);
-
-        // print(data);
       }, onDone: () async {
-        print("------Data form socket is done------");
+        debugPrint("------Data form socket is done------");
         socket.destroy();
+
         late String jsonString;
         late Map<String, dynamic> jsonData;
         late List<int> audioBytes;
@@ -105,7 +109,7 @@ class Text2Speech {
       });
       // catch error
     }).catchError((e) {
-      print("socket無法連接: $e");
+      debugPrint("socket無法連接: $e");
     });
     return pathToReadAudio;
   }
