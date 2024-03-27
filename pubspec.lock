@@ -561,10 +561,10 @@ packages:
     dependency: transitive
     description:
       name: intl
-      sha256: d6f56758b7d3014a48af9701c085700aac781a92a87a62b1333b46d8879661cf
+      sha256: "3bc132a9dbce73a7e4a21a17d06e1878839ffbf975568bc875c60537824b0c4d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.19.0"
+    version: "0.18.1"
   js:
     dependency: transitive
     description:
@@ -1085,19 +1085,11 @@ packages:
   web:
     dependency: transitive
     description:
-<<<<<<< HEAD
-      name: vm_service
-      sha256: a75f83f14ad81d5fe4b3319710b90dec37da0e22612326b696c9e1b8f34bbf48
-      url: "https://pub.dev"
-    source: hosted
-    version: "14.2.0"
-=======
       name: web
       sha256: afe077240a270dcfd2aafe77602b4113645af95d0ad31128cc02bce5ac5d5152
       url: "https://pub.dev"
     source: hosted
     version: "0.3.0"
->>>>>>> cb4eb9a311464f0eee1b05c8c983f0ded1283af8
   win32:
     dependency: transitive
     description:
@@ -1139,9 +1131,5 @@ packages:
     source: hosted
     version: "3.1.2"
 sdks:
-  dart: ">=3.3.0 <4.0.0"
-  flutter: ">=3.18.0-18.0.pre.54"
-
-#  dart: ">=3.2.0-194.0.dev <4.0.0"
-#  flutter: ">=3.13.1"
-
+  dart: ">=3.2.0-194.0.dev <4.0.0"
+  flutter: ">=3.13.1"
