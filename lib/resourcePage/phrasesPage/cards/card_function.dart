@@ -705,7 +705,7 @@ List<Map<String, String>> buildDailyCard() {
       "en": "microwave oven",
       "tai": "ûe-phoo-lû", //Ûe-phoo1- lû
       "zh_voice": "assets/resource/phrases_voice_data/daily/微波爐_zh.wav",
-      "id_voice": "assets/resource/phrases_voice_data/daily/微波爐_id.wav",
+      "id_voice": "assets/resource/phrases_voice_data/daily/微波爐_en.wav",
       "en_voice": "assets/resource/phrases_voice_data/daily/微波爐_en.wav",
       "tai_voice": "assets/resource/phrases_voice_data/daily/微波爐_tai.wav"
     },
