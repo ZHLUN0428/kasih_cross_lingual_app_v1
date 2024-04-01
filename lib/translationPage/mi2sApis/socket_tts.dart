@@ -29,15 +29,15 @@ class Text2Speech {
     int port = 9996;
 
     if (language == "tai") {
-      speaker = "147";
+      speaker = "2897";
       language = "tw_tl";
     } else if (language == "zh") {
       port = 9998;
       speaker = "2792";
     } else if (language == "en") {
-      speaker = "147";
+      speaker = "2897";
     } else if (language == "id") {
-      speaker = "147";
+      speaker = "2897";
     }
 
     outmsg = "10012@@@" +
