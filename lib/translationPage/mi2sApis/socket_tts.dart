@@ -33,7 +33,7 @@ class Text2Speech {
       language = "tw_tl";
     } else if (language == "zh") {
       port = 9998;
-      speaker = "2792";
+      speaker = "2788";
     } else if (language == "en") {
       speaker = "2897";
     } else if (language == "id") {
