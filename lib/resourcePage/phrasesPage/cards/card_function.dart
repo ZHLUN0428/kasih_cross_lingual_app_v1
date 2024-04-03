@@ -549,7 +549,7 @@ List<Map<String, String>> buildDailyCard() {
       "zh": "剩菜剩飯",
       "id": "Sisa sayur dan nasi",
       "en": "leftover",
-      "tai": "tshài-bué sīn-pn̄g",
+      "tai": "tshài-bué tshìn-pn̄g",
       "zh_voice": "assets/resource/phrases_voice_data/daily/剩菜剩飯_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/daily/剩菜剩飯_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/daily/剩菜剩飯_en.wav",
