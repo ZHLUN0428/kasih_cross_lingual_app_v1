@@ -3,4 +3,6 @@
 const ASR_SERVER = "http://140.116.245.149:2802/asr"; // 辨識
 const TTS_SERVER = "140.116.245.147"; // 合成（socket)
 const TRANS_SERVER = "http://140.116.245.157:1002/translation"; // 翻譯
-const TL2CTL_SERVER = "140.116.245.157:2004";                       // 台羅轉換至 CTL 伺服器
+const TL2CTL_SERVER = "140.116.245.157:2004"; // 台羅轉換至 CTL 伺服器
+const ASR_INDO_DEEPL_SERVER =
+    "http://140.116.245.147:9000/api/recognition"; // 全新 ASR 
