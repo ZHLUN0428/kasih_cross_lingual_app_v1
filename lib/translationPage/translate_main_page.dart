@@ -93,7 +93,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       "id": 'TRANS_LANGUAGE_IDN'.tr(),
       "zh": 'TRANS_LANGUAGE_ZH'.tr(),
       "tai": 'TRANS_LANGUAGE_TAI'.tr(),
-      "en": 'TRANS_LANGUAGE_EN'.tr()
+      "en": 'TRANS_LANGUAGE_EN'.tr(),
+      "hakka": 'TRANS_LANGUAGE_HAK'.tr(),
     };
 
     return GestureDetector(
@@ -431,6 +432,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         value: "tai",
         child: Text(
           "TRANS_LANGUAGE_TAI".tr(),
+        ),
+      ),
+      DropdownMenuItem<String>(
+        value: "hakka",
+        child: Text(
+          "TRANS_LANGUAGE_HAK".tr(),
         ),
       ),
     ];

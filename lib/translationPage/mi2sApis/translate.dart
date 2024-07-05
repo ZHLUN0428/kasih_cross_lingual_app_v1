@@ -14,6 +14,8 @@ Future<String> translate(
       model = 'zh2id_kevin';
     } else if (trans == "tai") {
       model = 'zh2tai';
+    } else if (trans == "hakka") {
+      model = 'zh2hakka';
     }
   } else if (orgin == "en") {
     if (trans == "zh") {
@@ -22,6 +24,8 @@ Future<String> translate(
       model = 'en2id';
     } else if (trans == "tai") {
       model = 'en2tai';
+    } else if (trans == "hakka") {
+      model = 'en2hakka';
     }
   } else if (orgin == "id") {
     if (trans == "zh") {
@@ -30,6 +34,8 @@ Future<String> translate(
       model = 'id2tai';
     } else if (trans == "en") {
       model = 'id2en';
+    } else if (trans == "hakka") {
+      model = 'id2hakka';
     }
   } else if (orgin == "tai") {
     if (trans == "zh") {
@@ -38,6 +44,18 @@ Future<String> translate(
       model = "tai2id";
     } else if (trans == "en") {
       model = 'tai2en';
+    } else if (trans == "hakka") {
+      model = 'tai2hakka';
+    }
+  } else if (orgin == "hakka") {
+    if (trans == "zh") {
+      model = 'hakka2zh';
+    } else if (trans == "id") {
+      model = "hakka2id";
+    } else if (trans == "en") {
+      model = 'hakka2en';
+    } else if (trans == "tai") {
+      model = 'hakka2tai';
     }
   }
 
@@ -58,6 +76,7 @@ Future<String> translate(
   } else {
     print("ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
     print(response.statusCode.toString());
+    print('Response body: ${response.body}');
     throw Exception('Failed to request server.');
   }
 }
