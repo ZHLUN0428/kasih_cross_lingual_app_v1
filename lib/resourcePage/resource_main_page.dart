@@ -6,6 +6,7 @@ import 'phrasesPage/useful_phrases.dart';
 import 'sentencePage/sentece_page.dart';
 import 'caringTipsPage/caring_tips.dart';
 import 'decreePage/decree_page.dart';
+import 'musicPlayerPage/music_player.dart';
 import '../controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
@@ -70,6 +71,18 @@ class _ResourcePageState extends State<ResourcePage> {
         () {
           // 點擊卡片時，導航到目標頁面
           Widget itemHolder = SocialResources(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_MUSIC_PLAYER".tr(),
+        Colors.white,
+        "assets/backgrounds/social_resources.png",
+        () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = MusicPlayer(
             currentPage: widget.currentPage,
           );
           widget.currentPage.pagePush(context.widget, itemHolder);
