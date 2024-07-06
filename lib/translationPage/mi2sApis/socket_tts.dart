@@ -140,7 +140,7 @@ class Text2Speech {
     String pathToReadAudio = '${tempDir.path}/HakkaSpeechSynthesis_$cnt.wav';
 
     cnt++;
-    await Socket.connect('140.116.245.147', 9994).then((socket) async {
+    await Socket.connect(TTS_HAKKA_SERVER, 9994).then((socket) async {
       debugPrint('------Successfully connected to Hakka TTS------');
       // 向socket傳送資料
       socket.add(outbyte);
