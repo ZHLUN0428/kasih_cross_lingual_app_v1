@@ -38,6 +38,8 @@ class Text2Speech {
       speaker = "2897";
     } else if (language == "id") {
       speaker = "2897";
+    } else if (language == "hakka") {
+      return await connectHakka(strings);
     }
 
     outmsg = "10012@@@" +
@@ -83,6 +85,74 @@ class Text2Speech {
         data = byteconcate(data, dataByte);
       }, onDone: () async {
         debugPrint("------Data form socket is done------");
+        socket.destroy();
+
+        late String jsonString;
+        late Map<String, dynamic> jsonData;
+        late List<int> audioBytes;
+
+        jsonString = utf8.decode(data);
+        jsonData = json.decode(jsonString);
+        if (jsonData['status'] == false) {
+          return;
+        }
+        audioBytes = base64.decode(jsonData['bytes']);
+
+        // create file
+        var file = File(pathToReadAudio);
+        // write the data to file in byte
+
+        await file.writeAsBytes(audioBytes, flush: true);
+        // call back function
+
+        audioPlayer.play(Platform.isIOS
+            ? DeviceFileSource(pathToReadAudio)
+            : UrlSource(pathToReadAudio));
+      });
+      // catch error
+    }).catchError((e) {
+      debugPrint("socket無法連接: $e");
+    });
+    return pathToReadAudio;
+  }
+
+  // 用於處理客語 TTS 的連接邏輯
+  Future<String> connectHakka(String text) async {
+    String language = "hakka";
+    String speaker = "hakka_female";
+    String emotion = "neutral";
+    String outmsg = "10012@@@" +
+        token +
+        "@@@" +
+        language +
+        '@@@' +
+        speaker +
+        '@@@' +
+        emotion +
+        '@@@' +
+        text +
+        "EOT";
+
+    List<int> outbyte = utf8.encode(outmsg);
+
+    Directory tempDir = await path_provider.getTemporaryDirectory();
+    // define file path
+    String pathToReadAudio = '${tempDir.path}/HakkaSpeechSynthesis_$cnt.wav';
+
+    cnt++;
+    await Socket.connect('140.116.245.147', 9994).then((socket) async {
+      debugPrint('------Successfully connected to Hakka TTS------');
+      // 向socket傳送資料
+      socket.add(outbyte);
+      socket.flush();
+      // socket監聽
+      socket.listen((dataByte) async {
+        debugPrint('------Data from Hakka TTS socket------');
+        // Get dataByte from socket
+        // 用於串接兩個byte[]
+        data = byteconcate(data, dataByte);
+      }, onDone: () async {
+        debugPrint("------Data from Hakka TTS socket is done------");
         socket.destroy();
 
         late String jsonString;
