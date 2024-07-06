@@ -19,10 +19,34 @@ Future<List<String>> speech2text(
   } else if (origin == "tai") {
     serviceId = 'A005';
   }
+
   if (origin == "id") {
     // 目前印尼文套用到 kevin 架設的 whisper API
     final response = await http.post(
       Uri.parse(ASR_INDO_DEEPL_SERVER),
+      headers: <String, String>{
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode(<String, String>{
+        "audio": base64String,
+      }),
+    );
+    if (response.statusCode == 200) {
+      var textResponse = response.body.toString();
+      var translationText = textResponse.trim();
+      var transResult = await translate(translationText, origin, trans);
+      List<String> results = []; // result[0]:辨識結果 ; result[1]:翻譯結果
+      results.add(translationText.toString());
+      results.add(transResult.toString());
+      return results;
+    } else {
+      print(response.statusCode.toString());
+      throw Exception('Failed to request server.');
+    }
+  } else if (origin == "hakka") {
+    // 客語套用特定的 API
+    final response = await http.post(
+      Uri.parse(ASR_HAKKA_SERVER),
       headers: <String, String>{
         'Content-Type': 'application/json',
       },
