@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/resource_search.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
@@ -261,31 +262,37 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                         //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
                         ),
                     Expanded(
-                        child: (currentPage.getCurrentPage() == 1)
-                            ? Container(
+                        child: (currentPage.getCurrentPage() == 1 ||currentPage.getCurrentPage() == 2)
+                            ? (Container(
                                 alignment: Alignment.centerRight,
                                 margin: EdgeInsets.only(
                                     right: contextHeight * 0.02),
                                 child: IconButton(
-                                  icon: Icon(
+                                  icon: (currentPage.getCurrentPage() == 1?Icon(
                                     Icons.star,
                                     size: contextWidth * 0.07,
                                     color: Colors.white,
-                                  ),
+                                  ):Icon(
+                                    Icons.search,
+                                    size: contextWidth * 0.07,
+                                    color: Colors.white,
+                                  )),
                                   onPressed: () {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
                                         builder: (context) {
-                                          return FavoritePage(
+                                          return (currentPage.getCurrentPage() == 1?
+                                          FavoritePage(
                                             translationControl:
                                                 translationControl,
+                                          ):SearchPage()
                                           );
                                         },
                                       ),
                                     ).then((value) => {setState(() {})});
                                   },
                                 ),
-                              )
+                              ))
                             : const SizedBox())
                   ],
                 )),
