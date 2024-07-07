@@ -79,7 +79,7 @@ class _ResourcePageState extends State<ResourcePage> {
       [
         "RES_MUSIC_PLAYER".tr(),
         Colors.white,
-        "assets/backgrounds/social_resources.png",
+        "assets/backgrounds/musicPlayer.png",
         () {
           // 點擊卡片時，導航到目標頁面
           Widget itemHolder = MusicPlayer(
