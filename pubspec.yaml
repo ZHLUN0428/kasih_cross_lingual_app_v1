@@ -30,6 +30,8 @@ environment:
 # versions available, run `flutter pub outdated`.
 # TODO: 如果要加入任何東西都應該要在這裡加入
 dependencies:
+  syncfusion_flutter_pdf: 24.2.8
+  open_filex: 4.4.0
   flutter:
     sdk: flutter
   http: ^1.1.0

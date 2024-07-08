@@ -285,7 +285,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                           FavoritePage(
                                             translationControl:
                                                 translationControl,
-                                          ):SearchPage()
+                                          ):SearchPage(currentPage: currentPage)
                                           );
                                         },
                                       ),
