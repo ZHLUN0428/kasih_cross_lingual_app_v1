@@ -4,7 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/resource_search.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
