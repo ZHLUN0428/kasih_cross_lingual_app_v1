@@ -112,5 +112,14 @@
   "RES_SENTENCES_MEDICAL": "Medical sentences",
   "RES_SENTENCES_DAILY": "Daily sentences",
   "RES_MUSIC_PLAYER":"Music Player",
-  "RES_SEARCH_SEARCH":"Search"
+  "RES_SEARCH_SEARCH":"Search",
+  "RES_PHRASE_CARE": "Care phrases",
+  "RES_PHRASE_FOOD": "Food phrases",
+  "RES_PHRASE_FOOD_CHINESE": "Chinese phrases",
+  "RES_PHRASE_FOOD_WEST": "West phrases",
+  "RES_PHRASE_CLOTH": "Clothes phrases",
+  "RES_PHRASE_LIVE": "Live phrases",
+  "RES_PHRASE_TRANSPORTATION": "Transportation phrases",
+  "RES_PHRASE_EDU": "Education phrases",
+  "RES_PHRASE_FUN": "Fun phrases"
 }

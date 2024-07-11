@@ -112,5 +112,14 @@
   "RES_SENTENCES_MEDICAL": "Kalimat medis",
   "RES_SENTENCES_DAILY": "Kalimat sehari-hari",
   "RES_MUSIC_PLAYER":"Pemutar Musik",
-  "RES_SEARCH_SEARCH":"Cari"
+  "RES_SEARCH_SEARCH":"Cari",
+  "RES_PHRASE_CARE": "Frase peduli",
+  "RES_PHRASE_FOOD": "Frase makanan",
+  "RES_PHRASE_FOOD_CHINESE": "Frase Cina",
+  "RES_PHRASE_FOOD_WEST": "Ungkapan Barat",
+  "RES_PHRASE_CLOTH": "Frase pakaian",
+  "RES_PHRASE_LIVE": "Frase hidup",
+  "RES_PHRASE_TRANSPORTATION": "Frase baris",
+  "RES_PHRASE_EDU": "ungkapan pendidikan",
+  "RES_PHRASE_FUN": "Frase musik"
 }
