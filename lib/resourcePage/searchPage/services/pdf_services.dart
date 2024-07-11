@@ -8,7 +8,6 @@ class PDFService {
     'resource/dementia_care_zh.pdf',
     'resource/dementia_care.pdf',
     'resource/wound_care.pdf',
-    // Add more PDF file paths here
   ];
 
   static String woundCarePdf = "";
@@ -17,10 +16,11 @@ class PDFService {
   static String dementiaCarePdf = "";
 
   static Future<void> loadPdfs() async {
-    woundCarePdf = await fromAsset('assets/resource/daily_care.pdf', 'daily_care.pdf');
-    dailyCarePdf = await fromAsset('assets/resource/dementia_care_zh.pdf', 'dementia_care_zh.pdf');
-    dementiaCarePdf_zh = await fromAsset('assets/resource/dementia_care.pdf', 'dementia_care.pdf');
-    dementiaCarePdf = await fromAsset('assets/resource/wound_care.pdf', 'wound_care.pdf');
+    dailyCarePdf = await fromAsset('assets/resource/daily_care.pdf', 'daily_care.pdf');
+    dementiaCarePdf_zh = await fromAsset('assets/resource/dementia_care_zh.pdf', 'dementia_care_zh.pdf');
+    dementiaCarePdf = await fromAsset('assets/resource/dementia_care.pdf', 'dementia_care.pdf');
+    woundCarePdf = await fromAsset('assets/resource/wound_care.pdf', 'wound_care.pdf');
+
   }
 
   static Future<String> fromAsset(String asset, String filename) async {
