@@ -121,5 +121,14 @@
   "RES_PHRASE_LIVE": "Frase hidup",
   "RES_PHRASE_TRANSPORTATION": "Frase baris",
   "RES_PHRASE_EDU": "ungkapan pendidikan",
-  "RES_PHRASE_FUN": "Frase musik"
+  "RES_PHRASE_FUN": "Frase musik",
+  "RES_SENTENCE_CARE": "menjaga kalimat",
+  "RES_SENTENCE_FOOD": "kalimat makanan",
+  "RES_SENTENCE_FOOD_CHINESE": "kalimat Cina",
+  "RES_SENTENCE_FOOD_WEST": "kalimat barat",
+  "RES_SENTENCE_CLOTH": "kalimat pakaian",
+  "RES_SENTENCE_LIVE": "hukuman hidup",
+  "RES_SENTENCE_TRANSPORTATION": "kalimat baris",
+  "RES_SENTENCE_EDU": "kalimat pendidikan",
+  "RES_SENTENCE_FUN": "kalimat bahagia"
 }

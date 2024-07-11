@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/care_sentences.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/daily_sentences.dart';
 import '../../controls/control_page_and_auth.dart';
+import 'layer2/sentence_layer2.dart';
 
 class Sentences extends StatefulWidget {
   const Sentences({super.key, required this.currentPage});
@@ -30,24 +31,86 @@ class _SentencesState extends State<Sentences> {
 
     List<List<dynamic>> data = [
       [
-        "RES_SENTENCES_MEDICAL".tr(),
+        "RES_PHRASE_CARE".tr(),
         "assets/backgrounds/daily_care.png",
-        () {
-          Widget itemHolder = CareSentences(
+            () {
+          Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
+            category: 'care',
           );
 
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
       [
-        "RES_SENTENCES_DAILY".tr(),
-        "assets/backgrounds/personal.png",
-        () {
-          Widget itemHolder = DailySentences(
+        "RES_PHRASE_FOOD".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
+            category: 'food',
           );
-          print(itemHolder.toString());
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_PHRASE_CLOTH".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'cloth',
+          );
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_PHRASE_LIVE".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'live',
+          );
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_PHRASE_TRANSPORTATION".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'transportation',
+          );
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_PHRASE_EDU".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'education',
+          );
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_PHRASE_FUN".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'fun',
+          );
+
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],

@@ -122,5 +122,14 @@
   "RES_PHRASE_LIVE": "住片語",
   "RES_PHRASE_TRANSPORTATION": "行片語",
   "RES_PHRASE_EDU": "育片語",
-  "RES_PHRASE_FUN": "樂片語"
+  "RES_PHRASE_FUN": "樂片語",
+  "RES_SENTENCE_CARE": "照服句子",
+  "RES_SENTENCE_FOOD": "食句子",
+  "RES_SENTENCE_FOOD_CHINESE": "中式句子",
+  "RES_SENTENCE_FOOD_WEST": "西式句子",
+  "RES_SENTENCE_CLOTH": "衣句子",
+  "RES_SENTENCE_LIVE": "住句子",
+  "RES_SENTENCE_TRANSPORTATION": "行句子",
+  "RES_SENTENCE_EDU": "育句子",
+  "RES_SENTENCE_FUN": "路句子"
 }

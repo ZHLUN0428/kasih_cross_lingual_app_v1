@@ -121,5 +121,14 @@
   "RES_PHRASE_LIVE": "Live phrases",
   "RES_PHRASE_TRANSPORTATION": "Transportation phrases",
   "RES_PHRASE_EDU": "Education phrases",
-  "RES_PHRASE_FUN": "Fun phrases"
+  "RES_PHRASE_FUN": "Fun phrases",
+  "RES_SENTENCE_CARE": "Care sentences",
+  "RES_SENTENCE_FOOD": "Food sentences",
+  "RES_SENTENCE_FOOD_CHINESE": "Chinese sentences",
+  "RES_SENTENCE_FOOD_WEST": "West sentences",
+  "RES_SENTENCE_CLOTH": "Clothes sentences",
+  "RES_SENTENCE_LIVE": "Live sentences",
+  "RES_SENTENCE_TRANSPORTATION": "Transportation sentences",
+  "RES_SENTENCE_EDU": "Education sentences",
+  "RES_SENTENCE_FUN": "Fun sentences"
 }
