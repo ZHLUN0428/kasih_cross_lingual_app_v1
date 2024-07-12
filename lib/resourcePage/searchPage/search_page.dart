@@ -9,6 +9,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_ser
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controls/control_page_and_auth.dart';
+import 'dart:isolate';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({Key? key, required this.currentPage}) : super(key: key);
@@ -363,42 +364,79 @@ class _SearchPageState extends State<SearchPage> {
   }
 }
 
-// Top-Level Highlighting Function
-
 Future<void> highlightPdf(List<String> args) async {
   final String pdfPath = args[0];
   final String searchText = args[1];
 
   final highlightStartTime = DateTime.now();
 
-  // Load PDF from the file system
+  // Measure the time to load the PDF
+  final loadStartTime = DateTime.now();
   final File file = File(pdfPath);
-  final bytes = await file.readAsBytes();
+  final Uint8List bytes = await file.readAsBytes();
+
   PdfDocument document = PdfDocument(inputBytes: bytes);
+  final loadEndTime = DateTime.now();
+  print('Loading PDF took ${loadEndTime.difference(loadStartTime).inMilliseconds} ms');
 
-  // Extract text and find the search text positions
-  PdfTextExtractor extractor = PdfTextExtractor(document);
-  List<MatchedItem> findResult = extractor.findText([searchText]);
+  // Number of pages
+  final pageCount = document.pages.count;
 
-  // Highlight the found text in the PDF
-  if (findResult.isNotEmpty) {
-    for (MatchedItem item in findResult) {
-      PdfPage page = document.pages[item.pageIndex];
-      page.graphics.save();
-      page.graphics.setTransparency(0.5);
-      page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.yellow);
-      page.graphics.restore();
+  // Define the batch size
+  final batchSize = 100;
+
+  // Create a list to hold the results
+  List<MatchedItem> allFindResults = [];
+
+  // Function to process a batch of pages
+  Future<List<MatchedItem>> processBatch(int startPage, int endPage) async {
+    List<MatchedItem> findResult = [];
+    for (int i = startPage; i < endPage; i++) {
+      PdfTextExtractor extractor = PdfTextExtractor(document);
+      findResult.addAll(extractor.findText([searchText], startPageIndex: i, endPageIndex: i));
     }
-
-    // Save the updated PDF
-    List<int> updatedBytes = await document.save();
-    await file.writeAsBytes(updatedBytes);
-    document.dispose();
-    print("PDF updated with highlights at path: $pdfPath");
-  } else {
-    print("No text found to highlight in the PDF.");
+    return findResult;
   }
 
+  // Measure the time to extract text
+  final extractStartTime = DateTime.now();
+  // Create a list of futures to process pages in batches
+  List<Future<List<MatchedItem>>> batchFutures = [];
+  for (int i = 0; i < pageCount; i += batchSize) {
+    final endPage = (i + batchSize > pageCount) ? pageCount : i + batchSize;
+    batchFutures.add(processBatch(i, endPage));
+  }
+
+  // Wait for all batches to complete
+  List<List<MatchedItem>> batchResults = await Future.wait(batchFutures);
+
+  // Combine results from all batches
+  for (var batchResult in batchResults) {
+    allFindResults.addAll(batchResult);
+  }
+  final extractEndTime = DateTime.now();
+  print('Extracting text took ${extractEndTime.difference(extractStartTime).inMilliseconds} ms');
+
+  // Measure the time to highlight text
+  final highlightStartTimeHighlight = DateTime.now();
+  for (var item in allFindResults) {
+    PdfPage page = document.pages[item.pageIndex];
+    page.graphics.save();
+    page.graphics.setTransparency(0.5);
+    page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.yellow);
+    page.graphics.restore();
+  }
+  final highlightEndTimeHighlight = DateTime.now();
+  print('Highlighting text took ${highlightEndTimeHighlight.difference(highlightStartTimeHighlight).inMilliseconds} ms');
+
+  // Measure the time to save the PDF
+  final saveStartTime = DateTime.now();
+  List<int> updatedBytes = await document.save();
+  await file.writeAsBytes(updatedBytes);
+  document.dispose();
+  final saveEndTime = DateTime.now();
+  print('Saving PDF took ${saveEndTime.difference(saveStartTime).inMilliseconds} ms');
+
   final highlightEndTime = DateTime.now();
-  print('Highlighting text for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
+  print('Total highlighting process for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
 }

@@ -34,6 +34,7 @@ class SearchService {
         ? PDFService.pdfFiles.where((file) => file != 'resource/dementia_care.pdf').toList()
         : PDFService.pdfFiles.where((file) => file != 'resource/dementia_care_zh.pdf').toList();
 
+    print(pdfFiles);
     List<Map<String, dynamic>> pdfDataList = [];
     for (String pdfFile in pdfFiles) {
       final ByteData data = await rootBundle.load('assets/$pdfFile');
@@ -62,6 +63,7 @@ class SearchService {
       final Directory directory = await getApplicationDocumentsDirectory();
       final String path = directory.path;
       final String outputFileName = pdfFile.split('/').last.replaceAll('.pdf', '_output.pdf');
+      // final String outputFileName = pdfFile;
       final File file = File('$path/$outputFileName');
       await file.writeAsBytes(bytes);
 
@@ -118,9 +120,9 @@ class SearchService {
       for (MatchedItem item in findResult) {
         PdfPage page = document.pages[item.pageIndex];
         page.graphics.save();
-        page.graphics.setTransparency(0.5);
-        page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.yellow);
-        page.graphics.restore();
+        // page.graphics.setTransparency(0.5);
+        // page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.green);
+        // page.graphics.restore();
       }
 
       // Save the updated PDF
