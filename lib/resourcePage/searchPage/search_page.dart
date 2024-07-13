@@ -9,7 +9,6 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_ser
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controls/control_page_and_auth.dart';
-import 'dart:isolate';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({Key? key, required this.currentPage}) : super(key: key);
@@ -22,8 +21,8 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
   bool isMicPressed = false;
-  bool isLoading = false;
   String? selectedPdfPath;
   int? selectedPageIndex;
   int? currentPage = 0;
@@ -35,8 +34,8 @@ class _SearchPageState extends State<SearchPage> {
   bool showResults = false;
   List<String> filteredHistory = [];
   Timer? debounce;
-  Set<String> highlightedPdfs = Set<String>(); // Track highlighted PDFs
-  Map<String, bool> pdfHighlightStatus = {}; // Track the highlighting status of each PDF
+  Set<String> highlightedPdfs = Set<String>();
+  Map<String, bool> pdfHighlightStatus = {};
   bool isHighlighting = false;
 
   @override
@@ -81,7 +80,7 @@ class _SearchPageState extends State<SearchPage> {
 
     if (!highlightedPdfs.contains(pdfPath)) {
       await _highlightPdfAsync(pdfPath, currentQuery);
-      highlightedPdfs.add(pdfPath); // Mark as highlighted
+      highlightedPdfs.add(pdfPath);
     }
 
     setState(() {
@@ -100,13 +99,12 @@ class _SearchPageState extends State<SearchPage> {
       return;
     }
 
-    // Reset state for new query
     setState(() {
-      isLoading = true;
+      isLoadingNotifier.value = true;
       showResults = true;
       searchResults.clear();
       highlightedPdfs.clear();
-      currentQuery = query; // Set the current query for comparison in the next search
+      currentQuery = query;
     });
 
     FocusScope.of(context).unfocus();
@@ -116,35 +114,29 @@ class _SearchPageState extends State<SearchPage> {
       query,
       _saveSearchQuery,
       (results) {
-        setState(() {
-          searchResults = results;
-          isLoading = false;
-          showSearchHistory = false;
-          pdfHighlightStatus.clear(); // Clear previous highlight statuses
-          for (var result in results) {
-            pdfHighlightStatus[result['path']!] = false; // Set initial status to not highlighted
-          }
-
-          // Highlight PDFs asynchronously after the search results are set
-          for (var result in results) {
-            _highlightPdfAsync(result['path']!, query);
-          }
-        });
+        searchResults = results;
+        isLoadingNotifier.value = false;
+        showSearchHistory = false;
+        pdfHighlightStatus.clear();
+        for (var result in results) {
+          pdfHighlightStatus[result['path']!] = false;
+        }
+        for (var result in results) {
+          _highlightPdfAsync(result['path']!, query);
+        }
+        setState(() {});
       },
       (loading) {
-        setState(() {
-          isLoading = loading;
-        });
+        isLoadingNotifier.value = loading;
       },
     );
   }
 
   Future<void> _highlightPdfAsync(String pdfPath, String searchText) async {
     await compute(highlightPdf, [pdfPath, searchText]);
-    highlightedPdfs.add(pdfPath); // Mark as highlighted
-    setState(() {
-      pdfHighlightStatus[pdfPath] = true; // Set highlight status to complete
-    });
+    highlightedPdfs.add(pdfPath);
+    pdfHighlightStatus[pdfPath] = true;
+    setState(() {});
   }
 
   void _filterHistory(String query) {
@@ -197,9 +189,9 @@ class _SearchPageState extends State<SearchPage> {
                         hintText: 'RES_SEARCH_SEARCH'.tr(),
                         hintStyle: TextStyle(color: Colors.grey[600]),
                         border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(vertical: 10.0),
+                        contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
                       ),
-                      style: TextStyle(color: Colors.black),
+                      style: const TextStyle(color: Colors.black),
                       onChanged: (value) {
                         _onSearchChanged(value);
                         setState(() {
@@ -252,46 +244,49 @@ class _SearchPageState extends State<SearchPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            if (isLoading)
-              Expanded(
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              )
-            else
-              Expanded(
-                child: selectedPdfPath == null
-                    ? showResults && searchController.text == currentQuery
-                        ? _buildResultList(context, searchResults, _highlightAndOpenPdf)
-                        : showSearchHistory || searchController.text.isNotEmpty
-                            ? SearchResults.buildSearchHistory(
-                                context,
-                                searchController.text.isNotEmpty ? filteredHistory : searchHistory,
-                                (query) {
-                                  searchController.text = query;
-                                  _search(query);
-                                },
-                                (query) {
-                                  _deleteSearchQuery(query);
-                                },
-                              )
-                            : Center(child: Text('No results to display'))
-                    : isHighlighting
-                        ? Center(child: CircularProgressIndicator())
-                        : SearchResults.buildPdfViewer(
-                            context,
-                            selectedPdfPath!,
-                            selectedPageIndex ?? 0,
-                            (page, total) {
-                              setState(() {
-                                currentPage = page;
-                                totalPage = total;
-                              });
-                            },
-                            currentPage!,
-                            totalPage ?? 0,
-                          ),
+            Expanded(
+              child: Stack(
+                children: [
+                  selectedPdfPath == null
+                      ? showResults && searchController.text == currentQuery
+                          ? _buildResultList(context, searchResults, _highlightAndOpenPdf)
+                          : showSearchHistory || searchController.text.isNotEmpty
+                              ? SearchResults.buildSearchHistory(
+                                  context,
+                                  searchController.text.isNotEmpty ? filteredHistory : searchHistory,
+                                  (query) {
+                                    searchController.text = query;
+                                    _search(query);
+                                  },
+                                  (query) {
+                                    _deleteSearchQuery(query);
+                                  },
+                                )
+                              : const Center(child: Text('No results to display'))
+                      : isHighlighting
+                          ?  Center(child: SimpleLoadingIndicator())
+                          : SearchResults.buildPdfViewer(
+                              context,
+                              selectedPdfPath!,
+                              selectedPageIndex ?? 0,
+                              (page, total) {
+                                setState(() {
+                                  currentPage = page;
+                                  totalPage = total;
+                                });
+                              },
+                              currentPage!,
+                              totalPage ?? 0,
+                            ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: isLoadingNotifier,
+                    builder: (context, isLoading, child) {
+                      return isLoading ?  Center(child: SimpleLoadingIndicator()) : const SizedBox.shrink();
+                    },
+                  ),
+                ],
               ),
+            ),
           ],
         ),
       ),
@@ -364,6 +359,53 @@ class _SearchPageState extends State<SearchPage> {
   }
 }
 
+class SimpleLoadingIndicator extends StatefulWidget {
+  @override
+  _SimpleLoadingIndicatorState createState() => _SimpleLoadingIndicatorState();
+}
+
+class _SimpleLoadingIndicatorState extends State<SimpleLoadingIndicator> {
+  Timer? _timer;
+  int _dotCount = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      setState(() {
+        _dotCount = (_dotCount % 3) + 1;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.75),
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: Text(
+          '${'RES_LOADING'.tr()}${'.' * _dotCount}',
+          style: TextStyle(
+            fontSize: 24.0,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
 Future<void> highlightPdf(List<String> args) async {
   final String pdfPath = args[0];
   final String searchText = args[1];
@@ -383,7 +425,7 @@ Future<void> highlightPdf(List<String> args) async {
   final pageCount = document.pages.count;
 
   // Define the batch size
-  final batchSize = 100;
+  const batchSize = 300;
 
   // Create a list to hold the results
   List<MatchedItem> allFindResults = [];

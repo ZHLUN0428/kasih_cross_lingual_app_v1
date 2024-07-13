@@ -112,5 +112,6 @@
   "RES_SENTENCES_MEDICAL": "Medical sentences",
   "RES_SENTENCES_DAILY": "Daily sentences",
   "RES_MUSIC_PLAYER":"Music Player",
-  "RES_SEARCH_SEARCH":"Search"
+  "RES_SEARCH_SEARCH":"Search",
+  "RES_LOADING":"Loading"
 }
