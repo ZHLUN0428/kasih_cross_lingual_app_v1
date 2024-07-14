@@ -1,9 +1,6 @@
 // ignore_for_file: unused_local_variable
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-
-import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/care_sentences.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/daily_sentences.dart';
 import '../../controls/control_page_and_auth.dart';
 import 'layer2/sentence_layer2.dart';
 
@@ -31,7 +28,7 @@ class _SentencesState extends State<Sentences> {
 
     List<List<dynamic>> data = [
       [
-        "RES_PHRASE_CARE".tr(),
+        "RES_SENTENCE_CARE".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -43,7 +40,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_FOOD".tr(),
+        "RES_SENTENCE_FOOD".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -55,7 +52,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_CLOTH".tr(),
+        "RES_SENTENCE_CLOTH".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -67,7 +64,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_LIVE".tr(),
+        "RES_SENTENCE_LIVE".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -79,7 +76,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_TRANSPORTATION".tr(),
+        "RES_SENTENCE_TRANSPORTATION".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -91,7 +88,7 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_EDU".tr(),
+        "RES_SENTENCE_EDU".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
@@ -103,12 +100,24 @@ class _SentencesState extends State<Sentences> {
         }
       ],
       [
-        "RES_PHRASE_FUN".tr(),
+        "RES_SENTENCE_FUN".tr(),
         "assets/backgrounds/daily_care.png",
             () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
             category: 'fun',
+          );
+
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
+        "RES_SENTENCE_OTHER".tr(),
+        "assets/backgrounds/daily_care.png",
+            () {
+          Widget itemHolder = Sentence_layer2(
+            currentPage: widget.currentPage,
+            category: 'other',
           );
 
           widget.currentPage.pagePush(context.widget, itemHolder);
@@ -192,8 +201,10 @@ class _SentencesState extends State<Sentences> {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: body,
+      child: SingleChildScrollView(
+        child: Column(
+          children: body,
+        ),
       ),
     );
   }

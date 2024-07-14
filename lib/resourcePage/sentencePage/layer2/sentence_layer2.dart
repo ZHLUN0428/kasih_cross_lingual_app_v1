@@ -7,8 +7,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/care_phrases.dart';
 
 import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phrases.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/sentences.dart';
 
 import '../../../controls/control_page_and_auth.dart';
+
 
 
 class Sentence_layer2 extends StatefulWidget {
@@ -36,56 +38,247 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data=[];
     //phrase level 1
-    if (widget.category == 'food') {
-      data = [
-        [
-          "RES_SENTENCE_FOOD_CHINESE".tr(),
-          "assets/backgrounds/daily_care.png",
-              () {
-            Widget itemHolder = CarePhrases(
-              currentPage: widget.currentPage,
-            );
+    switch(widget.category){
+      case 'care':
+        data = [
+          [
+            "RES_SENTENCE_CARE_CONDITION".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'condition',
+              );
 
-            widget.currentPage.pagePush(context.widget, itemHolder);
-          }
-        ],
-        [
-          "RES_SENTENCE_FOOD_WEST".tr(),
-          "assets/backgrounds/personal.png",
-              () {
-            Widget itemHolder = DailyPhrases(
-              currentPage: widget.currentPage,
-            );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_CARE_BEHAVIOR".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'behavior_inquiry',
+              );
 
-            widget.currentPage.pagePush(context.widget, itemHolder);
-          }
-        ],
-      ];
-    } else {
-      data = [
-        [
-          "RES_UESFUL_MEDICAL".tr(),
-          "assets/backgrounds/daily_care.png",
-              () {
-            Widget itemHolder = CarePhrases(
-              currentPage: widget.currentPage,
-            );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_CARE_GUIDE".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'guide',
+              );
 
-            widget.currentPage.pagePush(context.widget, itemHolder);
-          }
-        ],
-        [
-          "RES_UESFUL_DAILY".tr(),
-          "assets/backgrounds/personal.png",
-              () {
-            Widget itemHolder = DailyPhrases(
-              currentPage: widget.currentPage,
-            );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'food':
+        data = [
+          [
+            "RES_SENTENCE_FOOD_RESTAURANT".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'restaurant',
+              );
 
-            widget.currentPage.pagePush(context.widget, itemHolder);
-          }
-        ],
-      ];
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_FOOD_MARKET".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'market',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_FOOD_DAILY".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'daily',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_FOOD_CULINARY".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'culinary',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'cloth':
+        data = [
+          [
+            "RES_SENTENCE_CLOTH_HOME".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'cloth_home',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_CLOTH_ATTIRE".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'attire',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'live':
+        data = [
+          [
+            "RES_SENTENCE_LIVE_LAVATORY".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'lavatory',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_LIVE_LIVING".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'living_room',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'transportation':
+        data = [
+          [
+            "RES_SENTENCE_TRANSPORTATION_ACTIVITY".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'activity',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_TRANSPORTATION_VEHICLE".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'vehicle',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'education':
+        data = [
+          [
+            "RES_SENTENCE_EDU_HOME".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'edu_home',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_EDU_SCHOOL".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'school',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'fun':
+        data = [
+          [
+            "RES_SENTENCE_FUN_INDOOR".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'indoor',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_FUN_OUTDOOR".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'outdoor',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'other':
+        data = [
+          [
+            "RES_SENTENCE_OTHER".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'sentence_other',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
     }
 
     // card build before return

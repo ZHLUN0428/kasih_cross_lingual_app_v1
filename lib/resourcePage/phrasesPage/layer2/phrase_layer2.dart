@@ -310,58 +310,23 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
             }
           ],
         ];
+      case 'other':
+        data = [
+          [
+            "RES_PHRASE_OTHER".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'other',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
     }
-    // if (widget.category == 'food') {
-    //   data = [
-    //     [
-    //       "RES_PHRASE_FOOD_CHINESE".tr(),
-    //       "assets/backgrounds/daily_care.png",
-    //           () {
-    //         Widget itemHolder = CarePhrases(
-    //           currentPage: widget.currentPage,
-    //         );
-    //
-    //         widget.currentPage.pagePush(context.widget, itemHolder);
-    //       }
-    //     ],
-    //     [
-    //       "RES_PHRASE_FOOD_WEST".tr(),
-    //       "assets/backgrounds/personal.png",
-    //           () {
-    //         Widget itemHolder = DailyPhrases(
-    //           currentPage: widget.currentPage,
-    //         );
-    //
-    //         widget.currentPage.pagePush(context.widget, itemHolder);
-    //       }
-    //     ],
-    //   ];
-    // } else {
-    //   data = [
-    //     [
-    //       "RES_UESFUL_MEDICAL".tr(),
-    //       "assets/backgrounds/daily_care.png",
-    //           () {
-    //         Widget itemHolder = CarePhrases(
-    //           currentPage: widget.currentPage,
-    //         );
-    //
-    //         widget.currentPage.pagePush(context.widget, itemHolder);
-    //       }
-    //     ],
-    //     [
-    //       "RES_UESFUL_DAILY".tr(),
-    //       "assets/backgrounds/personal.png",
-    //           () {
-    //         Widget itemHolder = DailyPhrases(
-    //           currentPage: widget.currentPage,
-    //         );
-    //
-    //         widget.currentPage.pagePush(context.widget, itemHolder);
-    //       }
-    //     ],
-    //   ];
-    // }
+
 
     // card build before return
 
