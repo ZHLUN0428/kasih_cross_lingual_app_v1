@@ -112,5 +112,6 @@
   "RES_SENTENCES_MEDICAL": "Kalimat medis",
   "RES_SENTENCES_DAILY": "Kalimat sehari-hari",
   "RES_MUSIC_PLAYER":"Pemutar Musik",
-  "RES_SEARCH_SEARCH":"Cari"
+  "RES_SEARCH_SEARCH":"Cari",
+  "RES_LOADING":"Memuat"
 }
