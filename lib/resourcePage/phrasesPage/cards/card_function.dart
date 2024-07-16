@@ -53,7 +53,8 @@ List<Map<String, String>> buildCareCard() {
       "zh_voice": "assets/resource/phrases_voice_data/medical/便壺_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/便壺_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/便壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/便壺_hakka.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/健保卡.png",
@@ -64,7 +65,8 @@ List<Map<String, String>> buildCareCard() {
       "zh_voice": "assets/resource/phrases_voice_data/medical/健保卡_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/健保卡_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/健保卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/健保卡_hakka.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/免洗褲.png",
@@ -75,7 +77,8 @@ List<Map<String, String>> buildCareCard() {
       "zh_voice": "assets/resource/phrases_voice_data/medical/免洗褲_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/免洗褲_hakka.wav"
     },
     {
       "urlImage": "assets/resource/phrases/medical/口罩.png",
@@ -1694,7 +1697,8 @@ List<Map<String, String>> buildCard(){
       "zh_voice": "assets/resource/phrases_voice_data/medical/便壺_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/便壺_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/便壺_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/便壺_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/便壺_hakka.wav"
     },
     {
       "category": "medical_equipment",
@@ -1706,7 +1710,8 @@ List<Map<String, String>> buildCard(){
       "zh_voice": "assets/resource/phrases_voice_data/medical/健保卡_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/健保卡_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/健保卡_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/健保卡_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/健保卡_hakka.wav"
     },
     {
       "category": "medical_equipment",
@@ -1718,7 +1723,8 @@ List<Map<String, String>> buildCard(){
       "zh_voice": "assets/resource/phrases_voice_data/medical/免洗褲_zh.wav",
       "id_voice": "assets/resource/phrases_voice_data/medical/免洗褲_id.wav",
       "en_voice": "assets/resource/phrases_voice_data/medical/免洗褲_en.wav",
-      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav"
+      "tai_voice": "assets/resource/phrases_voice_data/medical/免洗褲_tai.wav",
+      "hakka_voice": "assets/resource/phrases_voice_data/medical/免洗褲_hakka.wav"
     },
     {
       "category": "medical_equipment",

@@ -10,6 +10,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phr
 import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/phrases.dart';
 
 import '../../../controls/control_page_and_auth.dart';
+import '../cards/phrases_test.dart';
 
 class Phrase_layer2 extends StatefulWidget {
   const Phrase_layer2(
