@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 
 class SearchResults {
-  static Widget buildResultList(BuildContext context, List<Map<String, String>> searchResults, Function(String, int) onTap) {
+  static Widget buildResultList(BuildContext context,
+      List<Map<String, String>> searchResults, Function(String, int) onTap) {
     return ListView.builder(
       itemCount: searchResults.length,
       itemBuilder: (context, index) {
@@ -11,7 +12,8 @@ class SearchResults {
           children: [
             InkWell(
               onTap: () {
-                onTap(result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
+                onTap(
+                    result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
               },
               child: Stack(
                 children: [
@@ -67,7 +69,8 @@ class SearchResults {
     );
   }
 
-  static Widget buildPdfViewer(BuildContext context, String path, int pageIndex, Function(int, int) onPageChanged, int currentPage, int totalPage) {
+  static Widget buildPdfViewer(BuildContext context, String path, int pageIndex,
+      Function(int, int) onPageChanged, int currentPage, int totalPage) {
     return Stack(
       children: [
         PDFView(
@@ -108,7 +111,11 @@ class SearchResults {
     );
   }
 
-  static Widget buildSearchHistory(BuildContext context, List<String> searchHistory, Function(String) onTap, Function(String) onDelete) {
+  static Widget buildSearchHistory(
+      BuildContext context,
+      List<String> searchHistory,
+      Function(String) onTap,
+      Function(String) onDelete) {
     print(searchHistory);
     return ListView.builder(
       itemCount: searchHistory.length,
@@ -122,8 +129,8 @@ class SearchResults {
             padding: const EdgeInsets.symmetric(vertical: 5.0),
             child: Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.0),
                   child: Icon(Icons.history, color: Colors.grey),
                 ),
                 Expanded(
@@ -135,7 +142,7 @@ class SearchResults {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 0.0),
                   child: IconButton(
-                    icon: Icon(Icons.close, color: Colors.grey),
+                    icon: const Icon(Icons.close, color: Colors.grey),
                     onPressed: () {
                       onDelete(query);
                     },

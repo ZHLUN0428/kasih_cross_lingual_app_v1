@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../controls/control_page_and_auth.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({Key? key, required this.currentPage}) : super(key: key);
+  const SearchPage({super.key, required this.currentPage});
 
   final IndexControl currentPage;
   @override
@@ -141,7 +141,8 @@ class _SearchPageState extends State<SearchPage> {
 
   void _filterHistory(String query) {
     setState(() {
-      filteredHistory = searchHistory.where((item) => item.contains(query)).toList();
+      filteredHistory =
+          searchHistory.where((item) => item.contains(query)).toList();
       showResults = query == currentQuery && query.isNotEmpty;
     });
   }
@@ -189,7 +190,8 @@ class _SearchPageState extends State<SearchPage> {
                         hintText: 'RES_SEARCH_SEARCH'.tr(),
                         hintStyle: TextStyle(color: Colors.grey[600]),
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
+                        contentPadding:
+                            const EdgeInsets.symmetric(vertical: 10.0),
                       ),
                       style: const TextStyle(color: Colors.black),
                       onChanged: (value) {
@@ -201,7 +203,8 @@ class _SearchPageState extends State<SearchPage> {
                           } else {
                             filteredHistory = [];
                           }
-                          showResults = value == currentQuery && value.isNotEmpty;
+                          showResults =
+                              value == currentQuery && value.isNotEmpty;
                         });
                       },
                       onSubmitted: (value) => _search(value),
@@ -218,7 +221,8 @@ class _SearchPageState extends State<SearchPage> {
                   shape: BoxShape.circle,
                 ),
                 child: IconButton(
-                  icon: Icon(Icons.mic, color: isMicPressed ? Colors.red : Colors.grey[600]),
+                  icon: Icon(Icons.mic,
+                      color: isMicPressed ? Colors.red : Colors.grey[600]),
                   onPressed: _toggleMicColor,
                 ),
               ),
@@ -249,11 +253,15 @@ class _SearchPageState extends State<SearchPage> {
                 children: [
                   selectedPdfPath == null
                       ? showResults && searchController.text == currentQuery
-                          ? _buildResultList(context, searchResults, _highlightAndOpenPdf)
-                          : showSearchHistory || searchController.text.isNotEmpty
+                          ? _buildResultList(
+                              context, searchResults, _highlightAndOpenPdf)
+                          : showSearchHistory ||
+                                  searchController.text.isNotEmpty
                               ? SearchResults.buildSearchHistory(
                                   context,
-                                  searchController.text.isNotEmpty ? filteredHistory : searchHistory,
+                                  searchController.text.isNotEmpty
+                                      ? filteredHistory
+                                      : searchHistory,
                                   (query) {
                                     searchController.text = query;
                                     _search(query);
@@ -262,9 +270,10 @@ class _SearchPageState extends State<SearchPage> {
                                     _deleteSearchQuery(query);
                                   },
                                 )
-                              : const Center(child: Text('No results to display'))
+                              : const Center(
+                                  child: Text('No results to display'))
                       : isHighlighting
-                          ?  Center(child: SimpleLoadingIndicator())
+                          ? Center(child: SimpleLoadingIndicator())
                           : SearchResults.buildPdfViewer(
                               context,
                               selectedPdfPath!,
@@ -281,7 +290,9 @@ class _SearchPageState extends State<SearchPage> {
                   ValueListenableBuilder<bool>(
                     valueListenable: isLoadingNotifier,
                     builder: (context, isLoading, child) {
-                      return isLoading ?  Center(child: SimpleLoadingIndicator()) : const SizedBox.shrink();
+                      return isLoading
+                          ? Center(child: SimpleLoadingIndicator())
+                          : const SizedBox.shrink();
                     },
                   ),
                 ],
@@ -293,7 +304,8 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  Widget _buildResultList(BuildContext context, List<Map<String, String>> searchResults, Function(String, int) onTap) {
+  Widget _buildResultList(BuildContext context,
+      List<Map<String, String>> searchResults, Function(String, int) onTap) {
     return ListView.builder(
       itemCount: searchResults.length,
       itemBuilder: (context, index) {
@@ -302,7 +314,8 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             InkWell(
               onTap: () {
-                onTap(result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
+                onTap(
+                    result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
               },
               child: Stack(
                 children: [
@@ -395,7 +408,7 @@ class _SimpleLoadingIndicatorState extends State<SimpleLoadingIndicator> {
         ),
         child: Text(
           '${'RES_LOADING'.tr()}${'.' * _dotCount}',
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 24.0,
             color: Colors.white,
           ),
@@ -404,7 +417,6 @@ class _SimpleLoadingIndicatorState extends State<SimpleLoadingIndicator> {
     );
   }
 }
-
 
 Future<void> highlightPdf(List<String> args) async {
   final String pdfPath = args[0];
@@ -419,7 +431,8 @@ Future<void> highlightPdf(List<String> args) async {
 
   PdfDocument document = PdfDocument(inputBytes: bytes);
   final loadEndTime = DateTime.now();
-  print('Loading PDF took ${loadEndTime.difference(loadStartTime).inMilliseconds} ms');
+  print(
+      'Loading PDF took ${loadEndTime.difference(loadStartTime).inMilliseconds} ms');
 
   // Number of pages
   final pageCount = document.pages.count;
@@ -435,7 +448,8 @@ Future<void> highlightPdf(List<String> args) async {
     List<MatchedItem> findResult = [];
     for (int i = startPage; i < endPage; i++) {
       PdfTextExtractor extractor = PdfTextExtractor(document);
-      findResult.addAll(extractor.findText([searchText], startPageIndex: i, endPageIndex: i));
+      findResult.addAll(
+          extractor.findText([searchText], startPageIndex: i, endPageIndex: i));
     }
     return findResult;
   }
@@ -457,7 +471,8 @@ Future<void> highlightPdf(List<String> args) async {
     allFindResults.addAll(batchResult);
   }
   final extractEndTime = DateTime.now();
-  print('Extracting text took ${extractEndTime.difference(extractStartTime).inMilliseconds} ms');
+  print(
+      'Extracting text took ${extractEndTime.difference(extractStartTime).inMilliseconds} ms');
 
   // Measure the time to highlight text
   final highlightStartTimeHighlight = DateTime.now();
@@ -469,7 +484,8 @@ Future<void> highlightPdf(List<String> args) async {
     page.graphics.restore();
   }
   final highlightEndTimeHighlight = DateTime.now();
-  print('Highlighting text took ${highlightEndTimeHighlight.difference(highlightStartTimeHighlight).inMilliseconds} ms');
+  print(
+      'Highlighting text took ${highlightEndTimeHighlight.difference(highlightStartTimeHighlight).inMilliseconds} ms');
 
   // Measure the time to save the PDF
   final saveStartTime = DateTime.now();
@@ -477,8 +493,10 @@ Future<void> highlightPdf(List<String> args) async {
   await file.writeAsBytes(updatedBytes);
   document.dispose();
   final saveEndTime = DateTime.now();
-  print('Saving PDF took ${saveEndTime.difference(saveStartTime).inMilliseconds} ms');
+  print(
+      'Saving PDF took ${saveEndTime.difference(saveStartTime).inMilliseconds} ms');
 
   final highlightEndTime = DateTime.now();
-  print('Total highlighting process for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
+  print(
+      'Total highlighting process for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
 }
