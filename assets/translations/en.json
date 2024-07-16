@@ -113,6 +113,7 @@
   "RES_SENTENCES_DAILY": "Daily sentences",
   "RES_MUSIC_PLAYER":"Music Player",
   "RES_SEARCH_SEARCH":"Search",
+<<<<<<< assets/translations/en.json
   "RES_PHRASE_CARE": "Care phrases",
   "RES_PHRASE_FOOD": "Food phrases",
   "RES_PHRASE_FOOD_CHINESE": "Chinese phrases",
@@ -150,4 +151,7 @@
   "RES_SENTENCE_FUN_INDOOR": "Indoor",
   "RES_SENTENCE_FUN_OUTDOOR": "Outdoor",
   "RES_SENTENCE_OTHER": "Other"
+=======
+  "RES_LOADING":"Loading"
+>>>>>>> assets/translations/en.json
 }

@@ -113,6 +113,7 @@
   "RES_SENTENCES_DAILY": "Kalimat sehari-hari",
   "RES_MUSIC_PLAYER":"Pemutar Musik",
   "RES_SEARCH_SEARCH":"Cari",
+<<<<<<< assets/translations/id.json
   "RES_PHRASE_CARE": "Frase peduli",
   "RES_PHRASE_FOOD": "Frase makanan",
   "RES_PHRASE_FOOD_CHINESE": "Frase Cina",
@@ -150,4 +151,7 @@
   "RES_SENTENCE_FUN_INDOOR": "di dalam rumah",
   "RES_SENTENCE_FUN_OUTDOOR": "di luar ruangan",
   "RES_SENTENCE_OTHER": "lainnya"
+=======
+  "RES_LOADING":"Memuat"
+>>>>>>> assets/translations/id.json
 }
