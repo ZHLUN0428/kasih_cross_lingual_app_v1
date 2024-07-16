@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
-import '../../controls/control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/care_phrases.dart';
 
-import 'layer2/phrase_layer2.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phrases.dart';
+
+import '../../controls/control_page_and_auth.dart';
 
 class UsefulPhrases extends StatefulWidget {
   const UsefulPhrases({super.key, required this.currentPage});
@@ -32,96 +34,22 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
     List<List<dynamic>> data = [
       [
-        "RES_PHRASE_CARE".tr(),
+        "RES_UESFUL_MEDICAL".tr(),
         "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
+        () {
+          Widget itemHolder = CarePhrases(
             currentPage: widget.currentPage,
-            category: 'care',
           );
 
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
       [
-        "RES_PHRASE_FOOD".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
+        "RES_UESFUL_DAILY".tr(),
+        "assets/backgrounds/personal.png",
+        () {
+          Widget itemHolder = DailyPhrases(
             currentPage: widget.currentPage,
-            category: 'food',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_CLOTH".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'cloth',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_LIVE".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'live',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_TRANSPORTATION".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'transportation',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_EDU".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'education',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_FUN".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'fun',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_OTHER".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'other',
           );
 
           widget.currentPage.pagePush(context.widget, itemHolder);
@@ -205,10 +133,8 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: SingleChildScrollView(
-        child: Column(
-          children: body,
-        ),
+      child: Column(
+        children: body,
       ),
     );
   }
