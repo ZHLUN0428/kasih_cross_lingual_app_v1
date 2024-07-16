@@ -1,0 +1,416 @@
+// ignore_for_file: unused_local_variable
+
+import 'package:flutter/material.dart';
+
+import 'package:easy_localization/easy_localization.dart';
+
+import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/care_phrases.dart';
+
+import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phrases.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/phrases.dart';
+
+import '../../../controls/control_page_and_auth.dart';
+import '../cards/phrases_test.dart';
+
+class Phrase_layer2 extends StatefulWidget {
+  const Phrase_layer2(
+      {super.key, required this.currentPage, required this.category});
+
+  final String category;
+  final IndexControl currentPage;
+
+  @override
+  State<Phrase_layer2> createState() => _UsefulPhrasesState();
+}
+
+class _UsefulPhrasesState extends State<Phrase_layer2> {
+  final double listMargin = 20.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+
+    final double contextWidth = MediaQuery.of(context).size.width;
+
+    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+
+    // data list build in build widget, so it can update its translation after changing pages
+    List<List<dynamic>> data=[];
+
+    switch(widget.category){
+      case 'care':
+        data = [
+          [
+            "RES_PHRASE_CARE_EQUIPMENT".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'medical_equipment',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_CARE_BEHAVIOR".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'behavior',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'food':
+        data = [
+          [
+            "RES_PHRASE_FOOD_NUT".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'nut',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_OIL".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'oil',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_SEASONING".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'seasoning',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_FRUIT".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'fruit',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_DAIRY".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'dairy',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_BEAN".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'meat',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_VEG".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'vegetable',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_GRAIN".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'grain',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FOOD_DRINK".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'drink',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'cloth':
+        data = [
+          [
+            "RES_PHRASE_CLOTH_CLOTHING".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'cloth',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_CLOTH_ACCESSORIES".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'accessory',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'live':
+        data = [
+          [
+            "RES_PHRASE_LIVE_FURNITURE".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'furniture',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_LIVE_SPACE".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'space',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'transportation':
+        data = [
+          [
+            "RES_PHRASE_TRANSPORTATION_TRAFFIC".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'traffic_tool',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_TRANSPORTATION_TOOL".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'supply',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'education':
+        data = [
+          [
+            "RES_PHRASE_EDU_TOOL".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'education_tool',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_EDU_MEASURE".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'education_measure',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'fun':
+        data = [
+          [
+            "RES_PHRASE_FUN_SPORT".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'sport',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FUN_ENTERTAIN".tr(),
+            "assets/backgrounds/personal.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'entertain',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+      case 'other':
+        data = [
+          [
+            "RES_PHRASE_OTHER".tr(),
+            "assets/backgrounds/daily_care.png",
+                () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'other',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+        ];
+    }
+
+
+    // card build before return
+
+    List<Widget> body = [
+      for (int i = 0; i < data.length; i++)
+        Column(
+          children: [
+            InkWell(
+              onTap: data[i][2],
+              child: Stack(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(
+                        bottom: 16.0), // card vertical spaces
+
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                          16.0), //round corner uses container to set
+
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.5),
+                          spreadRadius: 1,
+                          blurRadius: 5,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+
+                    child: ClipRRect(
+                      borderRadius:
+                      BorderRadius.circular(16.0), // clip rounded corner
+
+                      child: ColorFiltered(
+                        colorFilter: const ColorFilter.mode(
+                          Color.fromRGBO(
+                              206, 59, 59, 0.3), // RGB color with 30% opacity
+
+                          BlendMode
+                              .srcOver, // This blend mode overlays the color
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(data[i][1]), // Image
+
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+
+                          height: contextHeight * 0.15, // Card height
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned.fill(
+                    // Position a child widget in a stack
+
+                    child: Center(
+                      child: Text(
+                        data[i][0],
+                        style: TextStyle(
+                          fontSize: 24 / textScale,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: SingleChildScrollView(
+        child: Column(
+          children: body,
+        ),
+      ),
+    );
+  }
+}
+

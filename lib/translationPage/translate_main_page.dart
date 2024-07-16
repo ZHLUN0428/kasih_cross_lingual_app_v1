@@ -368,6 +368,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                       onTap: () {
                                         widget.translationControl
                                             .play(reverseIndex);
+                                        print("index:$index");
                                       },
                                       splashColor: Colors.pink[50],
                                       child: Icon(
@@ -382,6 +383,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         setState(() {
                                           widget.translationControl
                                               .togglestarIcon(reverseIndex);
+                                          print("reverseIndex:$reverseIndex");
                                         });
                                       },
                                       child: Icon(
