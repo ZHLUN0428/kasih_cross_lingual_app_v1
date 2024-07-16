@@ -1,8 +1,10 @@
 // ignore_for_file: unused_local_variable
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+
+import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/care_sentences.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/daily_sentences.dart';
 import '../../controls/control_page_and_auth.dart';
-import 'layer2/sentence_layer2.dart';
 
 class Sentences extends StatefulWidget {
   const Sentences({super.key, required this.currentPage});
@@ -28,98 +30,24 @@ class _SentencesState extends State<Sentences> {
 
     List<List<dynamic>> data = [
       [
-        "RES_SENTENCE_CARE".tr(),
+        "RES_SENTENCES_MEDICAL".tr(),
         "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
+        () {
+          Widget itemHolder = CareSentences(
             currentPage: widget.currentPage,
-            category: 'care',
           );
 
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
       [
-        "RES_SENTENCE_FOOD".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
+        "RES_SENTENCES_DAILY".tr(),
+        "assets/backgrounds/personal.png",
+        () {
+          Widget itemHolder = DailySentences(
             currentPage: widget.currentPage,
-            category: 'food',
           );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_CLOTH".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'cloth',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_LIVE".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'live',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_TRANSPORTATION".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'transportation',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_EDU".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'education',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_FUN".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'fun',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_OTHER".tr(),
-        "assets/backgrounds/daily_care.png",
-            () {
-          Widget itemHolder = Sentence_layer2(
-            currentPage: widget.currentPage,
-            category: 'other',
-          );
-
+          print(itemHolder.toString());
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
@@ -201,10 +129,8 @@ class _SentencesState extends State<Sentences> {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: SingleChildScrollView(
-        child: Column(
-          children: body,
-        ),
+      child: Column(
+        children: body,
       ),
     );
   }
