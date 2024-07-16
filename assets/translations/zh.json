@@ -114,6 +114,9 @@
   "RES_SENTENCES_MEDICAL": "照服句子",
   "RES_MUSIC_PLAYER":"點歌",
   "RES_SEARCH_SEARCH":"搜尋",
-  "RES_LOADING":"載入中"
+  "RES_LOADING":"載入中",
+  "RES_SEARCH_NOT_FOUND_TITLE":"搜尋失敗",
+  "RES_SEARCH_NOT_FOUND_BODY":"在任何文檔中都找不到文本",
+  "RES_SEARCH_NOT_FOUND_CLOSE":"關閉"
   
 }

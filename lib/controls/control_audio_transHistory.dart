@@ -146,7 +146,7 @@ class AudioPlayRecordController {
   }
 
   Future<List<String>> recognitionCurrentString(
-      TranslationRecordControl recordControl) async {
+      TranslationRecordControl recordControl,{bool noTts=false}) async {
     // 從設定好的 pref 中得到資料
 
     debugPrint(origin);
@@ -164,10 +164,12 @@ class AudioPlayRecordController {
     recordControl.setCurrentTranslation(afterTranslatedString);
     refresh();
     // 翻譯完成之後立刻拿去合成
-    final Text2Speech tts = Text2Speech();
-    await tts.connect(afterTranslatedString, trans).then((value) {
-      currentTranslatedAudioPath = value;
-    });
+    if(!noTts){
+      final Text2Speech tts = Text2Speech();
+      await tts.connect(afterTranslatedString, trans).then((value) {
+        currentTranslatedAudioPath = value;
+      });
+    }
     return [
       beforeTranslatedString,
       afterTranslatedString,
