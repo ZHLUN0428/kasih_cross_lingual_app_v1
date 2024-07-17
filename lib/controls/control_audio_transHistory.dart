@@ -117,6 +117,9 @@ class AudioPlayRecordController {
     String temp = origin;
     origin = trans;
     trans = temp;
+    saveLanguage(origin, trans);
+    print("origin : $origin");
+    print("trans : $trans");
   }
 
   void setfromLanguage(String fromLanguage) {
@@ -141,8 +144,8 @@ class AudioPlayRecordController {
 
   Future<void> saveLanguage(String fromLanguage, String toLanguage) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString("fromLanguage", fromLanguage);
-    prefs.setString("toLanguage", toLanguage);
+    await prefs.setString("fromLanguage", fromLanguage);
+    await prefs.setString("toLanguage", toLanguage);
   }
 
   Future<List<String>> recognitionCurrentString(
