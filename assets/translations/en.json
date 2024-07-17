@@ -149,5 +149,6 @@
   "RES_SENTENCE_FUN": "Fun sentences",
   "RES_SENTENCE_FUN_INDOOR": "Indoor",
   "RES_SENTENCE_FUN_OUTDOOR": "Outdoor",
-  "RES_SENTENCE_OTHER": "Other"
+  "RES_SENTENCE_OTHER": "Other",
+  "RES_LOADING":"Loading"
 }

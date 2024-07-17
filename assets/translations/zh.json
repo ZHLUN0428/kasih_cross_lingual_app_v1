@@ -171,5 +171,7 @@
   "RES_SENTENCE_FUN": "樂句子",
   "RES_SENTENCE_FUN_INDOOR": "室內",
   "RES_SENTENCE_FUN_OUTDOOR": "室外",
-  "RES_SENTENCE_OTHER": "其他"
+  "RES_SENTENCE_OTHER": "其他",
+  "RES_LOADING":"載入中"
+
 }

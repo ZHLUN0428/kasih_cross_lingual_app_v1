@@ -149,5 +149,6 @@
   "RES_SENTENCE_FUN": "kalimat bahagia",
   "RES_SENTENCE_FUN_INDOOR": "di dalam rumah",
   "RES_SENTENCE_FUN_OUTDOOR": "di luar ruangan",
-  "RES_SENTENCE_OTHER": "lainnya"
+  "RES_SENTENCE_OTHER": "lainnya",
+  "RES_LOADING":"Memuat"
 }

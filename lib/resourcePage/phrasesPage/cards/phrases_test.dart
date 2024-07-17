@@ -17,7 +17,6 @@ class Phrases_test extends StatefulWidget {
 }
 
 class _DailyPhrasesState extends State<Phrases_test> {
-
   late List<Map<String, String>> cards;
   int currentIndex = 0;
 
@@ -53,11 +52,15 @@ class _DailyPhrasesState extends State<Phrases_test> {
           itemCount: cards.length,
           layout: SwiperLayout.STACK,
         ),
-        Column(
-          children: [
-            Row(
-              children: [
-                IconButton(
+        SizedBox(
+          height: MediaQuery.of(context).size.height*0.1,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: IconButton(
                   onPressed: () async {
                     playLanguageVoice("zh", currentIndex);
                   },
@@ -67,12 +70,19 @@ class _DailyPhrasesState extends State<Phrases_test> {
                     size: 36,
                   ),
                 ),
-                Text(cards[currentIndex]['zh']!)
-              ],
-            ),
-            Row(
-              children: [
-                IconButton(
+              ),
+              Expanded(
+                  child: Text(cards[currentIndex]['zh']!)
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: IconButton(
                   onPressed: () async {
                     playLanguageVoice("id", currentIndex);
                   },
@@ -82,12 +92,19 @@ class _DailyPhrasesState extends State<Phrases_test> {
                     size: 36,
                   ),
                 ),
-                Text("TRANS_LANGUAGE_ZH".tr())
-              ],
-            ),
-            Row(
-              children: [
-                IconButton(
+              ),
+              Expanded(
+                  child: Text(cards[currentIndex]['id']!)
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: IconButton(
                   onPressed: () async {
                     playLanguageVoice("en", currentIndex);
                   },
@@ -97,12 +114,19 @@ class _DailyPhrasesState extends State<Phrases_test> {
                     size: 36,
                   ),
                 ),
-                Text("TRANS_LANGUAGE_ZH".tr())
-              ],
-            ),
-            Row(
-              children: [
-                IconButton(
+              ),
+              Expanded(
+                  child: Text(cards[currentIndex]['en']!)
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: IconButton(
                   onPressed: () async {
                     playLanguageVoice("tai", currentIndex);
                   },
@@ -112,14 +136,21 @@ class _DailyPhrasesState extends State<Phrases_test> {
                     size: 36,
                   ),
                 ),
-                Text("TRANS_LANGUAGE_ZH".tr())
-              ],
-            ),
-            Row(
-              children: [
-                IconButton(
+              ),
+              Expanded(
+                  child: Text(cards[currentIndex]['tai']!)
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: IconButton(
                   onPressed: () async {
-                    playLanguageVoice("zh", currentIndex);
+                    playLanguageVoice("hakka", currentIndex);
                   },
                   icon: const Icon(
                     Icons.volume_up,
@@ -127,10 +158,12 @@ class _DailyPhrasesState extends State<Phrases_test> {
                     size: 36,
                   ),
                 ),
-                Text("TRANS_LANGUAGE_ZH".tr())
-              ],
-            ),
-          ],
+              ),
+              Expanded(
+                  child: Text(cards[currentIndex]['hakka']!)
+              ),
+            ],
+          ),
         ),
       ],
     );
