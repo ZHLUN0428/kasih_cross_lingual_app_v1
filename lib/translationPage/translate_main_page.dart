@@ -168,11 +168,17 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           onPressed: () {
                             setState(() {
                               widget.audioControl.swapLanguage();
+                              fromLanguage = widget.audioControl.getFromLanguage();
+                              toLanguage = widget.audioControl.getToLanguage();
                               // 記得是存在這裡
-
                               widget.translationControl.setCurrentInput("");
                               widget.translationControl
                                   .setCurrentTranslation("");
+                              print("from: $fromLanguage");
+                              print("to: $toLanguage");
+                              // widget.audioControl
+                              //     .setfromLanguage(fromLanguage);
+                              // widget.audioControl.setToLanguage(toLanguage);
                             });
                           },
                         ),
@@ -368,6 +374,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                       onTap: () {
                                         widget.translationControl
                                             .play(reverseIndex);
+                                        print(widget.translationControl.translationHistory[reverseIndex].input);
                                       },
                                       splashColor: Colors.pink[50],
                                       child: Icon(
@@ -382,6 +389,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                         setState(() {
                                           widget.translationControl
                                               .togglestarIcon(reverseIndex);
+                                          print("reverseIndex:$reverseIndex");
                                         });
                                       },
                                       child: Icon(
