@@ -12,19 +12,24 @@ class HighlightService{
   }
 
   static Future<void> highlightPdf(List<String> args) async {
+    /*
+      Args: 
+        1.PdfPath=pdf Relative Path
+        2.searchText = Text to be searched
+        3.pageIndex = Starting page to perform highlighting
+
+      Output: Hihlighted Pdf saved to input Path
+
+    */
     final String pdfPath = args[0];
     final String searchText = args[1];
     final int pageIndex = int.parse(args[2]);  
 
-    // final highlightStartTime = DateTime.now();
-
-    // final loadStartTime = DateTime.now();
     final File file = File(pdfPath);
     final Uint8List bytes = await file.readAsBytes();
 
     PdfDocument document = PdfDocument(inputBytes: bytes);
-    // final loadEndTime = DateTime.now();
-    // print('Loading PDF took ${loadEndTime.difference(loadStartTime).inMilliseconds} ms');
+
     final pageCount = document.pages.count;
 
     const batchSize = 300;
@@ -32,6 +37,7 @@ class HighlightService{
     // Create a list to hold the results
     List<MatchedItem> allFindResults = [];
 
+    //Batch Find in PDF text and save found info
     Future<List<MatchedItem>> processBatch(int startPage, int endPage,PdfTextExtractor extractor) async {
       List<MatchedItem> findResult = [];
       for (int i = startPage; i < endPage; i++) {
@@ -40,8 +46,6 @@ class HighlightService{
       return findResult;
     }
 
-
-    // final extractStartTime = DateTime.now();
     List<Future<List<MatchedItem>>> batchFutures = [];
     for (int i = pageIndex; i < pageCount; i += batchSize) {
       final endPage = (i + batchSize > pageCount) ? pageCount : i + batchSize;
@@ -54,15 +58,9 @@ class HighlightService{
     // Combine results from all batches
     for (var batchResult in batchResults) {
       allFindResults.addAll(batchResult);
-      // for (var item in batchResult) {
-      //   print("Matched text: ${item.text}, Page: ${item.pageIndex}, Bounds: ${item.bounds}");
-      // }
     }
-    // final extractEndTime = DateTime.now();
-    // print('Extracting text took ${extractEndTime.difference(extractStartTime).inMilliseconds} ms');
 
-    // Measure the time to highlight text
-    // final highlightStartTimeHighlight = DateTime.now();
+    //Highlight Every Found text based on their inmfo(text & bound)
     for (var item in allFindResults) {
       PdfPage page = document.pages[item.pageIndex];
       page.graphics.save();
@@ -70,19 +68,10 @@ class HighlightService{
       page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.yellow);
       page.graphics.restore();
     }
-    // final highlightEndTimeHighlight = DateTime.now();
-    // print('Highlighting text took ${highlightEndTimeHighlight.difference(highlightStartTimeHighlight).inMilliseconds} ms');
 
-    // Measure the time to save the PDF
-    // final saveStartTime = DateTime.now();
     List<int> updatedBytes = await document.save();
     await file.writeAsBytes(updatedBytes);
     document.dispose();
-    // final saveEndTime = DateTime.now();
-    // print('Saving PDF took ${saveEndTime.difference(saveStartTime).inMilliseconds} ms');
-
-    // final highlightEndTime = DateTime.now();
-    // print('Total highlighting process for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
   }
 
 }

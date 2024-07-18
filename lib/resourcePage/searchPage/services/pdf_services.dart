@@ -3,6 +3,7 @@ import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
 class PDFService {
+  //Pdf path for search Services
   static List<String> pdfFiles = [
     'resource/daily_care.pdf',
     'resource/dementia_care_zh.pdf',
@@ -15,6 +16,7 @@ class PDFService {
   static String dementiaCarePdf_zh = "";
   static String dementiaCarePdf = "";
 
+  //Load pdf from assets for searchPage
   static Future<void> loadPdfs() async {
     dailyCarePdf = await fromAsset('assets/resource/daily_care.pdf', 'daily_care.pdf');
     dementiaCarePdf_zh = await fromAsset('assets/resource/dementia_care_zh.pdf', 'dementia_care_zh.pdf');
@@ -35,8 +37,4 @@ class PDFService {
     }
   }
 
-  static Future<List<int>> readDocumentData(String name) async {
-    final ByteData data = await rootBundle.load('assets/$name');
-    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-  }
 }

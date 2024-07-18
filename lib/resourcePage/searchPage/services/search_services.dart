@@ -21,12 +21,7 @@ class SearchService {
       _showResult(context, 'Please enter text to search.');
       return;
     }
-
-    // final startTime = DateTime.now();
     await saveSearchQuery(searchText);
-    // final saveSearchTime = DateTime.now();
-    // print('Save search query took ${saveSearchTime.difference(startTime).inMilliseconds} ms');
-
     onLoading(true);
 
     bool isChinese = _isChinese(searchText);
@@ -34,7 +29,6 @@ class SearchService {
         ? PDFService.pdfFiles.where((file) => file != 'resource/dementia_care.pdf').toList()
         : PDFService.pdfFiles.where((file) => file != 'resource/dementia_care_zh.pdf').toList();
 
-    print(pdfFiles);
     List<Map<String, dynamic>> pdfDataList = [];
     for (String pdfFile in pdfFiles) {
       final ByteData data = await rootBundle.load('assets/$pdfFile');

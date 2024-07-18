@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 
 class SearchResults {
+
+  //Build result card as in caringTipsPage
   static Widget buildResultList(BuildContext context, List<Map<String, String>> searchResults, Function(String, int) onTap) {
     return ListView.builder(
       itemCount: searchResults.length,
@@ -67,6 +69,7 @@ class SearchResults {
     );
   }
 
+  //Custom PDF Viewer
   static Widget buildPdfViewer(BuildContext context, String path, int pageIndex, Function(int, int) onPageChanged, int currentPage, int totalPage) {
     return Stack(
       children: [

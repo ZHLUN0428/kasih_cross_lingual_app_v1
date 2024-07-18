@@ -17,6 +17,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record_platform_interface/src/types/audio_encoder.dart';
 import 'dart:convert';
 
+
+/*
+To add more PDF to search Function simply add the path in ./services/pdf_servies
+*/
+
 class SearchPage extends StatefulWidget {
   const SearchPage({Key? key, required this.currentPage}) : super(key: key);
 
@@ -30,14 +35,14 @@ class _SearchPageState extends State<SearchPage> {
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
   bool isMicPressed = false;
-  String? selectedPdfPath;
+  String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
   int? currentPage = 0;
   int? totalPage;
   List<Map<String, String>> searchResults = [];
   List<String> searchHistory = [];
   bool showSearchHistory = true;
-  String currentQuery = '';
+  String currentQuery = ''; //SearchBar Value
   bool showResults = false;
   List<String> filteredHistory = [];
   Timer? debounce;
@@ -48,9 +53,9 @@ class _SearchPageState extends State<SearchPage> {
   int recordNumber = 0;
   AudioEncoder encoder = AudioEncoder.wav;
   bool isRecord = false; //當前是否正在錄音
-  late AudioPlayRecordController audioController;
-  final TranslationRecordControl translationControl = TranslationRecordControl();
-  late var _currentLanguageSelection;
+  late AudioPlayRecordController audioController;//Audio Saver
+  final TranslationRecordControl translationControl = TranslationRecordControl();//STT
+  late var _currentLanguageSelection; //Current language
 
   @override
   void initState() {
@@ -68,6 +73,7 @@ class _SearchPageState extends State<SearchPage> {
     setState(() {});
   }
 
+  //Load history from local mobile data
   Future<void> _loadSearchHistory() async {
     final prefs = await SharedPreferences.getInstance();
     searchHistory = prefs.getStringList('searchHistory') ?? [];
@@ -114,6 +120,7 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
+  //Handle STT and state update when recording
   void _toggleMic() async {
     setState(() {
       isMicPressed = !isMicPressed;
@@ -134,7 +141,6 @@ class _SearchPageState extends State<SearchPage> {
         Directory tempDir = await getTemporaryDirectory();
         audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
         recordNumber++;
-        debugPrint(audioController.getCurrentAudioPath());
 
         await record.start(
           numChannels: 1,
@@ -175,11 +181,6 @@ class _SearchPageState extends State<SearchPage> {
         // Automatically focus the search bar and open the keyboard
         FocusScope.of(context).requestFocus(_focusNode);
         _search(value[0]);
-        debugPrint("value 0: ${value[0]}");
-        debugPrint("value 1: ${value[1]}");
-        debugPrint("Curr lang: $_currentLanguageSelection");
-        var a = audioController.getLanguage();
-        debugPrint('ac lang: ${a[0]} ${a[1]}');
       }
 
       isLoadingNotifier.value = false;  // Set loading state to false when done
@@ -210,11 +211,9 @@ class _SearchPageState extends State<SearchPage> {
       (results) {
         setState(() {
           if (results.isEmpty) {
-            debugPrint("No results found, clearing search.");
             _clearSearch();
             currentQuery = '';
             showSearchHistory = true;
-            debugPrint("showSearchHistory: $showSearchHistory, searchController.text: ${searchController.text}");
           } else {
             searchResults = results;
             isLoadingNotifier.value = false;
@@ -226,7 +225,6 @@ class _SearchPageState extends State<SearchPage> {
             for (var result in results) {
               HighlightService.highlightPdfAsync(result['path']!, query,int.tryParse(result['pageIndex'] ?? '0')!, highlightedPdfs,pdfHighlightStatus);
             }
-            debugPrint("Search results found, showSearchHistory: $showSearchHistory");
           }
         });
       },
@@ -240,13 +238,19 @@ class _SearchPageState extends State<SearchPage> {
 
 
   Future<void> _highlightPdfAsync(String pdfPath, String searchText, int pageIndex) async {
-    await compute(HighlightService.highlightPdf, [pdfPath, searchText, pageIndex.toString()]);  // Pass pageIndex as a string
+    /*
+      Args: 
+        1.PdfPath=pdf Relative Path
+        2.searchText = Text to be searched
+        3.pageIndex = Starting page to perform highlighting
+    */
+    await compute(HighlightService.highlightPdf, [pdfPath, searchText, pageIndex.toString()]); 
     highlightedPdfs.add(pdfPath);
     pdfHighlightStatus[pdfPath] = true;
     setState(() {});
   }
 
-
+  //Show History based on Current Input Query
   void _filterHistory(String query) {
     setState(() {
       filteredHistory = searchHistory.where((item) => item.contains(query)).toList();
@@ -268,6 +272,7 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
+  //Clear searchBar Value
   void _clearSearch() {
     setState(() {
       searchController.clear();
@@ -291,7 +296,7 @@ class _SearchPageState extends State<SearchPage> {
 
  @override
 Widget build(BuildContext context) {
-  _currentLanguageSelection = context.locale.toString();
+  _currentLanguageSelection = context.locale.toString(); //Fetch Cerrent language
   return Scaffold(
     appBar: AppBar(
       title: Row(
