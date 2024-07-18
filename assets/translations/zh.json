@@ -117,6 +117,8 @@
   "RES_LOADING":"載入中",
   "RES_SEARCH_NOT_FOUND_TITLE":"搜尋失敗",
   "RES_SEARCH_NOT_FOUND_BODY":"在任何文檔中都找不到文本",
-  "RES_SEARCH_NOT_FOUND_CLOSE":"關閉"
+  "RES_SEARCH_NOT_FOUND_CLOSE":"關閉",
+  "RES_SEARCH_STT_FAIL_TITLE":"語音辨識失敗",
+  "RES_SEARCH_STT_FAIL_BODY":"請再試一次!"
   
 }

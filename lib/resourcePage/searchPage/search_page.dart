@@ -122,70 +122,109 @@ class _SearchPageState extends State<SearchPage> {
 
   //Handle STT and state update when recording
   void _toggleMic() async {
+  setState(() {
+    isMicPressed = !isMicPressed;
+  });
+  if (!isRecord) {
+    // Start recording
     setState(() {
-      isMicPressed = !isMicPressed;
+      isRecord = true;
     });
-    if (!isRecord) {
-      // Start recording
+
+    bool? hasVibrator = await Vibration.hasVibrator();
+    if (hasVibrator == true) {
+      Vibration.vibrate(duration: 10, amplitude: 255);
+    }
+
+    if (await record.hasPermission()) {
+      Directory tempDir = await getTemporaryDirectory();
+      audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
+      recordNumber++;
+
+      await record.start(
+        numChannels: 1,
+        path: audioController.getCurrentAudioPath(),
+        encoder: encoder,
+        bitRate: 128000,
+        samplingRate: 16000,
+      );
       setState(() {
         isRecord = true;
       });
-      
-
-      bool? hasVibrator = await Vibration.hasVibrator();
-      if (hasVibrator == true) {
-        Vibration.vibrate(duration: 10, amplitude: 255);
-      }
-
-      if (await record.hasPermission()) {
-        Directory tempDir = await getTemporaryDirectory();
-        audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
-        recordNumber++;
-
-        await record.start(
-          numChannels: 1,
-          path: audioController.getCurrentAudioPath(),
-          encoder: encoder,
-          bitRate: 128000,
-          samplingRate: 16000,
-        );
-        setState(() {
-          isRecord = true;
-        });
-      }
-    } else {
-      // Stop recording and process
-      setState(() {
-        isRecord = false;
-      });
-
-      bool? hasVibrator = await Vibration.hasVibrator();
-      if (hasVibrator == true) {
-        Vibration.vibrate(duration: 10, amplitude: 255);
-      }
-      isLoadingNotifier.value = true;  
-      showResults=true;
-      searchResults=[];
-      await record.stop();
-      var fileBytes = await File(audioController.getCurrentAudioPath()).readAsBytes();
-      audioController.setBase64String(base64Encode(fileBytes));
-      isRecord = false;
-      audioController.setfromLanguage(_currentLanguageSelection);
-      audioController.setToLanguage(_currentLanguageSelection);
-
-      List<String> value = await audioController.recognitionCurrentString(translationControl, noTts: true);
-      if (value[0].isNotEmpty) {
-        setState(() {
-          searchController.text = value[0];
-        });
-        // Automatically focus the search bar and open the keyboard
-        FocusScope.of(context).requestFocus(_focusNode);
-        _search(value[0]);
-      }
-
-      isLoadingNotifier.value = false;  // Set loading state to false when done
     }
+  } else {
+    // Stop recording and process
+    setState(() {
+      isRecord = false;
+    });
+
+    bool? hasVibrator = await Vibration.hasVibrator();
+    if (hasVibrator == true) {
+      Vibration.vibrate(duration: 10, amplitude: 255);
+    }
+    isLoadingNotifier.value = true;  
+    searchResults = [];
+    await record.stop();
+    var fileBytes = await File(audioController.getCurrentAudioPath()).readAsBytes();
+    audioController.setBase64String(base64Encode(fileBytes));
+    isRecord = false;
+    audioController.setfromLanguage(_currentLanguageSelection);
+    audioController.setToLanguage(_currentLanguageSelection);
+
+    List<String> value = await audioController.recognitionCurrentString(translationControl, noTts: true);
+    if (value[0].isNotEmpty) {
+      setState(() {
+        searchController.text = value[0];
+      });
+      // Automatically focus the search bar and open the keyboard
+      FocusScope.of(context).requestFocus(_focusNode);
+      _search(value[0]);
+      showResults = true;
+      // Check if search results are empty and show an alert
+    }
+    else{
+        _showEmptyResultAlert();
+      }
+
+    isLoadingNotifier.value = false;  // Set loading state to false when done
+  }
 }
+
+void _showEmptyResultAlert() {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: Colors.red[50], // Light reddish background color
+        title: Text(
+          'RES_SEARCH_STT_FAIL_TITLE'.tr(),
+          style: TextStyle(color: Colors.red), // Reddish title text
+        ),
+        content: Scrollbar(
+          child: SingleChildScrollView(
+            child: Text(
+              "RES_SEARCH_STT_FAIL_BODY".tr(),
+              style: TextStyle(color: Colors.red), // Reddish content text
+            ),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          ),
+        ),
+        actions: [
+          TextButton(
+            child: Text(
+              'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
+              style: TextStyle(color: Colors.red), // Reddish button text
+            ),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          )
+        ],
+      );
+    },
+  );
+}
+
 
 
   void _search(String query) {
