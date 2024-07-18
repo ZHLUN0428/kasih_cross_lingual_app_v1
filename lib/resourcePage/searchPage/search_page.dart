@@ -174,11 +174,11 @@ class _SearchPageState extends State<SearchPage> {
     List<String> value = await audioController.recognitionCurrentString(translationControl, noTts: true);
     if (value[0].isNotEmpty) {
       setState(() {
-        searchController.text = value[0];
+        searchController.text = value[0].toLowerCase();
       });
       // Automatically focus the search bar and open the keyboard
       FocusScope.of(context).requestFocus(_focusNode);
-      _search(value[0]);
+      _search(value[0].toLowerCase());
       showResults = true;
       // Check if search results are empty and show an alert
     }
