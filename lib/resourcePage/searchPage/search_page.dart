@@ -191,7 +191,7 @@ class _SearchPageState extends State<SearchPage> {
     if (query == currentQuery) {
       return;
     }
-    query = query.toLowerCase();
+    // query = query.toLowerCase();
 
     setState(() {
       isLoadingNotifier.value = true;

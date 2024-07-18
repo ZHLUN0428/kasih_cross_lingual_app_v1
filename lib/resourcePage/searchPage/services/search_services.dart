@@ -22,10 +22,10 @@ class SearchService {
       return;
     }
 
-    final startTime = DateTime.now();
+    // final startTime = DateTime.now();
     await saveSearchQuery(searchText);
-    final saveSearchTime = DateTime.now();
-    print('Save search query took ${saveSearchTime.difference(startTime).inMilliseconds} ms');
+    // final saveSearchTime = DateTime.now();
+    // print('Save search query took ${saveSearchTime.difference(startTime).inMilliseconds} ms');
 
     onLoading(true);
 
@@ -87,9 +87,9 @@ class SearchService {
       });
     }
 
-    final endTime = DateTime.now();
-    final duration = endTime.difference(startTime);
-    print('Total search process took ${duration.inMilliseconds} ms');
+    // final endTime = DateTime.now();
+    // final duration = endTime.difference(startTime);
+    // print('Total search process took ${duration.inMilliseconds} ms');
 
     if (searchResults.isEmpty) {
       _showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
@@ -150,7 +150,7 @@ class SearchService {
       PdfDocument document = pdfData['document'] as PdfDocument;
       PdfTextExtractor extractor = PdfTextExtractor(document);
 
-      final searchStartTime = DateTime.now();
+      // final searchStartTime = DateTime.now();
       bool found = false;
       int firstPageIndex = -1;
 
@@ -163,8 +163,8 @@ class SearchService {
         }
       }
 
-      final searchEndTime = DateTime.now();
-      print('Text search took ${searchEndTime.difference(searchStartTime).inMilliseconds} ms');
+      // final searchEndTime = DateTime.now();
+      // print('Text search took ${searchEndTime.difference(searchStartTime).inMilliseconds} ms');
 
       if (found) {
         replyPort.send({
