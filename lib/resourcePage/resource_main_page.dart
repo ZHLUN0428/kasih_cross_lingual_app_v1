@@ -29,6 +29,18 @@ class _ResourcePageState extends State<ResourcePage> {
     // 改成用這邊新增
     List<List<dynamic>> cardItems = [
       [
+        "RES_MUSIC_PLAYER".tr(),
+        Colors.white,
+        "assets/backgrounds/musicPlayer.png",
+            () {
+          // 點擊卡片時，導航到目標頁面
+          Widget itemHolder = MusicPlayer(
+            currentPage: widget.currentPage,
+          );
+          widget.currentPage.pagePush(context.widget, itemHolder);
+        }
+      ],
+      [
         "RES_MAIN_CARE".tr(),
         Colors.white,
         "assets/backgrounds/caring_tips.png",
@@ -71,18 +83,6 @@ class _ResourcePageState extends State<ResourcePage> {
         () {
           // 點擊卡片時，導航到目標頁面
           Widget itemHolder = SocialResources(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_MUSIC_PLAYER".tr(),
-        Colors.white,
-        "assets/backgrounds/musicPlayer.png",
-        () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = MusicPlayer(
             currentPage: widget.currentPage,
           );
           widget.currentPage.pagePush(context.widget, itemHolder);
