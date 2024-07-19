@@ -35,15 +35,15 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
     // data list build in build widget, so it can update its translation after changing pages
-    List<List<dynamic>> data=[];
+    List<List<dynamic>> data = [];
 
-    switch(widget.category){
+    switch (widget.category) {
       case 'care':
         data = [
           [
             "RES_PHRASE_CARE_EQUIPMENT".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'medical_equipment',
@@ -55,7 +55,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_CARE_BEHAVIOR".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'behavior',
@@ -70,7 +70,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_NUT".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'nut',
@@ -82,7 +82,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_OIL".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'oil',
@@ -94,7 +94,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_SEASONING".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'seasoning',
@@ -106,7 +106,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_FRUIT".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'fruit',
@@ -118,7 +118,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_DAIRY".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'dairy',
@@ -130,7 +130,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_BEAN".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'meat',
@@ -142,7 +142,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_VEG".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'vegetable',
@@ -154,7 +154,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_GRAIN".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'grain',
@@ -166,7 +166,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_FOOD_DRINK".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'drink',
@@ -181,7 +181,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_CLOTH_CLOTHING".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'cloth',
@@ -193,7 +193,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_CLOTH_ACCESSORIES".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'accessory',
@@ -208,24 +208,33 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_LIVE_FURNITURE".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'furniture',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
             "RES_PHRASE_LIVE_SPACE".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'space',
               );
-
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_LIVE_HOUSEWARE".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'houseware',
+              );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
@@ -235,24 +244,22 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_TRANSPORTATION_TRAFFIC".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'traffic_tool',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
             "RES_PHRASE_TRANSPORTATION_TOOL".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'supply',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
@@ -262,24 +269,22 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_EDU_TOOL".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'education_tool',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
             "RES_PHRASE_EDU_MEASURE".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'education_measure',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
@@ -287,26 +292,46 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
       case 'fun':
         data = [
           [
-            "RES_PHRASE_FUN_SPORT".tr(),
+            "RES_PHRASE_FUN_ENTERTAINMENT".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
-                category: 'sport',
+                category: 'entertainment',
               );
-
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
-            "RES_PHRASE_FUN_ENTERTAIN".tr(),
-            "assets/backgrounds/personal.png",
-                () {
+            "RES_PHRASE_FUN_SOCIAL".tr(),
+            "assets/backgrounds/daily_care.png",
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
-                category: 'entertain',
+                category: 'social',
               );
-
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FUN_SPORT".tr(),
+            "assets/backgrounds/daily_care.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'sport',
+              );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_FUN_FACILITIES".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'facilities',
+              );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
@@ -316,18 +341,49 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
           [
             "RES_PHRASE_OTHER".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'other',
               );
-
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_ITEM".tr(),
+            "assets/backgrounds/daily_care.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'item',
+              );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_INSTITUTION".tr(),
+            "assets/backgrounds/daily_care.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'institution',
+              );
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_PHRASE_CLIMATE".tr(),
+            "assets/backgrounds/daily_care.png",
+            () {
+              Widget itemHolder = Phrases(
+                currentPage: widget.currentPage,
+                category: 'climate',
+              );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
         ];
     }
-
 
     // card build before return
 
@@ -359,7 +415,7 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
 
                     child: ClipRRect(
                       borderRadius:
-                      BorderRadius.circular(16.0), // clip rounded corner
+                          BorderRadius.circular(16.0), // clip rounded corner
 
                       child: ColorFiltered(
                         colorFilter: const ColorFilter.mode(
@@ -413,4 +469,3 @@ class _UsefulPhrasesState extends State<Phrase_layer2> {
     );
   }
 }
-

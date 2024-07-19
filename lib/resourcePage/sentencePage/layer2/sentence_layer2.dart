@@ -11,8 +11,6 @@ import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/sentence
 
 import '../../../controls/control_page_and_auth.dart';
 
-
-
 class Sentence_layer2 extends StatefulWidget {
   const Sentence_layer2(
       {super.key, required this.currentPage, required this.category});
@@ -36,15 +34,15 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
     // data list build in build widget, so it can update its translation after changing pages
-    List<List<dynamic>> data=[];
+    List<List<dynamic>> data = [];
     //phrase level 1
-    switch(widget.category){
+    switch (widget.category) {
       case 'care':
         data = [
           [
             "RES_SENTENCE_CARE_CONDITION".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'condition',
@@ -56,7 +54,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_CARE_BEHAVIOR".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'behavior_inquiry',
@@ -68,7 +66,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_CARE_GUIDE".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'guide',
@@ -83,7 +81,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_FOOD_RESTAURANT".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'restaurant',
@@ -95,7 +93,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_FOOD_MARKET".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'market',
@@ -107,7 +105,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_FOOD_DAILY".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'daily',
@@ -119,7 +117,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_FOOD_CULINARY".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'culinary',
@@ -132,24 +130,36 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
       case 'cloth':
         data = [
           [
-            "RES_SENTENCE_CLOTH_HOME".tr(),
+            "RES_SENTENCE_WEARING".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'cloth_home',
+                category: 'wearing',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
-            "RES_SENTENCE_CLOTH_ATTIRE".tr(),
+            "RES_SENTENCE_CLOTH_WASHING".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'attire',
+                category: 'washing',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_CLOTH_SHOPPING".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'shopping',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -159,24 +169,48 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
       case 'live':
         data = [
           [
-            "RES_SENTENCE_LIVE_LAVATORY".tr(),
+            "RES_SENTENCE_LIVE_EVERYDAY".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'lavatory',
+                category: 'everyday',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
-            "RES_SENTENCE_LIVE_LIVING".tr(),
+            "RES_SENTENCE_LIVE_ENVIRONMENT".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'living_room',
+                category: 'environment',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_LIVE_FAMILY".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'FAMILY',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_LIVE_NEIGHBORHOOD".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'NEIGHBORHOOD',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -188,7 +222,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_TRANSPORTATION_ACTIVITY".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'activity',
@@ -200,7 +234,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_TRANSPORTATION_VEHICLE".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'vehicle',
@@ -213,24 +247,24 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
       case 'education':
         data = [
           [
-            "RES_SENTENCE_EDU_HOME".tr(),
+            "RES_SENTENCE_MENTALHEALTH".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'edu_home',
+                category: 'mental_health',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
-            "RES_SENTENCE_EDU_SCHOOL".tr(),
+            "RES_SENTENCE_EDU_HOBBIES".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'school',
+                category: 'hobbies',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -240,24 +274,36 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
       case 'fun':
         data = [
           [
-            "RES_SENTENCE_FUN_INDOOR".tr(),
+            "RES_SENTENCE_FUN_LEISURE".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'indoor',
+                category: 'leisure',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
           ],
           [
-            "RES_SENTENCE_FUN_OUTDOOR".tr(),
+            "RES_SENTENCE_FUN_SOCIAL".tr(),
             "assets/backgrounds/personal.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'outdoor',
+                category: 'social',
+              );
+
+              widget.currentPage.pagePush(context.widget, itemHolder);
+            }
+          ],
+          [
+            "RES_SENTENCE_FUN_SPORTS".tr(),
+            "assets/backgrounds/personal.png",
+            () {
+              Widget itemHolder = Sentences(
+                currentPage: widget.currentPage,
+                category: 'sports',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -269,7 +315,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
           [
             "RES_SENTENCE_OTHER".tr(),
             "assets/backgrounds/daily_care.png",
-                () {
+            () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
                 category: 'sentence_other',
@@ -311,7 +357,7 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
 
                     child: ClipRRect(
                       borderRadius:
-                      BorderRadius.circular(16.0), // clip rounded corner
+                          BorderRadius.circular(16.0), // clip rounded corner
 
                       child: ColorFiltered(
                         colorFilter: const ColorFilter.mode(
@@ -365,4 +411,3 @@ class _UsefulPhrasesState extends State<Sentence_layer2> {
     );
   }
 }
-

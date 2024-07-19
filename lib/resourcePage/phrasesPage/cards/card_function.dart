@@ -1661,7 +1661,7 @@ List<Map<String, String>> buildDailyCard() {
   ];
 }
 
-List<Map<String, String>> buildCard(){
+List<Map<String, String>> buildCard() {
   return [
     {
       "category": "medical_equipment",
@@ -1797,7 +1797,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/medical/尿布_tai.wav"
     },
     {
-      "category": "space",
+      "category": "institution",
       "urlImage": "assets/resource/phrases/medical/復健中心.png",
       "zh": "復健中心",
       "id": "pusat rehabilitasi",
@@ -1810,7 +1810,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/medical/復健中心_tai.wav"
     },
     {
-      "category": "space",
+      "category": "institution",
       "urlImage": "assets/resource/phrases/medical/急診室.png",
       "zh": "急診室",
       "id": "Gawat darurat",
@@ -2070,7 +2070,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/medical/輪椅_tai.wav"
     },
     {
-      "category": "space",
+      "category": "institution",
       "urlImage": "assets/resource/phrases/medical/醫院.png",
       "zh": "醫院",
       "id": "rumah sakit",
@@ -2174,7 +2174,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/上衣_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/下雨.png",
       "zh": "下雨",
       "id": "Turun hujan",
@@ -2187,7 +2187,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/下雨_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/保麗龍.png",
       "zh": "保麗龍",
       "id": "styrofoam",
@@ -2211,7 +2211,7 @@ List<Map<String, String>> buildCard(){
     //   "tai_voice": "assets/resource/phrases_voice_data/daily/內搭褲_tai.wav"
     // },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/內臟.png",
       "zh": "內臟",
       "id": "Organ dalam",
@@ -2302,7 +2302,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/刷牙_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/剩菜剩飯.png",
       "zh": "剩菜剩飯",
       "id": "Sisa sayur dan nasi",
@@ -2328,7 +2328,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/吸塵器_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/地震.png",
       "zh": "地震",
       "id": "Gempa bumi",
@@ -2341,7 +2341,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/地震_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/垃圾袋.png",
       "zh": "垃圾袋",
       "id": "plastik sampah",
@@ -2380,7 +2380,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/報警_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/塑膠瓶.png",
       "zh": "塑膠瓶",
       "id": "botol plastik",
@@ -2406,7 +2406,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/大衣_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/失火.png",
       "zh": "失火",
       "id": "Kebakaran",
@@ -2471,7 +2471,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/小白菜_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/廢電線.png",
       "zh": "廢電線",
       "id": "Kabel Bekas",
@@ -2536,7 +2536,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/手錶_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/拖把.png",
       "zh": "拖把",
       "id": "sapu pel",
@@ -2549,7 +2549,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/拖把_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "accessory",
       "urlImage": "assets/resource/phrases/daily/拖鞋.png",
       "zh": "拖鞋",
       "id": "Sandal",
@@ -2575,7 +2575,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/捷運_tai.wav"
     },
     {
-      "category": "other",
+      "category": "furniture",
       "urlImage": "assets/resource/phrases/daily/掃地機器人.png",
       "zh": "掃地機器人",
       "id": "Robot penyapu",
@@ -2588,7 +2588,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/掃地機器人_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/掃把.png",
       "zh": "掃把",
       "id": "Sapu",
@@ -2666,7 +2666,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/毛巾_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/氣爆.png",
       "zh": "氣爆",
       "id": "Ledakan gas",
@@ -2692,7 +2692,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/水果皮_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/水桶.png",
       "zh": "水桶",
       "id": "ember",
@@ -2718,7 +2718,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/洋蔥_tai.wav"
     },
     {
-      "category": "other",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/洗面乳.png",
       "zh": "洗面乳",
       "id": "Sabun pembersih muka",
@@ -2731,7 +2731,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/洗面乳_tai.wav"
     },
     {
-      "category": "other",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/洗髮精.png",
       "zh": "洗髮精",
       "id": "sampo",
@@ -2757,7 +2757,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/涼涼的_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/淹水.png",
       "zh": "淹水",
       "id": "Banjir",
@@ -2835,7 +2835,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/燕麥_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/牙刷.png",
       "zh": "牙刷",
       "id": "sikat gigi",
@@ -2848,7 +2848,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/牙刷_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/牙籤.png",
       "zh": "牙籤",
       "id": "Tusuk gigi",
@@ -2861,7 +2861,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/牙籤_tai.wav"
     },
     {
-      "category": "furniture",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/牙膏.png",
       "zh": "牙膏",
       "id": "pasta gigi",
@@ -2887,7 +2887,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/牛肉_tai.wav"
     },
     {
-      "category": "other",
+      "category": "item",
       "urlImage": "assets/resource/phrases/daily/玻璃.png",
       "zh": "玻璃",
       "id": "kaca",
@@ -2926,7 +2926,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/短袖_tai.wav"
     },
     {
-      "category": "entertain",
+      "category": "facilities",
       "urlImage": "assets/resource/phrases/daily/社區中心.png",
       "zh": "社區中心",
       "id": "Pusat komunitas",
@@ -3004,7 +3004,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/糖_tai.wav"
     },
     {
-      "category": "other",
+      "category": "education_tool",
       "urlImage": "assets/resource/phrases/daily/紙.png",
       "zh": "紙",
       "id": "kertas",
@@ -3043,7 +3043,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/繃帶_tai.wav"
     },
     {
-      "category": "other",
+      "category": "houseware",
       "urlImage": "assets/resource/phrases/daily/肥皂.png",
       "zh": "肥皂",
       "id": "sabun",
@@ -3069,7 +3069,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/臥室_tai.wav"
     },
     {
-      "category": "other",
+      "category": "cloth",
       "urlImage": "assets/resource/phrases/daily/舊衣回收.png",
       "zh": "舊衣回收",
       "id": "Daur Ulang Pakaian Lama",
@@ -3225,7 +3225,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/豬肉_tai.wav"
     },
     {
-      "category": "space",
+      "category": "institution",
       "urlImage": "assets/resource/phrases/daily/農會.png",
       "zh": "農會",
       "id": "Asosiasi pertanian",
@@ -3238,7 +3238,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/農會_tai.wav"
     },
     {
-      "category": "space",
+      "category": "institution",
       "urlImage": "assets/resource/phrases/daily/郵局.png",
       "zh": "郵局",
       "id": "Kantor pos",
@@ -3418,7 +3418,7 @@ List<Map<String, String>> buildCard(){
       "tai_voice": "assets/resource/phrases_voice_data/daily/鞋子_tai.wav"
     },
     {
-      "category": "other",
+      "category": "climate",
       "urlImage": "assets/resource/phrases/daily/颱風.png",
       "zh": "颱風",
       "id": "Angin topan",

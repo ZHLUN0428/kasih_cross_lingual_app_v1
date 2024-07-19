@@ -633,10 +633,10 @@ List<Map<String, String>> buildCareCard() {
   ];
 }
 
-List<Map<String,String>> buildCard(){
+List<Map<String, String>> buildCard() {
   return [
     {
-      "category": "edu_home",
+      "category": "mental_health",
       "urlImage": "assets/resource/sentences/daily/你明白了嗎.png",
       "zh": "你明白了嗎",
       "id": "Apakah anda mengerti",
@@ -648,7 +648,7 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/你明白了嗎_tai.wav"
     },
     {
-      "category": "cloth_home",
+      "category": "wearing",
       "urlImage": "assets/resource/sentences/daily/你穿好衣服了嗎.png",
       "zh": "你穿好衣服了嗎",
       "id": "Apakah anda sudah berpakaian",
@@ -672,7 +672,7 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/到公園走走好了_tai.wav"
     },
     {
-      "category": "sentence_other",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/去上洗手間.png",
       "zh": "去上洗手間",
       "id": "Pergi ke kamar mandi",
@@ -822,14 +822,14 @@ List<Map<String,String>> buildCard(){
       "id": "Kita duduk ke arah belakang sedikit",
       "en": "Let's sit further back",
       "tai":
-      "lán-tsē khá-hāu-bīn tsi̍t-sut-ah", // lán-tsē -khá-hāu-bīn tsi̍t-sut-ah
+          "lán-tsē khá-hāu-bīn tsi̍t-sut-ah", // lán-tsē -khá-hāu-bīn tsi̍t-sut-ah
       "zh_voice": "assets/resource/sentences_voice_data/daily/我們往後坐一點_zh.wav",
       "id_voice": "assets/resource/sentences_voice_data/daily/我們往後坐一點_id.wav",
       "en_voice": "assets/resource/sentences_voice_data/daily/我們往後坐一點_en.wav",
       "tai_voice": "assets/resource/sentences_voice_data/daily/我們往後坐一點_tai.wav"
     },
     {
-      "category": "lavatory",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/我先去放水.png",
       "zh": "我先去放水",
       "id": "Saya mengisi air di bak mandi dulu",
@@ -865,7 +865,7 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/我去倒溫水_tai.wav"
     },
     {
-      "category": "edu_home",
+      "category": "mental_health",
       "urlImage": "assets/resource/sentences/daily/我明白了.png",
       "zh": "我明白了",
       "id": "Saya sudah mengerti",
@@ -889,7 +889,7 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/挑選軟一點的食物_tai.wav"
     },
     {
-      "category": "sentence_other",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/昨天睡得不好.png",
       "zh": "昨天睡得不好",
       "id": "Kemarin tidur tidak nyenyak",
@@ -901,19 +901,20 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/昨天睡得不好_tai.wav"
     },
     {
-      "category": "sentence_other",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/是想睡覺嗎.png",
       "zh": "是想睡覺嗎",
       "id": "Apakah ingin tidur",
       "en": "Do you want to sleep",
-      "tai": "kám sī siūnn beh-khùn , sī-bo̍h", //kám sī siūnn -beh-khùn,sī-bo̍h?
+      "tai":
+          "kám sī siūnn beh-khùn , sī-bo̍h", //kám sī siūnn -beh-khùn,sī-bo̍h?
       "zh_voice": "assets/resource/sentences_voice_data/daily/是想睡覺嗎_zh.wav",
       "id_voice": "assets/resource/sentences_voice_data/daily/是想睡覺嗎_id.wav",
       "en_voice": "assets/resource/sentences_voice_data/daily/是想睡覺嗎_en.wav",
       "tai_voice": "assets/resource/sentences_voice_data/daily/是想睡覺嗎_tai.wav"
     },
     {
-      "category": "sentence_other",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/有人在按門鈴.png",
       "zh": "有人在按門鈴",
       "id": "Ada orang yang memencet bel pintu",
@@ -931,14 +932,14 @@ List<Map<String,String>> buildCard(){
       "id": "Sedikit sibuk, tunggu saya sebentar",
       "en": "I'm a bit busy, wait for me",
       "tai":
-      "tsit-má bô-îng , tán guá tsi̍t-ē", //tsit-má bô-îng,tán guá tsi̍t-ē (輕音）
+          "tsit-má bô-îng , tán guá tsi̍t-ē", //tsit-má bô-îng,tán guá tsi̍t-ē (輕音）
       "zh_voice": "assets/resource/sentences_voice_data/daily/有點忙等我一下_zh.wav",
       "id_voice": "assets/resource/sentences_voice_data/daily/有點忙等我一下_id.wav",
       "en_voice": "assets/resource/sentences_voice_data/daily/有點忙等我一下_en.wav",
       "tai_voice": "assets/resource/sentences_voice_data/daily/有點忙等我一下_tai.wav"
     },
     {
-      "category": "lavatory",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/水溫太燙了.png",
       "zh": "水溫太燙了",
       "id": "Suhu air terlalu panas",
@@ -974,20 +975,20 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/溫水還是冷水_tai.wav"
     },
     {
-      "category": "lavatory",
+      "category": "everyday",
       "urlImage": "assets/resource/sentences/daily/現在想洗澡了.png",
       "zh": "現在想洗澡了",
       "id": "Sekarang ingin mandi",
       "en": "Want to take a shower now",
       "tai":
-      "tsit-má siūnn-beh sé-sin-khu ah", //tsit-má siūnn-beh-sé-sin-khu--ah
+          "tsit-má siūnn-beh sé-sin-khu ah", //tsit-má siūnn-beh-sé-sin-khu--ah
       "zh_voice": "assets/resource/sentences_voice_data/daily/現在想洗澡了_zh.wav",
       "id_voice": "assets/resource/sentences_voice_data/daily/現在想洗澡了_id.wav",
       "en_voice": "assets/resource/sentences_voice_data/daily/現在想洗澡了_en.wav",
       "tai_voice": "assets/resource/sentences_voice_data/daily/現在想洗澡了_tai.wav"
     },
     {
-      "category": "condition",
+      "category": "sentence_other",
       "urlImage": "assets/resource/sentences/daily/現在有空嗎.png",
       "zh": "現在有空嗎",
       "id": "Apakah sekarang sudah sempat",
@@ -1119,7 +1120,7 @@ List<Map<String,String>> buildCard(){
       "tai_voice": "assets/resource/sentences_voice_data/daily/還要再加一點水嗎_tai.wav"
     },
     {
-      "category": "indoor",
+      "category": "leisure",
       "urlImage": "assets/resource/sentences/daily/靠電視太近了.png",
       "zh": "靠電視太近了",
       "id": "Terlalu dekat dengan televisi",
@@ -1273,7 +1274,7 @@ List<Map<String,String>> buildCard(){
       "id_voice": "assets/resource/sentences_voice_data/medical/被蚊蟲咬到了嗎_id.wav",
       "en_voice": "assets/resource/sentences_voice_data/medical/被蚊蟲咬到了嗎_en.wav",
       "tai_voice":
-      "assets/resource/sentences_voice_data/medical/被蚊蟲咬到了嗎_tai.wav"
+          "assets/resource/sentences_voice_data/medical/被蚊蟲咬到了嗎_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -1307,13 +1308,13 @@ List<Map<String,String>> buildCard(){
       "en": "Please take me to see a doctor",
       "tai": "mâ-huân tshuà guá khì hōo i-sing-khuànn",
       "zh_voice":
-      "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_zh.wav",
+          "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_zh.wav",
       "id_voice":
-      "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_id.wav",
+          "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_id.wav",
       "en_voice":
-      "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_en.wav",
+          "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_en.wav",
       "tai_voice":
-      "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_tai.wav"
+          "assets/resource/sentences_voice_data/medical/麻煩帶我去看醫生_tai.wav"
     }
   ];
 }
