@@ -21,12 +21,7 @@ class SearchService {
       _showResult(context, 'Please enter text to search.');
       return;
     }
-
-    final startTime = DateTime.now();
     await saveSearchQuery(searchText);
-    final saveSearchTime = DateTime.now();
-    print('Save search query took ${saveSearchTime.difference(startTime).inMilliseconds} ms');
-
     onLoading(true);
 
     bool isChinese = _isChinese(searchText);
@@ -34,7 +29,6 @@ class SearchService {
         ? PDFService.pdfFiles.where((file) => file != 'resource/dementia_care.pdf').toList()
         : PDFService.pdfFiles.where((file) => file != 'resource/dementia_care_zh.pdf').toList();
 
-    print(pdfFiles);
     List<Map<String, dynamic>> pdfDataList = [];
     for (String pdfFile in pdfFiles) {
       final ByteData data = await rootBundle.load('assets/$pdfFile');
@@ -87,12 +81,13 @@ class SearchService {
       });
     }
 
-    final endTime = DateTime.now();
-    final duration = endTime.difference(startTime);
-    print('Total search process took ${duration.inMilliseconds} ms');
+    // final endTime = DateTime.now();
+    // final duration = endTime.difference(startTime);
+    // print('Total search process took ${duration.inMilliseconds} ms');
 
     if (searchResults.isEmpty) {
-      _showResult(context, 'The text is not found in any of the documents.');
+      _showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
+      onResults([]);
     } else {
       onResults(searchResults);
     }
@@ -100,43 +95,6 @@ class SearchService {
     onLoading(false);
   }
 
-  static Future<void> highlightPdf(List<String> args) async {
-    final String pdfPath = args[0];
-    final String searchText = args[1];
-
-    final highlightStartTime = DateTime.now();
-
-    // Load PDF from the file system
-    final File file = File(pdfPath);
-    final bytes = await file.readAsBytes();
-    PdfDocument document = PdfDocument(inputBytes: bytes);
-
-    // Extract text and find the search text positions
-    PdfTextExtractor extractor = PdfTextExtractor(document);
-    List<MatchedItem> findResult = extractor.findText([searchText]);
-
-    // Highlight the found text in the PDF
-    if (findResult.isNotEmpty) {
-      for (MatchedItem item in findResult) {
-        PdfPage page = document.pages[item.pageIndex];
-        page.graphics.save();
-        // page.graphics.setTransparency(0.5);
-        // page.graphics.drawRectangle(bounds: item.bounds, brush: PdfBrushes.green);
-        // page.graphics.restore();
-      }
-
-      // Save the updated PDF
-      List<int> updatedBytes = await document.save();
-      await file.writeAsBytes(updatedBytes);
-      document.dispose();
-      print("PDF updated with highlights at path: $pdfPath");
-    } else {
-      print("No text found to highlight in the PDF.");
-    }
-
-    final highlightEndTime = DateTime.now();
-    print('Highlighting text for $pdfPath took ${highlightEndTime.difference(highlightStartTime).inMilliseconds} ms');
-  }
 
   static void _searchInPdfsIsolate(SendPort sendPort) async {
     final receivePort = ReceivePort();
@@ -186,7 +144,7 @@ class SearchService {
       PdfDocument document = pdfData['document'] as PdfDocument;
       PdfTextExtractor extractor = PdfTextExtractor(document);
 
-      final searchStartTime = DateTime.now();
+      // final searchStartTime = DateTime.now();
       bool found = false;
       int firstPageIndex = -1;
 
@@ -199,8 +157,8 @@ class SearchService {
         }
       }
 
-      final searchEndTime = DateTime.now();
-      print('Text search took ${searchEndTime.difference(searchStartTime).inMilliseconds} ms');
+      // final searchEndTime = DateTime.now();
+      // print('Text search took ${searchEndTime.difference(searchStartTime).inMilliseconds} ms');
 
       if (found) {
         replyPort.send({
@@ -250,27 +208,38 @@ class SearchService {
   }
 
   static void _showResult(BuildContext context, String text) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Find Text'),
-          content: Scrollbar(
-            child: SingleChildScrollView(
-              child: Text(text),
-              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: Colors.red[50], // Light reddish background color
+        title: Text(
+          'RES_SEARCH_NOT_FOUND_TITLE'.tr(),
+          style: TextStyle(color: Colors.red), // Reddish title text
+        ),
+        content: Scrollbar(
+          child: SingleChildScrollView(
+            child: Text(
+              text,
+              style: TextStyle(color: Colors.red), // Reddish content text
             ),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           ),
-          actions: [
-            TextButton(
-              child: const Text('Close'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            )
-          ],
-        );
-      },
-    );
-  }
+        ),
+        actions: [
+          TextButton(
+            child: Text(
+              'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
+              style: TextStyle(color: Colors.red), // Reddish button text
+            ),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          )
+        ],
+      );
+    },
+  );
+}
+
 }
