@@ -125,7 +125,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
     final double floatBtnSize = contextHeight * 0.08;
     final double floatBtnActionSize = contextHeight * 0.1;
-         
+
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
 
