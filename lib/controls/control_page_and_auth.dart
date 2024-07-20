@@ -7,6 +7,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 // 文字翻譯
 import 'package:easy_localization/easy_localization.dart';
 
+
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   // currentIndex 只能給主頁使用
@@ -15,6 +16,10 @@ class IndexControl {
   bool isBackward;
   BuildContext context;
   String b64String = "";
+
+  //ToDo
+  //取使用者當前語言
+  static String languageTag = "zh";
 
   // 用來記錄 firebase 的使用量
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
@@ -128,6 +133,11 @@ class IndexControl {
   void setLanguage(String value) {
     context.setLocale(Locale(value));
     refresh();
+  }
+
+  String currentLanguage(String value){
+    languageTag = value;
+    return languageTag;
   }
 
   Future<void> _sendAnalyticsEvent(String event) async {

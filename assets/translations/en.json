@@ -118,5 +118,7 @@
   "RES_SEARCH_NOT_FOUND_BODY":"Text is not found in any Document",
   "RES_SEARCH_NOT_FOUND_CLOSE":"Close",
   "RES_SEARCH_STT_FAIL_TITLE":"Speech Recognition Failed",
-  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!"
+  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!",
+  "RES_CHINESE_RECIPE": "Chinese recipes",
+  "RES_IND_RECIPE": "Indonesian recipes"
 }
