@@ -168,7 +168,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           onPressed: () {
                             setState(() {
                               widget.audioControl.swapLanguage();
-                              fromLanguage = widget.audioControl.getFromLanguage();
+                              fromLanguage =
+                                  widget.audioControl.getFromLanguage();
                               toLanguage = widget.audioControl.getToLanguage();
                               // 記得是存在這裡
                               widget.translationControl.setCurrentInput("");
@@ -251,6 +252,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           ),
                           style: TextStyle(fontSize: 16 / textScale),
                           focusNode: focusnode,
+                          textInputAction: TextInputAction.done,
                           onSubmitted: (ui) async {
                             translatefun(ui);
                           },
@@ -374,7 +376,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                       onTap: () {
                                         widget.translationControl
                                             .play(reverseIndex);
-                                        print(widget.translationControl.translationHistory[reverseIndex].input);
+                                        print(widget
+                                            .translationControl
+                                            .translationHistory[reverseIndex]
+                                            .input);
                                       },
                                       splashColor: Colors.pink[50],
                                       child: Icon(
