@@ -1,0 +1,82 @@
+[
+  {
+    "zh_name" : "白粥",
+    "ind_name" : "bubur polos",
+    "yt_link": "https://www.youtube.com/watch?v=XO5_-9gPjQw",
+    "img": "assets/recipe/白粥.png",
+    "ingredient": "米、水",
+    "ind_ingredient": "nasi, air"
+  },
+  {
+    "zh_name" : "廣東粥",
+    "ind_name" : "bubur style kanton",
+    "yt_link": "https://www.youtube.com/watch?v=ik1hsITgxzk",
+    "img": "assets/recipe/廣東粥.png",
+    "ingredient": "雞蛋、肉絲、米",
+    "ind_ingredient": "Telur, daging babi suwir, nasi"
+  },
+  {
+    "zh_name" : "皮蛋瘦肉粥",
+    "ind_name" : "bubur ayam tambah telur pitan",
+    "yt_link": "https://www.youtube.com/watch?v=0JjJCH18_GU",
+    "img": "assets/recipe/皮蛋瘦肉粥.png",
+    "ingredient": "皮蛋、豬肉",
+    "ind_ingredient": "Telur yang diawetkan, daging babi"
+  },
+  {
+    "zh_name" : "海鮮粥",
+    "ind_name" : "sup ikan bandeng",
+    "yt_link": "https://www.youtube.com/watch?v=PijuX9YT710",
+    "img": "assets/recipe/海鮮粥.png",
+    "ingredient": "海鮮料、米、雞蛋",
+    "ind_ingredient": "Makanan laut, nasi, telur"
+  },
+  {
+    "zh_name" : "虱目魚湯",
+    "ind_name" : "bubur polos",
+    "yt_link": "https://www.youtube.com/watch?v=LMXh9eHV-AQ",
+    "img": "assets/recipe/虱目魚湯.png",
+    "ingredient": "虱目魚、水、薑絲、蔥",
+    "ind_ingredient": "Bandeng, air, jahe suwir, daun bawang"
+  },
+  {
+    "zh_name" : "蛋花湯",
+    "ind_name" : "sup telur",
+    "yt_link": "https://www.youtube.com/watch?v=OVK4ffe5hG4",
+    "img": "assets/recipe/蛋花湯.png",
+    "ingredient": "雞蛋、水、蔥",
+    "ind_ingredient": "Telur, air, daun bawang"
+  },
+  {
+    "zh_name" : "水餃",
+    "ind_name" : "pangsit",
+    "yt_link": "https://www.youtube.com/watch?v=XcwgwOQZpCE",
+    "img": "assets/recipe/水餃.png",
+    "ingredient": "絞肉、水、蔥",
+    "ind_ingredient": "Daging giling, air, daun bawang"
+  },
+  {
+    "zh_name" : "酸辣湯",
+    "ind_name" : "sup asam pedas",
+    "yt_link": "https://www.youtube.com/watch?v=YrXVf0rlYHw",
+    "img": "assets/recipe/酸辣湯.png",
+    "ingredient": "勾芡、水、豬血、豆腐、醋",
+    "ind_ingredient": "Pengental, air, darah babi, tahu, cuka"
+  },
+  {
+    "zh_name" : "青菜湯",
+    "ind_name" : "sup sayur tahu dengan telur",
+    "yt_link": "https://www.youtube.com/watch?v=-ZLP_4eiYwQ",
+    "img": "assets/recipe/青菜湯.png",
+    "ingredient": "青菜、水",
+    "ind_ingredient": "sayuran, air"
+  },
+  {
+    "zh_name" : "紅油抄手",
+    "ind_name" : "pangsit minyak merah",
+    "yt_link": "https://www.youtube.com/watch?v=hshwW6-kv2M",
+    "img": "assets/recipe/紅油抄手.png",
+    "ingredient": "絞肉、紅油",
+    "ind_ingredient": "daging giling, minyak merah"
+  }
+]

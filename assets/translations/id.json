@@ -118,5 +118,7 @@
   "RES_SEARCH_NOT_FOUND_BODY":"Teks tidak ditemukan di Dokumen mana pun",
   "RES_SEARCH_NOT_FOUND_CLOSE":"Tutup",
   "RES_SEARCH_STT_FAIL_TITLE":"Pengenalan Suara Gagal",
-  "RES_SEARCH_STT_FAIL_BODY":"Silahkan Coba Lagi!"
+  "RES_SEARCH_STT_FAIL_BODY":"Silahkan Coba Lagi!",
+  "RES_CHINESE_RECIPE": "resep Cina",
+  "RES_IND_RECIPE": "resep masakan indonesia"
 }
