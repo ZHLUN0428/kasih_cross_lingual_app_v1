@@ -24,7 +24,7 @@ class IndexControl {
   // 用來記錄 firebase 的使用量
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
-      FirebaseAnalyticsObserver(analytics: analytics);
+  FirebaseAnalyticsObserver(analytics: analytics);
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
@@ -32,11 +32,11 @@ class IndexControl {
   Widget poppedWiget = const Placeholder(); // 需要有 init 值，所以放 placeholder
   // 建構式
   IndexControl(
-    this.currentIndex,
-    this.refresh,
-    this.isBackward,
-    this.context,
-  );
+      this.currentIndex,
+      this.refresh,
+      this.isBackward,
+      this.context,
+      );
 
   int getCurrentPage() {
     return currentIndex;

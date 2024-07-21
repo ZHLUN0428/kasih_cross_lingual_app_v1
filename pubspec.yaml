@@ -144,8 +144,8 @@ flutter:
     - assets/resource/sentences_voice_data/medical/
     - assets/resource/sentences_voice_data/daily/
     - assets/developers/ # 人頭
-    - assets/recipe.json
     - assets/recipe/
+    - assets/recipe.json
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -184,5 +184,6 @@
   "RES_SENTENCE_FUN_LEISURE": "Leisure and entertainment activities",
   "RES_SENTENCE_FUN_SOCIAL": "Social activities",
   "RES_SENTENCE_FUN_SPORTS": "Sports",
-  "RES_SENTENCE_OTHER": "Other sentences"
+  "RES_SENTENCE_OTHER": "Other sentences",
+  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!"
 }
