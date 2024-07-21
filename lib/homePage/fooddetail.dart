@@ -19,10 +19,10 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
     String foodTitle =
-        IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
+    IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
     String ingredientTitle = IndexControl.languageTag == 'zh' ? '成分' : 'Elemen';
     String recipeTitle =
-        IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
+    IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
     String primaryLanguage = widget.foodRecipes['ind_name'],
         secondaryLanguage = widget.foodRecipes["zh_name"],
         primaryIngredient = widget.foodRecipes["ind_ingredient"];

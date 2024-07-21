@@ -76,11 +76,11 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                     secondaryLanguage = item['ind_name'];
                   }
                   return buildListItem(
-                    primaryLanguage,
-                    secondaryLanguage,
-                    Colors.white,
-                    item['img'],
-                    (){
+                      primaryLanguage,
+                      secondaryLanguage,
+                      Colors.white,
+                      item['img'],
+                          (){
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -104,12 +104,12 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
   }
 
   Widget buildListItem(
-    String zhName,
-    String indName,
-    Color color,
-    String imagePath,
-    Function()? onTap,
-  ) {
+      String zhName,
+      String indName,
+      Color color,
+      String imagePath,
+      Function()? onTap,
+      ) {
     final double contextHeight = MediaQuery.of(context).size.height;
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
