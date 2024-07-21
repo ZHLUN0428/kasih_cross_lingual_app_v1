@@ -54,9 +54,10 @@ class _HomePageState extends State<HomePage> {
         'HOME_DISH_TXT'.tr(),
         'assets/backgrounds/Home_dish.png',
         () async {
-          Navigator.push(context,MaterialPageRoute(builder: (context) => FoodLayerPage()),);
-          // launchUrl(Uri.parse(
-          //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+          // Navigator.push(context,MaterialPageRoute(builder: (context) => FoodLayerPage(currentPage: widget.currentPage,)),);
+          Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
+
+          widget.currentPage.pagePush(context.widget, widgetHolder);
 
         }
       ]

@@ -2,10 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 class FoodDetailPage extends StatefulWidget {
   const FoodDetailPage({super.key, required this.foodRecipes});
-
   final Map<String, dynamic> foodRecipes;
 
   @override
@@ -13,6 +13,7 @@ class FoodDetailPage extends StatefulWidget {
 }
 
 class _FoodDetailPageState extends State<FoodDetailPage> {
+
   @override
   Widget build(BuildContext context) {
     double contextHeight = MediaQuery.of(context).size.height;
@@ -30,11 +31,11 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
       secondaryLanguage = widget.foodRecipes['ind_name'];
       primaryIngredient = widget.foodRecipes['ingredient'];
     }
+
     return Scaffold(
-      // backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.red,
-        toolbarHeight: contextHeight * 0.08,
+        toolbarHeight: MediaQuery.of(context).size.height * 0.08,
         flexibleSpace: Container(
           margin: EdgeInsets.only(top: contextHeight * 0.02),
           child: Container(
@@ -99,8 +100,8 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
                     await launchUrl(uri);
                   },
                   style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(Colors.yellow),
-                    minimumSize: WidgetStateProperty.all(Size(contextWidth * 0.5, contextHeight * 0.08)), // 设置按钮的宽度和高度
+                    backgroundColor: MaterialStateProperty.all(Colors.yellow),
+                    minimumSize: MaterialStateProperty.all(Size(contextWidth * 0.5, contextHeight * 0.08)), // 设置按钮的宽度和高度
                   ),
                   child: Text(
                     recipeTitle,

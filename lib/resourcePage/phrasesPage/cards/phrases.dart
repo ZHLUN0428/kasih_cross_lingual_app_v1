@@ -117,21 +117,21 @@ class _DailyPhrasesState extends State<Phrases> {
                 Text("TRANS_LANGUAGE_TAI".tr())
               ],
             ),
-            Column(
-              children: [
-                IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("hakka", swiperController.index);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-                Text("TRANS_LANGUAGE_HAK".tr())
-              ],
-            ),
+            // Column(
+            //   children: [
+            //     IconButton(
+            //       onPressed: () async {
+            //         playLanguageVoice("hakka", swiperController.index);
+            //       },
+            //       icon: const Icon(
+            //         Icons.volume_up,
+            //         color: Colors.red,
+            //         size: 36,
+            //       ),
+            //     ),
+            //     Text("TRANS_LANGUAGE_HAK".tr())
+            //   ],
+            // ),
           ],
         ),
       ],

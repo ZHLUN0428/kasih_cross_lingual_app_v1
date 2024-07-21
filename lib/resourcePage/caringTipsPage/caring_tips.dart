@@ -5,6 +5,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/caringTipsPage/book_selecti
 import 'package:url_launcher/url_launcher.dart';
 import '../../controls/control_page_and_auth.dart';
 import '../../functions/PDF_viewer_page.dart';
+import 'package:kasih_cross_lingual_app/homePage/foodlayer.dart';
 
 class CaringTips extends StatefulWidget {
   const CaringTips({super.key, required this.currentPage});
@@ -81,8 +82,11 @@ class _CaringTipsState extends State<CaringTips> {
         "HOME_DISH_TXT".tr(),
         "assets/backgrounds/Home_dish.png",
         () async {
-          launchUrl(Uri.parse(
-              "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+          // launchUrl(Uri.parse(
+          //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+          Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
+
+          widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ]
     ];

@@ -8,7 +8,8 @@ import 'fooddetail.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class FoodLayerPage extends StatefulWidget {
-  const FoodLayerPage({Key? key}) : super(key: key);
+  const FoodLayerPage({Key? key, required this.currentPage}) : super(key: key);
+  final IndexControl currentPage;
 
   @override
   State<FoodLayerPage> createState() => _FoodLayerPageState();
@@ -36,19 +37,19 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     final double listMargin = contextWidth * 0.04;
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.red,
-        toolbarHeight: MediaQuery.of(context).size.height * 0.08,
-        flexibleSpace: Container(
-          margin: EdgeInsets.only(top: contextHeight * 0.02),
-          child: Container(
-            alignment: Alignment.center,
-            child: const Image(
-              image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
-            ),
-          ),
-        ),
-      ),
+      // appBar: AppBar(
+      //   backgroundColor: Colors.red,
+      //   toolbarHeight: MediaQuery.of(context).size.height * 0.08,
+      //   flexibleSpace: Container(
+      //     margin: EdgeInsets.only(top: contextHeight * 0.02),
+      //     child: Container(
+      //       alignment: Alignment.center,
+      //       child: const Image(
+      //         image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
+      //       ),
+      //     ),
+      //   ),
+      // ),
       body: FutureBuilder<List<Map<String, dynamic>>>(
         future: _cardItems,
         builder: (context, snapshot) {
@@ -79,14 +80,19 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                     secondaryLanguage,
                     Colors.white,
                     item['img'],
-                    () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => FoodDetailPage(
-                          foodRecipes: item,
-                        ),
-                      ),
-                    ),
+                    (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => FoodDetailPage(foodRecipes: item,),
+                          ),
+                        );
+                      }
+                    // () {
+                    //   Widget widgetHolder =
+                    //       FoodDetailPage(currentPage: widget.currentPage,foodRecipes: item,);
+                    //   widget.currentPage.pagePush(context.widget, widgetHolder);
+                    // },
                   );
                 },
               ),
