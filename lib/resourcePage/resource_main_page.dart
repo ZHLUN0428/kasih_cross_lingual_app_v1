@@ -33,13 +33,15 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
             () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = MusicPlayer(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Navigator.push(context,MaterialPageRoute(builder: (context) => MusicPlayer()),);
+          // // 點擊卡片時，導航到目標頁面
+          // Widget itemHolder = MusicPlayer(
+          //   currentPage: widget.currentPage,
+          // );
+          // widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
+
       [
         "RES_MAIN_CARE".tr(),
         Colors.white,

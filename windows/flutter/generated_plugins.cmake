@@ -3,12 +3,10 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  audioplayers_windows
   connectivity_plus
   firebase_auth
   firebase_core
   pdfx
-  record_windows
   url_launcher_windows
 )
 

@@ -447,12 +447,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           "TRANS_LANGUAGE_TAI".tr(),
         ),
       ),
-      DropdownMenuItem<String>(
-        value: "hakka",
-        child: Text(
-          "TRANS_LANGUAGE_HAK".tr(),
-        ),
-      ),
+      // DropdownMenuItem<String>(
+      //   value: "hakka",
+      //   child: Text(
+      //     "TRANS_LANGUAGE_HAK".tr(),
+      //   ),
+      // ),
     ];
   }
 

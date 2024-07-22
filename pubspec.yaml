@@ -86,6 +86,7 @@ dependencies:
   card_swiper: ^3.0.1
   upgrader: ^9.0.0
   pdfx: ^2.4.0
+  youtube_player_iframe: ^4.0.4
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -143,6 +144,8 @@ flutter:
     - assets/resource/sentences_voice_data/medical/
     - assets/resource/sentences_voice_data/daily/
     - assets/developers/ # 人頭
+    - assets/recipe/
+    - assets/recipe.json
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -261,6 +261,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
                       setState(() {
                         _currentLanguageSelection = value.toString();
                         widget.currentPage.setLanguage(value.toString());
+                        widget.currentPage.currentLanguage(value.toString());
                       });
                     },
                   );
