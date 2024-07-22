@@ -1,13 +1,16 @@
 import 'dart:core';
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
+import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:record/record.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+import 'package:vibration/vibration.dart';
 
 class MusicPlayer extends StatefulWidget {
   const MusicPlayer({Key? key}) : super(key: key);
@@ -17,52 +20,115 @@ class MusicPlayer extends StatefulWidget {
 }
 
 class _song_pageState extends State<MusicPlayer> {
-  String currentLanguage = '國語';
-  List<String> dropdownItem = ['國語', '台語', '客語', '印尼語'];
+  final FocusNode _focusNode = FocusNode();
+  String currentLanguage = 'RES_CHINESE';
+  // List<String> dropdownItem = ['國語', '台語', '客語', '印尼語'];
+  List<String> dropdownItem = ['RES_CHINESE','RES_TAIWANESE','RES_ENGLISH','RES_INDONESIAN',];
+  List<String> languageIndex = ['zh','tai','en','id'];
   List<Map<String, String>> youtubeLinks = [];
   String inputSongName = "";
   TextEditingController textEditingController = TextEditingController();
   bool isRecord = false;
+  bool isMicPressed = false;
   late AudioPlayRecordController audioController;
   AudioEncoder encoder = AudioEncoder.wav;
   String base64String = "";
+  List<dynamic> songDetails = [];
+  final record = Record();
+  int recordNumber = 0;
+  int selectedLanguageIndex = 0;
+  final TranslationRecordControl translationControl = TranslationRecordControl();
 
-  Future<List<Map<String, String>>> searchYoutubeVideo(String songName, String apiKey) async {
-    final response = await http.get(
-      Uri.parse('https://www.googleapis.com/youtube/v3/search?part=snippet&q=$songName&type=video&key=$apiKey'),
-    );
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> data = json.decode(response.body);
-      final items = data['items'];
 
-      if (items != null && items.isNotEmpty) {
-        List<Map<String, String>> videoDetails = [];
-        for (var item in items) {
-          final videoId = item['id']['videoId'];
-          final title = item['snippet']['title'];
-          videoDetails.add({
-            'title': title,
-            'url': 'https://www.youtube.com/watch?v=$videoId',
-          });
-          if (videoDetails.length == 10) break; // 只返回前10个视频链接
-        }
-        return videoDetails;
+
+  void _toggleMic() async {
+    setState(() {
+      isMicPressed = !isMicPressed;
+      print("isMicPressed is $isMicPressed");
+    });
+    if (!isRecord) {
+      // Start recording
+      setState(() {
+        isRecord = true;
+      });
+
+      bool? hasVibrator = await Vibration.hasVibrator();
+      if (hasVibrator == true) {
+        Vibration.vibrate(duration: 10, amplitude: 255);
+      }
+
+      if (await record.hasPermission()) {
+        Directory tempDir = await getTemporaryDirectory();
+        audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
+        recordNumber++;
+
+        await record.start(
+          numChannels: 1,
+          path: audioController.getCurrentAudioPath(),
+          encoder: encoder,
+          bitRate: 128000,
+          samplingRate: 16000,
+        );
+        setState(() {
+          isRecord = true;
+        });
+      }
+    } else {
+      // Stop recording and process
+      setState(() {
+        isRecord = false;
+      });
+
+      bool? hasVibrator = await Vibration.hasVibrator();
+      if (hasVibrator == true) {
+        Vibration.vibrate(duration: 10, amplitude: 255);
+      }
+
+      await record.stop();
+      var fileBytes = await File(audioController.getCurrentAudioPath()).readAsBytes();
+      audioController.setBase64String(base64Encode(fileBytes));
+      isRecord = false;
+
+      audioController.setfromLanguage(languageIndex[selectedLanguageIndex]);
+      audioController.setToLanguage(languageIndex[selectedLanguageIndex]);
+
+      List<String> value = await audioController.recognitionCurrentString(translationControl, noTts: true);
+      if (value[0].isNotEmpty) {
+        setState(()  {
+          textEditingController.text = value[0].toLowerCase();
+          inputSongName = textEditingController.text;
+          // print("87");
+          // print(inputSongName);
+          // print(currentLanguage);
+        });
+        songDetails = await getSongName(inputSongName, currentLanguage);
+        setState(() {
+
+        });
+      }
+      else{
+        return;
       }
     }
-    return []; // 返回空列表表示未找到相关视频
   }
 
   @override
   void initState() {
     super.initState();
+    audioController = AudioPlayRecordController(refresh);
     if (Platform.isIOS) {
       encoder = AudioEncoder.pcm16bit;
     } else {
       encoder = AudioEncoder.wav;
     }
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   FocusScope.of(context).requestFocus(_focusNode);
+    // });
   }
-
+  void refresh() {
+    setState(() {});
+  }
   @override
   Widget build(BuildContext context) {
     final record = Record();
@@ -71,16 +137,16 @@ class _song_pageState extends State<MusicPlayer> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.red,
-        toolbarHeight: MediaQuery.of(context).size.height*0.08,
+        toolbarHeight: MediaQuery.of(context).size.height * 0.08,
         flexibleSpace: Container(
-            margin: EdgeInsets.only(top: contextHeight * 0.02),
-            child: Container(
-                alignment: Alignment.center,
-                child: const Image(
-                    image: AssetImage(
-                        "assets/backgrounds/Home_KasihLogo.png"))
-              //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
-            )),
+          margin: EdgeInsets.only(top: contextHeight * 0.02),
+          child: Container(
+            alignment: Alignment.center,
+            child: const Image(
+              image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
+            ),
+          ),
+        ),
       ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
@@ -91,27 +157,46 @@ class _song_pageState extends State<MusicPlayer> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const Text(
-                "這裡提供點歌功能",
-                style: TextStyle(fontSize: 24.0),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.01,
               ),
-              SizedBox(height: MediaQuery.of(context).size.height * 0.02),
+              Container(
+                height: 210,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage('assets/backgrounds/Song_Logo_2.png'),
+                  ),
+                ),
+                child: const Center(
+                  child: CircleAvatar(
+                    radius: 79,
+                    foregroundImage:
+                    AssetImage('assets/backgrounds/Song_Logo_1.png'),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.01,
+              ),
               DropdownButton<String>(
                 value: currentLanguage,
                 onChanged: (String? newValue) {
                   setState(() {
                     currentLanguage = newValue!;
                     print("currentLanguage : $currentLanguage");
+                    selectedLanguageIndex = dropdownItem.indexWhere((item) => item == newValue);
                   });
                 },
                 items: dropdownItem.map((String item) {
                   return DropdownMenuItem<String>(
                     value: item,
-                    child: Text(item),
+                    child: Text(item.tr()),
                   );
                 }).toList(),
               ),
-              SizedBox(height: MediaQuery.of(context).size.height * 0.03),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.01,
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -136,20 +221,9 @@ class _song_pageState extends State<MusicPlayer> {
                           onSubmitted: (value) async {
                             FocusManager.instance.primaryFocus?.unfocus();
                             inputSongName = value;
-                            if (inputSongName.isNotEmpty) {
-                              String apiKey = 'AIzaSyDpwZwvyId_7CeqjgtY_vd0ReNFSLPCBNg';
-                              List<Map<String, String>> links = await searchYoutubeVideo(inputSongName, apiKey);
-
-                              setState(() {
-                                youtubeLinks = links;
-                              });
-                              //以下是驗證回傳網址，判斷用
-                              if (youtubeLinks.isNotEmpty) {
-                                print("Success : $youtubeLinks");
-                              } else {
-                                print("Cannot find youtubelink");
-                              }
-                            }
+                            print(inputSongName);
+                            print(currentLanguage);
+                            songDetails = await getSongName(inputSongName, currentLanguage);
                           },
                         ),
                       ),
@@ -157,50 +231,124 @@ class _song_pageState extends State<MusicPlayer> {
                   ),
                   SizedBox(width: MediaQuery.of(context).size.width * 0.01),
                   ElevatedButton(
-                    onPressed: () async {
-                      if (isRecord == false) {
-                        setState(() {
-                          isRecord = true;
-                        });
-                        if (await record.hasPermission()) {
-                          Directory tempDir = await getTemporaryDirectory();
-                          audioController.setAudioPath('${tempDir.path}/record/output.wav');
-                          debugPrint(audioController.getCurrentAudioPath());
-
-                          await record.start(
-                            numChannels: 1,
-                            path: audioController.getCurrentAudioPath(),
-                            encoder: encoder,
-                            bitRate: 128000,
-                            samplingRate: 16000,
-                          );
-                          setState(() {
-                            isRecord = true;
-                          });
-                        }
-                      } else {
-                        setState(() {
-                          isRecord = false;
-                        });
-                        await record.stop();
-                      }
-                    },
+                    onPressed: _toggleMic,
                     child: Icon(
                       Icons.record_voice_over,
-                      color: isRecord ? Colors.red : Colors.blue,
+                      color: isMicPressed ? Colors.red : Colors.blue,
                     ),
                   ),
                   const SizedBox(width: 10.0),
                 ],
               ),
-              const SizedBox(height: 30.0),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
+                child: Row(
+                  children: [
+                    IndexControl.languageTag == 'zh'?
+                    GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          textEditingController.text = "等你重回";
+                          inputSongName = textEditingController.text;
+                        });
+                        songDetails = await getSongName(inputSongName, "RES_TAIWANESE");
+                        setState(() {});
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.blueGrey.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          "等你重回",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ):GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          textEditingController.text = "Salam Alaikum";
+                          inputSongName = textEditingController.text;
+                        });
+                        songDetails = await getSongName(inputSongName, "RES_INDONESIAN");
+                        setState(() {});
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.blueGrey.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          "Salam Alaikum",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.01,
+                    ),
+                    IndexControl.languageTag == 'zh'?
+                    GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          textEditingController.text = "雨之勃露斯";
+                          inputSongName = textEditingController.text;
+                        });
+                        songDetails = await getSongName(inputSongName, "RES_TAIWANESE");
+                        setState(() {});
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.blueGrey.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          "雨之勃露斯",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ):Container(),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.01,
+                    ),
+                    IndexControl.languageTag == 'zh'?
+                    GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          textEditingController.text = "暖暖";
+                          inputSongName = textEditingController.text;
+                        });
+                        songDetails = await getSongName(inputSongName, "RES_CHINESE");
+                        setState(() {});
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.blueGrey.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          "暖暖",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ):Container(),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.02,
+              ),
               Container(
                 alignment: Alignment.center,
                 child: Container(
                   margin: EdgeInsets.only(
                       left: MediaQuery.of(context).size.width * 0.03,
                       right: MediaQuery.of(context).size.width * 0.03),
-                  height: MediaQuery.of(context).size.height * 0.5,
+                  height: MediaQuery.of(context).size.height * 0.45,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
                   ),
@@ -208,15 +356,18 @@ class _song_pageState extends State<MusicPlayer> {
                     separatorBuilder: (context, index) => SizedBox(
                       height: MediaQuery.of(context).size.height * 0.01,
                     ),
-                    itemCount: youtubeLinks.length,
+                    itemCount: songDetails.length,
                     itemBuilder: (context, index) {
+                      final song = songDetails[index];
                       return Card(
+                        color: Colors.blueGrey.withOpacity(0.9),
                         child: ListTile(
-                          title: Text(youtubeLinks[index]['title']!),
-                          subtitle: Text(youtubeLinks[index]['url']!),
+                          title: Text(song['song_name'] ?? '未知歌曲',style: TextStyle(color: Colors.white),),
+                          subtitle: Text('歌手: ${song['artist'] ?? '未知歌手'}',style: TextStyle(color: Colors.white),),
+                          trailing: Image.asset('assets/backgrounds/test.png',width: 100,height: 100,),
+                          // trailing: Text('流行度: ${song['popularity'] ?? '未知'}',style: TextStyle(color: Colors.white),),
                           onTap: () async {
-                            final uri = Uri.parse(youtubeLinks[index]['url']!);
-                            print("uri $uri");
+                            final uri = Uri.parse('https://www.youtube.com/watch?v='+song['url']);
                             await launchUrl(uri);
                           },
                         ),
@@ -230,5 +381,57 @@ class _song_pageState extends State<MusicPlayer> {
         ),
       ),
     );
+  }
+
+
+
+  Future getSongName(String songName,String language) async {
+    String chinese = "RES_CHINESE".tr();
+    String taiwanese = "RES_TAIWANESE".tr();
+    String indonesian = "RES_INDONESIAN".tr();
+    String english = "RES_ENGLISH".tr();
+    if (language.tr() == chinese) {
+      language = 'MA';
+    } else if (language.tr() == taiwanese) {
+      language = 'TA';
+    } else if (language.tr() == english) {
+      language = '';
+    } else if (language.tr() == indonesian) {
+      language = 'IND';
+    } else {
+      language = '';
+    }
+    print("songName is $songName");
+    print("language is $language");
+    // if (textEditingController == null || textEditingController.text.isEmpty) return;
+    final url = Uri.parse('http://140.116.245.149:8862/get_song_details');
+
+
+    print("hi");
+    try {
+      final response = await http.post(
+        url,
+        headers: {"Content-Type": "application/json"},
+          body: json.encode({
+            'song_name': songName,
+            'language_code': language,
+          })
+      );
+      print("response.statusCode is ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        // 成功，解析返回的数据
+        final data = jsonDecode(response.body);
+        print('歌曲相關資訊: $data');
+        print(data.runtimeType);
+        return data;
+      } else {
+        // 失败，处理错误
+        final error = jsonDecode(response.body);
+        print('錯誤: ${error['error']}');
+      }
+    } catch (e) {
+      print('请求错误: $e');
+    }
   }
 }

@@ -78,17 +78,17 @@ class _CaringTipsState extends State<CaringTips> {
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
-      [
-        "HOME_DISH_TXT".tr(),
-        "assets/backgrounds/Home_dish.png",
-        () async {
-          // launchUrl(Uri.parse(
-          //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
-          Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
-
-          widget.currentPage.pagePush(context.widget, widgetHolder);
-        }
-      ]
+      // [
+      //   "HOME_DISH_TXT".tr(),
+      //   "assets/backgrounds/Home_dish.png",
+      //   () async {
+      //     // launchUrl(Uri.parse(
+      //     //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+      //     Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
+      //
+      //     widget.currentPage.pagePush(context.widget, widgetHolder);
+      //   }
+      // ]
     ];
 
     List<Widget> body = [

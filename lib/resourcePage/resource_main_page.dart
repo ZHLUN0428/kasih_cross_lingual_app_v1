@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/live_learn_area.dart';
 
+import '../homePage/foodlayer.dart';
 import 'socialResourcesPage/social_resources.dart';
 import 'phrasesPage/useful_phrases.dart';
 import 'sentencePage/sentece_page.dart';
@@ -29,55 +31,72 @@ class _ResourcePageState extends State<ResourcePage> {
     // 改成用這邊新增
     List<List<dynamic>> cardItems = [
       [
+        "RES_LIVE_LEARN_AREA".tr(),
+        Colors.white,
+        "assets/backgrounds/learning.png",
+            () {
+              Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
+
+              widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
+      [
+        "HOME_DISH_TXT".tr(),
+        Colors.white,
+        "assets/backgrounds/foodrecipe.png",
+            () async {
+          // launchUrl(Uri.parse(
+          //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+          Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
+
+          widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
+      [
         "RES_MUSIC_PLAYER".tr(),
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
             () {
           Navigator.push(context,MaterialPageRoute(builder: (context) => MusicPlayer()),);
-          // // 點擊卡片時，導航到目標頁面
-          // Widget itemHolder = MusicPlayer(
-          //   currentPage: widget.currentPage,
-          // );
-          // widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
 
-      [
-        "RES_MAIN_CARE".tr(),
-        Colors.white,
-        "assets/backgrounds/caring_tips.png",
-        () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = CaringTips(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_MAIN_PHRASES".tr(),
-        Colors.white,
-        "assets/backgrounds/useful_phrases.png",
-        () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = UsefulPhrases(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_SENTENCE_TXT".tr(),
-        Colors.white,
-        "assets/backgrounds/useful_phrases.png",
-        () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = Sentences(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
+      // [
+      //   "RES_MAIN_CARE".tr(),
+      //   Colors.white,
+      //   "assets/backgrounds/caring_tips.png",
+      //   () {
+      //     // 點擊卡片時，導航到目標頁面
+      //     Widget itemHolder = CaringTips(
+      //       currentPage: widget.currentPage,
+      //     );
+      //     widget.currentPage.pagePush(context.widget, itemHolder);
+      //   }
+      // ],
+      // [
+      //   "RES_MAIN_PHRASES".tr(),
+      //   Colors.white,
+      //   "assets/backgrounds/useful_phrases.png",
+      //   () {
+      //     // 點擊卡片時，導航到目標頁面
+      //     Widget itemHolder = UsefulPhrases(
+      //       currentPage: widget.currentPage,
+      //     );
+      //     widget.currentPage.pagePush(context.widget, itemHolder);
+      //   }
+      // ],
+      // [
+      //   "RES_SENTENCE_TXT".tr(),
+      //   Colors.white,
+      //   "assets/backgrounds/useful_phrases.png",
+      //   () {
+      //     // 點擊卡片時，導航到目標頁面
+      //     Widget itemHolder = Sentences(
+      //       currentPage: widget.currentPage,
+      //     );
+      //     widget.currentPage.pagePush(context.widget, itemHolder);
+      //   }
+      // ],
       [
         "RES_MAIN_SOCIAL".tr(),
         Colors.white,
@@ -148,6 +167,7 @@ class _ResourcePageState extends State<ResourcePage> {
                 child: Center(
                   child: Text(
                     title,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 24 / textScale, // text size
                       color: Colors.black, //text color

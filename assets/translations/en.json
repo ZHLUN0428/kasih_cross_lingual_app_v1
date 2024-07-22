@@ -185,5 +185,10 @@
   "RES_SENTENCE_FUN_SOCIAL": "Social activities",
   "RES_SENTENCE_FUN_SPORTS": "Sports",
   "RES_SENTENCE_OTHER": "Other sentences",
-  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!"
+  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!",
+  "RES_LIVE_LEARN_AREA": "Living and learning area",
+  "RES_CHINESE": "Chinese",
+  "RES_TAIWANESE": "Taiwanese",
+  "RES_ENGLISH": "English",
+  "RES_INDONESIAN": "Indonesian"
 }

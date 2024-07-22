@@ -185,5 +185,10 @@
   "RES_SENTENCE_FUN_LEISURE": "休閒娛樂活動",
   "RES_SENTENCE_FUN_SOCIAL": "社交活動",
   "RES_SENTENCE_FUN_SPORTS": "運動",
-  "RES_SENTENCE_OTHER": "其他句子"
+  "RES_SENTENCE_OTHER": "其他句子",
+  "RES_LIVE_LEARN_AREA": "生活照護學習",
+  "RES_CHINESE": "國語",
+  "RES_TAIWANESE": "台語",
+  "RES_ENGLISH": "英語",
+  "RES_INDONESIAN": "印尼語"
 }
