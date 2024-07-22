@@ -18,8 +18,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
   Widget build(BuildContext context) {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
-    String foodTitle =
-    IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
+    String foodTitle = IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
     String ingredientTitle = IndexControl.languageTag == 'zh' ? '成分' : 'Elemen';
     String recipeTitle =
     IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
@@ -60,7 +59,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
               ),
               SizedBox(height: contextHeight * 0.02),
               Text(
-                'Name',
+                foodTitle,
                 style: TextStyle(
                     fontSize: contextHeight * 0.03,
                     fontWeight: FontWeight.bold),
@@ -78,7 +77,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
               ),
               SizedBox(height: contextHeight * 0.02),
               Text(
-                'Ingredient',
+                ingredientTitle,
                 style: TextStyle(
                     fontSize: contextHeight * 0.03,
                     fontWeight: FontWeight.bold),

@@ -184,5 +184,10 @@
   "RES_SENTENCE_FUN_LEISURE": "Kegiatan rekreasi dan hiburan",
   "RES_SENTENCE_FUN_SOCIAL": "Aktivitas Sosial",
   "RES_SENTENCE_FUN_SPORTS": "Olahraga",
-  "RES_SENTENCE_OTHER": "Lainnya"
+  "RES_SENTENCE_OTHER": "Lainnya",
+  "RES_LIVE_LEARN_AREA": "Area hidup dan belajar",
+  "RES_CHINESE": "Mandarin",
+  "RES_TAIWANESE": "orang Taiwan",
+  "RES_ENGLISH": "Bahasa inggris",
+  "RES_INDONESIAN": "bahasa Indonesia"
 }
