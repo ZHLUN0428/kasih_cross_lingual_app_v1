@@ -36,6 +36,7 @@ class _FavoritePageState extends State<FavoritePage> {
     for (int i = 0; i < starredTranslations.length; i++) {
       favoriteItems.add(IndexedTranslationRecord(i, starredTranslations[i]));
     }
+    favoriteItems = favoriteItems.reversed.toList();
     setState(() {});
   }
 
