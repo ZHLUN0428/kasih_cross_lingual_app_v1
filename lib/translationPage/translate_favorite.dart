@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class IndexedTranslationRecord {
   final int index;
@@ -47,17 +48,16 @@ class _FavoritePageState extends State<FavoritePage> {
   void showAlertDialog(BuildContext context, int index, String inputName) {
     // Init
     AlertDialog dialog = AlertDialog(
-      title:  Text("TRANS_FAVORITE_DELETE_DIALOG_TITLE".tr()),
-      content:  Text(
-          "TRANS_FAVORITE_DELETE_DIALOG_BODY".tr()),
+      title: Text("TRANS_FAVORITE_DELETE_DIALOG_TITLE".tr()),
+      content: Text("TRANS_FAVORITE_DELETE_DIALOG_BODY".tr()),
       actions: [
         ElevatedButton(
-            child:  Text("ALERT_CANCEL".tr()),
+            child: Text("ALERT_CANCEL".tr()),
             onPressed: () {
               Navigator.pop(context);
             }),
         ElevatedButton(
-            child:  Text("ALERT_DELETE".tr()),
+            child: Text("ALERT_DELETE".tr()),
             onPressed: () {
               deleteItem(index);
               widget.translationControl.removeStarred(inputName);
@@ -85,7 +85,7 @@ class _FavoritePageState extends State<FavoritePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title:  Text(
+        title: Text(
           'TRANS_FAVORITE_APPBAR'.tr(),
           style: const TextStyle(
             color: Colors.white,
@@ -94,118 +94,131 @@ class _FavoritePageState extends State<FavoritePage> {
         centerTitle: true,
         backgroundColor: Colors.red,
       ),
-      body: Column(
-        children: <Widget>[
-          favoriteItems.isEmpty
-              ?  Expanded(
-                  child: Center(
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        "TRANS_NO_FAVORITE".tr(),
-                        textAlign: TextAlign.center,
+      body: Padding(
+        padding: EdgeInsets.only(top: contextHeight * 0.02), // Margin from the top of AppBar
+        child: Column(
+          children: <Widget>[
+            favoriteItems.isEmpty
+                ? Expanded(
+                    child: Center(
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Text(
+                          "TRANS_NO_FAVORITE".tr(),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
-                  ),
-                )
-              : Expanded(
-                  child: ListView.separated(
-                    separatorBuilder: (context, index) => SizedBox(
-                      height: contextHeight * 0.02,
-                    ),
-                    itemCount: favoriteItems.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      IndexedTranslationRecord indexedRecord = favoriteItems[index];
-                      TranslationRecord record = indexedRecord.record;
-                      return IntrinsicHeight(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey),
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                          padding: EdgeInsets.only(
-                            top: contextHeight * 0.01,
-                            bottom: contextHeight * 0.01,
-                            left: contextWidth * 0.05,
-                            right: contextWidth * 0.05,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                record.input,
-                                style: TextStyle(
-                                  fontSize: 20.0 / textScale,
-                                ),
+                  )
+                : Expanded(
+                    child: ListView.separated(
+                      separatorBuilder: (context, index) => SizedBox(
+                        height: contextHeight * 0.02,
+                      ),
+                      itemCount: favoriteItems.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        IndexedTranslationRecord indexedRecord = favoriteItems[index];
+                        TranslationRecord record = indexedRecord.record;
+                        return Padding(
+                          padding: EdgeInsets.symmetric(horizontal: contextWidth * 0.03), // Add margin from the sides
+                          child: IntrinsicHeight(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.grey),
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
-                              Container(
-                                margin: EdgeInsets.only(top: contextHeight * 0.01),
-                                child: Text(
-                                  record.translatedText,
-                                  style: TextStyle(
-                                    fontSize: 16.0 / textScale,
-                                    color: Colors.black,
-                                  ),
-                                ),
+                              margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.03), // Add margin inside the border
+                              padding: EdgeInsets.only(
+                                top: contextHeight * 0.01,
+                                bottom: contextHeight * 0.01,
+                                left: contextWidth * 0.05,
+                                right: contextWidth * 0.05,
                               ),
-                              Row(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Spacer(),
-                                  InkWell(
-                                    customBorder: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    onTap: () {
-                                      widget.translationControl.play(indexedRecord.index);
-                                      print("index: $index");
-                                    },
-                                    splashColor: Colors.pink[50],
-                                    child: Icon(
-                                      Icons.volume_up,
-                                      color: Colors.red[200],
+                                  Text(
+                                    record.input,
+                                    style: TextStyle(
+                                      fontSize: 20.0 / textScale,
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  InkWell(
-                                    customBorder: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    onTap: () {
-                                      Clipboard.setData(ClipboardData(
-                                        text: record.translatedText,
-                                      ));
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('TRANS_COPY_MESSAGE'.tr())),
-                                      );
-                                    },
-                                    child: Icon(
-                                      Icons.copy,
-                                      color: Colors.red[200],
+                                  Container(
+                                    margin: EdgeInsets.only(top: contextHeight * 0.01),
+                                    child: Text(
+                                      record.translatedText,
+                                      style: TextStyle(
+                                        fontSize: 16.0 / textScale,
+                                        color: Colors.black,
+                                      ),
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  InkWell(
-                                    customBorder: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    onTap: () {
-                                      showAlertDialog(context, index, record.input);
-                                    },
-                                    child: Icon(
-                                      Icons.delete_outline,
-                                      color: Colors.red[200],
-                                    ),
+                                  Row(
+                                    children: [
+                                      const Spacer(),
+                                      InkWell(
+                                        customBorder: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                        onTap: () {
+                                          widget.translationControl.play(indexedRecord.index);
+                                          print("index: $index");
+                                        },
+                                        splashColor: Colors.pink[50],
+                                        child: Icon(
+                                          Icons.volume_up,
+                                          color: Colors.red[200],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      InkWell(
+                                        customBorder: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                        onTap: () {
+                                          Clipboard.setData(ClipboardData(
+                                            text: record.translatedText,
+                                          ));
+                                          Fluttertoast.showToast(
+                                            msg: 'TRANS_COPY_MESSAGE'.tr(),
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.BOTTOM,
+                                            timeInSecForIosWeb: 1,
+                                            backgroundColor: Color.fromARGB(255, 104, 103, 103),
+                                            textColor: Colors.white,
+                                            fontSize: 16.0,
+                                          );
+                                        },
+                                        child: Icon(
+                                          Icons.copy,
+                                          color: Colors.red[200],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      InkWell(
+                                        customBorder: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                        onTap: () {
+                                          showAlertDialog(context, index, record.input);
+                                        },
+                                        child: Icon(
+                                          Icons.delete_outline,
+                                          color: Colors.red[200],
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
-                            ],
+                            ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
-                ),
-        ],
+          ],
+        ),
       ),
     );
   }

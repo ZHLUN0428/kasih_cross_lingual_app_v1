@@ -7,6 +7,7 @@ import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/socket_tts.dart';
 import 'mi2sApis/translate.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 //initial dropdown_menu content,left right list are both same
 
@@ -401,8 +402,14 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                           text: widget.translationControl
                                               .getItem(reverseIndex)
                                               .translatedText));
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('TRANS_COPY_MESSAGE'.tr())),
+                                      Fluttertoast.showToast(
+                                        msg: 'TRANS_COPY_MESSAGE'.tr(),
+                                        toastLength: Toast.LENGTH_SHORT,
+                                        gravity: ToastGravity.BOTTOM,
+                                        timeInSecForIosWeb: 1,
+                                        backgroundColor: Color.fromARGB(255, 104, 103, 103),
+                                        textColor: Colors.white,
+                                        fontSize: 16.0
                                       );
                                     },
                                     splashColor: Colors.pink[50],
