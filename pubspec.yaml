@@ -30,6 +30,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 # TODO: 如果要加入任何東西都應該要在這裡加入
 dependencies:
+  fluttertoast: ^8.0.8
   syncfusion_flutter_pdf: 25.2.7
   open_filex: 4.4.0
   flutter:

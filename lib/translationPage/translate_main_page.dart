@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
 import 'mi2sApis/socket_tts.dart';
 import 'mi2sApis/translate.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 //initial dropdown_menu content,left right list are both same
 
@@ -321,7 +323,16 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
                   ),
-                  child: ListView.separated(
+                  child: widget.translationControl.length()==0
+                  ?
+                     Center(
+                      child: Text(
+                        'TRANS_NO_TRANSLATION_HISTORY'.tr(),
+                        style: const TextStyle(fontSize: 18, color: Colors.grey),
+                      ),
+                    )
+                  :
+                  ListView.separated(
                     separatorBuilder: (context, index) => SizedBox(
                       height: contextHeight * 0.02,
                     ),
@@ -370,40 +381,63 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 children: [
                                   const Spacer(),
                                   InkWell(
-                                      customBorder: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      onTap: () {
-                                        widget.translationControl
-                                            .play(reverseIndex);
-                                        print(widget
-                                            .translationControl
-                                            .translationHistory[reverseIndex]
-                                            .input);
-                                      },
-                                      splashColor: Colors.pink[50],
-                                      child: Icon(
-                                        Icons.volume_up,
-                                        color: Colors.red[200],
-                                      )),
+                                    customBorder: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    onTap: () {
+                                      widget.translationControl.play(reverseIndex);
+                                    },
+                                    splashColor: Colors.pink[50],
+                                    child: Icon(
+                                      Icons.volume_up,
+                                      color: Colors.red[200],
+                                    ),
+                                  ),
                                   InkWell(
-                                      customBorder: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      onTap: () {
-                                        setState(() {
-                                          widget.translationControl
-                                              .togglestarIcon(reverseIndex);
-                                          print("reverseIndex:$reverseIndex");
-                                        });
-                                      },
-                                      child: Icon(
-                                        widget.translationControl
-                                                .isStarred(reverseIndex)
-                                            ? Icons.grade_sharp
-                                            : Icons.grade_outlined,
-                                        color: Colors.red[200],
-                                      )),
+                                    customBorder: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    onTap: () {
+                                      Clipboard.setData(ClipboardData(
+                                          text: widget.translationControl
+                                              .getItem(reverseIndex)
+                                              .translatedText));
+                                      Fluttertoast.showToast(
+                                        msg: 'TRANS_COPY_MESSAGE'.tr(),
+                                        toastLength: Toast.LENGTH_SHORT,
+                                        gravity: ToastGravity.BOTTOM,
+                                        timeInSecForIosWeb: 1,
+                                        backgroundColor: Color.fromARGB(255, 104, 103, 103),
+                                        textColor: Colors.white,
+                                        fontSize: 16.0
+                                      );
+                                    },
+                                    splashColor: Colors.pink[50],
+                                    child: Icon(
+                                      Icons.copy,
+                                      color: Colors.red[200],
+                                    ),
+                                  ),
+                                  InkWell(
+                                    customBorder: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    onTap: () {
+                                      setState(() {
+                                        widget.translationControl.togglestarIcon(reverseIndex,existInStarred: widget.translationControl.isRecordStarred(widget.translationControl
+                                        .getItem(reverseIndex)
+                                        .input));
+                                      });
+                                    },
+                                    child: Icon(
+                                      widget.translationControl.isRecordStarred(widget.translationControl
+                                      .getItem(reverseIndex)
+                                      .input)
+                                          ? Icons.grade_sharp
+                                          : Icons.grade_outlined,
+                                      color: Colors.red[200],
+                                    ),
+                                  ),
                                 ],
                               ),
                             ],

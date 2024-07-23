@@ -183,12 +183,13 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                       });
                                     },
                                     child: Icon(
-                                      widget.translationControl
-                                              .isStarred(reverseIndex)
+                                      widget.translationControl.isRecordStarred(widget.translationControl
+                                      .getItem(reverseIndex)
+                                      .input)
                                           ? Icons.grade_sharp
                                           : Icons.grade_outlined,
                                       color: Colors.red[200],
-                                    )),
+                                    ),),
                               ],
                             )
                           ],
