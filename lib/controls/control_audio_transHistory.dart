@@ -1,5 +1,7 @@
 // ignore_for_file: file_names
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -22,23 +24,82 @@ class TranslationRecord {
     required this.audioPath,
     this.isStarred = false,
   });
+
+  // Method to convert TranslationRecord to a JSON string
+  Map<String, dynamic> toJson() {
+    return {
+      'input': input,
+      'translatedText': translatedText,
+      'targetLanguage': targetLanguage,
+      'audioPath': audioPath,
+      'isStarred': isStarred,
+    };
+  }
+
+  // Method to create a TranslationRecord from a JSON string
+  factory TranslationRecord.fromJson(Map<String, dynamic> json) {
+    return TranslationRecord(
+      input: json['input'],
+      translatedText: json['translatedText'],
+      targetLanguage: json['targetLanguage'],
+      audioPath: json['audioPath'],
+      isStarred: json['isStarred'],
+    );
+  }
 }
 
 class TranslationRecordControl {
   List<TranslationRecord> translationHistory = [];
+  List<TranslationRecord> starredTranslations = [];
   String currentInput = "";
   String currentTranslation = "";
-  //use to change the star icon state
+
+  TranslationRecordControl() {
+    loadStarredTranslations();
+  }
 
   void setStarred(int index, bool isStarred) {
     if (index >= 0 && index < translationHistory.length) {
       translationHistory[index].isStarred = isStarred;
+      if (isStarred) {
+        addStarred(translationHistory[index]);
+      } else {
+        removeStarred(translationHistory[index].input);
+      }
     }
   }
 
-  void togglestarIcon(int index) {
+  void togglestarIcon(int index,{bool existInStarred=false}) {
     debugPrint(index.toString());
-    translationHistory[index].isStarred = !translationHistory[index].isStarred;
+    if(!translationHistory[index].isStarred&&existInStarred){
+      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+    }
+    if (!translationHistory[index].isStarred) {
+      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+      addStarred(translationHistory[index]);
+    } else {
+      removeStarred(translationHistory[index].input);
+    }
+  }
+
+  void addStarred(TranslationRecord record) {
+    if (!starredTranslations.any((r) => r.input == record.input)) {
+      starredTranslations.add(record);
+      saveStarredTranslations();
+    }
+  }
+
+  void removeStarred(String input) {
+    starredTranslations.removeWhere((record) => record.input == input);
+    int index = translationHistory.indexWhere((record) => record.input == input);
+    if (index != -1) {
+      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+    }
+    saveStarredTranslations();
+  }
+
+  bool isRecordStarred(String input) {
+    return starredTranslations.any((record) => record.input == input);
   }
 
   void setCurrentInput(String input) {
@@ -60,6 +121,9 @@ class TranslationRecordControl {
   void append(TranslationRecord record) {
     debugPrint(translationHistory.length.toString());
     translationHistory.add(record);
+    if (record.isStarred) {
+      addStarred(record);
+    }
   }
 
   int length() {
@@ -68,9 +132,6 @@ class TranslationRecordControl {
 
   void play(int index) async {
     final audioPlayer = AudioPlayer();
-    // print("------------------------------");
-    // print(translationHistory[index].audioPath);
-    // print("------------------------------");
     if (Platform.isIOS) {
       audioPlayer.play(DeviceFileSource(translationHistory[index].audioPath));
     } else if (Platform.isAndroid) {
@@ -85,11 +146,37 @@ class TranslationRecordControl {
   }
 
   void remove(int index) {
-    translationHistory.removeAt(index);
+    if (index >= 0 && index < translationHistory.length) {
+      removeStarred(translationHistory[index].input);
+      translationHistory.removeAt(index);
+    }
   }
 
-  bool isStarred(index) {
+  bool isStarred(int index) {
     return translationHistory[index].isStarred;
+  }
+
+  Future<void> saveStarredTranslations() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    List<String> jsonList = starredTranslations.map((record) => jsonEncode(record.toJson())).toList();
+    prefs.setStringList('starredTranslations', jsonList);
+  }
+
+  Future<void> loadStarredTranslations() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    List<String>? jsonList = prefs.getStringList('starredTranslations');
+    if (jsonList != null) {
+      starredTranslations = jsonList.map((jsonString) => TranslationRecord.fromJson(jsonDecode(jsonString))).toList();
+      // Ensure all starred translations are marked as starred in the main history
+      for (var starred in starredTranslations) {
+        int index = translationHistory.indexWhere((record) => record.input == starred.input);
+        if (index != -1) {
+          translationHistory[index].isStarred = true;
+        } else {
+          // translationHistory.add(starred);
+        }
+      }
+    }
   }
 }
 
