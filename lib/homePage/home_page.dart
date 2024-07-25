@@ -9,7 +9,7 @@ import '../resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
 import '../resourcePage/liveLearningPage/caringTipsPage/book_selection.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
-import '../resourcePage/recipePage/foodlayer.dart';
+import '../resourcePage/recipePage/food_layer.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;

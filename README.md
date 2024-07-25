@@ -1,16 +1,21 @@
 # kasih_cross_lingual_app
 
-A new Flutter project.
+An app providing comprehensive assistance for caregivers to support the elderly.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Google store:
+https://play.google.com/store/apps/details?id=com.ilovetogether.kasih_cross_lingual_app&hl=zh_TW
+App store:
+https://apps.apple.com/tw/app/kasih-%E5%8D%A1%E6%B0%B4/id6469258149
 
-A few resources to get you started if this is your first Flutter project:
+## API location
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Use docker to open.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. musicPlayer
+   149 mi2s
+   /home/mi2s/kasih_diange/app.py
+2. translation
+   157 Joshua
+   /home/Joshua/Translation_project/indonesian_translate_api/app.py

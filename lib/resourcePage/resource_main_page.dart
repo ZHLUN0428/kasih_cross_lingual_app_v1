@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
 
-import 'recipePage/foodlayer.dart';
+import 'recipePage/food_layer.dart';
 import 'socialResourcesPage/social_resources.dart';
 import 'decreePage/decree_page.dart';
 import 'musicPlayerPage/music_player.dart';

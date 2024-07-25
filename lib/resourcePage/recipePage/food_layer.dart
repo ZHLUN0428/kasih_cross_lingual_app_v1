@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // import 'package:easy_localization/easy_localization.dart';
-import 'fooddetail.dart';
+import 'food_detail.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class FoodLayerPage extends StatefulWidget {
