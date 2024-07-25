@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
@@ -13,15 +12,15 @@ class FoodDetailPage extends StatefulWidget {
 }
 
 class _FoodDetailPageState extends State<FoodDetailPage> {
-
   @override
   Widget build(BuildContext context) {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
-    String foodTitle = IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
+    String foodTitle =
+        IndexControl.languageTag == 'zh' ? '食物名稱' : 'nama makanan';
     String ingredientTitle = IndexControl.languageTag == 'zh' ? '成分' : 'Elemen';
     String recipeTitle =
-    IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
+        IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
     String primaryLanguage = widget.foodRecipes['ind_name'],
         secondaryLanguage = widget.foodRecipes["zh_name"],
         primaryIngredient = widget.foodRecipes["ind_ingredient"];
@@ -100,11 +99,14 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
                   },
                   style: ButtonStyle(
                     backgroundColor: MaterialStateProperty.all(Colors.yellow),
-                    minimumSize: MaterialStateProperty.all(Size(contextWidth * 0.5, contextHeight * 0.08)), // 设置按钮的宽度和高度
+                    minimumSize: MaterialStateProperty.all(Size(
+                        contextWidth * 0.5,
+                        contextHeight * 0.08)), // 设置按钮的宽度和高度
                   ),
                   child: Text(
                     recipeTitle,
-                    style: TextStyle(fontSize: contextHeight * 0.03,color: Colors.black),
+                    style: TextStyle(
+                        fontSize: contextHeight * 0.03, color: Colors.black),
                   ),
                 ),
               ),

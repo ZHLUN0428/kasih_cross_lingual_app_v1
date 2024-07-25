@@ -3,10 +3,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'phrasesPage/useful_phrases.dart';
 import 'sentencePage/sentece_page.dart';
 import 'caringTipsPage/caring_tips.dart';
-import '../controls/control_page_and_auth.dart';
+import '../../controls/control_page_and_auth.dart';
 
 class LiveLearnArea extends StatefulWidget {
-  const LiveLearnArea({Key? key, required this.currentPage}) : super(key: key);
+  const LiveLearnArea({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override

@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/live_learn_area.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
 
-import '../homePage/foodlayer.dart';
+import 'recipePage/foodlayer.dart';
 import 'socialResourcesPage/social_resources.dart';
-import 'phrasesPage/useful_phrases.dart';
-import 'sentencePage/sentece_page.dart';
-import 'caringTipsPage/caring_tips.dart';
 import 'decreePage/decree_page.dart';
 import 'musicPlayerPage/music_player.dart';
 import '../controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
-  const ResourcePage({Key? key, required this.currentPage}) : super(key: key);
+  const ResourcePage({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override
@@ -34,17 +31,17 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_LIVE_LEARN_AREA".tr(),
         Colors.white,
         "assets/backgrounds/learning.png",
-            () {
-              Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
+        () {
+          Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
 
-              widget.currentPage.pagePush(context.widget, widgetHolder);
+          widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
       [
         "HOME_DISH_TXT".tr(),
         Colors.white,
         "assets/backgrounds/foodrecipe.png",
-            () async {
+        () async {
           // launchUrl(Uri.parse(
           //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
           Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
@@ -56,47 +53,13 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_MUSIC_PLAYER".tr(),
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
-            () {
-          Navigator.push(context,MaterialPageRoute(builder: (context) => MusicPlayer()),);
+        () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const MusicPlayer()),
+          );
         }
       ],
-
-      // [
-      //   "RES_MAIN_CARE".tr(),
-      //   Colors.white,
-      //   "assets/backgrounds/caring_tips.png",
-      //   () {
-      //     // 點擊卡片時，導航到目標頁面
-      //     Widget itemHolder = CaringTips(
-      //       currentPage: widget.currentPage,
-      //     );
-      //     widget.currentPage.pagePush(context.widget, itemHolder);
-      //   }
-      // ],
-      // [
-      //   "RES_MAIN_PHRASES".tr(),
-      //   Colors.white,
-      //   "assets/backgrounds/useful_phrases.png",
-      //   () {
-      //     // 點擊卡片時，導航到目標頁面
-      //     Widget itemHolder = UsefulPhrases(
-      //       currentPage: widget.currentPage,
-      //     );
-      //     widget.currentPage.pagePush(context.widget, itemHolder);
-      //   }
-      // ],
-      // [
-      //   "RES_SENTENCE_TXT".tr(),
-      //   Colors.white,
-      //   "assets/backgrounds/useful_phrases.png",
-      //   () {
-      //     // 點擊卡片時，導航到目標頁面
-      //     Widget itemHolder = Sentences(
-      //       currentPage: widget.currentPage,
-      //     );
-      //     widget.currentPage.pagePush(context.widget, itemHolder);
-      //   }
-      // ],
       [
         "RES_MAIN_SOCIAL".tr(),
         Colors.white,

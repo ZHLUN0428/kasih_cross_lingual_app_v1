@@ -1,28 +1,23 @@
 // ignore_for_file: unused_local_variable
 
 import 'package:flutter/material.dart';
-
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/sentences.dart';
 
-import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/care_phrases.dart';
+import '../../../../controls/control_page_and_auth.dart';
 
-import 'package:kasih_cross_lingual_app/resourcePage/phrasesPage/cards/daily_phrases.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/sentencePage/cards/sentences.dart';
-
-import '../../../controls/control_page_and_auth.dart';
-
-class Sentence_layer2 extends StatefulWidget {
-  const Sentence_layer2(
+class SentenceLayer2 extends StatefulWidget {
+  const SentenceLayer2(
       {super.key, required this.currentPage, required this.category});
 
   final String category;
   final IndexControl currentPage;
 
   @override
-  State<Sentence_layer2> createState() => _UsefulPhrasesState();
+  State<SentenceLayer2> createState() => _SentenceLayer2State();
 }
 
-class _UsefulPhrasesState extends State<Sentence_layer2> {
+class _SentenceLayer2State extends State<SentenceLayer2> {
   final double listMargin = 20.0;
 
   @override

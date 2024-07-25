@@ -11,7 +11,7 @@ import 'loggingPage/sign_in_page.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class DiverseHomeLogin extends StatefulWidget {
-  const DiverseHomeLogin({Key? key}) : super(key: key);
+  const DiverseHomeLogin({super.key});
 
   @override
   State<DiverseHomeLogin> createState() => _WidgetTreeState();

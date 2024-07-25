@@ -8,7 +8,7 @@ import 'fooddetail.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class FoodLayerPage extends StatefulWidget {
-  const FoodLayerPage({Key? key, required this.currentPage}) : super(key: key);
+  const FoodLayerPage({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override
@@ -75,25 +75,23 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                     primaryLanguage = item['zh_name'];
                     secondaryLanguage = item['ind_name'];
                   }
-                  return buildListItem(
-                      primaryLanguage,
-                      secondaryLanguage,
-                      Colors.white,
-                      item['img'],
-                          (){
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => FoodDetailPage(foodRecipes: item,),
-                          ),
-                        );
-                      }
-                    // () {
-                    //   Widget widgetHolder =
-                    //       FoodDetailPage(currentPage: widget.currentPage,foodRecipes: item,);
-                    //   widget.currentPage.pagePush(context.widget, widgetHolder);
-                    // },
-                  );
+                  return buildListItem(primaryLanguage, secondaryLanguage,
+                      Colors.white, item['img'], () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FoodDetailPage(
+                          foodRecipes: item,
+                        ),
+                      ),
+                    );
+                  }
+                      // () {
+                      //   Widget widgetHolder =
+                      //       FoodDetailPage(currentPage: widget.currentPage,foodRecipes: item,);
+                      //   widget.currentPage.pagePush(context.widget, widgetHolder);
+                      // },
+                      );
                 },
               ),
             );
@@ -104,12 +102,12 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
   }
 
   Widget buildListItem(
-      String zhName,
-      String indName,
-      Color color,
-      String imagePath,
-      Function()? onTap,
-      ) {
+    String zhName,
+    String indName,
+    Color color,
+    String imagePath,
+    Function()? onTap,
+  ) {
     final double contextHeight = MediaQuery.of(context).size.height;
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(

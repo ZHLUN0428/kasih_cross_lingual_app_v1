@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/functions/swipable_wordcard.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:audioplayers/audioplayers.dart';
 
 import 'card_function.dart';
-import '../../../../controls/control_page_and_auth.dart';
+import '../../../../../controls/control_page_and_auth.dart';
 
 class Phrases_test extends StatefulWidget {
-  const Phrases_test({super.key, required this.currentPage, required this.category});
+  const Phrases_test(
+      {super.key, required this.currentPage, required this.category});
   final String category;
   final IndexControl currentPage;
 
@@ -23,7 +23,9 @@ class _DailyPhrasesState extends State<Phrases_test> {
   @override
   void initState() {
     super.initState();
-    cards = buildCard().where((card) => card['category'] == widget.category).toList();
+    cards = buildCard()
+        .where((card) => card['category'] == widget.category)
+        .toList();
     print("cards length:${cards.length}");
   }
 
@@ -53,10 +55,10 @@ class _DailyPhrasesState extends State<Phrases_test> {
           layout: SwiperLayout.STACK,
         ),
         SizedBox(
-          height: MediaQuery.of(context).size.height*0.1,
+          height: MediaQuery.of(context).size.height * 0.1,
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
           child: Row(
             children: [
               Expanded(
@@ -71,14 +73,12 @@ class _DailyPhrasesState extends State<Phrases_test> {
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(cards[currentIndex]['zh']!)
-              ),
+              Expanded(child: Text(cards[currentIndex]['zh']!)),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
           child: Row(
             children: [
               Expanded(
@@ -93,14 +93,12 @@ class _DailyPhrasesState extends State<Phrases_test> {
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(cards[currentIndex]['id']!)
-              ),
+              Expanded(child: Text(cards[currentIndex]['id']!)),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
           child: Row(
             children: [
               Expanded(
@@ -115,14 +113,12 @@ class _DailyPhrasesState extends State<Phrases_test> {
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(cards[currentIndex]['en']!)
-              ),
+              Expanded(child: Text(cards[currentIndex]['en']!)),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
           child: Row(
             children: [
               Expanded(
@@ -137,14 +133,12 @@ class _DailyPhrasesState extends State<Phrases_test> {
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(cards[currentIndex]['tai']!)
-              ),
+              Expanded(child: Text(cards[currentIndex]['tai']!)),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 0.0,right: 8.0),
+          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
           child: Row(
             children: [
               Expanded(
@@ -159,9 +153,7 @@ class _DailyPhrasesState extends State<Phrases_test> {
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(cards[currentIndex]['hakka']!)
-              ),
+              Expanded(child: Text(cards[currentIndex]['hakka']!)),
             ],
           ),
         ),
@@ -171,7 +163,8 @@ class _DailyPhrasesState extends State<Phrases_test> {
 
   Future<void> playLanguageVoice(String language, int index) async {
     final audioPlayer = AudioPlayer();
-    String path = cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
+    String path =
+        cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
     audioPlayer.play(AssetSource(path));
   }
 }

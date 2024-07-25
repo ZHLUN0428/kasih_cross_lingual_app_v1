@@ -5,28 +5,20 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:audioplayers/audioplayers.dart';
 
 import 'card_function.dart';
+import '../../../../../controls/control_page_and_auth.dart';
 
-import '../../../../controls/control_page_and_auth.dart';
-
-class Sentences extends StatefulWidget {
-  const Sentences({super.key, required this.currentPage, required this.category});
-  final String category;
+class DailyPhrases extends StatefulWidget {
+  const DailyPhrases({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override
-  State<Sentences> createState() => _DailySentencesState();
+  State<DailyPhrases> createState() => _DailyPhrasesState();
 }
 
-class _DailySentencesState extends State<Sentences> {
+class _DailyPhrasesState extends State<DailyPhrases> {
+  // TODO: data list storage
+  final List<Map<String, String>> cards = buildDailyCard();
 
-  late List<Map<String,String>> cards;
-
-  @override
-  void initState(){
-    super.initState();
-    cards = buildCard().where((card) => card['category'] == widget.category).toList();
-    print("cards length:${cards.length}");
-  }
   //get current index
   SwiperController swiperController = SwiperController();
 
@@ -114,21 +106,6 @@ class _DailySentencesState extends State<Sentences> {
                 Text("TRANS_LANGUAGE_TAI".tr())
               ],
             ),
-            // Column(
-            //   children: [
-            //     IconButton(
-            //       onPressed: () async {
-            //         playLanguageVoice("hakka", swiperController.index);
-            //       },
-            //       icon: const Icon(
-            //         Icons.volume_up,
-            //         color: Colors.red,
-            //         size: 36,
-            //       ),
-            //     ),
-            //     Text("TRANS_LANGUAGE_HAK".tr())
-            //   ],
-            // ),
           ],
         ),
       ],
@@ -138,7 +115,7 @@ class _DailySentencesState extends State<Sentences> {
   Future<void> playLanguageVoice(String language, int index) async {
     final audioPlayer = AudioPlayer();
     String path =
-    cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
+        cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
     audioPlayer.play(AssetSource(path));
   }
 }

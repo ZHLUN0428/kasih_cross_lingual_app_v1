@@ -5,11 +5,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../controls/control_page_and_auth.dart';
 import '../functions/PDF_viewer_page.dart';
-import '../resourcePage/caringTipsPage/caring_tips.dart';
-import '../resourcePage/caringTipsPage/book_selection.dart';
+import '../resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
+import '../resourcePage/liveLearningPage/caringTipsPage/book_selection.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
-import 'foodlayer.dart';
+import '../resourcePage/recipePage/foodlayer.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;

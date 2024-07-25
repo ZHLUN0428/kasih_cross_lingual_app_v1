@@ -5,30 +5,19 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:audioplayers/audioplayers.dart';
 
 import 'card_function.dart';
-import '../../../../controls/control_page_and_auth.dart';
+import '../../../../../controls/control_page_and_auth.dart';
 
-class Phrases extends StatefulWidget {
-  const Phrases({super.key, required this.currentPage,required this.category});
-  final String category;
+class DailySentences extends StatefulWidget {
+  const DailySentences({super.key, required this.currentPage});
   final IndexControl currentPage;
 
   @override
-  State<Phrases> createState() => _DailyPhrasesState();
+  State<DailySentences> createState() => _DailySentencesState();
 }
 
-class _DailyPhrasesState extends State<Phrases> {
-
-  late List<Map<String,String>> cards;
-
-  @override
-  void initState(){
-    super.initState();
-    cards = buildCard().where((card) => card['category'] == widget.category).toList();
-    print("cards length:${cards.length}");
-  }
-
+class _DailySentencesState extends State<DailySentences> {
   // TODO: data list storage
-  // final List<Map<String, String>> cards = buildDailyCard();
+  final List<Map<String, String>> cards = buildDailyCard();
 
   //get current index
   SwiperController swiperController = SwiperController();
@@ -117,21 +106,6 @@ class _DailyPhrasesState extends State<Phrases> {
                 Text("TRANS_LANGUAGE_TAI".tr())
               ],
             ),
-            // Column(
-            //   children: [
-            //     IconButton(
-            //       onPressed: () async {
-            //         playLanguageVoice("hakka", swiperController.index);
-            //       },
-            //       icon: const Icon(
-            //         Icons.volume_up,
-            //         color: Colors.red,
-            //         size: 36,
-            //       ),
-            //     ),
-            //     Text("TRANS_LANGUAGE_HAK".tr())
-            //   ],
-            // ),
           ],
         ),
       ],
@@ -141,7 +115,7 @@ class _DailyPhrasesState extends State<Phrases> {
   Future<void> playLanguageVoice(String language, int index) async {
     final audioPlayer = AudioPlayer();
     String path =
-    cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
+        cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
     audioPlayer.play(AssetSource(path));
   }
 }
