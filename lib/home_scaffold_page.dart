@@ -9,6 +9,7 @@ import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart'
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:vibration/vibration.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 // 控制用
 import 'controls/control_audio_transHistory.dart';
 import 'controls/control_page_and_auth.dart';
@@ -16,6 +17,7 @@ import 'controls/control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
 import 'package:record/record.dart';
+import 'package:kasih_cross_lingual_app/rating_dialog.dart';
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -109,9 +111,29 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
 
     currentPage = IndexControl(0, refresh, false, context);
     audioController = AudioPlayRecordController(refresh);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAndShowRatingDialog(context); // 確保在畫面已經構建後檢查
+    });
+  }
+
+  Future<void> _checkAndShowRatingDialog(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+    final lastShown = prefs.getInt('lastShownTimestamp') ?? 0;
+    final currentTime = DateTime.now().millisecondsSinceEpoch;
+    const threeDaysInMillis = 3 * 24 * 60 * 60 * 1000; // 設定幾天顯示一次 (3 天的毫秒數)
+    const testUseTime = 0;
+
+    if (currentTime - lastShown >= testUseTime) {
+      if (mounted) {
+        RatingDialog.showRatingDialog(context); // 使用新的 RatingDialog
+      }
+      prefs.setInt('lastShownTimestamp', currentTime);
+    }
   }
 
   void goToFavorite(translationHistory) {}
+
   @override
   Widget build(BuildContext context) {
     // 錄音使用
@@ -262,31 +284,37 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                         //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
                         ),
                     Expanded(
-                        child: (currentPage.getCurrentPage() == 1 ||currentPage.getCurrentPage() == 2)
+                        child: (currentPage.getCurrentPage() == 1 ||
+                                currentPage.getCurrentPage() == 2)
                             ? (Container(
                                 alignment: Alignment.centerRight,
                                 margin: EdgeInsets.only(
                                     right: contextHeight * 0.02),
                                 child: IconButton(
-                                  icon: (currentPage.getCurrentPage() == 1?Icon(
-                                    Icons.star,
-                                    size: contextWidth * 0.07,
-                                    color: Colors.white,
-                                  ):Icon(
-                                    Icons.search,
-                                    size: contextWidth * 0.07,
-                                    color: Colors.white,
-                                  )),
+                                  icon: (currentPage.getCurrentPage() == 1
+                                      ? Icon(
+                                          Icons.star,
+                                          size: contextWidth * 0.07,
+                                          color: Colors.white,
+                                        )
+                                      : Icon(
+                                          Icons.search,
+                                          size: contextWidth * 0.07,
+                                          color: Colors.white,
+                                        )),
                                   onPressed: () {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
                                         builder: (context) {
-                                          return (currentPage.getCurrentPage() == 1?
-                                          FavoritePage(
-                                            translationControl:
-                                                translationControl,
-                                          ):SearchPage(currentPage: currentPage)
-                                          );
+                                          return (currentPage
+                                                      .getCurrentPage() ==
+                                                  1
+                                              ? FavoritePage(
+                                                  translationControl:
+                                                      translationControl,
+                                                )
+                                              : SearchPage(
+                                                  currentPage: currentPage));
                                         },
                                       ),
                                     ).then((value) => {setState(() {})});

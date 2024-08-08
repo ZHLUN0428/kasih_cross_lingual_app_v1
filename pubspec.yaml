@@ -88,6 +88,7 @@ dependencies:
   upgrader: ^9.0.0
   pdfx: ^2.4.0
   youtube_player_iframe: ^4.0.4
+  flutter_rating_bar: ^4.0.1
 
 flutter_launcher_icons:
   android: "launcher_icon"
