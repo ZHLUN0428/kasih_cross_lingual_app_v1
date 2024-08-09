@@ -113,23 +113,12 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     audioController = AudioPlayRecordController(refresh);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkAndShowRatingDialog(context); // 確保在畫面已經構建後檢查
+      _showRatingDialogIfNeeded(context); // 确保在画面已经构建后检查并显示对话框
     });
   }
 
-  Future<void> _checkAndShowRatingDialog(BuildContext context) async {
-    final prefs = await SharedPreferences.getInstance();
-    final lastShown = prefs.getInt('lastShownTimestamp') ?? 0;
-    final currentTime = DateTime.now().millisecondsSinceEpoch;
-    const threeDaysInMillis = 3 * 24 * 60 * 60 * 1000; // 設定幾天顯示一次 (3 天的毫秒數)
-    const testUseTime = 0;
-
-    if (currentTime - lastShown >= testUseTime) {
-      if (mounted) {
-        RatingDialog.showRatingDialog(context); // 使用新的 RatingDialog
-      }
-      prefs.setInt('lastShownTimestamp', currentTime);
-    }
+  Future<void> _showRatingDialogIfNeeded(BuildContext context) async {
+    await RatingDialog.checkAndShowSurvey(context); // RatingDialog 负责所有逻辑
   }
 
   void goToFavorite(translationHistory) {}
