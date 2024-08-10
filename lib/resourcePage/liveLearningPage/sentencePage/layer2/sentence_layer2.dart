@@ -6,18 +6,21 @@ import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePa
 
 import '../../../../controls/control_page_and_auth.dart';
 
-class SentenceLayer2 extends StatefulWidget {
-  const SentenceLayer2(
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/sentences_test.dart';
+
+
+class Sentence_layer2 extends StatefulWidget {
+  const Sentence_layer2(
       {super.key, required this.currentPage, required this.category});
 
   final String category;
   final IndexControl currentPage;
 
   @override
-  State<SentenceLayer2> createState() => _SentenceLayer2State();
+  State<Sentence_layer2> createState() => _SentenceLayer2State();
 }
 
-class _SentenceLayer2State extends State<SentenceLayer2> {
+class _SentenceLayer2State extends State<Sentence_layer2> {
   final double listMargin = 20.0;
 
   @override
@@ -38,7 +41,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_CARE_CONDITION".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'condition',
               );
@@ -50,7 +53,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_CARE_BEHAVIOR".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'behavior_inquiry',
               );
@@ -62,7 +65,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_CARE_GUIDE".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'guide',
               );
@@ -77,7 +80,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FOOD_RESTAURANT".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'restaurant',
               );
@@ -89,7 +92,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FOOD_MARKET".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'market',
               );
@@ -101,7 +104,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FOOD_DAILY".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'daily',
               );
@@ -113,7 +116,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FOOD_CULINARY".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'culinary',
               );
@@ -128,7 +131,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_WEARING".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'wearing',
               );
@@ -140,7 +143,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_CLOTH_WASHING".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'washing',
               );
@@ -152,7 +155,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_CLOTH_SHOPPING".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'shopping',
               );
@@ -167,7 +170,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_LIVE_EVERYDAY".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'everyday',
               );
@@ -179,7 +182,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_LIVE_ENVIRONMENT".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'environment',
               );
@@ -191,7 +194,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_LIVE_FAMILY".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'FAMILY',
               );
@@ -203,7 +206,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_LIVE_NEIGHBORHOOD".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'NEIGHBORHOOD',
               );
@@ -218,7 +221,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_TRANSPORTATION_ACTIVITY".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'activity',
               );
@@ -230,7 +233,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_TRANSPORTATION_VEHICLE".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'vehicle',
               );
@@ -245,7 +248,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_MENTALHEALTH".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'mental_health',
               );
@@ -257,7 +260,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_EDU_HOBBIES".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'hobbies',
               );
@@ -272,7 +275,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FUN_LEISURE".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'leisure',
               );
@@ -284,7 +287,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FUN_SOCIAL".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'social',
               );
@@ -296,7 +299,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_FUN_SPORTS".tr(),
             "assets/backgrounds/personal.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'sports',
               );
@@ -311,7 +314,7 @@ class _SentenceLayer2State extends State<SentenceLayer2> {
             "RES_SENTENCE_OTHER".tr(),
             "assets/backgrounds/daily_care.png",
             () {
-              Widget itemHolder = Sentences(
+              Widget itemHolder = Sentences_test(
                 currentPage: widget.currentPage,
                 category: 'sentence_other',
               );

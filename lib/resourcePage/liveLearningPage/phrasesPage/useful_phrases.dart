@@ -35,7 +35,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_CARE".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'care',
           );
@@ -47,7 +47,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_FOOD".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'food',
           );
@@ -59,7 +59,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_CLOTH".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'cloth',
           );
@@ -71,7 +71,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_LIVE".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'live',
           );
@@ -83,7 +83,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_TRANSPORTATION".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'transportation',
           );
@@ -95,7 +95,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_EDU".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'education',
           );
@@ -107,7 +107,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_FUN".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'fun',
           );
@@ -119,7 +119,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         "RES_PHRASE_OTHER".tr(),
         "assets/backgrounds/daily_care.png",
         () {
-          Widget itemHolder = PhraseLayer2(
+          Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
             category: 'other',
           );

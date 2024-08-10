@@ -36,6 +36,9 @@ class _DailyPhrasesState extends State<Phrases_test> {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
 
+    if (cards.isEmpty){
+      return Container();
+    }
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -57,107 +60,43 @@ class _DailyPhrasesState extends State<Phrases_test> {
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.1,
         ),
-        Padding(
-          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("zh", currentIndex);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-              ),
-              Expanded(child: Text(cards[currentIndex]['zh']!)),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("id", currentIndex);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-              ),
-              Expanded(child: Text(cards[currentIndex]['id']!)),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("en", currentIndex);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-              ),
-              Expanded(child: Text(cards[currentIndex]['en']!)),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("tai", currentIndex);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-              ),
-              Expanded(child: Text(cards[currentIndex]['tai']!)),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 0.0, right: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: IconButton(
-                  onPressed: () async {
-                    playLanguageVoice("hakka", currentIndex);
-                  },
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.red,
-                    size: 36,
-                  ),
-                ),
-              ),
-              Expanded(child: Text(cards[currentIndex]['hakka']!)),
-            ],
-          ),
-        ),
+        _buildLanguageTile(context, "zh", Icons.volume_up, Colors.red),
+        _buildLanguageTile(context, "id", Icons.volume_up, Colors.blue),
+        _buildLanguageTile(context, "en", Icons.volume_up, Colors.green),
+        _buildLanguageTile(context, "tai", Icons.volume_up, Colors.orange),
+        _buildLanguageTile(context, "hakka", Icons.volume_up, Colors.purple),
       ],
+    );
+  }
+
+  Widget _buildLanguageTile(BuildContext context, String language, IconData icon, Color iconColor) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+      child: Container(
+        width: double.infinity,
+        child: ListTile(
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
+          trailing: IconButton(
+            onPressed: () async {
+              playLanguageVoice(language, currentIndex);
+            },
+            icon: Icon(
+              icon,
+              color: iconColor,
+              size: 36,
+            ),
+          ),
+          title: Text(
+            cards[currentIndex][language]!,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            overflow: TextOverflow.ellipsis,
+          ),
+          tileColor: Colors.grey[200],
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ),
     );
   }
 
