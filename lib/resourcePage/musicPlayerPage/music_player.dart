@@ -134,6 +134,96 @@ class _song_pageState extends State<MusicPlayer> {
     final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    List<Widget> getRecommendSongName(String language) {
+      List<Widget> rowChildren = [];
+
+      switch (language) {
+        case "RES_TAIWANESE":
+          rowChildren.add(
+            GestureDetector(
+              onTap: () async {
+                setState(() {
+                  textEditingController.text = "等你重回";
+                  inputSongName = textEditingController.text;
+                });
+                songDetails = await getSongName(inputSongName, language);
+                setState(() {});
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Colors.blueGrey.withOpacity(0.9),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  "等你重回",
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ),
+            ),
+          );
+          rowChildren.add(SizedBox(width: MediaQuery.of(context).size.width * 0.01));
+          rowChildren.add(
+            GestureDetector(
+              onTap: () async {
+                setState(() {
+                  textEditingController.text = "雨之勃露斯";
+                  inputSongName = textEditingController.text;
+                });
+                songDetails = await getSongName(inputSongName, language);
+                setState(() {});
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Colors.blueGrey.withOpacity(0.9),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  "雨之勃露斯",
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ),
+            ),
+          );
+          break;
+
+        case "RES_INDONESIAN":
+          rowChildren.add(
+            GestureDetector(
+              onTap: () async {
+                setState(() {
+                  textEditingController.text = "Salam Alaikum";
+                  inputSongName = textEditingController.text;
+                });
+                songDetails = await getSongName(inputSongName, language);
+                setState(() {});
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Colors.blueGrey.withOpacity(0.9),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  "Salam Alaikum",
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ),
+            ),
+          );
+          break;
+
+      // 你可以根据需要继续添加其他语言的case
+
+        default:
+        // 如果没有匹配的语言，添加一个默认的小部件或留空
+          rowChildren.add(Container());
+          break;
+      }
+
+      return rowChildren;
+    }
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.red,
@@ -184,6 +274,7 @@ class _song_pageState extends State<MusicPlayer> {
                   setState(() {
                     currentLanguage = newValue!;
                     print("currentLanguage : $currentLanguage");
+                    print(currentLanguage.tr());
                     selectedLanguageIndex = dropdownItem.indexWhere((item) => item == newValue);
                   });
                 },
@@ -223,7 +314,12 @@ class _song_pageState extends State<MusicPlayer> {
                             inputSongName = value;
                             print(inputSongName);
                             print(currentLanguage);
-                            songDetails = await getSongName(inputSongName, currentLanguage);
+                            if(currentLanguage.tr() == "RES_INDONESIAN".tr()){
+                              songDetails = await getSimilarIndSong(inputSongName, currentLanguage);
+                            }
+                            else{
+                              songDetails = await getSongName(inputSongName, currentLanguage);
+                            }
                           },
                         ),
                       ),
@@ -243,100 +339,7 @@ class _song_pageState extends State<MusicPlayer> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
                 child: Row(
-                  children: [
-                    IndexControl.languageTag == 'zh'?
-                    GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          textEditingController.text = "等你重回";
-                          inputSongName = textEditingController.text;
-                        });
-                        songDetails = await getSongName(inputSongName, "RES_TAIWANESE");
-                        setState(() {});
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.blueGrey.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Text(
-                          "等你重回",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                      ),
-                    ):GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          textEditingController.text = "Salam Alaikum";
-                          inputSongName = textEditingController.text;
-                        });
-                        songDetails = await getSongName(inputSongName, "RES_INDONESIAN");
-                        setState(() {});
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.blueGrey.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Text(
-                          "Salam Alaikum",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.01,
-                    ),
-                    IndexControl.languageTag == 'zh'?
-                    GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          textEditingController.text = "雨之勃露斯";
-                          inputSongName = textEditingController.text;
-                        });
-                        songDetails = await getSongName(inputSongName, "RES_TAIWANESE");
-                        setState(() {});
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.blueGrey.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Text(
-                          "雨之勃露斯",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                      ),
-                    ):Container(),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.01,
-                    ),
-                    IndexControl.languageTag == 'zh'?
-                    GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          textEditingController.text = "暖暖";
-                          inputSongName = textEditingController.text;
-                        });
-                        songDetails = await getSongName(inputSongName, "RES_CHINESE");
-                        setState(() {});
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.blueGrey.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: Text(
-                          "暖暖",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                      ),
-                    ):Container(),
-                  ],
+                  children: getRecommendSongName(currentLanguage),
                 ),
               ),
               SizedBox(
@@ -384,7 +387,6 @@ class _song_pageState extends State<MusicPlayer> {
   }
 
 
-
   Future getSongName(String songName,String language) async {
     String chinese = "RES_CHINESE".tr();
     String taiwanese = "RES_TAIWANESE".tr();
@@ -401,13 +403,9 @@ class _song_pageState extends State<MusicPlayer> {
     } else {
       language = '';
     }
-    print("songName is $songName");
-    print("language is $language");
-    // if (textEditingController == null || textEditingController.text.isEmpty) return;
+
     final url = Uri.parse('http://140.116.245.149:8862/get_song_details');
 
-
-    print("hi");
     try {
       final response = await http.post(
         url,
@@ -423,6 +421,38 @@ class _song_pageState extends State<MusicPlayer> {
         // 成功，解析返回的数据
         final data = jsonDecode(response.body);
         print('歌曲相關資訊: $data');
+        print(data.runtimeType);
+        return data;
+      } else {
+        // 失败，处理错误
+        final error = jsonDecode(response.body);
+        print('錯誤: ${error['error']}');
+      }
+    } catch (e) {
+      print('请求错误: $e');
+    }
+  }
+
+  Future getSimilarIndSong(String songName,String language) async {
+    language = 'IND';
+
+    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
+
+    try {
+      final response = await http.post(
+          url,
+          headers: {"Content-Type": "application/json"},
+          body: json.encode({
+            'song_name': songName,
+            'language_code': language,
+          })
+      );
+      print("response.statusCode is ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        // 成功，解析返回的数据
+        final data = jsonDecode(response.body);
+        print('最相似的歌曲有: $data');
         print(data.runtimeType);
         return data;
       } else {
