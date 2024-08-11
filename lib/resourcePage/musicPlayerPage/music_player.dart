@@ -28,6 +28,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     'RES_INDONESIAN',
   ];
   List<String> languageIndex = ['zh', 'tai', 'en', 'id'];
+  // List<String> hintText = ["請輸入歌名","請輸入歌名","Please enter the song title","Silakan masukkan judul lagu"];
   List<Map<String, String>> youtubeLinks = [];
   String inputSongName = "";
   TextEditingController textEditingController = TextEditingController();
@@ -124,10 +125,24 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     setState(() {});
   }
 
+  String getHintText(String languageCode) {
+    switch (languageCode) {
+      case 'zh':
+        return "請輸入歌名";
+      case 'en':
+        return "Please enter the song title";
+      case 'id':
+        return "Silakan masukkan judul lagu";
+      default:
+        return "Enter song title"; // 默认情况
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+
     List<Widget> getRecommendSongName(String language) {
       List<Widget> rowChildren = [];
 
@@ -218,6 +233,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
 
       return rowChildren;
     }
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.red,
@@ -268,9 +284,6 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   setState(() {
                     currentLanguage = newValue!;
                     selectedLanguageIndex = dropdownItem.indexWhere((item) => item == newValue);
-                    print("currentLanguage : $currentLanguage");
-                    print(currentLanguage.tr());
-                    selectedLanguageIndex = dropdownItem.indexWhere((item) => item == newValue);
                   });
                 },
                 items: dropdownItem.map((String item) {
@@ -300,8 +313,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: TextField(
                           controller: textEditingController,
-                          decoration: const InputDecoration(
-                            hintText: "輸入文字",
+                          decoration:  InputDecoration(
+                            hintText: getHintText(IndexControl.languageTag),
                             border: InputBorder.none,
                           ),
                           onSubmitted: (value) async {
