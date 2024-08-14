@@ -141,6 +141,16 @@ flutter:
     - assets/resource/phrases/daily/
     - assets/resource/phrases/medical/
     - assets/resource/sentences/daily/
+    - assets/resource/sentences/education/emotional_support/
+    - assets/resource/sentences/cloth/wearing_and_changing/
+    - assets/resource/sentences/transportation/outdoor_activities/
+    - assets/resource/sentences/live/daily_life/
+    - assets/resource/sentences/other/other/
+    - assets/resource/sentences/care/discomfort_condition/
+    - assets/resource/sentences/care/medical_behaviour/
+    - assets/resource/sentences/care/caring_instruction/
+    - assets/resource/sentences/food/daily_food_and_drink/
+    - assets/resource/sentences/fun/leisure_and_entertaiment/
     - assets/resource/sentences/medical/
     - assets/resource/phrases_voice_data/medical/
     - assets/resource/phrases_voice_data/daily/
