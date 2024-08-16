@@ -260,6 +260,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
               SizedBox(
                 height: MediaQuery.of(context).size.height * 0.01,
               ),
+              // logo image
               Container(
                 height: 210,
                 decoration: const BoxDecoration(
@@ -320,16 +321,17 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                           onSubmitted: (value) async {
                             FocusManager.instance.primaryFocus?.unfocus();
                             inputSongName = value;
-                            songDetails = await getSongName(
-                                inputSongName, currentLanguage);
-                            print(inputSongName);
-                            print(currentLanguage);
+                            // songDetails = await getSongName(
+                            //     inputSongName, currentLanguage);
+                            // print(inputSongName);
+                            // print(currentLanguage);
                             if(currentLanguage.tr() == "RES_INDONESIAN".tr()){
                               songDetails = await getSimilarIndSong(inputSongName, currentLanguage);
                             }
                             else{
                               songDetails = await getSongName(inputSongName, currentLanguage);
                             }
+                            setState(() {});
                           },
                         ),
                       ),
@@ -372,6 +374,11 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                     ),
                     itemCount: songDetails.length,
                     itemBuilder: (context, index) {
+                      print("index : $index");
+                      print("songDetails.length : ${songDetails.length}");
+                      if (index >= songDetails.length){
+                        return Container();
+                      }
                       final song = songDetails[index];
                       final songUrl = song['url'];
                       return Card(
