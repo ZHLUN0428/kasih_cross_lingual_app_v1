@@ -138,10 +138,41 @@ flutter:
     - assets/resource/ # resource頁面資料
     - assets/backgrounds/ # ffor different backgrounds
     - assets/decrees/ # 相關法令
-    - assets/resource/phrases/daily/
-    - assets/resource/phrases/medical/
-    - assets/resource/sentences/daily/
-    - assets/resource/sentences/medical/
+    - assets/resource/phrases/care/medical_equipment/
+    - assets/resource/phrases/care/nursing_activity/
+    - assets/resource/phrases/cloth/clothing/
+    - assets/resource/phrases/cloth/accessories/
+    - assets/resource/phrases/education/learning_tools/
+    - assets/resource/phrases/food/vegetables/
+    - assets/resource/phrases/food/Beans, fish, eggs and meat/
+    - assets/resource/phrases/food/beverages/
+    - assets/resource/phrases/food/fruit/
+    - assets/resource/phrases/food/grains/
+    - assets/resource/phrases/food/milk/
+    - assets/resource/phrases/food/nuts/
+    - assets/resource/phrases/food/oils/
+    - assets/resource/phrases/food/seasonings/
+    - assets/resource/phrases/fun/sports/
+    - assets/resource/phrases/fun/entertainment facilities/
+    - assets/resource/phrases/live/furniture/
+    - assets/resource/phrases/live/houseware/
+    - assets/resource/phrases/live/room/
+    - assets/resource/phrases/other/others/
+    - assets/resource/phrases/other/institutions/
+    - assets/resource/phrases/other/things/
+    - assets/resource/phrases/other/environment and climate/
+    - assets/resource/phrases/transportation/transportation/
+    - assets/resource/phrases/transportation/travel_supplies/
+    - assets/resource/sentences/education/emotional_support/
+    - assets/resource/sentences/cloth/wearing_and_changing/
+    - assets/resource/sentences/transportation/outdoor_activities/
+    - assets/resource/sentences/live/daily_life/
+    - assets/resource/sentences/other/other/
+    - assets/resource/sentences/care/discomfort_condition/
+    - assets/resource/sentences/care/medical_behaviour/
+    - assets/resource/sentences/care/caring_instruction/
+    - assets/resource/sentences/food/daily_food_and_drink/
+    - assets/resource/sentences/fun/leisure_and_entertaiment/
     - assets/resource/phrases_voice_data/medical/
     - assets/resource/phrases_voice_data/daily/
     - assets/resource/sentences_voice_data/medical/
