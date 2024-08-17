@@ -28,7 +28,6 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     'RES_INDONESIAN',
   ];
   List<String> languageIndex = ['zh', 'tai', 'en', 'id'];
-  // List<String> hintText = ["請輸入歌名","請輸入歌名","Please enter the song title","Silakan masukkan judul lagu"];
   List<Map<String, String>> youtubeLinks = [];
   String inputSongName = "";
   TextEditingController textEditingController = TextEditingController();
