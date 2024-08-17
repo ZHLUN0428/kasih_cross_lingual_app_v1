@@ -11,7 +11,7 @@ class RatingDialog {
     final prefs = await SharedPreferences.getInstance();
     final lastShownList = prefs.getStringList('answeredSurveys') ?? [];
     final currentTime = DateTime.now().millisecondsSinceEpoch;
-    const appearTimeInMillis = 0; // 設定時間間隔（此處設定為立即顯示）
+    const appearTimeInMillis = 3 * 24 * 60 * 60 * 1000; // 設定時間間隔（此處設定為3天顯示）
 
     // 從 Firebase Firestore 中讀取所有的問卷集合
     QuerySnapshot surveySnapshot =
@@ -141,47 +141,61 @@ class RatingDialog {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.of(dialogContext).pop();
-                                },
-                                child: Text(
-                                  "HOME_RATE_CANCEL_TXT".tr(),
-                                  style: const TextStyle(
-                                      fontSize: 16, color: Colors.redAccent),
+                              Expanded(
+                                child: TextButton(
+                                  onPressed: () {
+                                    Navigator.of(dialogContext).pop();
+                                  },
+                                  child: Text(
+                                    "HOME_RATE_CANCEL_TXT".tr(),
+                                    style: const TextStyle(
+                                        fontSize: 16, color: Colors.redAccent),
+                                  ),
                                 ),
                               ),
-                              ElevatedButton(
-                                onPressed: isSubmitting
-                                    ? null
-                                    : () async {
-                                        setState(() {
-                                          isSubmitting = true;
-                                        });
+                              Expanded(
+                                child: ElevatedButton(
+                                  onPressed: isSubmitting
+                                      ? null
+                                      : () async {
+                                          setState(() {
+                                            isSubmitting = true;
+                                          });
 
-                                        Navigator.of(dialogContext).pop();
+                                          Navigator.of(dialogContext).pop();
 
-                                        // 獲取當前用戶的 userId
-                                        String userId = FirebaseAuth
-                                            .instance.currentUser!.uid;
+                                          // 獲取當前用戶的 userId
+                                          String userId = FirebaseAuth
+                                              .instance.currentUser!.uid;
 
-                                        // 生成唯一的評分ID
-                                        String ratingId = FirebaseFirestore
-                                            .instance
-                                            .collection('surveys')
-                                            .doc()
-                                            .id;
+                                          // 生成唯一的評分ID
+                                          String ratingId = FirebaseFirestore
+                                              .instance
+                                              .collection('surveys')
+                                              .doc()
+                                              .id;
 
-                                        Map<String, dynamic> ratingData = {
-                                          'userId': userId,
-                                          'ratingValue': rating,
-                                          'timestamp':
-                                              FieldValue.serverTimestamp(),
-                                        };
+                                          Map<String, dynamic> ratingData = {
+                                            'userId': userId,
+                                            'ratingValue': rating,
+                                            'timestamp':
+                                                FieldValue.serverTimestamp(),
+                                          };
 
-                                        try {
-                                          // 檢查是否已經存在此 ratingId 的評分記錄
-                                          DocumentSnapshot existingRating =
+                                          try {
+                                            // 檢查是否已經存在此 ratingId 的評分記錄
+                                            DocumentSnapshot existingRating =
+                                                await FirebaseFirestore.instance
+                                                    .collection('surveys')
+                                                    .doc(surveyId)
+                                                    .collection('questions')
+                                                    .doc(questionId)
+                                                    .collection('ratings')
+                                                    .doc(ratingId)
+                                                    .get();
+
+                                            if (!existingRating.exists) {
+                                              // 如果記錄不存在，則上傳評分數據
                                               await FirebaseFirestore.instance
                                                   .collection('surveys')
                                                   .doc(surveyId)
@@ -189,29 +203,83 @@ class RatingDialog {
                                                   .doc(questionId)
                                                   .collection('ratings')
                                                   .doc(ratingId)
-                                                  .get();
+                                                  .set(ratingData);
 
-                                          if (!existingRating.exists) {
-                                            // 如果記錄不存在，則上傳評分數據
-                                            await FirebaseFirestore.instance
-                                                .collection('surveys')
-                                                .doc(surveyId)
-                                                .collection('questions')
-                                                .doc(questionId)
-                                                .collection('ratings')
-                                                .doc(ratingId)
-                                                .set(ratingData);
+                                              // 標記問卷為已回應
+                                              await _markSurveyAsAnswered(
+                                                  surveyId);
 
-                                            // 標記問卷為已回應
-                                            await _markSurveyAsAnswered(
-                                                surveyId);
-
-                                            // 顯示成功的 SnackBar
+                                              // 顯示成功的 SnackBar
+                                              scaffoldMessenger.showSnackBar(
+                                                SnackBar(
+                                                  content: const Text(
+                                                    '評分提交成功！',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                  behavior:
+                                                      SnackBarBehavior.floating,
+                                                  backgroundColor:
+                                                      Colors.redAccent,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  margin: const EdgeInsets.only(
+                                                    bottom: 20,
+                                                    right: 20,
+                                                    left: 20,
+                                                  ),
+                                                  elevation: 6.0,
+                                                  duration: const Duration(
+                                                      seconds: 1),
+                                                ),
+                                              );
+                                            } else {
+                                              // 如果記錄已存在，則顯示提示信息
+                                              scaffoldMessenger.showSnackBar(
+                                                SnackBar(
+                                                  content: const Text(
+                                                    '已經提交過評分！',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                  behavior:
+                                                      SnackBarBehavior.floating,
+                                                  backgroundColor:
+                                                      Colors.orangeAccent,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  margin: const EdgeInsets.only(
+                                                    bottom: 20,
+                                                    right: 20,
+                                                    left: 20,
+                                                  ),
+                                                  elevation: 6.0,
+                                                  duration: const Duration(
+                                                      seconds: 1),
+                                                ),
+                                              );
+                                            }
+                                          } catch (e) {
+                                            // 提交失敗的處理邏輯
                                             scaffoldMessenger.showSnackBar(
                                               SnackBar(
-                                                content: const Text(
-                                                  '評分提交成功！',
-                                                  style: TextStyle(
+                                                content: Text(
+                                                  '提交失敗：$e',
+                                                  style: const TextStyle(
                                                     color: Colors.white,
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 16,
@@ -232,87 +300,28 @@ class RatingDialog {
                                                 ),
                                                 elevation: 6.0,
                                                 duration:
-                                                    const Duration(seconds: 1),
+                                                    const Duration(seconds: 2),
                                               ),
                                             );
-                                          } else {
-                                            // 如果記錄已存在，則顯示提示信息
-                                            scaffoldMessenger.showSnackBar(
-                                              SnackBar(
-                                                content: const Text(
-                                                  '已經提交過評分！',
-                                                  style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 16,
-                                                  ),
-                                                ),
-                                                behavior:
-                                                    SnackBarBehavior.floating,
-                                                backgroundColor:
-                                                    Colors.orangeAccent,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                ),
-                                                margin: const EdgeInsets.only(
-                                                  bottom: 20,
-                                                  right: 20,
-                                                  left: 20,
-                                                ),
-                                                elevation: 6.0,
-                                                duration:
-                                                    const Duration(seconds: 1),
-                                              ),
-                                            );
+                                          } finally {
+                                            if (context.mounted) {
+                                              setState(() {
+                                                isSubmitting = false;
+                                              });
+                                            }
                                           }
-                                        } catch (e) {
-                                          // 提交失敗的處理邏輯
-                                          scaffoldMessenger.showSnackBar(
-                                            SnackBar(
-                                              content: Text(
-                                                '提交失敗：$e',
-                                                style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                              behavior:
-                                                  SnackBarBehavior.floating,
-                                              backgroundColor: Colors.redAccent,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                              ),
-                                              margin: const EdgeInsets.only(
-                                                bottom: 20,
-                                                right: 20,
-                                                left: 20,
-                                              ),
-                                              elevation: 6.0,
-                                              duration:
-                                                  const Duration(seconds: 2),
-                                            ),
-                                          );
-                                        } finally {
-                                          if (context.mounted) {
-                                            setState(() {
-                                              isSubmitting = false;
-                                            });
-                                          }
-                                        }
-                                      },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.redAccent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
+                                        },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.redAccent,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
                                   ),
-                                ),
-                                child: Text(
-                                  "HOME_RATE_CONFIRM_TXT".tr(),
-                                  style: const TextStyle(
-                                      fontSize: 16, color: Colors.white),
+                                  child: Text(
+                                    "HOME_RATE_CONFIRM_TXT".tr(),
+                                    style: const TextStyle(
+                                        fontSize: 16, color: Colors.white),
+                                  ),
                                 ),
                               ),
                             ],
