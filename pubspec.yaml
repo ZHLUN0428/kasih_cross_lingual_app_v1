@@ -137,6 +137,23 @@ flutter:
     - assets/translations/ # i18n 的翻譯資料放在這
     - assets/resource/ # resource頁面資料
     - assets/backgrounds/ # ffor different backgrounds
+    - assets/backgrounds/phrase_sentence_type/
+    - assets/backgrounds/phrase_background/care/
+    - assets/backgrounds/phrase_background/cloth/
+    - assets/backgrounds/phrase_background/education/
+    - assets/backgrounds/phrase_background/food/
+    - assets/backgrounds/phrase_background/fun/
+    - assets/backgrounds/phrase_background/live/
+    - assets/backgrounds/phrase_background/other/
+    - assets/backgrounds/phrase_background/transportation/
+    - assets/backgrounds/sentence_background/care/
+    - assets/backgrounds/sentence_background/cloth/
+    - assets/backgrounds/sentence_background/education/
+    - assets/backgrounds/sentence_background/food/
+    - assets/backgrounds/sentence_background/fun/
+    - assets/backgrounds/sentence_background/live/
+    - assets/backgrounds/sentence_background/other/
+    - assets/backgrounds/sentence_background/transportation/
     - assets/decrees/ # 相關法令
     - assets/resource/phrases/care/medical_equipment/
     - assets/resource/phrases/care/nursing_activity/

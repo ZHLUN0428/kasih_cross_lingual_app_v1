@@ -33,7 +33,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     List<List<dynamic>> data = [
       [
         "RES_PHRASE_CARE".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/care.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -45,7 +45,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_FOOD".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/food.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -57,7 +57,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_CLOTH".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/cloth.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -69,7 +69,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_LIVE".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/live.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -81,7 +81,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_TRANSPORTATION".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/transportation.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -93,7 +93,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_EDU".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/education.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -105,7 +105,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_FUN".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/fun.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,
@@ -117,7 +117,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
       ],
       [
         "RES_PHRASE_OTHER".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/other.png",
         () {
           Widget itemHolder = Phrase_layer2(
             currentPage: widget.currentPage,

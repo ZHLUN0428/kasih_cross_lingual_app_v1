@@ -38,7 +38,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_CARE_CONDITION".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/care/discomfort.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -50,7 +50,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_CARE_BEHAVIOR".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/care/medical_activities.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -62,7 +62,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_CARE_GUIDE".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/care/caring_instruction.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -77,7 +77,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_FOOD_RESTAURANT".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/food/restaurant.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -89,7 +89,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_FOOD_MARKET".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/food/market.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -101,7 +101,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_FOOD_DAILY".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/food/daily_food.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -113,7 +113,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_FOOD_CULINARY".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/food/cooking.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -128,7 +128,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_WEARING".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/cloth/wearing.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -140,7 +140,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_CLOTH_WASHING".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/cloth/washing.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -152,7 +152,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_CLOTH_SHOPPING".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/cloth/shopping.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -167,7 +167,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_LIVE_EVERYDAY".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/live/daily_life.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -179,7 +179,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_LIVE_ENVIRONMENT".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/live/living_environment.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -191,7 +191,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_LIVE_FAMILY".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/live/family_interaction.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -203,7 +203,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_LIVE_NEIGHBORHOOD".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/live/neighbour.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -218,7 +218,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_TRANSPORTATION_ACTIVITY".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/transportation/outdoor_activity.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -230,7 +230,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_TRANSPORTATION_VEHICLE".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/transportation/transport_tool.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -245,7 +245,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_MENTALHEALTH".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/education/emotional_support.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -257,7 +257,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_EDU_HOBBIES".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/education/hobby.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -272,7 +272,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_FUN_LEISURE".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/fun/entertainment activities.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -284,7 +284,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_FUN_SOCIAL".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/fun/social_activity.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -296,7 +296,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
           ],
           [
             "RES_SENTENCE_FUN_SPORTS".tr(),
-            "assets/backgrounds/personal.png",
+            "assets/backgrounds/sentence_background/fun/sports.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
@@ -311,7 +311,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
         data = [
           [
             "RES_SENTENCE_OTHER".tr(),
-            "assets/backgrounds/daily_care.png",
+            "assets/backgrounds/sentence_background/other/others.png",
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
