@@ -29,7 +29,7 @@ class _SentencesState extends State<Sentences> {
     List<List<dynamic>> data = [
       [
         "RES_SENTENCE_CARE".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/care.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -41,7 +41,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_FOOD".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/food.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -53,7 +53,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_CLOTH".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/cloth.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -65,7 +65,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_LIVE".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/live.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -77,7 +77,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_TRANSPORTATION".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/transportation.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -89,7 +89,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_EDU".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/education.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -101,7 +101,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_FUN".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/fun.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
@@ -113,7 +113,7 @@ class _SentencesState extends State<Sentences> {
       ],
       [
         "RES_SENTENCE_OTHER".tr(),
-        "assets/backgrounds/daily_care.png",
+        "assets/backgrounds/phrase_sentence_type/other.png",
         () {
           Widget itemHolder = Sentence_layer2(
             currentPage: widget.currentPage,
