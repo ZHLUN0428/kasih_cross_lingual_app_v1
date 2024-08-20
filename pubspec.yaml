@@ -197,7 +197,7 @@ flutter:
     - assets/developers/ # 人頭
     - assets/recipe/
     - assets/recipe.json
-
+    - assets/1955/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

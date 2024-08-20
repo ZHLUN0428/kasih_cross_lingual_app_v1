@@ -27,9 +27,16 @@ class _AboutUsState extends State<AboutUs> {
     {
       'Name': "李熙堃",
       "PictUrl": "assets/developers/IMG_4320.JPG",
-      "Position": "PM／程式設計師",
+      "Position": "程式設計師",
       "Introduction": "後端開發、前端開發、機器翻譯",
       "Email": "joshualee032190@gmail.com"
+    },
+    {
+      'Name': "傅孟楷",
+      "PictUrl": "assets/developers/36613.jpg",
+      "Position": "PM／程式設計師",
+      "Introduction": "前端開發",
+      "Email": "nelson10812137@gmail.com"
     },
     {
       'Name': "李宗翰",
@@ -37,13 +44,6 @@ class _AboutUsState extends State<AboutUs> {
       "Position": "程式設計師",
       "Introduction": "前端開發",
       "Email": "P76121429@gs.ncku.edu.tw"
-    },
-    {
-      'Name': "傅孟楷",
-      "PictUrl": "assets/developers/36613.jpg",
-      "Position": "程式設計師",
-      "Introduction": "前端開發",
-      "Email": "nelson10812137@gmail.com"
     },
   ];
   List<Map<String, String>> mi2sTechContact = [

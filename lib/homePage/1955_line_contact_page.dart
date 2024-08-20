@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
+// https://line.me/en/logo LIne版權規範 有時間再依照規範放圖示
 const List<String> lineIds = [
   '@1955mw_ph',
   '@1955mw_tw',
@@ -8,60 +11,64 @@ const List<String> lineIds = [
   '@1955mw_vn',
 ];
 
+const List<String> lineDescriptions = [
+  '英文',
+  '中文',
+  '印尼文',
+  '越南文',
+];
+
 class LineContactPage extends StatelessWidget {
-  const LineContactPage({super.key});
+  const LineContactPage({super.key, required this.currentPage});
+  final IndexControl currentPage;
 
   Future<void> _launchUrl(String lineId) async {
     final Uri uri = Uri.parse('https://line.me/R/ti/p/$lineId');
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      } else {
-        throw '無法啟動 $uri';
-      }
-    } catch (e) {
-      // 處理錯誤情況，可以顯示提示信息或紀錄錯誤
-      print(e);
-    }
+    await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('聯繫我們'),
-        backgroundColor: Colors.redAccent,
-      ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Image.network(
-              'https://example.com/your-image-url.jpg', // 替換為你的圖片URL
+            Image.asset(
+              'assets/1955/poster.png',
               height: 200,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
             ),
             const SizedBox(height: 20),
-            const Text(
-              '歡迎聯繫我們！請通過以下任一 LINE 帳號與我們取得聯繫，我們將為您提供最好的服務。',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              'HOME_1955_DESC_TXT'.tr(),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: List.generate(4, (index) {
-                return SizedBox(
-                  width: 60, // 設定按鈕的寬度
-                  height: 60, // 設定按鈕的高度
-                  child: IconButton(
-                    icon: const Icon(
-                      Icons.message,
-                      color: Colors.green,
-                      size: 40,
+                return Column(
+                  children: [
+                    SizedBox(
+                      width: 60,
+                      height: 60,
+                      child: IconButton(
+                        icon: const Icon(
+                          Icons.message,
+                          color: Colors.green,
+                          size: 40,
+                        ),
+                        onPressed: () => _launchUrl(lineIds[index]),
+                      ),
                     ),
-                    onPressed: () => _launchUrl(lineIds[index]),
-                  ),
+                    const SizedBox(height: 8),
+                    Text(
+                      lineDescriptions[index],
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                  ],
                 );
               }),
             ),
@@ -70,10 +77,4 @@ class LineContactPage extends StatelessWidget {
       ),
     );
   }
-}
-
-void main() {
-  runApp(const MaterialApp(
-    home: LineContactPage(),
-  ));
 }

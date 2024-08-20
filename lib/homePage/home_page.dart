@@ -10,6 +10,7 @@ import '../resourcePage/liveLearningPage/caringTipsPage/book_selection.dart';
 import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../resourcePage/recipePage/food_layer.dart';
+import '1955_line_contact_page.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -27,6 +28,15 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     List<List<dynamic>> homepageCarouselItems = [
       // 以後可以新增 url 在最後一個欄位
+      [
+        'HOME_CAROUS_1955_TXT'.tr(),
+        'assets/1955/image.png',
+        () async {
+          Widget widgetHolder =
+              LineContactPage(currentPage: widget.currentPage);
+          widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
       [
         'HOME_NEWS_TXT'.tr(),
         'assets/backgrounds/Home_news.png',
