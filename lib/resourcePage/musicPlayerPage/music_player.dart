@@ -392,7 +392,17 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             style: const TextStyle(color: Colors.white),
                           ),
                           trailing: Image.asset(
-                            'assets/backgrounds/test.png',
+                                () {
+                              if (song['language'] == "台") {
+                                return 'assets/backgrounds/Song_Background_1.png';
+                              } else if (song['language'] == "國") {
+                                return 'assets/backgrounds/Song_Background_2.png';
+                              } else if (song['language'] == "印") {
+                                return 'assets/backgrounds/Song_Background_3.png';
+                              } else{
+                                return 'assets/backgrounds/test.png';
+                              }
+                            }(),
                             width: 100,
                             height: 100,
                           ),
