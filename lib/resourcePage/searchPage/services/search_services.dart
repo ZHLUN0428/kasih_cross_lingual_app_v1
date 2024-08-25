@@ -150,7 +150,7 @@ class SearchService {
 
       for (int i = 0; i < document.pages.count; i++) {
         String text = extractor.extractText(startPageIndex: i, endPageIndex: i);
-        if (_boyerMoore(text, searchText) != -1) {
+        if (_boyerMoore(text.toLowerCase(), searchText.toLowerCase()) != -1) {
           found = true;
           firstPageIndex = i;
           break;

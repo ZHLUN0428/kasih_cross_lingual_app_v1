@@ -283,7 +283,7 @@ void _showEmptyResultAlert() {
         2.searchText = Text to be searched
         3.pageIndex = Starting page to perform highlighting
     */
-    await compute(HighlightService.highlightPdf, [pdfPath, searchText, pageIndex.toString()]); 
+    await compute(HighlightService.highlightPdf, [pdfPath, searchText.toLowerCase(), pageIndex.toString()]); 
     highlightedPdfs.add(pdfPath);
     pdfHighlightStatus[pdfPath] = true;
     setState(() {});
