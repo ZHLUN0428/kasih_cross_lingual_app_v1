@@ -30,16 +30,19 @@ class _DailyPhrasesState extends State<Phrases> {
 
   SwiperController swiperController = SwiperController();
 
-  @override
-  Widget build(BuildContext context) {
-    final double contextHeight = MediaQuery.of(context).size.height;
-    final double contextWidth = MediaQuery.of(context).size.width;
+ @override
+Widget build(BuildContext context) {
+  final double contextHeight = MediaQuery.of(context).size.height;
+  final double contextWidth = MediaQuery.of(context).size.width;
 
-    if (cards.isEmpty){
-      return Container();
-    }
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+  if (cards.isEmpty) {
+    return Container();
+  }
+
+  return Padding(
+    padding: const EdgeInsets.all(16.0),  
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Swiper(
           controller: swiperController,
@@ -48,8 +51,8 @@ class _DailyPhrasesState extends State<Phrases> {
               currentIndex = index;
             });
           },
-          itemWidth: contextWidth * 0.80,
-          itemHeight: contextHeight * 0.22,
+          itemWidth: contextWidth * 0.85,
+          itemHeight: contextHeight * 0.30,
           itemBuilder: (BuildContext context, int index) {
             return WordCard(urlImage: cards[index]['urlImage']!);
           },
@@ -57,7 +60,7 @@ class _DailyPhrasesState extends State<Phrases> {
           layout: SwiperLayout.STACK,
         ),
         SizedBox(
-          height: MediaQuery.of(context).size.height * 0.1,
+          height: contextHeight * 0.01,
         ),
         _buildLanguageTile(context, "zh", Icons.volume_up, Colors.red),
         _buildLanguageTile(context, "id", Icons.volume_up, Colors.blue),
@@ -65,8 +68,10 @@ class _DailyPhrasesState extends State<Phrases> {
         _buildLanguageTile(context, "tai", Icons.volume_up, Colors.orange),
         _buildLanguageTile(context, "hakka", Icons.volume_up, Colors.purple),
       ],
-    );
-  }
+    ),
+  );
+}
+
 
   Widget _buildLanguageTile(BuildContext context, String language, IconData icon, Color iconColor) {
     return Padding(

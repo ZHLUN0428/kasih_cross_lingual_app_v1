@@ -121,70 +121,80 @@ class _FilterModalState extends State<FilterModal> {
 
   // Method to build each filter option tile with a blue border if selected
   Widget _buildFilterOptionTile(String imagePath, String title) {
-    bool isSelected = selectedFilters.contains(title); // Check if this filter is selected
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          if (isSelected) {
-            selectedFilters.remove(title); // Deselect if already selected
-          } else {
-            selectedFilters.add(title); // Select if not already selected
-          }
-        });
-      },
-      child: Stack(
-        children: [
-          Container(
-            margin: const EdgeInsets.only(bottom: 16.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.0),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.5),
-                  spreadRadius: 1,
-                  blurRadius: 5,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-              border: Border.all(
-                color: isSelected ? Colors.blue : Colors.transparent, // Blue border if selected
-                width: 3.0, // Width of the border
+  bool isSelected = selectedFilters.contains(title); // Check if this filter is selected
+  return GestureDetector(
+    onTap: () {
+      setState(() {
+        if (isSelected) {
+          selectedFilters.remove(title); // Deselect if already selected
+        } else {
+          selectedFilters.add(title); // Select if not already selected
+        }
+      });
+    },
+    child: Stack(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 16.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.0),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.5),
+                spreadRadius: 1,
+                blurRadius: 5,
+                offset: const Offset(0, 3),
               ),
+            ],
+            border: Border.all(
+              color: isSelected ? Colors.blue : Colors.transparent, // Blue border if selected
+              width: isSelected ? 1.0 : 0, // Thicker border if selected
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16.0),
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(
-                  isSelected
-                      ? const Color.fromRGBO(206, 59, 59, 0.3)
-                      : Colors.transparent,
-                  BlendMode.srcOver,
-                ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(imagePath),
-                      fit: BoxFit.cover,
-                    ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16.0),
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(
+                isSelected
+                    ? const Color.fromRGBO(0, 0, 255, 0.3) // More prominent blue overlay if selected
+                    : Colors.transparent,
+                BlendMode.srcOver,
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(imagePath),
+                    fit: BoxFit.cover,
                   ),
-                  height: MediaQuery.of(context).size.height * 0.15,
                 ),
+                height: MediaQuery.of(context).size.height * 0.15,
               ),
             ),
           ),
-          Positioned.fill(
-            child: Center(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontSize: 24 / MediaQuery.of(context).textScaleFactor,
-                  color: Colors.white,
-                ),
+        ),
+        if (isSelected) // Checkmark icon only if selected
+          Positioned(
+            top: 8.0,
+            right: 8.0,
+            child: Icon(
+              Icons.check_circle,
+              color: Colors.blueAccent,
+              size: 30.0,
+            ),
+          ),
+        Positioned.fill(
+          child: Center(
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 24 / MediaQuery.of(context).textScaleFactor,
+                color: Colors.white,
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
+}
 }
