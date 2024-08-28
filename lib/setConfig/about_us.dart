@@ -1,5 +1,3 @@
-// ignore_for_file: unused_local_variable
-
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controls/control_page_and_auth.dart';
@@ -14,14 +12,50 @@ class AboutUs extends StatefulWidget {
   State<AboutUs> createState() => _AboutUsState();
 }
 
-class _AboutUsState extends State<AboutUs> {
+class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
+  late AnimationController _animationController;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: Curves.easeInOut,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    _animationController.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    _animationController.reverse();
+  }
+
+  void _onTapCancel() {
+    _animationController.reverse();
+  }
+
   List<Map<String, String>> mi2sContact = [
     {
       'Name': "盧文祥老師",
       "PictUrl": "assets/developers/prof.jpg",
       "Position": "教授／App顧問",
       "Introduction":
-          "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
+      "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
       "Email": "whlu@mail.ncku.edu.tw"
     },
     {
@@ -75,7 +109,7 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/chiu.png",
       "Position": "教授／計畫主持人",
       "Introduction":
-          "研究領域 : 高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
+      "研究領域 : 高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
       "Email": "cjchiu@mail.ncku.edu.tw"
     },
     {
@@ -93,46 +127,62 @@ class _AboutUsState extends State<AboutUs> {
       "Email": "kokojhlin@kmu.edu.tw"
     },
   ];
+
   @override
   Widget build(BuildContext context) {
-    double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
+    double leftMargin = contextWidth * 0.03;
+
     return SingleChildScrollView(
       scrollDirection: Axis.vertical,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: EdgeInsets.only(left: contextWidth * 0.03),
-            height: contextWidth * 0.15,
-            child: const Align(
-              alignment: Alignment.centerLeft,
-              child: Text("計畫主持人／研究團隊"),
+          SizedBox(height: 10.0), // Moves the content down
+
+          // Additional text to add before "計畫主持人／研究團隊"
+          Card(
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '補助機構：國科會人文處以包容為導向之科技計畫',
+                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    '執行機構：成功大學',
+                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    '合作單位：GWO外籍工作者發展協會',
+                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
             ),
           ),
+          // "計畫主持人／研究團隊" section with animation
+          _buildSectionTitle("計畫主持人／研究團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: buildContectList(nckuMedicContacts)),
           ),
-          Container(
-            margin: EdgeInsets.only(left: contextWidth * 0.03),
-            height: contextWidth * 0.15,
-            child: const Align(
-              alignment: Alignment.centerLeft,
-              child: Text("APP/後端團隊"),
-            ),
-          ),
+
+          // APP/後端團隊 section with animation
+          _buildSectionTitle("APP/後端團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: buildContectList(mi2sContact)),
           ),
-          Container(
-            margin: EdgeInsets.only(left: contextWidth * 0.03),
-            height: contextWidth * 0.15,
-            child: const Align(
-              alignment: Alignment.centerLeft,
-              child: Text("合成／辨識後端團隊"),
-            ),
-          ),
+
+          // 合成／辨識後端團隊 section with animation
+          _buildSectionTitle("合成／辨識後端團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: buildContectList(mi2sTechContact)),
@@ -142,48 +192,58 @@ class _AboutUsState extends State<AboutUs> {
     );
   }
 
+  Widget _buildSectionTitle(String title, double contextWidth, double leftMargin) {
+    return Padding(
+      padding: EdgeInsets.only(left: leftMargin, bottom: 5.0),
+      child: Text(
+        title,
+        style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold, color: Colors.blue),
+      ),
+    );
+  }
+
   List<Widget> buildContectList(List<Map<String, String>> contactList) {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
     return [
-      // contactsList 在這邊做更改
       for (Map<String, String> item in contactList)
-        Container(
-          margin: EdgeInsets.only(
-            left: contextWidth * 0.05,
-          ),
-          decoration: BoxDecoration(border: Border.all(color: Colors.black)),
-          height: contextHeight * 0.25,
-          width: contextWidth * 0.3,
-          child: InkWell(
-            onTap: () {
-              _alertDescriptionAndContact(item);
-            },
-            child: Column(
-              children: [
-                // 人頭
-                Container(
-                  margin: EdgeInsets.only(
-                    top: contextHeight * 0.01,
-                  ),
-                  child: CircleAvatar(
-                    maxRadius: contextWidth * 0.1,
-                    backgroundImage: AssetImage(item['PictUrl'] ?? ""),
-                  ),
+        ScaleTransition(
+          scale: _scaleAnimation,
+          child: GestureDetector(
+            onTapDown: _onTapDown,
+            onTapUp: _onTapUp,
+            onTapCancel: _onTapCancel,
+            onTap: () => _alertDescriptionAndContact(item),
+            child: Card(
+              elevation: 5,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.0),
+              ),
+              margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.02, vertical: contextHeight * 0.01),
+              child: Container(
+                padding: EdgeInsets.all(10.0),
+                height: contextHeight * 0.15,
+                width: contextWidth * 0.25,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: contextWidth * 0.07,
+                      backgroundImage: AssetImage(item['PictUrl'] ?? ""),
+                    ),
+                    SizedBox(height: 10.0),
+                    Text(
+                      item['Name'] ?? "",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      "Click me",
+                      style: TextStyle(color: Colors.blueAccent),
+                    ),
+                  ],
                 ),
-                // 人名
-                Container(
-                  height: contextHeight * 0.05,
-                  margin: EdgeInsets.only(top: contextHeight * 0.02),
-                  child: Center(
-                    child: Text(item['Name'] ?? ""),
-                  ),
-                ),
-                // 按鈕 contact button
-                const Center(
-                  child: Text("Click me"),
-                )
-              ],
+              ),
             ),
           ),
         ),
@@ -221,7 +281,6 @@ class _AboutUsState extends State<AboutUs> {
               SingleChildScrollView(
                 scrollDirection: Axis.vertical,
                 child: Container(
-                  // height: contextHeight * 0.05,
                   margin: EdgeInsets.only(top: contextHeight * 0.02),
                   child: Align(
                     alignment: Alignment.centerLeft,
