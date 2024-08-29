@@ -6,49 +6,11 @@ class AboutUs extends StatefulWidget {
   final IndexControl currentPage;
   const AboutUs({super.key, required this.currentPage});
 
-  get userModel => null;
-
   @override
   State<AboutUs> createState() => _AboutUsState();
 }
 
-class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
-  late AnimationController _animationController;
-  late Animation<double> _scaleAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
-  void _onTapDown(TapDownDetails details) {
-    _animationController.forward();
-  }
-
-  void _onTapUp(TapUpDetails details) {
-    _animationController.reverse();
-  }
-
-  void _onTapCancel() {
-    _animationController.reverse();
-  }
-
+class _AboutUsState extends State<AboutUs> {
   List<Map<String, String>> mi2sContact = [
     {
       'Name': "盧文祥老師",
@@ -80,6 +42,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
       "Email": "P76121429@gs.ncku.edu.tw"
     },
   ];
+
   List<Map<String, String>> mi2sTechContact = [
     {
       'Name': "丁竟烽",
@@ -103,6 +66,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
       "Email": "cklkailiang@gmail.com"
     },
   ];
+
   List<Map<String, String>> nckuMedicContacts = [
     {
       'Name': "邱靜如老師",
@@ -131,7 +95,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
   @override
   Widget build(BuildContext context) {
     double contextWidth = MediaQuery.of(context).size.width;
-    double leftMargin = contextWidth * 0.03;
+    double leftMargin = contextWidth * 0.05;
 
     return SingleChildScrollView(
       scrollDirection: Axis.vertical,
@@ -141,29 +105,32 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
           SizedBox(height: 10.0), // Moves the content down
 
           // Additional text to add before "計畫主持人／研究團隊"
-          Card(
-            elevation: 4,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '補助機構：國科會人文處以包容為導向之科技計畫',
-                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    '執行機構：成功大學',
-                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    '合作單位：GWO外籍工作者發展協會',
-                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-                  ),
-                ],
+          Padding(
+            padding: EdgeInsets.only(left: contextWidth * 0.03), // Adjust this value to move the card right
+            child: Card(
+              elevation: 4,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '補助機構：國科會人文處以包容為導向之科技計畫',
+                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      '執行機構：成功大學',
+                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      '合作單位：GWO外籍工作者發展協會',
+                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -171,21 +138,33 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
           _buildSectionTitle("計畫主持人／研究團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: Row(children: buildContectList(nckuMedicContacts)),
+            child: Row(
+              children: nckuMedicContacts.map((contact) {
+                return ContactCard(contact: contact);
+              }).toList(),
+            ),
           ),
 
           // APP/後端團隊 section with animation
           _buildSectionTitle("APP/後端團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: Row(children: buildContectList(mi2sContact)),
+            child: Row(
+              children: mi2sContact.map((contact) {
+                return ContactCard(contact: contact);
+              }).toList(),
+            ),
           ),
 
           // 合成／辨識後端團隊 section with animation
           _buildSectionTitle("合成／辨識後端團隊", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: Row(children: buildContectList(mi2sTechContact)),
+            child: Row(
+              children: mi2sTechContact.map((contact) {
+                return ContactCard(contact: contact);
+              }).toList(),
+            ),
           ),
         ],
       ),
@@ -201,56 +180,56 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
       ),
     );
   }
+}
 
-  List<Widget> buildContectList(List<Map<String, String>> contactList) {
-    double contextHeight = MediaQuery.of(context).size.height;
-    double contextWidth = MediaQuery.of(context).size.width;
-    return [
-      for (Map<String, String> item in contactList)
-        ScaleTransition(
-          scale: _scaleAnimation,
-          child: GestureDetector(
-            onTapDown: _onTapDown,
-            onTapUp: _onTapUp,
-            onTapCancel: _onTapCancel,
-            onTap: () => _alertDescriptionAndContact(item),
-            child: Card(
-              elevation: 5,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.0),
-              ),
-              margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.02, vertical: contextHeight * 0.01),
-              child: Container(
-                padding: EdgeInsets.all(10.0),
-                height: contextHeight * 0.15,
-                width: contextWidth * 0.25,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
-                      radius: contextWidth * 0.07,
-                      backgroundImage: AssetImage(item['PictUrl'] ?? ""),
-                    ),
-                    SizedBox(height: 10.0),
-                    Text(
-                      item['Name'] ?? "",
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    Text(
-                      "Click me",
-                      style: TextStyle(color: Colors.blueAccent),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-    ];
+class ContactCard extends StatefulWidget {
+  final Map<String, String> contact;
+
+  const ContactCard({Key? key, required this.contact}) : super(key: key);
+
+  @override
+  _ContactCardState createState() => _ContactCardState();
+}
+
+class _ContactCardState extends State<ContactCard> with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: Curves.easeInOut,
+      ),
+    );
   }
 
-  void _alertDescriptionAndContact(Map<String, String> contact) {
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    _animationController.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    _animationController.reverse();
+    _showContactDialog();
+  }
+
+  void _onTapCancel() {
+    _animationController.reverse();
+  }
+
+  void _showContactDialog() {
     double contextHeight = MediaQuery.of(context).size.height;
     double contextWidth = MediaQuery.of(context).size.width;
     showDialog(
@@ -267,7 +246,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("我叫做：${contact['Name']!}"),
+                  child: Text("我叫做：${widget.contact['Name']!}"),
                 ),
               ),
               Container(
@@ -275,7 +254,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("目前為此計畫：${contact['Position']!}"),
+                  child: Text("目前為此計畫：${widget.contact['Position']!}"),
                 ),
               ),
               SingleChildScrollView(
@@ -284,7 +263,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
                   margin: EdgeInsets.only(top: contextHeight * 0.02),
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: Text("專長： ${contact['Introduction']!}"),
+                    child: Text("專長： ${widget.contact['Introduction']!}"),
                   ),
                 ),
               ),
@@ -293,14 +272,14 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(); // 關閉對話框
+                Navigator.of(context).pop(); // Close the dialog
               },
               child: const Text('取消'),
             ),
             TextButton(
               onPressed: () {
-                _sendEmail(contact["Email"]!);
-                Navigator.of(context).pop(); // 關閉對話框
+                _sendEmail(widget.contact["Email"]!);
+                Navigator.of(context).pop(); // Close the dialog
               },
               child: const Text('聯繫'),
             ),
@@ -316,9 +295,51 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin{
       path: path,
       queryParameters: {
         'subject': 'CallOut user Profile',
-        'body': widget.userModel?.username ?? ''
+        'body': 'Email body content here' // Replace with actual content
       },
     );
     launchUrl(emailLaunchUri);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double contextHeight = MediaQuery.of(context).size.height;
+    double contextWidth = MediaQuery.of(context).size.width;
+
+    return ScaleTransition(
+      scale: _scaleAnimation,
+      child: GestureDetector(
+        onTapDown: _onTapDown,
+        onTapUp: _onTapUp,
+        onTapCancel: _onTapCancel,
+        child: Card(
+          elevation: 5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.03, vertical: contextHeight * 0.01),
+          child: Container(
+            padding: EdgeInsets.all(10.0),
+            height: contextHeight * 0.15,
+            width: contextWidth * 0.25,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: contextWidth * 0.07,
+                  backgroundImage: AssetImage(widget.contact['PictUrl'] ?? ""),
+                ),
+                SizedBox(height: 10.0),
+                Text(
+                  widget.contact['Name'] ?? "",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
