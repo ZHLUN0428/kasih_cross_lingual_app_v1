@@ -13,7 +13,6 @@ List<Map<String,String>> createBehavior(){
       "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_en.wav",
       "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_tai.wav"
     },
-    
   {
     "category": "behavior_inquiry",
     "urlImage": "assets/resource/sentences/care/medical_behaviour/今天量體溫了嗎.png",

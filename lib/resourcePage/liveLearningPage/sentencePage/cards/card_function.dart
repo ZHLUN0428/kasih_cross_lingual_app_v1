@@ -1,7 +1,6 @@
 
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/cards_category/transportation/activity.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/cards_category/transportation/vehicle.dart';
-
+import 'cards_category/transportation/activity.dart';
+import 'cards_category/transportation/vehicle.dart';
 import 'cards_category/care/condition.dart';
 import 'cards_category/care/behavior_inquiry.dart';
 import 'cards_category/care/guide.dart';

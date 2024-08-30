@@ -30,34 +30,34 @@
 // climate                                         =>other/environment and climate
 
 
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/care/medical_equipment.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/cloth/accessory.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/cloth/cloth.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/education/education_measure.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/education/education_tool.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/dairy.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/drink.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/fruit.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/grain.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/meat.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/nut.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/oil.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/seasoning.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/food/vegetable.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/fun/entertainment.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/fun/facilities.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/fun/sport.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/live/furniture.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/live/houseware.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/live/space.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/other/climate.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/other/institution.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/other/other.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/other/things.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/transportation/supply.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/cards_category/transportation/traffic_tool.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/cards_category/care/behavior_inquiry.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/cards_category/fun/social.dart';
+import 'cards_category/care/medical_equipment.dart';
+import 'cards_category/cloth/accessory.dart';
+import 'cards_category/cloth/cloth.dart';
+import 'cards_category/education/education_measure.dart';
+import 'cards_category/education/education_tool.dart';
+import 'cards_category/food/dairy.dart';
+import 'cards_category/food/drink.dart';
+import 'cards_category/food/fruit.dart';
+import 'cards_category/food/grain.dart';
+import 'cards_category/food/meat.dart';
+import 'cards_category/food/nut.dart';
+import 'cards_category/food/oil.dart';
+import 'cards_category/food/seasoning.dart';
+import 'cards_category/food/vegetable.dart';
+import 'cards_category/fun/entertainment.dart';
+import 'cards_category/fun/facilities.dart';
+import 'cards_category/fun/sport.dart';
+import 'cards_category/live/furniture.dart';
+import 'cards_category/live/houseware.dart';
+import 'cards_category/live/space.dart';
+import 'cards_category/other/climate.dart';
+import 'cards_category/other/institution.dart';
+import 'cards_category/other/other.dart';
+import 'cards_category/other/things.dart';
+import 'cards_category/transportation/supply.dart';
+import 'cards_category/transportation/traffic_tool.dart';
+import 'cards_category/care/behavior.dart';
+import 'cards_category/fun/social.dart';
 
 List<Map<String,String>> medicalEquipment=createMedicalEquipment();
 List<Map<String,String>> behavior=createBehavior();
@@ -90,7 +90,7 @@ List<Map<String,String>> trafficTool=createTrafficTool();
 
 List<Map<String, String>> buildCard() {
   return [
-   ...medicalEquipment,
+  ...medicalEquipment,
   ...behavior,
   ...accessory,
   ...cloth,
