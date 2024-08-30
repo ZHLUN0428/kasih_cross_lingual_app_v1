@@ -8,10 +8,10 @@ List<Map<String,String>> createOthers(){
       "en": "Could you help me",
       "tai": "kám-e-tàng tàu-sann kāng bo̍h", //kám-e-tàng-tàu-sann-kāng bo̍h?
       "hakka": "",
-      "zh_voice": "assets/resource/sentences_voice_data/other/others/other/可以幫忙一下嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/other/others/other/可以幫忙一下嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/other/others/other/可以幫忙一下嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/other/others/other/可以幫忙一下嗎_tai.wav"
+      "zh_voice": "assets/resource/sentences_voice_data/other/others/可以幫忙一下嗎_zh.wav",
+      "id_voice": "assets/resource/sentences_voice_data/other/others/可以幫忙一下嗎_id.wav",
+      "en_voice": "assets/resource/sentences_voice_data/other/others/可以幫忙一下嗎_en.wav",
+      "tai_voice": "assets/resource/sentences_voice_data/other/others/可以幫忙一下嗎_tai.wav"
     },
  
     {
@@ -186,10 +186,10 @@ List<Map<String,String>> createOthers(){
       "en": "Not yet, soon",
       "tai": "ah-būe, tit-beh hó--ah",
       "hakka": "",
-      "zh_voice": "assets/resource/sentences_voice_data/other/others/還沒快好了_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/other/others/還沒快好了_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/other/others/還沒快好了_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/other/others/還沒快好了_tai.wav"
+      "zh_voice": "assets/resource/sentences_voice_data/other/others/還沒,快好了_zh.wav",
+      "id_voice": "assets/resource/sentences_voice_data/other/others/還沒,快好了_id.wav",
+      "en_voice": "assets/resource/sentences_voice_data/other/others/還沒,快好了_en.wav",
+      "tai_voice": "assets/resource/sentences_voice_data/other/others/還沒,快好了_tai.wav"
     },
   ];
 }
