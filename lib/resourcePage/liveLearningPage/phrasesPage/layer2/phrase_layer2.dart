@@ -266,7 +266,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
             () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
-                category: 'learning_tools',
+                category: 'education_tool',
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }

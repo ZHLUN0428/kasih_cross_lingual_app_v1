@@ -117,7 +117,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'culinary',
+                category: 'cooking',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -195,7 +195,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'FAMILY',
+                category: 'family',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -207,7 +207,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
-                category: 'NEIGHBORHOOD',
+                category: 'neighborhood',
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);

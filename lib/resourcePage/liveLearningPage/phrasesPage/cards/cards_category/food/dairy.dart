@@ -1,0 +1,95 @@
+List<Map<String,String>> createDairy(){
+  return [
+    {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/牛奶.png",
+    "zh": "牛奶",
+    "id": "susu",
+    "en": "milk",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/牛奶_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/牛奶_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/牛奶_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/乳酪.png",
+    "zh": "乳酪",
+    "id": "keju",
+    "en": "cheese",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/乳酪_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/乳酪_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/乳酪_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/優格.png",
+    "zh": "優格",
+    "id": "yogurt",
+    "en": "yogurt",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/優格_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/優格_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/優格_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/奶油.png",
+    "zh": "奶油",
+    "id": "mentega",
+    "en": "butter",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/奶油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/奶油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/奶油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/椰奶.png",
+    "zh": "椰奶",
+    "id": "santan",
+    "en": "coconut milk",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/椰奶_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/椰奶_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/椰奶_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/羊奶.png",
+    "zh": "羊奶",
+    "id": "susu kambing",
+    "en": "goat milk",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/羊奶_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/羊奶_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/羊奶_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "dairy",
+    "urlImage": "assets/resource/phrases/food/milk/豆奶.png",
+    "zh": "豆奶",
+    "id": "susu kacang",
+    "en": "soy milk",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/milk/豆奶_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/milk/豆奶_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/milk/豆奶_en.wav",
+    "tai_voice": ""
+  },
+  ];
+}

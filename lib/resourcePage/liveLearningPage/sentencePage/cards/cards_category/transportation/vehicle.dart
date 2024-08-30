@@ -1,0 +1,148 @@
+List<Map<String,String>> createVehicle(){
+  return [
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/我們坐公車去市中心吧.png",
+    "zh": "我們坐公車去市中心吧",
+    "en": "Let's take the bus to the city center.",
+    "id": "Mari kita naik bus ke pusat kota.",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們坐公車去市中心吧_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們坐公車去市中心吧_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們坐公車去市中心吧_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/我們在這裡等計程車.png",
+    "zh": "我們在這裡等計程車",
+    "en": "Let's wait for a taxi here.",
+    "id": "Kita tunggu taksi di sini.",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們在這裡等計程車_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們在這裡等計程車_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/我們在這裡等計程車_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/你喜歡騎自行車上下班嗎.png",
+    "zh": "你喜歡騎自行車上下班嗎",
+    "en": "Do you like biking to work?",
+    "id": "Apakah kamu suka bersepeda ke tempat kerja?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/你喜歡騎自行車上下班嗎_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/你喜歡騎自行車上下班嗎_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/你喜歡騎自行車上下班嗎_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/坐捷運到那裡需要多長時間.png",
+    "zh": "坐捷運到那裡需要多長時間",
+    "en": "How long does it take to get there by MRT?",
+    "id": "Berapa lama naik MRT ke sana?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐捷運到那裡需要多長時間_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐捷運到那裡需要多長時間_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐捷運到那裡需要多長時間_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/這個城市騎摩托車方便嗎.png",
+    "zh": "這個城市騎摩托車方便嗎",
+    "en": "Is it convenient to ride a motorcycle in this city?",
+    "id": "Apakah nyaman naik motor di kota ini?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/這個城市騎摩托車方便嗎_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/這個城市騎摩托車方便嗎_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/這個城市騎摩托車方便嗎_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/你已經訂好飛機票了嗎.png",
+    "zh": "你已經訂好飛機票了嗎",
+    "en": "Have you booked the flight tickets?",
+    "id": "Apakah kamu sudah memesan tiket pesawat?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/你已經訂好飛機票了嗎_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/你已經訂好飛機票了嗎_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/你已經訂好飛機票了嗎_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/今天走路去超市吧.png",
+    "zh": "今天走路去超市吧",
+    "en": "Let’s walk to the supermarket today.",
+    "id": "Mari kita jalan kaki ke supermarket hari ini.",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/今天走路去超市吧_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/今天走路去超市吧_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/今天走路去超市吧_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/這裡可以停車嗎.png",
+    "zh": "這裡可以停車嗎",
+    "en": "Can we park here?",
+    "id": "Bisakah kita parkir di sini?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/這裡可以停車嗎_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/這裡可以停車嗎_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/這裡可以停車嗎_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/坐車時要繫安全帶.png",
+    "zh": "坐車時要繫安全帶",
+    "en": "Wear a seatbelt when in the car.",
+    "id": "Pakailah sabuk pengaman saat di mobil.",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐車時要繫安全帶_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐車時要繫安全帶_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/坐車時要繫安全帶_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/你可以幫我確認一下路線嗎.png",
+    "zh": "你可以幫我確認一下路線嗎",
+    "en": "Can you help me check the route?",
+    "id": "Bisakah kamu membantu saya memeriksa rute?",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/你可以幫我確認一下路線嗎_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/你可以幫我確認一下路線嗎_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/你可以幫我確認一下路線嗎_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "vehicle",
+    "urlImage": "assets/resource/sentences/transportation/transportation/公車來了，快上車.png",
+    "zh": "公車來了，快上車",
+    "en": "The bus is here; let's get on.",
+    "id": "Busnya sudah datang, ayo naik.",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/sentences_voice_data/transportation/transportation/公車來了，快上車_zh.wav",
+    "id_voice": "assets/resource/sentences_voice_data/transportation/transportation/公車來了，快上車_id.wav",
+    "en_voice": "assets/resource/sentences_voice_data/transportation/transportation/公車來了，快上車_en.wav",
+    "tai_voice": ""
+  }
+]
+;
+}

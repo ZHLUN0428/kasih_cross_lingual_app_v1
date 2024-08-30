@@ -1,0 +1,108 @@
+List<Map<String,String>> createNut(){
+  return [
+    {
+      "category": "nut",
+      "urlImage": "assets/resource/phrases/food/nuts/果核.png",
+      "zh": "果核",
+      "id": "Biji buah",
+      "en": "fruit stone",
+      "tai": "kué-tsí-hu̍t",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/nuts/果核_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/nuts/果核_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/nuts/果核_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/nuts/果核_tai.wav"
+    },
+    {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/杏仁.png",
+    "zh": "杏仁",
+    "id": "almond",
+    "en": "almond",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/杏仁_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/杏仁_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/杏仁_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/核桃.png",
+    "zh": "核桃",
+    "id": "kenari",
+    "en": "walnut",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/核桃_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/核桃_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/核桃_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/開心果.png",
+    "zh": "開心果",
+    "id": "pistachio",
+    "en": "pistachio",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/開心果_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/開心果_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/開心果_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/腰果.png",
+    "zh": "腰果",
+    "id": "kacang mete",
+    "en": "cashew",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/腰果_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/腰果_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/腰果_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/榛子.png",
+    "zh": "榛子",
+    "id": "kacang hazel",
+    "en": "hazelnut",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/榛子_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/榛子_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/榛子_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/松子.png",
+    "zh": "松子",
+    "id": "kacang pinus",
+    "en": "pine nut",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/松子_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/松子_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/松子_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "nut",
+    "urlImage": "assets/resource/phrases/food/nuts/花生.png",
+    "zh": "花生",
+    "id": "kacang tanah",
+    "en": "peanut",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/nuts/花生_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/nuts/花生_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/nuts/花生_en.wav",
+    "tai_voice": ""
+  },
+  ];
+}

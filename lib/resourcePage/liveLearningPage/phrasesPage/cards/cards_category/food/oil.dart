@@ -1,0 +1,122 @@
+List<Map<String,String>> createOil(){
+  return [
+    
+    {
+      "category": "oil",
+      "urlImage": "assets/resource/phrases/food/oils/麻油.png",
+      "zh": "麻油",
+      "id": "Minyak wijen",
+      "en": "sesame oil",
+      "tai": "muâ-iû",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/oils/麻油_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/oils/麻油_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/oils/麻油_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/oils/麻油_tai.wav"
+    },
+    {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/橄欖油.png",
+    "zh": "橄欖油",
+    "id": "minyak zaitun",
+    "en": "olive oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/橄欖油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/橄欖油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/橄欖油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/菜籽油.png",
+    "zh": "菜籽油",
+    "id": "minyak canola",
+    "en": "canola oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/菜籽油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/菜籽油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/菜籽油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/椰子油.png",
+    "zh": "椰子油",
+    "id": "minyak kelapa",
+    "en": "coconut oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/椰子油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/椰子油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/椰子油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/花生油.png",
+    "zh": "花生油",
+    "id": "minyak kacang tanah",
+    "en": "peanut oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/花生油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/花生油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/花生油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/玉米油.png",
+    "zh": "玉米油",
+    "id": "minyak jagung",
+    "en": "corn oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/玉米油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/玉米油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/玉米油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/向日葵油.png",
+    "zh": "向日葵油",
+    "id": "minyak bunga matahari",
+    "en": "sunflower oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/向日葵油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/向日葵油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/向日葵油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/牛油果油.png",
+    "zh": "牛油果油",
+    "id": "minyak alpukat",
+    "en": "avocado oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/牛油果油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/牛油果油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/牛油果油_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "oil",
+    "urlImage": "assets/resource/phrases/food/oils/棕櫚油.png",
+    "zh": "棕櫚油",
+    "id": "minyak sawit",
+    "en": "palm oil",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/oils/棕櫚油_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/oils/棕櫚油_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/oils/棕櫚油_en.wav",
+    "tai_voice": ""
+  },
+  ];
+}

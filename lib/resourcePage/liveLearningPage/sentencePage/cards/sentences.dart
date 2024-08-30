@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/functions/swipable_wordcard.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -71,36 +70,39 @@ class _DailySentencesState extends State<Sentences> {
     );
   }
 
-  Widget _buildLanguageTile(BuildContext context, String language, IconData icon, Color iconColor) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-      child: Container(
-        width: double.infinity,
-        child: ListTile(
-          contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
-          trailing: IconButton(
-            onPressed: () async {
-              playLanguageVoice(language, currentIndex);
-            },
-            icon: Icon(
-              icon,
-              color: iconColor,
-              size: 36,
-            ),
-          ),
-          title: Text(
-            cards[currentIndex][language]!,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            overflow: TextOverflow.ellipsis,
-          ),
-          tileColor: Colors.grey[200],
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+Widget _buildLanguageTile(BuildContext context, String language, IconData icon, Color iconColor) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+    child: Container(
+      width: double.infinity,
+      child: ListTile(
+        contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
+        trailing: IconButton(
+          onPressed: () async {
+            playLanguageVoice(language, currentIndex);
+          },
+          icon: Icon(
+            icon,
+            color: iconColor,
+            size: 36,
           ),
         ),
+        title: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Text(
+            cards[currentIndex][language]!,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+        ),
+        tileColor: Colors.grey[200],
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
       ),
-    );
-  }
+    ),
+  );
+}
+
 
   Future<void> playLanguageVoice(String language, int index) async {
     final audioPlayer = AudioPlayer();

@@ -1,0 +1,136 @@
+List<Map<String,String>> createGrain(){
+  return [
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/燕麥.png",
+      "zh": "燕麥",
+      "id": "Oatmeal",
+      "en": "oats",
+      "tai": "iàn-be̍h",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/燕麥_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/燕麥_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/燕麥_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/燕麥_tai.wav"
+    },
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/稀飯.png",
+      "zh": "稀飯",
+      "id": "Bubur",
+      "en": "rice porridge",
+      "tai": "muâi",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/稀飯_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/稀飯_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/稀飯_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/稀飯_tai.wav"
+    },
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/米酒.png",
+      "zh": "米酒",
+      "id": "Arak beras",
+      "en": "rice wine",
+      "tai": "bí-tsiú",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/米酒_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/米酒_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/米酒_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/米酒_tai.wav"
+    },
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/飯.png",
+      "zh": "飯",
+      "id": "nasi",
+      "en": "rice",
+      "tai": "pn̄g",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/飯_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/飯_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/飯_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/飯_tai.wav"
+    },
+    
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/麵.png",
+      "zh": "麵",
+      "id": "mie",
+      "en": "noodle",
+      "tai": "mī",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/麵_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/麵_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/麵_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/麵_tai.wav"
+    },
+    {
+      "category": "grain",
+      "urlImage": "assets/resource/phrases/food/grains/麵包.png",
+      "zh": "麵包",
+      "id": "Roti",
+      "en": "bread",
+      "tai": "pháng",
+      "hakka": "",
+      "zh_voice": "assets/resource/phrases_voice_data/food/grains/麵包_zh.wav",
+      "id_voice": "assets/resource/phrases_voice_data/food/grains/麵包_id.wav",
+      "en_voice": "assets/resource/phrases_voice_data/food/grains/麵包_en.wav",
+      "tai_voice": "assets/resource/phrases_voice_data/food/grains/麵包_tai.wav"
+    },
+    {
+    "category": "grain",
+    "urlImage": "assets/resource/phrases/food/grains/玉米.png",
+    "zh": "玉米",
+    "id": "jagung",
+    "en": "corn",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/grains/玉米_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/grains/玉米_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/grains/玉米_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "grain",
+    "urlImage": "assets/resource/phrases/food/grains/米粉.png",
+    "zh": "米粉",
+    "id": "bihun",
+    "en": "Rice Noodles",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/grains/米粉_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/grains/米粉_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/grains/米粉_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "grain",
+    "urlImage": "assets/resource/phrases/food/grains/冬粉.png",
+    "zh": "冬粉",
+    "id": "soun",
+    "en": "Cellophane noodles",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/grains/冬粉_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/grains/冬粉_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/grains/冬粉_en.wav",
+    "tai_voice": ""
+  },
+  {
+    "category": "grain",
+    "urlImage": "assets/resource/phrases/food/grains/米餅.png",
+    "zh": "米餅",
+    "id": "kerupuk nasi",
+    "en": "rice cracker",
+    "tai": "",
+    "hakka": "",
+    "zh_voice": "assets/resource/phrases_voice_data/food/grains/米餅_zh.wav",
+    "id_voice": "assets/resource/phrases_voice_data/food/grains/米餅_id.wav",
+    "en_voice": "assets/resource/phrases_voice_data/food/grains/米餅_en.wav",
+    "tai_voice": ""
+  },
+  
+  ];
+}
