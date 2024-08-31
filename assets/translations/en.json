@@ -201,5 +201,11 @@
   "RES_CHINESE": "Chinese",
   "RES_TAIWANESE": "Taiwanese",
   "RES_ENGLISH": "English",
-  "RES_INDONESIAN": "Indonesian"
+  "RES_INDONESIAN": "Indonesian",
+  "SETTINGS_ABOUT_US_NAME": "Name",
+  "SETTINGS_ABOUT_US_POSITION": "Position",
+  "SETTINGS_ABOUT_US_EXPERTISE": "Expertise",
+  "SETTINGS_ABOUT_US_PERSONAL": "Personal Information",
+  "SETTINGS_ABOUT_US_CONTACT": "Contact Us",
+  "SETTINGS_ABOUT_US_CANCEL": "Cancel"
 }

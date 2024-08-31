@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controls/control_page_and_auth.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class AboutUs extends StatefulWidget {
   final IndexControl currentPage;
@@ -17,7 +18,7 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/prof.jpg",
       "Position": "教授／App顧問",
       "Introduction":
-      "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
+          "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
       "Email": "whlu@mail.ncku.edu.tw"
     },
     {
@@ -73,14 +74,14 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/chiu.png",
       "Position": "教授／計畫主持人",
       "Introduction":
-      "研究領域 : 高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
+          "高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
       "Email": "cjchiu@mail.ncku.edu.tw"
     },
     {
       'Name': "林淑慧老師",
       "PictUrl": "assets/developers/shiu.jpg",
       "Position": "系主任",
-      "Introduction": "專長領域:人力資源管理、組織行為、就業與訓練、勞動市場",
+      "Introduction": "人力資源管理、組織行為、就業與訓練、勞動市場",
       "Email": "imlisa.shlin@gmail.com"
     },
     {
@@ -102,32 +103,37 @@ class _AboutUsState extends State<AboutUs> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 10.0), // Moves the content down
+          const SizedBox(height: 10.0), // Moves the content down
 
           // Additional text to add before "計畫主持人／研究團隊"
           Padding(
-            padding: EdgeInsets.only(left: contextWidth * 0.03), // Adjust this value to move the card right
+            padding: EdgeInsets.only(
+                left: contextWidth *
+                    0.03), // Adjust this value to move the card right
             child: Card(
               elevation: 4,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(10.0),
+              child: const Padding(
+                padding: EdgeInsets.all(10.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       '補助機構：國科會人文處以包容為導向之科技計畫',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
                     Text(
-                      '執行機構：成功大學',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      '執行機構：國立成功大學「以科技創造更包容的高齡與多文化社會：外籍看護工照顧不同高齡者狀況下生活支持、環境友善、與有品質的高齡照護永續研究」計畫',
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
                     Text(
-                      '合作單位：GWO外籍工作者發展協會',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      '合作單位：GWO台灣外籍工作者發展協會',
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -171,12 +177,14 @@ class _AboutUsState extends State<AboutUs> {
     );
   }
 
-  Widget _buildSectionTitle(String title, double contextWidth, double leftMargin) {
+  Widget _buildSectionTitle(
+      String title, double contextWidth, double leftMargin) {
     return Padding(
       padding: EdgeInsets.only(left: leftMargin, bottom: 5.0),
       child: Text(
         title,
-        style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold, color: Colors.blue),
+        style: const TextStyle(
+            fontSize: 18.0, fontWeight: FontWeight.bold, color: Colors.blue),
       ),
     );
   }
@@ -185,13 +193,14 @@ class _AboutUsState extends State<AboutUs> {
 class ContactCard extends StatefulWidget {
   final Map<String, String> contact;
 
-  const ContactCard({Key? key, required this.contact}) : super(key: key);
+  const ContactCard({super.key, required this.contact});
 
   @override
   _ContactCardState createState() => _ContactCardState();
 }
 
-class _ContactCardState extends State<ContactCard> with SingleTickerProviderStateMixin {
+class _ContactCardState extends State<ContactCard>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
 
@@ -236,7 +245,11 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('個人資料'),
+          title: Text('SETTINGS_ABOUT_US_PERSONAL'.tr(),
+              style: const TextStyle(
+                  fontSize: 24.0,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black)),
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -246,7 +259,9 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("我叫做：${widget.contact['Name']!}"),
+                  child: Text(
+                    '${'SETTINGS_ABOUT_US_NAME'.tr()}：${widget.contact['Name']!}',
+                  ),
                 ),
               ),
               Container(
@@ -254,7 +269,9 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("目前為此計畫：${widget.contact['Position']!}"),
+                  child: Text(
+                    '${'SETTINGS_ABOUT_US_POSITION'.tr()}：${widget.contact['Position']!}',
+                  ),
                 ),
               ),
               SingleChildScrollView(
@@ -263,7 +280,8 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
                   margin: EdgeInsets.only(top: contextHeight * 0.02),
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: Text("專長： ${widget.contact['Introduction']!}"),
+                    child: Text(
+                        '${'SETTINGS_ABOUT_US_EXPERTISE'.tr()}： ${widget.contact['Introduction']!}'),
                   ),
                 ),
               ),
@@ -274,14 +292,20 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: const Text('取消'),
+              child: Text(
+                'SETTINGS_ABOUT_US_CANCEL'.tr(),
+                style: const TextStyle(fontSize: 16, color: Colors.grey),
+              ),
             ),
             TextButton(
               onPressed: () {
                 _sendEmail(widget.contact["Email"]!);
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: const Text('聯繫'),
+              child: Text(
+                'SETTINGS_ABOUT_US_CONTACT'.tr(),
+                style: const TextStyle(fontSize: 16, color: Colors.redAccent),
+              ),
             ),
           ],
         );
@@ -317,9 +341,10 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10.0),
           ),
-          margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.03, vertical: contextHeight * 0.01),
+          margin: EdgeInsets.symmetric(
+              horizontal: contextWidth * 0.03, vertical: contextHeight * 0.01),
           child: Container(
-            padding: EdgeInsets.all(10.0),
+            padding: const EdgeInsets.all(10.0),
             height: contextHeight * 0.15,
             width: contextWidth * 0.25,
             child: Column(
@@ -330,10 +355,10 @@ class _ContactCardState extends State<ContactCard> with SingleTickerProviderStat
                   radius: contextWidth * 0.07,
                   backgroundImage: AssetImage(widget.contact['PictUrl'] ?? ""),
                 ),
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 Text(
                   widget.contact['Name'] ?? "",
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
             ),
