@@ -3,7 +3,7 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:easy_localization/easy_localization.dart'; // 確保已引入 easy_localization
+import 'package:easy_localization/easy_localization.dart';
 
 class RatingDialog {
   // 檢查是否有需要顯示的問卷，並根據時間戳顯示對話框
@@ -164,9 +164,9 @@ class RatingDialog {
 
                                           Navigator.of(dialogContext).pop();
 
-                                          // 獲取當前用戶的 userId
-                                          String userId = FirebaseAuth
-                                              .instance.currentUser!.uid;
+                                          // 檢查是否有使用者登入
+                                          String? userId = FirebaseAuth
+                                              .instance.currentUser?.uid;
 
                                           // 生成唯一的評分ID
                                           String ratingId = FirebaseFirestore
@@ -212,9 +212,9 @@ class RatingDialog {
                                               // 顯示成功的 SnackBar
                                               scaffoldMessenger.showSnackBar(
                                                 SnackBar(
-                                                  content: const Text(
-                                                    '評分提交成功！',
-                                                    style: TextStyle(
+                                                  content: Text(
+                                                    'HOME_RATE_SUCCESS'.tr(),
+                                                    style: const TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
                                                           FontWeight.bold,
@@ -244,9 +244,10 @@ class RatingDialog {
                                               // 如果記錄已存在，則顯示提示信息
                                               scaffoldMessenger.showSnackBar(
                                                 SnackBar(
-                                                  content: const Text(
-                                                    '已經提交過評分！',
-                                                    style: TextStyle(
+                                                  content: Text(
+                                                    'HOME_RATE_ALREADY_SEND'
+                                                        .tr(),
+                                                    style: const TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
                                                           FontWeight.bold,
@@ -278,7 +279,7 @@ class RatingDialog {
                                             scaffoldMessenger.showSnackBar(
                                               SnackBar(
                                                 content: Text(
-                                                  '提交失敗：$e',
+                                                  '${'HOME_RATE_FAILED'.tr()}：$e',
                                                   style: const TextStyle(
                                                     color: Colors.white,
                                                     fontWeight: FontWeight.bold,

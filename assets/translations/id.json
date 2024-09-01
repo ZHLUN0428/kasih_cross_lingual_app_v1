@@ -37,6 +37,9 @@
   "HOME_RATE_STARS_TXT": "Klik pada bintang untuk menilai",
   "HOME_RATE_CANCEL_TXT": "Membatalkan",
   "HOME_RATE_CONFIRM_TXT": "Mengonfirmasi",
+  "HOME_RATE_ALREADY_SEND": "Peringkat telah dikirimkan!",
+  "HOME_RATE_SUCCESS": "Penilaian berhasil dikirimkan!",
+  "HOME_RATE_FAILED": "Pengiriman gagal",
   "HOME_CAROUS_1955_TXT":"LINE untuk Migran",
   "HOME_1955_DESC_TXT": "Kami secara berkala menyediakan informasi terbaru tentang hukum ketenagakerjaan. Pengusaha dan agen yang menggunakan LINE dipersilakan untuk bergabung. Pengusaha juga didorong untuk mengundang pekerja migran mereka untuk bergabung dengan 'LINE@YiDianTong' dalam bahasa asli mereka, di mana mereka dapat menerima pembaruan tentang hak-hak tenaga kerja, kebijakan, dan informasi kehidupan. Notifikasi dorong yang dipersonalisasi juga tersedia untuk membantu melindungi hak-hak mereka dan memastikan pengalaman kerja yang aman di Taiwan.",
   "TRANS_LANGUAGE_IDN": "Indonesia",
@@ -204,6 +207,12 @@
   "RES_TAIWANESE": "Taiwanese",
   "RES_ENGLISH": "Bahasa inggris",
   "RES_INDONESIAN": "bahasa Indonesia",
+  "SETTINGS_ABOUT_US_NAME": "Nama",
+  "SETTINGS_ABOUT_US_POSITION": "Posisi",
+  "SETTINGS_ABOUT_US_EXPERTISE":"Keahlian",
+  "SETTINGS_ABOUT_US_PERSONAL": "data pribadi",
+  "SETTINGS_ABOUT_US_CONTACT": "Hubungi kami",
+  "SETTINGS_ABOUT_US_CANCEL":"Membatalkan",
   "DETAILS":"Detail",
   "RES_SHOW_TRANSLATION":"Lihat PinYin"
 }
