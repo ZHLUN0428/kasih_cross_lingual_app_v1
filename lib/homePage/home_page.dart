@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // 左右滑圖片
 import 'package:easy_localization/easy_localization.dart';
@@ -22,12 +23,23 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int carouselIndex = 0;
-  // [ItemTxt, ImagePosition, Url]
+  List<List<dynamic>> homepageCarouselItems = [];
 
   @override
-  Widget build(BuildContext context) {
-    List<List<dynamic>> homepageCarouselItems = [
-      // 以後可以新增 url 在最後一個欄位
+  void initState() {
+    super.initState();
+    _loadStaticCarouselItems();
+    // 在 didChangeDependencies 中加載動態項目
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadDynamicCarouselItems();
+  }
+
+  void _loadStaticCarouselItems() {
+    homepageCarouselItems.addAll([
       [
         'HOME_CAROUS_1955_TXT'.tr(),
         'assets/1955/image.png',
@@ -35,21 +47,8 @@ class _HomePageState extends State<HomePage> {
           Widget widgetHolder =
               LineContactPage(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, widgetHolder);
-        }
-      ],
-      [
-        'HOME_NEWS_TXT'.tr(),
-        'assets/backgrounds/Home_news.png',
-        () async {
-          launchUrl(Uri.parse("https://www.bli.gov.tw/"));
-        }
-      ],
-      [
-        'ACC_INVESTIGATE'.tr(),
-        'assets/backgrounds/Home_Survey.jpg',
-        () async {
-          launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
-        }
+        },
+        1 // 靜態項目的順序
       ],
       [
         'HOME_EMERG_TELEPHONE_TXT'.tr(),
@@ -58,7 +57,8 @@ class _HomePageState extends State<HomePage> {
           Widget widgetHolder = ResourcePage(currentPage: widget.currentPage);
           widget.currentPage.runToCertainPage(widgetHolder,
               SocialResources(currentPage: widget.currentPage), 2);
-        }
+        },
+        3
       ],
       [
         'HOME_DISH_TXT'.tr(),
@@ -66,11 +66,56 @@ class _HomePageState extends State<HomePage> {
         () async {
           Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, widgetHolder);
-        }
+        },
+        2
       ]
+    ]);
+  }
+
+  Future<void> _loadDynamicCarouselItems() async {
+    FirebaseFirestore firestore = FirebaseFirestore.instance;
+    CollectionReference carouselRef = firestore.collection('carouselItems');
+
+    String currentLanguageCode = context.locale.languageCode; // 獲取當前語言代碼
+
+    QuerySnapshot querySnapshot = await carouselRef.get();
+    List<QueryDocumentSnapshot> docs = querySnapshot.docs;
+
+    List<List<dynamic>> dynamicItems = docs.map((doc) {
+      Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+      String localizedText =
+          data['text'][currentLanguageCode] ?? data['text']['id'];
+      String url =
+          data['url'][currentLanguageCode] ?? data['url']['id']; // 根據語言選擇 URL
+
+      return [
+        localizedText,
+        data['imagePath'],
+        () async {
+          await launchUrl(Uri.parse(url));
+        },
+        data['order'] ?? 0 // 如果沒有 order 字段，默認為 0
+      ];
+    }).toList();
+
+    // 合併靜態和動態項目
+    List<List<dynamic>> allItems = [
+      ...homepageCarouselItems, // 靜態項目
+      ...dynamicItems // 動態項目
     ];
+
+    // 根據 order 字段進行排序
+    allItems.sort((a, b) => (a[3] as int).compareTo(b[3] as int));
+
+    setState(() {
+      homepageCarouselItems =
+          allItems.map((item) => item.sublist(0, 3)).toList(); // 移除 order 字段
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // context width and height
-    // carousel 上面
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
@@ -83,7 +128,7 @@ class _HomePageState extends State<HomePage> {
     final double bottomTwoCardWidth = contextWidth * 0.43;
     final double bottomTwoCardHeight = contextHeight * 0.15;
     const double carouselWidth = double.infinity;
-    const int carouselItemCnt = 3; // 到時候有多少東西用這個建立，也可以建立資料庫讓他讀資料庫和連結
+    const int carouselItemCnt = 3;
 
     // carousel
     List<Widget> carouselItems = _buildCarousel(
@@ -101,7 +146,6 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           CarouselSlider(
-            //NOTE: 上方的 slider
             options: CarouselOptions(
               height: carouselHeight,
               viewportFraction: 1,
@@ -123,7 +167,6 @@ class _HomePageState extends State<HomePage> {
             }).toList(),
           ),
           Row(
-            // NOTE: slider 的 page 編號
             mainAxisAlignment: MainAxisAlignment.center,
             children: carouselPages,
           ),
@@ -131,7 +174,6 @@ class _HomePageState extends State<HomePage> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Align(
               alignment: Alignment.centerLeft,
-              // 字體都在這邊設置，之後會全部統一
               child: Text(
                 "HOME_FEAT_TXT".tr(),
                 style:
@@ -139,82 +181,11 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
-          // 下方 Feature
           Expanded(
               child: Column(
             children: [
-              // 原本的設計是上面有一條大的按鈕，現在老師要求把壓力量表放到首頁
-              // 看看之後有沒有要改，兩個版本之後刪除
-              // Row(
-              //   children: [
-              //     Expanded(
-              //       child: Container(
-              //         width: contextWidth - 2 * carouselMargin, // 讓他延展
-              //         height: bottomTwoCardHeight,
-              //         margin: EdgeInsets.only(bottom: bottomItemMargin),
-              //         decoration: const BoxDecoration(
-              //           shape: BoxShape.rectangle,
-              //           color: Colors.white,
-              //         ),
-              //         child: ElevatedButton(
-              //           style: ElevatedButton.styleFrom(
-              //               shape: RoundedRectangleBorder(
-              //                 borderRadius:
-              //                     BorderRadius.circular(bottomBorderRadius),
-              //               ),
-              //               splashFactory: InkSparkle.splashFactory,
-              //               backgroundColor: Colors.white,
-              //               foregroundColor: Colors.red[100]),
-              //           onPressed: () {
-              //             Widget widgetHolder =
-              //                 CaringTips(currentPage: widget.currentPage);
-              //             widget.currentPage.runToCertainPage(
-              //                 widgetHolder,
-              //                 const PDFViewerPage(
-              //                     pdfAssetPath:
-              //                         'assets/resource/daily_care.pdf'),
-              //                 2);
-              //           },
-              //           child: Stack(
-              //             children: [
-              //               Positioned(
-              //                   top: bottomTwoCardHeight * 0.5,
-              //                   left: 0,
-              //                   child: Text(
-              //                     "HOME_DAILY_CARE_TXT".tr(),
-              //                     style: TextStyle(
-              //                       color: const Color(0xFF3E454F),
-              //                       fontSize: 22 / textScale,
-              //                       fontFamily: 'Roboto',
-              //                       fontWeight: FontWeight.w500,
-              //                       height: 0.05,
-              //                     ),
-              //                   )),
-              //               Positioned(
-              //                 right: 0,
-              //                 child: Container(
-              //                   margin:
-              //                       EdgeInsets.only(right: contextWidth * 0.1),
-              //                   child: const Opacity(
-              //                     opacity: 0.5,
-              //                     child: Image(
-              //                       fit: BoxFit.fill,
-              //                       image: AssetImage(
-              //                           "assets/backgrounds/Home_dailyCare.png"),
-              //                     ),
-              //                   ),
-              //                 ),
-              //               ),
-              //             ],
-              //           ),
-              //         ),
-              //       ),
-              //     )
-              //   ],
-              // ),
               Row(
                 children: [
-                  // topLeft
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -223,7 +194,6 @@ class _HomePageState extends State<HomePage> {
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
-                        // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius:
@@ -282,7 +252,6 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: bottomItemMargin,
                   ),
-                  // top right
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -291,7 +260,6 @@ class _HomePageState extends State<HomePage> {
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
-                        // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius:
@@ -348,7 +316,6 @@ class _HomePageState extends State<HomePage> {
               ),
               Row(
                 children: [
-                  // bot left
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -357,7 +324,6 @@ class _HomePageState extends State<HomePage> {
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
-                        // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius:
@@ -416,7 +382,6 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(
                     width: bottomItemMargin,
                   ),
-                  // bot right
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(
@@ -425,7 +390,6 @@ class _HomePageState extends State<HomePage> {
                       width: bottomTwoCardWidth,
                       height: bottomTwoCardHeight,
                       child: ElevatedButton(
-                        // 按鈕外觀設定
                         style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius:
