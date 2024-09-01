@@ -54,9 +54,9 @@ class _SetConfigPageState extends State<SetConfigPage> {
             launchUrl(Uri.parse(
                 "https://www.privacypolicies.com/live/12c2de05-b640-4029-8482-37eb71d36025"));
           }, Icons.security_rounded),
-          _buildBtn(
-              "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
-          _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
+          // _buildBtn(
+          //     "ACC_DELETE_ACCOUNT".tr(), _deleteUser, Icons.delete_forever),
+          // _buildBtn("ACC_LOGOUT_BTN".tr(), _signOut, Icons.login_outlined),
         ],
       ),
     );
