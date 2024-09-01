@@ -203,5 +203,7 @@
   "RES_CHINESE": "Mandarin",
   "RES_TAIWANESE": "Taiwanese",
   "RES_ENGLISH": "Bahasa inggris",
-  "RES_INDONESIAN": "bahasa Indonesia"
+  "RES_INDONESIAN": "bahasa Indonesia",
+  "DETAILS":"Detail",
+  "RES_SHOW_TRANSLATION":"Lihat PinYin"
 }

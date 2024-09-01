@@ -1,5 +1,6 @@
 // ignore_for_file: unused_local_variable
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -29,6 +30,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
     final double contextWidth = MediaQuery.of(context).size.width;
 
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
+    final audioPlayer = AudioPlayer();
 
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [];
@@ -42,6 +44,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'condition',
               );
 
@@ -54,6 +57,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'behavior_inquiry',
               );
 
@@ -66,6 +70,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'guide',
               );
 
@@ -81,6 +86,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'restaurant',
               );
 
@@ -93,6 +99,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'market',
               );
 
@@ -105,6 +112,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'daily',
               );
 
@@ -117,6 +125,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'cooking',
               );
 
@@ -132,6 +141,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'wearing',
               );
 
@@ -144,6 +154,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'washing',
               );
 
@@ -156,6 +167,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'shopping',
               );
 
@@ -171,6 +183,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'everyday',
               );
 
@@ -183,6 +196,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'environment',
               );
 
@@ -195,6 +209,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'family',
               );
 
@@ -207,6 +222,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'neighborhood',
               );
 
@@ -222,6 +238,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'activity',
               );
 
@@ -234,6 +251,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'vehicle',
               );
 
@@ -249,6 +267,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'mental_health',
               );
 
@@ -261,6 +280,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'hobbies',
               );
 
@@ -276,6 +296,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'leisure',
               );
 
@@ -288,6 +309,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'social',
               );
 
@@ -300,6 +322,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'sports',
               );
 
@@ -315,6 +338,7 @@ class _SentenceLayer2State extends State<Sentence_layer2> {
             () {
               Widget itemHolder = Sentences(
                 currentPage: widget.currentPage,
+                audioPlayer:audioPlayer,
                 category: 'sentence_other',
               );
 

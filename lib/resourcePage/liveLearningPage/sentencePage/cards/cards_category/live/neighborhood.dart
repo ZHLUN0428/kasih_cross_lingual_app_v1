@@ -43,7 +43,7 @@ List<Map<String,String>> createNeighborhood(){
     "category": "neighborhood",
     "urlImage": "assets/resource/sentences/live/neighborhood/我們一起清理一下社區吧.png",
     "zh": "我們一起清理一下社區吧",
-    "en": "Let’s clean up the neighborhood together.",
+    "en": "Let's clean up the neighborhood together.",
     "id": "Mari kita bersihkan lingkungan bersama-sama.",
     "tai": "",
     "hakka": "",

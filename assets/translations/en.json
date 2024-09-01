@@ -203,5 +203,7 @@
   "RES_CHINESE": "Chinese",
   "RES_TAIWANESE": "Taiwanese",
   "RES_ENGLISH": "English",
-  "RES_INDONESIAN": "Indonesian"
+  "RES_INDONESIAN": "Indonesian",
+  "DETAILS":"Details",
+  "RES_SHOW_TRANSLATION":"Show PinYin"
 }

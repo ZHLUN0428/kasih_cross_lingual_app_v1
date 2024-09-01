@@ -68,7 +68,7 @@ List<Map<String,String>> createSport(){
   {
     "category": "sport",
     "urlImage": "assets/resource/phrases/fun/sports/騎自行車.png",
-    "zh": "騎自行車",
+    "zh": "騎腳踏車",
     "id": "bersepeda",
     "en": "cycling",
     "tai": "",

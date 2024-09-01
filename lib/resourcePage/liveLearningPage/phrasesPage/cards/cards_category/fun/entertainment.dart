@@ -41,19 +41,6 @@ List<Map<String,String>> createEntertainment(){
   },
   {
     "category": "entertainment",
-    "urlImage": "assets/resource/phrases/fun/leisure and entertainment/卡拉OK.png",
-    "zh": "卡拉OK",
-    "id": "karaoke",
-    "en": "karaoke",
-    "tai": "",
-    "hakka": "",
-    "zh_voice": "assets/resource/phrases_voice_data/fun/leisure and entertainment/卡拉OK_zh.wav",
-    "id_voice": "assets/resource/phrases_voice_data/fun/leisure and entertainment/卡拉OK_id.wav",
-    "en_voice": "assets/resource/phrases_voice_data/fun/leisure and entertainment/卡拉OK_en.wav",
-    "tai_voice": ""
-  },
-  {
-    "category": "entertainment",
     "urlImage": "assets/resource/phrases/fun/leisure and entertainment/運動中心.png",
     "zh": "運動中心",
     "id": "pusat olahraga",

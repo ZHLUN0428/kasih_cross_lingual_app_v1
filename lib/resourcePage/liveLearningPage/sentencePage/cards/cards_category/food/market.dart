@@ -104,19 +104,7 @@ List<Map<String,String>> createMarket(){
     "en_voice": "assets/resource/sentences_voice_data/food/market/可以刷卡嗎_en.wav",
     "tai_voice": ""
   },
-  {
-    "category": "market",
-    "urlImage": "assets/resource/sentences/food/market/市場什麼時候關門.png",
-    "zh": "市場什麼時候關門",
-    "en": "When does the market close?",
-    "id": "Kapan pasar tutup?",
-    "tai": "",
-    "hakka": "",
-    "zh_voice": "assets/resource/sentences_voice_data/food/market/市場什麼時候關門_zh.wav",
-    "id_voice": "assets/resource/sentences_voice_data/food/market/市場什麼時候關門_id.wav",
-    "en_voice": "assets/resource/sentences_voice_data/food/market/市場什麼時候關門_en.wav",
-    "tai_voice": ""
-  },
+  
   {
     "category": "market",
     "urlImage": "assets/resource/sentences/food/market/有什麼當地特產.png",
