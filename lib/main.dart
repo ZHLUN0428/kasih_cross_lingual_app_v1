@@ -18,21 +18,36 @@ void main() async {
   );
   await FirebaseAppCheck.instance
       .activate(androidProvider: AndroidProvider.playIntegrity);
-  // 錯誤設定
-  FlutterError.onError = (details) {
-    errorAlertPopOut();
-  };
+
+  // // 錯誤設定
+  //   // FlutterError.onError = (details) {
+  //   //   errorAlertPopOut();
+  //   // };
   await EasyLocalization.ensureInitialized();
   // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
+  final platformDispatcher = WidgetsBinding.instance.platformDispatcher;
+  Locale systemLocale = platformDispatcher.locale;
+  Locale? startLocale;
+  if (systemLocale.languageCode.startsWith('zh')) {
+    startLocale = const Locale('zh', '');
+  } else if (systemLocale.languageCode.startsWith('id')) {
+    startLocale = const Locale('id', '');
+  } else if (systemLocale.languageCode.startsWith('en')) {
+    startLocale = const Locale('en', '');
+  } else {
+    startLocale = null; // 讓 EasyLocalization 自動加載保存的語言
+  }
   runApp(EasyLocalization(
     supportedLocales: const [
       Locale('zh', ''),
       Locale('id', ''),
       Locale('en', '')
     ],
+    useFallbackTranslations: true,
     path: 'assets/translations',
     fallbackLocale: const Locale('en', ''),
     saveLocale: true,
+    startLocale:startLocale,
     child: const MyApp(),
   ));
   // runApp(const MyApp());
@@ -45,14 +60,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarBrightness: Brightness.light,
       statusBarIconBrightness: Brightness.dark,
       statusBarColor: Colors.transparent,
       systemNavigationBarColor: Colors.transparent,
     ));
-
     return MaterialApp(
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,

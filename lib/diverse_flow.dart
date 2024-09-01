@@ -20,16 +20,19 @@ class DiverseHomeLogin extends StatefulWidget {
 class _WidgetTreeState extends State<DiverseHomeLogin> {
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-        stream: Auth().authStateChanges,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const CircularProgressIndicator();
-          } else if (snapshot.hasData) {
-            return const HomePageScaffold();
-          } else {
-            return const LoggingPage();
-          }
-        });
+    return const HomePageScaffold();
   }
+  // ToDo 以下是加入登入頁面判斷的部分，目前是無需登入直接進去app
+  //   return StreamBuilder(
+  //       stream: Auth().authStateChanges,
+  //       builder: (context, snapshot) {
+  //         if (snapshot.connectionState == ConnectionState.waiting) {
+  //           return const CircularProgressIndicator();
+  //         } else if (snapshot.hasData) {
+  //           return const HomePageScaffold();
+  //         } else {
+  //           return const LoggingPage();
+  //         }
+  //       });
+  // }
 }
