@@ -213,7 +213,6 @@
   "SETTINGS_ABOUT_US_PERSONAL": "Personal Information",
   "SETTINGS_ABOUT_US_CONTACT": "Contact Us",
   "SETTINGS_ABOUT_US_CANCEL": "Cancel",
-  "RES_INDONESIAN": "Indonesian",
   "DETAILS":"Details",
-  "RES_SHOW_TRANSLATION":"Show PinYin"
+  "RES_SHOW_TRANSLATION":"PinYin"
 }

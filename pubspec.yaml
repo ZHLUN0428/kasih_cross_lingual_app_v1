@@ -262,8 +262,6 @@ flutter:
     - assets/resource/sentences_voice_data/fun/leisure_and_entertainment/
     - assets/resource/sentences_voice_data/fun/social_activities/
     - assets/resource/sentences_voice_data/fun/sports/
-    - assets/resource/sentences_voice_data/medical/
-    - assets/resource/sentences_voice_data/daily/
     - assets/developers/ # 人頭
     - assets/recipe/
     - assets/recipe.json

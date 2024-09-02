@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/functions/card_dialog.dart';
+import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 import 'package:kasih_cross_lingual_app/functions/swipable_wordcard.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -9,10 +10,10 @@ import '../../../../../controls/control_page_and_auth.dart';
 
 class Phrases extends StatefulWidget {
   const Phrases(
-      {super.key, required this.currentPage, required this.category,required this.audioPlayer});
+      {super.key, required this.currentPage, required this.category,required this.audioPlayerService});
   final String category;
   final IndexControl currentPage;
-  final AudioPlayer audioPlayer;
+final AudioPlayerService audioPlayerService;
 
   @override
   State<Phrases> createState() => _DailyPhrasesState();
@@ -21,6 +22,7 @@ class Phrases extends StatefulWidget {
 class _DailyPhrasesState extends State<Phrases> {
   late List<Map<String, String>> cards;
   int currentIndex = 0;
+  
 
   @override
   void initState() {
@@ -32,7 +34,7 @@ class _DailyPhrasesState extends State<Phrases> {
   @override
   void dispose() {
     // Stop any audio playing when the widget is disposed
-    widget.audioPlayer.stop();
+    widget.audioPlayerService.stop();
     super.dispose();
   }
 
@@ -92,7 +94,7 @@ Widget build(BuildContext context) {
         contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
         trailing: IconButton(
           onPressed: () async {
-            playLanguageVoice(language, currentIndex,widget.audioPlayer);
+            await widget.audioPlayerService.playLanguageVoice(language, currentIndex, cards);
           },
           icon: Icon(
             icon,
@@ -114,6 +116,9 @@ Widget build(BuildContext context) {
                           text: fullSentence,
                           language: language,
                           translation: translation,
+                          audioPlayerService: widget.audioPlayerService,
+                          cards: cards,
+                          index:currentIndex,
                         ),
                       );
                     }
@@ -166,9 +171,4 @@ String? _getTranslation(String language, String fullSentence) {
   return null;
 }
 
-  Future<void> playLanguageVoice(String language, int index,AudioPlayer audioPlayer) async {
-     await audioPlayer.stop();
-    String path = cards[index]["${language}_voice"].toString().replaceAll("assets/", "");
-    audioPlayer.play(AssetSource(path));
-  }
 }
