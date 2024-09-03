@@ -3,7 +3,6 @@ import 'package:kasih_cross_lingual_app/functions/card_dialog.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 import 'package:kasih_cross_lingual_app/functions/swipable_wordcard.dart';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:audioplayers/audioplayers.dart';
 
 import 'card_function.dart';
 import '../../../../../controls/control_page_and_auth.dart';

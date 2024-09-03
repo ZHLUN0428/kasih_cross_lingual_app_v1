@@ -6,12 +6,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "你好，最近怎麼樣",
     "en": "Hi, how have you been recently?",
     "id": "Hai, bagaimana kabarmu akhir-akhir ini?",
-    "tai": "",
+    "tai": "你好，最近過著按怎",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/你好，最近怎麼樣_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/你好，最近怎麼樣_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/你好，最近怎麼樣_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/你好，最近怎麼樣_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -19,12 +19,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "你願意來我們家吃晚餐嗎",
     "en": "Would you like to come over for dinner?",
     "id": "Apakah kamu mau datang untuk makan malam?",
-    "tai": "",
+    "tai": "你敢有欲來阮兜食暗頓無",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/你願意來我們家吃晚餐嗎_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/你願意來我們家吃晚餐嗎_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/你願意來我們家吃晚餐嗎_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/你願意來我們家吃晚餐嗎_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -32,12 +32,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "感謝你的幫助",
     "en": "Thank you for your help.",
     "id": "Terima kasih atas bantuanmu.",
-    "tai": "",
+    "tai": "感謝你的幫贊",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/感謝你的幫助_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/感謝你的幫助_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/感謝你的幫助_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/感謝你的幫助_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -45,12 +45,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "我們一起清理一下社區吧",
     "en": "Let's clean up the neighborhood together.",
     "id": "Mari kita bersihkan lingkungan bersama-sama.",
-    "tai": "",
+    "tai": "咱作伙來摒掃社區好無",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們一起清理一下社區吧_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們一起清理一下社區吧_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們一起清理一下社區吧_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們一起清理一下社區吧_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -58,12 +58,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "我們應該和鄰居友好相處",
     "en": "We should get along well with our neighbors.",
     "id": "Kita harus bergaul baik dengan tetangga.",
-    "tai": "",
+    "tai": "咱愛佮厝邊好好相處",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們應該和鄰居友好相處_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們應該和鄰居友好相處_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們應該和鄰居友好相處_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/我們應該和鄰居友好相處_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -71,12 +71,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "如果有問題，請報警",
     "en": "If there’s an issue, please call the police.",
     "id": "Jika ada masalah, harap hubungi polisi.",
-    "tai": "",
+    "tai": "若是有問題，請報警",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/如果有問題，請報警_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/如果有問題，請報警_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/如果有問題，請報警_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/如果有問題，請報警_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -84,12 +84,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "下週有鄰居聚會，你要參加嗎",
     "en": "There’s a neighborhood gathering next week. Are you going?",
     "id": "Minggu depan ada kumpul tetangga, kamu mau ikut?",
-    "tai": "",
+    "tai": "後禮拜有厝邊的聚會，你有想欲參加無",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/下週有鄰居聚會，你要參加嗎_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/下週有鄰居聚會，你要參加嗎_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/下週有鄰居聚會，你要參加嗎_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/下週有鄰居聚會，你要參加嗎_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -97,12 +97,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "你需要幫忙搬東西嗎",
     "en": "Do you need help moving things?",
     "id": "Apakah kamu perlu bantuan untuk mengangkut barang?",
-    "tai": "",
+    "tai": "你敢有需要鬥搬物件無",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/你需要幫忙搬東西嗎_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/你需要幫忙搬東西嗎_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/你需要幫忙搬東西嗎_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/你需要幫忙搬東西嗎_tai.wav"
   },
   {
     "category": "neighborhood",
@@ -110,12 +110,12 @@ List<Map<String,String>> createNeighborhood(){
     "zh": "我可以借你的梯子嗎",
     "en": "Can I borrow your ladder?",
     "id": "Bolehkah saya meminjam tangga Anda?",
-    "tai": "",
+    "tai": "我會當共你借梯仔無",
     "hakka": "",
     "zh_voice": "assets/resource/sentences_voice_data/live/neighborhood/我可以借你的梯子嗎_zh.wav",
     "id_voice": "assets/resource/sentences_voice_data/live/neighborhood/我可以借你的梯子嗎_id.wav",
     "en_voice": "assets/resource/sentences_voice_data/live/neighborhood/我可以借你的梯子嗎_en.wav",
-    "tai_voice": ""
+    "tai_voice": "assets/resource/sentences_voice_data/live/neighborhood/我可以借你的梯子嗎_tai.wav"
   },
   ];
 }
