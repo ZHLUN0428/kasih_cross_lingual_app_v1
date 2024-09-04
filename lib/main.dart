@@ -1,30 +1,25 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart'; // 頁面多語言
+import 'package:easy_localization/easy_localization.dart'; // For multi-language support
 import 'package:flutter/services.dart';
-
-// 登入需求
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'diverse_flow.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
-  // firebase 初始化
+  // Firebase initialization
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseAppCheck.instance
-      .activate(androidProvider: AndroidProvider.playIntegrity);
+  await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
 
-  // // 錯誤設定
-  //   // FlutterError.onError = (details) {
-  //   //   errorAlertPopOut();
-  //   // };
   await EasyLocalization.ensureInitialized();
-  // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
+
+  // Set the system locale
   final platformDispatcher = WidgetsBinding.instance.platformDispatcher;
   Locale systemLocale = platformDispatcher.locale;
   Locale? startLocale;
@@ -35,28 +30,41 @@ void main() async {
   } else if (systemLocale.languageCode.startsWith('en')) {
     startLocale = const Locale('en', '');
   } else {
-    startLocale = null; // 讓 EasyLocalization 自動加載保存的語言
+    startLocale = null; // Let EasyLocalization automatically load the saved language
   }
-  runApp(EasyLocalization(
-    supportedLocales: const [
-      Locale('zh', ''),
-      Locale('id', ''),
-      Locale('en', '')
-    ],
-    useFallbackTranslations: true,
-    path: 'assets/translations',
-    fallbackLocale: const Locale('en', ''),
-    saveLocale: true,
-    startLocale:startLocale,
-    child: const MyApp(),
-  ));
-  // runApp(const MyApp());
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [
+        Locale('zh', ''),
+        Locale('id', ''),
+        Locale('en', ''),
+      ],
+      useFallbackTranslations: true,
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en', ''),
+      saveLocale: true,
+      startLocale: startLocale,
+      child: const MyApp(),
+    ),
+  );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Clear saved settings to force showing the update dialog
+    //Upgrader.clearSavedSettings();
+  }
+
   @override
   Widget build(BuildContext context) {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
@@ -66,6 +74,7 @@ class MyApp extends StatelessWidget {
       statusBarColor: Colors.transparent,
       systemNavigationBarColor: Colors.transparent,
     ));
+
     return MaterialApp(
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
@@ -75,10 +84,13 @@ class MyApp extends StatelessWidget {
         primaryColor: Colors.red,
         primarySwatch: Colors.red,
       ),
-      // 根據有沒有登入，會進入一個分流頁面，這個分流頁面將會寫在最外面
       home: UpgradeAlert(
-        dialogStyle: UpgradeDialogStyle.cupertino,
+        dialogStyle: UpgradeDialogStyle.cupertino,  // or UpgradeDialogStyle.material for Android
         child: const DiverseHomeLogin(),
+        showIgnore: false,  // Disable the "Ignore" button
+        showLater: true,  // Allow "Later" option so the user can postpone, but it will show again next time
+        canDismissDialog: false,  // Prevent dismissing the dialog by tapping outside
+        shouldPopScope: () => false,  // Prevent the back button from dismissing the dialog
       ),
     );
   }
@@ -94,7 +106,6 @@ void errorAlertPopOut() async {
         actions: <Widget>[
           TextButton(
             onPressed: () {
-              // 在这里可以添加对话框中按钮的逻辑
               Navigator.of(context).pop();
             },
             child: Text("ALERT_ACCEPT".tr()),
