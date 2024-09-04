@@ -41,7 +41,13 @@ class HighlightService{
     Future<List<MatchedItem>> processBatch(int startPage, int endPage,PdfTextExtractor extractor) async {
       List<MatchedItem> findResult = [];
       for (int i = startPage; i < endPage; i++) {
-        findResult.addAll(extractor.findText([searchText], startPageIndex: i, endPageIndex: i));
+        String pageText = extractor.extractText(startPageIndex: i, endPageIndex: i);
+        String lowerCasePageText = pageText.toLowerCase(); // Convert extracted text to lowercase
+        
+        // Find all occurrences of the search text in the extracted text
+        if (lowerCasePageText.contains(searchText.toLowerCase())) {
+          findResult.addAll(extractor.findText([searchText], startPageIndex: i, endPageIndex: i));
+        }
       }
       return findResult;
     }

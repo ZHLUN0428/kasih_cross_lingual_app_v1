@@ -16,9 +16,11 @@ class SearchService {
     Future<void> Function(String) saveSearchQuery,
     Function(List<Map<String, String>>) onResults,
     Function(bool) onLoading,
+     Set<String> filters,
   ) async {
+    print(filters);
     if (searchText.isEmpty) {
-      _showResult(context, 'Please enter text to search.');
+      showResult(context, 'Please enter text to search.');
       return;
     }
     await saveSearchQuery(searchText);
@@ -28,6 +30,19 @@ class SearchService {
     List<String> pdfFiles = isChinese
         ? PDFService.pdfFiles.where((file) => file != 'resource/dementia_care.pdf').toList()
         : PDFService.pdfFiles.where((file) => file != 'resource/dementia_care_zh.pdf').toList();
+
+    //{'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()}
+    print(pdfFiles);
+    if(!filters.contains('HOME_DAILY_CARE_TXT'.tr())){
+      pdfFiles.remove('resource/daily_care.pdf');
+    }
+    if(!filters.contains('HOME_DEMENTIA_CARE_TXT'.tr())){
+      pdfFiles.remove('resource/dementia_care.pdf');
+      pdfFiles.remove('resource/dementia_care_zh.pdf');
+    }
+    if(!filters.contains('HOME_WOUND_CARE_TXT'.tr())){
+      pdfFiles.remove('resource/wound_care.pdf');
+    }
 
     List<Map<String, dynamic>> pdfDataList = [];
     for (String pdfFile in pdfFiles) {
@@ -86,7 +101,7 @@ class SearchService {
     // print('Total search process took ${duration.inMilliseconds} ms');
 
     if (searchResults.isEmpty) {
-      _showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
+      showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
       onResults([]);
     } else {
       onResults(searchResults);
@@ -150,7 +165,7 @@ class SearchService {
 
       for (int i = 0; i < document.pages.count; i++) {
         String text = extractor.extractText(startPageIndex: i, endPageIndex: i);
-        if (_boyerMoore(text, searchText) != -1) {
+        if (_boyerMoore(text.toLowerCase(), searchText.toLowerCase()) != -1) {
           found = true;
           firstPageIndex = i;
           break;
@@ -207,7 +222,7 @@ class SearchService {
     return chineseRegex.hasMatch(text);
   }
 
-  static void _showResult(BuildContext context, String text) {
+  static void showResult(BuildContext context, String text) {
   showDialog(
     context: context,
     builder: (BuildContext context) {

@@ -132,7 +132,10 @@
   "RES_SEARCH_NOT_FOUND_BODY":"Text is not found in any Document",
   "RES_SEARCH_NOT_FOUND_CLOSE":"Close",
   "RES_SEARCH_STT_FAIL_TITLE":"Speech Recognition Failed",
+  "RES_SEARCH_NO_TEXT":"Please Enter Text To Search",
+  "RES_SEARCH_NO_FILTER":"Please Choose a Filter",
   "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!",
+  "RES_SEARCH_FILTER_TITLE":"Filter Search",
   "RES_CHINESE_RECIPE": "Chinese recipes",
   "RES_IND_RECIPE": "Indonesian recipes",
   "RES_PHRASE_CARE": "Care",
@@ -199,7 +202,6 @@
   "RES_SENTENCE_FUN_SOCIAL": "Social activities",
   "RES_SENTENCE_FUN_SPORTS": "Sports",
   "RES_SENTENCE_OTHER": "Other sentences",
-  "RES_SEARCH_STT_FAIL_BODY":"Please Try Again!",
   "RES_LIVE_LEARN_AREA": "Living and learning area",
   "RES_CHINESE": "Chinese",
   "RES_TAIWANESE": "Taiwanese",
@@ -210,5 +212,7 @@
   "SETTINGS_ABOUT_US_EXPERTISE": "Expertise",
   "SETTINGS_ABOUT_US_PERSONAL": "Personal Information",
   "SETTINGS_ABOUT_US_CONTACT": "Contact Us",
-  "SETTINGS_ABOUT_US_CANCEL": "Cancel"
+  "SETTINGS_ABOUT_US_CANCEL": "Cancel",
+  "DETAILS":"Details",
+  "RES_SHOW_TRANSLATION":"PinYin"
 }

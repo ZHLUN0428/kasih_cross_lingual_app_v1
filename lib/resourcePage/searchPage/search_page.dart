@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_result.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/loading_indicator.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
@@ -34,6 +35,8 @@ class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
+  Set<String> selectedFilters = {'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()};
+  Set<String> currentFilters = {'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()};
   bool isMicPressed = false;
   String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
@@ -228,11 +231,21 @@ void _showEmptyResultAlert() {
 
 
   void _search(String query) {
-    if (query == currentQuery) {
+    if(query==""){
+      SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
       return;
     }
+    if (query == currentQuery && currentFilters==selectedFilters) {
+      return;
+    }
+    if(selectedFilters.isEmpty){
+      SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
+      print("Emptyyy");
+      return;
+    }
+    print('Hello HelloHello');
     // query = query.toLowerCase();
-
+    currentFilters=selectedFilters;
     setState(() {
       isLoadingNotifier.value = true;
       showResults = true;
@@ -272,6 +285,7 @@ void _showEmptyResultAlert() {
           isLoadingNotifier.value = loading;
         });
       },
+      currentFilters
     );
   }
 
@@ -283,7 +297,7 @@ void _showEmptyResultAlert() {
         2.searchText = Text to be searched
         3.pageIndex = Starting page to perform highlighting
     */
-    await compute(HighlightService.highlightPdf, [pdfPath, searchText, pageIndex.toString()]); 
+    await compute(HighlightService.highlightPdf, [pdfPath, searchText.toLowerCase(), pageIndex.toString()]); 
     highlightedPdfs.add(pdfPath);
     pdfHighlightStatus[pdfPath] = true;
     setState(() {});
@@ -332,161 +346,200 @@ void _showEmptyResultAlert() {
     debounce?.cancel();
     super.dispose();
   }
-
  @override
-Widget build(BuildContext context) {
-  _currentLanguageSelection = context.locale.toString(); //Fetch Cerrent language
-  return Scaffold(
-    appBar: AppBar(
-      title: Row(
-        children: [
-          if (selectedPdfPath == null) ...[
-            Expanded(
-              child: Container(
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(20.0),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: isLoadingNotifier,
-                    builder: (context, isLoading, child) {
-                      return AbsorbPointer(
-                        absorbing: isLoading, // Disable interactions if loading
-                        child: Opacity(
-                          opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
-                          child: TextField(
-                            controller: searchController,
-                            focusNode: _focusNode,
-                            decoration: InputDecoration(
-                              hintText: 'RES_SEARCH_SEARCH'.tr(),
-                              hintStyle: TextStyle(color: Colors.grey[600]),
-                              border: InputBorder.none,
-                              contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
-                              suffixIcon: searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      icon: Icon(Icons.clear),
-                                      onPressed: _clearSearch,
-                                    )
-                                  : null,
+  Widget build(BuildContext context) {
+    _currentLanguageSelection = context.locale.toString(); // Fetch current language
+    return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          children: [
+            if (selectedPdfPath == null) ...[
+              Expanded(
+                child: Container(
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(20.0),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: isLoadingNotifier,
+                      builder: (context, isLoading, child) {
+                        return AbsorbPointer(
+                          absorbing: isLoading, // Disable interactions if loading
+                          child: Opacity(
+                            opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                            child: TextField(
+                              controller: searchController,
+                              focusNode: _focusNode,
+                              decoration: InputDecoration(
+                                hintText: 'RES_SEARCH_SEARCH'.tr(),
+                                hintStyle: TextStyle(color: Colors.grey[600]),
+                                border: InputBorder.none,
+                                contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
+                                suffixIcon: searchController.text.isNotEmpty
+                                    ? IconButton(
+                                        icon: Icon(Icons.clear),
+                                        onPressed: _clearSearch,
+                                      )
+                                    : null,
+                              ),
+                              style: const TextStyle(color: Colors.black),
+                              onChanged: (value) {
+                                _onSearchChanged(value);
+                                setState(() {
+                                  showSearchHistory = value.isEmpty;
+                                  if (value.isNotEmpty) {
+                                    _filterHistory(value);
+                                  } else {
+                                    filteredHistory = [];
+                                  }
+                                  showResults = value == currentQuery && value.isNotEmpty;
+                                });
+                              },
+                              onSubmitted: (value) => _search(value),
                             ),
-                            style: const TextStyle(color: Colors.black),
-                            onChanged: (value) {
-                              _onSearchChanged(value);
-                              setState(() {
-                                showSearchHistory = value.isEmpty;
-                                if (value.isNotEmpty) {
-                                  _filterHistory(value);
-                                } else {
-                                  filteredHistory = [];
-                                }
-                                showResults = value == currentQuery && value.isNotEmpty;
-                              });
-                            },
-                            onSubmitted: (value) => _search(value),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            ValueListenableBuilder<bool>(
-              valueListenable: isLoadingNotifier,
-              builder: (context, isLoading, child) {
-                return AbsorbPointer(
-                  absorbing: isLoading, // Disable interactions if loading
-                  child: Opacity(
-                    opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
-                    child: Container(
-                      height: 40,
-                      width: 40,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        icon: Icon(Icons.mic, color: isMicPressed ? Colors.red : Colors.grey[600]),
-                        onPressed: _toggleMic,
+              const SizedBox(width: 10),
+              ValueListenableBuilder<bool>(
+                valueListenable: isLoadingNotifier,
+                builder: (context, isLoading, child) {
+                  return AbsorbPointer(
+                    absorbing: isLoading, // Disable interactions if loading
+                    child: Opacity(
+                      opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                      child: Container(
+                        height: 40,
+                        width: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[200],
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          icon: Icon(Icons.mic, color: isMicPressed ? Colors.red : Colors.grey[600]),
+                          onPressed: _toggleMic,
+                        ),
                       ),
                     ),
+                  );
+                },
+              ),
+            ],
+          ],
+        ),
+        backgroundColor: Colors.red,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            if (selectedPdfPath != null) {
+              setState(() {
+                selectedPdfPath = null;
+                selectedPageIndex = null;
+              });
+            } else {
+              Navigator.pop(context);
+            }
+          },
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            // Modify the Filter Search button to be wider and open the bottom modal
+            if(selectedPdfPath==null)
+              SizedBox(
+                width: double.infinity, // Make the button as wide as the container
+                child: TextButton.icon(
+                  onPressed: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (BuildContext context) {
+                        return FilterModal(
+                          currentFilters: selectedFilters, // Pass the current selected filters
+                          onFiltersChanged: (Set<String> updatedFilters) {
+                            setState(() {
+                              selectedFilters = updatedFilters; // Update the selected filters in parent state
+                            });
+                            if(searchController.text!="" && updatedFilters.isEmpty){
+                              _search(searchController.text);
+                              return; // Trigger the search with the updated filters
+                            }
+                            if(searchController.text!=""){
+                              _search(searchController.text); // Trigger the search with the updated filters
+                            }
+                          },
+                        );
+                      },
+                    );
+                  },
+                  icon: const Icon(Icons.filter_list),
+                  label:  Text('RES_SEARCH_FILTER_TITLE'.tr()),
+                  style: TextButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    primary: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
                   ),
-                );
-              },
+                ),
+              ),
+            
+            const SizedBox(height: 10),
+            Expanded(
+              child: Stack(
+                children: [
+                  selectedPdfPath == null
+                      ? showResults && searchController.text == currentQuery
+                          ? SearchResults.buildResultList(context, searchResults, _highlightAndOpenPdf)
+                          : showSearchHistory || searchController.text.isNotEmpty
+                              ? SearchResults.buildSearchHistory(
+                                  context,
+                                  searchController.text.isNotEmpty ? filteredHistory : searchHistory,
+                                  (query) {
+                                    searchController.text = query;
+                                    _search(query);
+                                  },
+                                  (query) {
+                                    _deleteSearchQuery(query);
+                                  },
+                                )
+                              : const Center(child: Text('No results to display'))
+                      : isHighlighting
+                          ? Center(child: SimpleLoadingIndicator())
+                          : SearchResults.buildPdfViewer(
+                              context,
+                              selectedPdfPath!,
+                              selectedPageIndex ?? 0,
+                              (page, total) {
+                                setState(() {
+                                  currentPage = page;
+                                  totalPage = total;
+                                });
+                              },
+                              currentPage!,
+                              totalPage ?? 0,
+                            ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: isLoadingNotifier,
+                    builder: (context, isLoading, child) {
+                      return isLoading ? Center(child: SimpleLoadingIndicator()) : const SizedBox.shrink();
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
-        ],
+        ),
       ),
-      backgroundColor: Colors.red,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back),
-        onPressed: () {
-          if (selectedPdfPath != null) {
-            setState(() {
-              selectedPdfPath = null;
-              selectedPageIndex = null;
-            });
-          } else {
-            Navigator.pop(context);
-          }
-        },
-      ),
-    ),
-    body: Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                selectedPdfPath == null
-                    ? showResults && searchController.text == currentQuery
-                        ? SearchResults.buildResultList(context, searchResults, _highlightAndOpenPdf)
-                        : showSearchHistory || searchController.text.isNotEmpty
-                            ? SearchResults.buildSearchHistory(
-                                context,
-                                searchController.text.isNotEmpty ? filteredHistory : searchHistory,
-                                (query) {
-                                  searchController.text = query;
-                                  _search(query);
-                                },
-                                (query) {
-                                  _deleteSearchQuery(query);
-                                },
-                              )
-                            : const Center(child: Text('No results to display'))
-                    : isHighlighting
-                        ? Center(child: SimpleLoadingIndicator())
-                        : SearchResults.buildPdfViewer(
-                            context,
-                            selectedPdfPath!,
-                            selectedPageIndex ?? 0,
-                            (page, total) {
-                              setState(() {
-                                currentPage = page;
-                                totalPage = total;
-                              });
-                            },
-                            currentPage!,
-                            totalPage ?? 0,
-                          ),
-                ValueListenableBuilder<bool>(
-                  valueListenable: isLoadingNotifier,
-                  builder: (context, isLoading, child) {
-                    return isLoading ? Center(child: SimpleLoadingIndicator()) : const SizedBox.shrink();
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
+    );
+  }
 }
