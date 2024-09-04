@@ -1,8 +1,10 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart'; // For multi-language support
+import 'package:easy_localization/easy_localization.dart'; //頁面多語言
 import 'package:flutter/services.dart';
+
+// 登入需求
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'diverse_flow.dart';
@@ -10,16 +12,21 @@ import 'diverse_flow.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
-  // Firebase initialization
+  // firebase 初始化
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
 
+  // // 錯誤設定
+  //   // FlutterError.onError = (details) {
+  //   //   errorAlertPopOut();
+  //   // };
+
   await EasyLocalization.ensureInitialized();
 
-  // Set the system locale
+  // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
   final platformDispatcher = WidgetsBinding.instance.platformDispatcher;
   Locale systemLocale = platformDispatcher.locale;
   Locale? startLocale;
@@ -30,7 +37,7 @@ void main() async {
   } else if (systemLocale.languageCode.startsWith('en')) {
     startLocale = const Locale('en', '');
   } else {
-    startLocale = null; // Let EasyLocalization automatically load the saved language
+    startLocale = null; // 讓 EasyLocalization 自動加載保存的語言
   }
 
   runApp(
@@ -106,6 +113,7 @@ void errorAlertPopOut() async {
         actions: <Widget>[
           TextButton(
             onPressed: () {
+              // 在这里可以添加对话框中按钮的逻辑
               Navigator.of(context).pop();
             },
             child: Text("ALERT_ACCEPT".tr()),
