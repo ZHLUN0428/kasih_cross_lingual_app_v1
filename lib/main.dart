@@ -69,7 +69,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     // Clear saved settings to force showing the update dialog
-    //Upgrader.clearSavedSettings();
+    Upgrader.clearSavedSettings();
   }
 
   @override
