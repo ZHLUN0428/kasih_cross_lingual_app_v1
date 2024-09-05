@@ -3,11 +3,14 @@ import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; //頁面多語言
 import 'package:flutter/services.dart';
-
-// 登入需求
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'package:package_info_plus/package_info_plus.dart'; // Import this for getting app version
 import 'diverse_flow.dart';
+
+// Global variables to store version information
+String currentVersion = '';
+String latestVersion = '';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -18,11 +21,6 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
-
-  // // 錯誤設定
-  //   // FlutterError.onError = (details) {
-  //   //   errorAlertPopOut();
-  //   // };
 
   await EasyLocalization.ensureInitialized();
 
@@ -68,8 +66,26 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    _getAppVersion();
+    _getLatestVersion();
     // Clear saved settings to force showing the update dialog
     Upgrader.clearSavedSettings();
+  }
+
+  // Fetch the current version from the app
+  Future<void> _getAppVersion() async {
+    final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      currentVersion = packageInfo.version;
+    });
+  }
+
+  // Fetch the latest version using Upgrader
+  void _getLatestVersion() {
+    final upgrader = Upgrader();
+    setState(() {
+      latestVersion = upgrader.currentAppStoreVersion ?? '2.6.8';
+    });
   }
 
   @override
@@ -98,8 +114,39 @@ class _MyAppState extends State<MyApp> {
         showLater: true,  // Allow "Later" option so the user can postpone, but it will show again next time
         canDismissDialog: false,  // Prevent dismissing the dialog by tapping outside
         shouldPopScope: () => false,  // Prevent the back button from dismissing the dialog
+        upgrader: Upgrader(
+          messages: MyCustomUpgraderMessages(),  // Use custom messages
+        ),
       ),
     );
+  }
+}
+
+class MyCustomUpgraderMessages extends UpgraderMessages {
+  @override
+  String message(UpgraderMessage messageKey) {
+    switch (messageKey) {
+      case UpgraderMessage.body:
+      // Inject current and latest version numbers into the translated message
+        return tr("UPDATE_MESSAGE_BODY", namedArgs: {
+          'currentVersion': currentVersion,
+          'latestVersion': latestVersion,
+        });
+      case UpgraderMessage.buttonTitleIgnore:
+        return tr("UPDATE_BUTTON_IGNORE") ?? "Ignore";
+      case UpgraderMessage.buttonTitleLater:
+        return tr("UPDATE_BUTTON_LATER") ?? "Later";
+      case UpgraderMessage.buttonTitleUpdate:
+        return tr("UPDATE_BUTTON_UPDATE") ?? "Update";
+      case UpgraderMessage.prompt:
+        return tr("UPDATE_PROMPT") ?? "Update Available!";
+      case UpgraderMessage.title:
+        return tr("UPDATE_TITLE") ?? "Update Available!";
+      case UpgraderMessage.releaseNotes:
+        return tr("UPDATE_RELEASE_NOTES") ?? "Release Notes:";
+      default:
+        return message(messageKey);
+    }
   }
 }
 
@@ -113,7 +160,6 @@ void errorAlertPopOut() async {
         actions: <Widget>[
           TextButton(
             onPressed: () {
-              // 在这里可以添加对话框中按钮的逻辑
               Navigator.of(context).pop();
             },
             child: Text("ALERT_ACCEPT".tr()),
