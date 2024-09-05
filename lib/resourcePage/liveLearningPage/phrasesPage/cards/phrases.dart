@@ -105,7 +105,6 @@ Widget build(BuildContext context) {
   );
 }
 
-// Updated _buildLanguageTile to accept tileHeight
 Widget _buildLanguageTile(BuildContext context, String language, IconData icon, Color iconColor, double tileHeight) {
   final fullSentence = cards[currentIndex][language]!;
 
@@ -120,55 +119,65 @@ Widget _buildLanguageTile(BuildContext context, String language, IconData icon, 
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0), // Adjust padding as needed
-        child: Row(
-          children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: () {
-                  final isOverflow = _isTextOverflowing(
-                      BoxConstraints(maxWidth: tileHeight - 16.0), fullSentence);
-                  if (isOverflow || language == 'tai') {
-                    final translation = _getTranslation(language, fullSentence);
-                    showDialog(
-                      context: context,
-                      builder: (context) => CardDialog(
-                        text: fullSentence,
-                        language: language,
-                        translation: translation,
-                        audioPlayerService: widget.audioPlayerService,
-                        cards: cards,
-                        index: currentIndex,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isOverflow = _isTextOverflowing(constraints, fullSentence);
+
+            return GestureDetector(
+              onTap: isOverflow || language == 'tai'
+                  ? () {
+                      final translation = _getTranslation(language, fullSentence);
+                      showDialog(
+                        context: context,
+                        builder: (context) => CardDialog(
+                          text: fullSentence,
+                          language: language,
+                          translation: translation,
+                          audioPlayerService: widget.audioPlayerService,
+                          cards: cards,
+                          index: currentIndex,
+                        ),
+                      );
+                    }
+                  : null,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      fullSentence,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'SourceHanSans',
                       ),
-                    );
-                  }
-                },
-                child: Text(
-                  fullSentence,
-                  style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'SourceHanSans'),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (isOverflow || language == 'tai')
+                    const Icon(Icons.arrow_forward_ios, size: 16),
+
+                  // **The original speaker button**
+                  IconButton(
+                    onPressed: () async {
+                      await widget.audioPlayerService
+                          .playLanguageVoice(language, currentIndex, cards);
+                    },
+                    icon: Icon(
+                      icon,  // This is typically Icons.volume_up
+                      color: iconColor,
+                      size: 36,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            IconButton(
-              onPressed: () async {
-                await widget.audioPlayerService
-                    .playLanguageVoice(language, currentIndex, cards);
-              },
-              icon: Icon(
-                icon,
-                color: iconColor,
-                size: 36,
-              ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     ),
   );
 }
+
 
 
   bool _isTextOverflowing(BoxConstraints constraints, String text) {
