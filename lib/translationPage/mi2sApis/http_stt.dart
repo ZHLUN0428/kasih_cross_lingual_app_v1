@@ -29,6 +29,7 @@ Future<List<String>> speech2text(
       },
       body: jsonEncode(<String, String>{
         "audio": base64String,
+        "source": "kasih",
       }),
     );
     if (response.statusCode == 200) {
@@ -52,7 +53,8 @@ Future<List<String>> speech2text(
       },
       body: jsonEncode(<String, String>{
         "audio": base64String,
-        "lang": "Hai Lu & South Four Countries"
+        "lang": "Hai Lu & South Four Countries",
+        "source": "kasih",
       }),
     );
     if (response.statusCode == 200) {
