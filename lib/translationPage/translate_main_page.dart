@@ -96,7 +96,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       "zh": 'TRANS_LANGUAGE_ZH'.tr(),
       "tai": 'TRANS_LANGUAGE_TAI'.tr(),
       "en": 'TRANS_LANGUAGE_EN'.tr(),
-      "hakka": 'TRANS_LANGUAGE_HAK'.tr(),
+      // "hakka": 'TRANS_LANGUAGE_HAK'.tr(),
     };
 
     return GestureDetector(
@@ -410,8 +410,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                                 toastLength: Toast.LENGTH_SHORT,
                                                 gravity: ToastGravity.BOTTOM,
                                                 timeInSecForIosWeb: 1,
-                                                backgroundColor: Color.fromARGB(
-                                                    255, 104, 103, 103),
+                                                backgroundColor:
+                                                    const Color.fromARGB(
+                                                        255, 104, 103, 103),
                                                 textColor: Colors.white,
                                                 fontSize: 16.0);
                                           },
@@ -493,12 +494,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           "TRANS_LANGUAGE_TAI".tr(),
         ),
       ),
-      DropdownMenuItem<String>(
-        value: "hakka",
-        child: Text(
-          "TRANS_LANGUAGE_HAK".tr(),
-        ),
-      ),
+      // DropdownMenuItem<String>(
+      //   value: "hakka",
+      //   child: Text(
+      //     "TRANS_LANGUAGE_HAK".tr(),
+      //   ),
+      // ),
     ];
   }
 
