@@ -10,7 +10,8 @@ class CardDialog extends StatefulWidget {
   final int index; // Add index for identifying the sentence
   final List<Map<String, String>> cards; // Add cards for passing the data
 
-  const CardDialog({super.key, 
+  const CardDialog({
+    super.key,
     required this.text,
     required this.language,
     this.translation,
@@ -31,7 +32,7 @@ class _CardDialogState extends State<CardDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        "DETAILS".tr(),
+        "RES_CARD_DIALOG_TITLE".tr(),
         style: TextStyle(fontSize: 24),
       ),
       contentPadding: EdgeInsets.fromLTRB(25, 10, 25, 16),
@@ -52,7 +53,8 @@ class _CardDialogState extends State<CardDialog> {
             language: widget.language,
             onMicPressed: () {
               // Use audioPlayerService to play audio
-              widget.audioPlayerService.playLanguageVoice(widget.language, widget.index, widget.cards);
+              widget.audioPlayerService.playLanguageVoice(
+                  widget.language, widget.index, widget.cards);
             },
           ),
         ],
@@ -60,14 +62,12 @@ class _CardDialogState extends State<CardDialog> {
       actions: [
         Align(
           alignment: Alignment.centerRight,
-          
           child: TextButton(
-            
             onPressed: () {
               Navigator.of(context).pop();
             },
             child: Text('RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
-            style: TextStyle(color: Colors.red)),
+                style: TextStyle(color: Colors.red)),
           ),
         ),
       ],
@@ -83,14 +83,13 @@ class TextWithSpeakerButton extends StatelessWidget {
   final VoidCallback onMicPressed; // Callback for mic button press
   final String language;
 
-  const TextWithSpeakerButton({
-    super.key,
-    required this.text,
-    this.translation,
-    required this.showTranslation,
-    required this.onMicPressed,
-    required this.language
-  });
+  const TextWithSpeakerButton(
+      {super.key,
+      required this.text,
+      this.translation,
+      required this.showTranslation,
+      required this.onMicPressed,
+      required this.language});
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +98,8 @@ class TextWithSpeakerButton extends StatelessWidget {
       children: [
         // First row with text and speaker button
         Row(
-          crossAxisAlignment: CrossAxisAlignment.center, // Align text and button vertically centered
+          crossAxisAlignment: CrossAxisAlignment
+              .center, // Align text and button vertically centered
           children: [
             Expanded(
               child: Text(
@@ -114,9 +114,9 @@ class TextWithSpeakerButton extends StatelessWidget {
                 shape: BoxShape.circle, // Circular shape
               ),
               child: IconButton(
-                icon: Icon(Icons.volume_up, size: 30, color: getColor(language)), // Mic icon with size
+                icon: Icon(Icons.volume_up,
+                    size: 30, color: getColor(language)), // Mic icon with size
                 onPressed: onMicPressed,
-                
               ),
             ),
           ],
@@ -134,17 +134,18 @@ class TextWithSpeakerButton extends StatelessWidget {
   }
 }
 
-Color getColor(String language){
-  if (language=='zh') {
+Color getColor(String language) {
+  if (language == 'zh') {
     return Colors.red;
-  } else if (language=='id'){
-    return Colors.blue;}
-  else if (language=='en'){
-    return Colors.green;}
-  else if (language=='tai'){
-    return Colors.orange;}
-  else if (language=='hakka'){
-    return Colors.purple;}
+  } else if (language == 'id') {
+    return Colors.blue;
+  } else if (language == 'en') {
+    return Colors.green;
+  } else if (language == 'tai') {
+    return Colors.orange;
+  } else if (language == 'hakka') {
+    return Colors.purple;
+  }
 
   return Colors.black;
 }
