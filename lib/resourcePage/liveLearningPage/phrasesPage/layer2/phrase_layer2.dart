@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 
 import '../../../../controls/control_page_and_auth.dart';
 import '../cards/phrases.dart';
@@ -28,6 +29,8 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
 
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
+    final audioPlayerService = AudioPlayerService();
+
     // data list build in build widget, so it can update its translation after changing pages
     List<List<dynamic>> data = [];
 
@@ -41,6 +44,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'medical_equipment',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -53,6 +57,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'behavior',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -68,6 +73,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'nut',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -80,6 +86,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'oil',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -92,6 +99,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'seasoning',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -104,6 +112,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'fruit',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -116,6 +125,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'dairy',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -128,6 +138,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'meat',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -140,6 +151,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'vegetable',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -152,6 +164,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'grain',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -164,6 +177,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'drink',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -179,6 +193,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'cloth',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -191,6 +206,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'accessory',
+                audioPlayerService: audioPlayerService,
               );
 
               widget.currentPage.pagePush(context.widget, itemHolder);
@@ -206,6 +222,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'furniture',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -217,6 +234,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'space',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -228,6 +246,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'houseware',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -242,6 +261,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'traffic_tool',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -253,6 +273,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'supply',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -266,7 +287,8 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
             () {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
-                category: 'learning_tools',
+                category: 'education_tool',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -278,6 +300,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'education_measure',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -292,6 +315,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'entertainment',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -303,6 +327,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'social',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -314,6 +339,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'sport',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -325,6 +351,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'facilities',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -339,6 +366,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'other',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -350,6 +378,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'item',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -361,6 +390,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'institution',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }
@@ -372,6 +402,7 @@ class _PhraseLayer2State extends State<Phrase_layer2> {
               Widget itemHolder = Phrases(
                 currentPage: widget.currentPage,
                 category: 'climate',
+                audioPlayerService: audioPlayerService,
               );
               widget.currentPage.pagePush(context.widget, itemHolder);
             }

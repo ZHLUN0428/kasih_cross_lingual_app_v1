@@ -12,10 +12,10 @@ const List<String> lineIds = [
 ];
 
 const List<String> lineDescriptions = [
-  '英文',
+  'English',
   '中文',
-  '印尼文',
-  '越南文',
+  'Indonesia',
+  'Tiếng Việt',
 ];
 
 class LineContactPage extends StatelessWidget {
