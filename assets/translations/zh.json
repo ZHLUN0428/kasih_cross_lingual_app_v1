@@ -215,11 +215,11 @@
   "SETTINGS_ABOUT_US_PERSONAL": "個人資料",
   "SETTINGS_ABOUT_US_CONTACT": "聯絡我們",
   "SETTINGS_ABOUT_US_CANCEL": "取消",
-  "UPDATE_MESSAGE_BODY": "KasihCrossLingual有新的版本！您擁有{currentVersion}的版本可更新到{latestVersion}的新版本。您現在要更新應用程序嗎?",
+  "UPDATE_MESSAGE_BODY": "KasihCrossLingual有新的版本！您擁有{currentVersion}的版本可更新到{latestVersion}的新版本。",
   "UPDATE_BUTTON_IGNORE": "忽略",
   "UPDATE_BUTTON_LATER": "以後",
   "UPDATE_BUTTON_UPDATE": "立即更新",
-  "UPDATE_PROMPT": "更新應用程序?",
+  "UPDATE_PROMPT": "您現在要更新應用程序嗎?",
   "UPDATE_TITLE": "有更新可用！",
   "UPDATE_RELEASE_NOTES": "更新內容："
 }

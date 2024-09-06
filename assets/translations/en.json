@@ -214,11 +214,11 @@
   "SETTINGS_ABOUT_US_PERSONAL": "Personal Information",
   "SETTINGS_ABOUT_US_CONTACT": "Contact Us",
   "SETTINGS_ABOUT_US_CANCEL": "Cancel",
-  "UPDATE_MESSAGE_BODY": "A new version of KasihCrossLingual is available! You currently have version {currentVersion} and can update to version {latestVersion}. Would you like to update the app now?",
+  "UPDATE_MESSAGE_BODY": "A new version of KasihCrossLingual is available! You currently have version {currentVersion} and can update to version {latestVersion}. ",
   "UPDATE_BUTTON_IGNORE": "Ignore",
   "UPDATE_BUTTON_LATER": "Later",
   "UPDATE_BUTTON_UPDATE": "Update Now",
-  "UPDATE_PROMPT": "Update the app?",
+  "UPDATE_PROMPT": "Would you like to update the app now?",
   "UPDATE_TITLE": "Update Available!",
   "UPDATE_RELEASE_NOTES": "Release Notes:"
 }

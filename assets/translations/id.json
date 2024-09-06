@@ -214,11 +214,11 @@
   "SETTINGS_ABOUT_US_PERSONAL": "data pribadi",
   "SETTINGS_ABOUT_US_CONTACT": "Hubungi kami",
   "SETTINGS_ABOUT_US_CANCEL": "Membatalkan",
-  "UPDATE_MESSAGE_BODY": "Versi baru dari KasihCrossLingual tersedia! Anda saat ini memiliki versi {currentVersion} dan dapat memperbarui ke versi {latestVersion}. Apakah Anda ingin memperbarui aplikasi sekarang?",
+  "UPDATE_MESSAGE_BODY": "Versi baru dari KasihCrossLingual tersedia! Anda saat ini memiliki versi {currentVersion} dan dapat memperbarui ke versi {latestVersion}.",
   "UPDATE_BUTTON_IGNORE": "Abaikan",
   "UPDATE_BUTTON_LATER": "Nanti",
   "UPDATE_BUTTON_UPDATE": "Perbarui Sekarang",
-  "UPDATE_PROMPT": "Perbarui aplikasi?",
+  "UPDATE_PROMPT": "Apakah Anda ingin memperbarui aplikasi sekarang?",
   "UPDATE_TITLE": "Pembaruan Tersedia!",
   "UPDATE_RELEASE_NOTES": "Catatan Rilis:"
 }

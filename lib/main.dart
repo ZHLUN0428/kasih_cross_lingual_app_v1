@@ -20,7 +20,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
+  await FirebaseAppCheck.instance
+      .activate(androidProvider: AndroidProvider.playIntegrity);
 
   await EasyLocalization.ensureInitialized();
 
@@ -59,7 +60,7 @@ class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
@@ -108,15 +109,18 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.red,
       ),
       home: UpgradeAlert(
-        dialogStyle: UpgradeDialogStyle.cupertino,  // or UpgradeDialogStyle.material for Android
-        child: const DiverseHomeLogin(),
-        showIgnore: false,  // Disable the "Ignore" button
-        showLater: true,  // Allow "Later" option so the user can postpone, but it will show again next time
-        canDismissDialog: false,  // Prevent dismissing the dialog by tapping outside
-        shouldPopScope: () => false,  // Prevent the back button from dismissing the dialog
+        dialogStyle: UpgradeDialogStyle.cupertino,
+        showIgnore: false, // Disable the "Ignore" button
+        showLater:
+            true, // Allow "Later" option so the user can postpone, but it will show again next time
+        canDismissDialog:
+            false, // Prevent dismissing the dialog by tapping outside
+        shouldPopScope: () =>
+            false, // Prevent the back button from dismissing the dialog
         upgrader: Upgrader(
-          messages: MyCustomUpgraderMessages(),  // Use custom messages
-        ),
+          messages: MyCustomUpgraderMessages(), // Use custom messages
+        ), // or UpgradeDialogStyle.material for Android
+        child: const DiverseHomeLogin(),
       ),
     );
   }
@@ -127,23 +131,23 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
   String message(UpgraderMessage messageKey) {
     switch (messageKey) {
       case UpgraderMessage.body:
-      // Inject current and latest version numbers into the translated message
+        // Inject current and latest version numbers into the translated message
         return tr("UPDATE_MESSAGE_BODY", namedArgs: {
           'currentVersion': currentVersion,
           'latestVersion': latestVersion,
         });
       case UpgraderMessage.buttonTitleIgnore:
-        return tr("UPDATE_BUTTON_IGNORE") ?? "Ignore";
+        return tr("UPDATE_BUTTON_IGNORE");
       case UpgraderMessage.buttonTitleLater:
-        return tr("UPDATE_BUTTON_LATER") ?? "Later";
+        return tr("UPDATE_BUTTON_LATER");
       case UpgraderMessage.buttonTitleUpdate:
-        return tr("UPDATE_BUTTON_UPDATE") ?? "Update";
+        return tr("UPDATE_BUTTON_UPDATE");
       case UpgraderMessage.prompt:
-        return tr("UPDATE_PROMPT") ?? "Update Available!";
+        return tr("UPDATE_PROMPT");
       case UpgraderMessage.title:
-        return tr("UPDATE_TITLE") ?? "Update Available!";
+        return tr("UPDATE_TITLE");
       case UpgraderMessage.releaseNotes:
-        return tr("UPDATE_RELEASE_NOTES") ?? "Release Notes:";
+        return tr("UPDATE_RELEASE_NOTES");
       default:
         return message(messageKey);
     }
