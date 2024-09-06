@@ -30,7 +30,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 # TODO: 如果要加入任何東西都應該要在這裡加入
 dependencies:
-  fluttertoast: ^8.2.8
+  fluttertoast: ^8.0.8
   syncfusion_flutter_pdf: 25.2.7
   open_filex: 4.4.0
   flutter:
@@ -90,6 +90,7 @@ dependencies:
   youtube_player_iframe: ^4.0.4
   flutter_rating_bar: ^4.0.1
   cloud_firestore: ^4.15.8
+  package_info_plus: ^4.0.1
 
 flutter_launcher_icons:
   android: "launcher_icon"

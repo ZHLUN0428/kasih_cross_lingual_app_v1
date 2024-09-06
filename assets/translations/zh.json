@@ -214,6 +214,16 @@
   "SETTINGS_ABOUT_US_PERSONAL": "個人資料",
   "SETTINGS_ABOUT_US_CONTACT": "聯絡我們",
   "SETTINGS_ABOUT_US_CANCEL": "取消",
+<<<<<<< assets/translations/zh.json
+  "UPDATE_MESSAGE_BODY": "KasihCrossLingual有新的版本！您拥有{currentVersion}的版本可更新到{latestVersion}的版本。您现在要更新应用程序吗?",
+  "UPDATE_BUTTON_IGNORE": "忽略",
+  "UPDATE_BUTTON_LATER": "以后",
+  "UPDATE_BUTTON_UPDATE": "立即更新",
+  "UPDATE_PROMPT": "更新应用程序?",
+  "UPDATE_TITLE": "有更新可用！",
+  "UPDATE_RELEASE_NOTES": "更新內容："
+=======
   "DETAILS":"詳細資訊",
   "RES_SHOW_TRANSLATION":"拼音"
+>>>>>>> assets/translations/zh.json
 }
