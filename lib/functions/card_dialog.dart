@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart'; // Ensure correct import
+import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 
 class CardDialog extends StatefulWidget {
   final String text;
   final String language;
   final String? translation;
   final AudioPlayerService audioPlayerService;
-  final int index; // Add index for identifying the sentence
-  final List<Map<String, String>> cards; // Add cards for passing the data
+  final int index;
+  final List<Map<String, String>> cards;
 
   const CardDialog({
     super.key,
@@ -52,7 +52,6 @@ class _CardDialogState extends State<CardDialog> {
             showTranslation: _showTranslation,
             language: widget.language,
             onMicPressed: () {
-              // Use audioPlayerService to play audio
               widget.audioPlayerService.playLanguageVoice(
                   widget.language, widget.index, widget.cards);
             },
@@ -80,7 +79,7 @@ class TextWithSpeakerButton extends StatelessWidget {
   final String text;
   final String? translation;
   final bool showTranslation;
-  final VoidCallback onMicPressed; // Callback for mic button press
+  final VoidCallback onMicPressed;
   final String language;
 
   const TextWithSpeakerButton(
@@ -96,10 +95,8 @@ class TextWithSpeakerButton extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // First row with text and speaker button
         Row(
-          crossAxisAlignment: CrossAxisAlignment
-              .center, // Align text and button vertically centered
+          crossAxisAlignment: CrossAxisAlignment.center, //
           children: [
             Expanded(
               child: Text(
@@ -107,23 +104,22 @@ class TextWithSpeakerButton extends StatelessWidget {
                 style: TextStyle(fontSize: 18),
               ),
             ),
-            SizedBox(width: 8), // Adjust this value to control the gap
+            SizedBox(width: 8),
             Container(
               decoration: BoxDecoration(
-                color: Colors.grey[350], // Background color of the button
-                shape: BoxShape.circle, // Circular shape
+                color: Colors.grey[350],
+                shape: BoxShape.circle,
               ),
               child: IconButton(
-                icon: Icon(Icons.volume_up,
-                    size: 30, color: getColor(language)), // Mic icon with size
+                icon:
+                    Icon(Icons.volume_up, size: 30, color: getColor(language)),
                 onPressed: onMicPressed,
               ),
             ),
           ],
         ),
-        // Second row with translation if available
         if (translation != null) ...[
-          SizedBox(height: 8.0), // Space between rows
+          SizedBox(height: 8.0),
           Text(
             translation!,
             style: TextStyle(fontSize: 13),

@@ -18,7 +18,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record_platform_interface/src/types/audio_encoder.dart';
 import 'dart:convert';
 
-
 /*
 To add more PDF to search Function simply add the path in ./services/pdf_servies
 */
@@ -35,8 +34,16 @@ class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
-  Set<String> selectedFilters = {'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()};
-  Set<String> currentFilters = {'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()};
+  Set<String> selectedFilters = {
+    'HOME_DAILY_CARE_TXT'.tr(),
+    'HOME_DEMENTIA_CARE_TXT'.tr(),
+    'HOME_WOUND_CARE_TXT'.tr()
+  };
+  Set<String> currentFilters = {
+    'HOME_DAILY_CARE_TXT'.tr(),
+    'HOME_DEMENTIA_CARE_TXT'.tr(),
+    'HOME_WOUND_CARE_TXT'.tr()
+  };
   bool isMicPressed = false;
   String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
@@ -56,8 +63,9 @@ class _SearchPageState extends State<SearchPage> {
   int recordNumber = 0;
   AudioEncoder encoder = AudioEncoder.wav;
   bool isRecord = false; //當前是否正在錄音
-  late AudioPlayRecordController audioController;//Audio Saver
-  final TranslationRecordControl translationControl = TranslationRecordControl();//STT
+  late AudioPlayRecordController audioController; //Audio Saver
+  final TranslationRecordControl translationControl =
+      TranslationRecordControl(); //STT
   late var _currentLanguageSelection; //Current language
 
   @override
@@ -72,6 +80,7 @@ class _SearchPageState extends State<SearchPage> {
       FocusScope.of(context).requestFocus(_focusNode);
     });
   }
+
   void refresh() {
     setState(() {});
   }
@@ -100,7 +109,7 @@ class _SearchPageState extends State<SearchPage> {
     final prefs = await SharedPreferences.getInstance();
     searchHistory.remove(query);
     await prefs.setStringList('searchHistory', searchHistory);
-    if(searchController.text.isNotEmpty){
+    if (searchController.text.isNotEmpty) {
       _filterHistory(searchController.text);
     }
     setState(() {});
@@ -114,7 +123,8 @@ class _SearchPageState extends State<SearchPage> {
     });
 
     if (!highlightedPdfs.contains(pdfPath)) {
-      await HighlightService.highlightPdfAsync(pdfPath, currentQuery,pageIndex, highlightedPdfs,pdfHighlightStatus);
+      await HighlightService.highlightPdfAsync(pdfPath, currentQuery, pageIndex,
+          highlightedPdfs, pdfHighlightStatus);
       highlightedPdfs.add(pdfPath);
     }
 
@@ -125,127 +135,127 @@ class _SearchPageState extends State<SearchPage> {
 
   //Handle STT and state update when recording
   void _toggleMic() async {
-  setState(() {
-    isMicPressed = !isMicPressed;
-  });
-  if (!isRecord) {
-    // Start recording
     setState(() {
-      isRecord = true;
+      isMicPressed = !isMicPressed;
     });
-
-    bool? hasVibrator = await Vibration.hasVibrator();
-    if (hasVibrator == true) {
-      Vibration.vibrate(duration: 10, amplitude: 255);
-    }
-
-    if (await record.hasPermission()) {
-      Directory tempDir = await getTemporaryDirectory();
-      audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
-      recordNumber++;
-
-      await record.start(
-        numChannels: 1,
-        path: audioController.getCurrentAudioPath(),
-        encoder: encoder,
-        bitRate: 128000,
-        samplingRate: 16000,
-      );
+    if (!isRecord) {
+      // Start recording
       setState(() {
         isRecord = true;
       });
-    }
-  } else {
-    // Stop recording and process
-    setState(() {
-      isRecord = false;
-    });
 
-    bool? hasVibrator = await Vibration.hasVibrator();
-    if (hasVibrator == true) {
-      Vibration.vibrate(duration: 10, amplitude: 255);
-    }
-    isLoadingNotifier.value = true;  
-    searchResults = [];
-    await record.stop();
-    var fileBytes = await File(audioController.getCurrentAudioPath()).readAsBytes();
-    audioController.setBase64String(base64Encode(fileBytes));
-    isRecord = false;
-    audioController.setfromLanguage(_currentLanguageSelection);
-    audioController.setToLanguage(_currentLanguageSelection);
+      bool? hasVibrator = await Vibration.hasVibrator();
+      if (hasVibrator == true) {
+        Vibration.vibrate(duration: 10, amplitude: 255);
+      }
 
-    List<String> value = await audioController.recognitionCurrentString(translationControl, noTts: true);
-    if (value[0].isNotEmpty) {
+      if (await record.hasPermission()) {
+        Directory tempDir = await getTemporaryDirectory();
+        audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
+        recordNumber++;
+
+        await record.start(
+          numChannels: 1,
+          path: audioController.getCurrentAudioPath(),
+          encoder: encoder,
+          bitRate: 128000,
+          samplingRate: 16000,
+        );
+        setState(() {
+          isRecord = true;
+        });
+      }
+    } else {
+      // Stop recording and process
       setState(() {
-        searchController.text = value[0].toLowerCase();
+        isRecord = false;
       });
-      // Automatically focus the search bar and open the keyboard
-      FocusScope.of(context).requestFocus(_focusNode);
-      _search(value[0].toLowerCase());
-      showResults = true;
-      // Check if search results are empty and show an alert
-    }
-    else{
+
+      bool? hasVibrator = await Vibration.hasVibrator();
+      if (hasVibrator == true) {
+        Vibration.vibrate(duration: 10, amplitude: 255);
+      }
+      isLoadingNotifier.value = true;
+      searchResults = [];
+      await record.stop();
+      var fileBytes =
+          await File(audioController.getCurrentAudioPath()).readAsBytes();
+      audioController.setBase64String(base64Encode(fileBytes));
+      isRecord = false;
+      audioController.setfromLanguage(_currentLanguageSelection);
+      audioController.setToLanguage(_currentLanguageSelection);
+
+      List<String> value = await audioController
+          .recognitionCurrentString(translationControl, noTts: true);
+      if (value[0].isNotEmpty) {
+        setState(() {
+          searchController.text = value[0].toLowerCase();
+        });
+        // Automatically focus the search bar and open the keyboard
+        FocusScope.of(context).requestFocus(_focusNode);
+        _search(value[0].toLowerCase());
+        showResults = true;
+        // Check if search results are empty and show an alert
+      } else {
         _showEmptyResultAlert();
       }
 
-    isLoadingNotifier.value = false;  // Set loading state to false when done
+      isLoadingNotifier.value = false; // Set loading state to false when done
+    }
   }
-}
 
-void _showEmptyResultAlert() {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: Colors.red[50], // Light reddish background color
-        title: Text(
-          'RES_SEARCH_STT_FAIL_TITLE'.tr(),
-          style: TextStyle(color: Colors.red), // Reddish title text
-        ),
-        content: Scrollbar(
-          child: SingleChildScrollView(
-            child: Text(
-              "RES_SEARCH_STT_FAIL_BODY".tr(),
-              style: TextStyle(color: Colors.red), // Reddish content text
-            ),
-            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+  void _showEmptyResultAlert() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.red[50], // Light reddish background color
+          title: Text(
+            'RES_SEARCH_STT_FAIL_TITLE'.tr(),
+            style: TextStyle(color: Colors.red), // Reddish title text
           ),
-        ),
-        actions: [
-          TextButton(
-            child: Text(
-              'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
-              style: TextStyle(color: Colors.red), // Reddish button text
+          content: Scrollbar(
+            child: SingleChildScrollView(
+              child: Text(
+                "RES_SEARCH_STT_FAIL_BODY".tr(),
+                style: TextStyle(color: Colors.red), // Reddish content text
+              ),
+              physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics()),
             ),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          )
-        ],
-      );
-    },
-  );
-}
-
-
+          ),
+          actions: [
+            TextButton(
+              child: Text(
+                'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
+                style: TextStyle(color: Colors.red), // Reddish button text
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            )
+          ],
+        );
+      },
+    );
+  }
 
   void _search(String query) {
-    if(query==""){
+    if (query == "") {
       SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
       return;
     }
-    if (query == currentQuery && currentFilters==selectedFilters) {
+    if (query == currentQuery && currentFilters == selectedFilters) {
       return;
     }
-    if(selectedFilters.isEmpty){
+    if (selectedFilters.isEmpty) {
       SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
       print("Emptyyy");
       return;
     }
     print('Hello HelloHello');
     // query = query.toLowerCase();
-    currentFilters=selectedFilters;
+    currentFilters = selectedFilters;
     setState(() {
       isLoadingNotifier.value = true;
       showResults = true;
@@ -256,48 +266,47 @@ void _showEmptyResultAlert() {
 
     FocusScope.of(context).unfocus();
 
-    SearchService.searchInPdfs(
-      context,
-      query,
-      _saveSearchQuery,
-      (results) {
-        setState(() {
-          if (results.isEmpty) {
-            _clearSearch();
-            currentQuery = '';
-            showSearchHistory = true;
-          } else {
-            searchResults = results;
-            isLoadingNotifier.value = false;
-            showSearchHistory = false;
-            pdfHighlightStatus.clear();
-            for (var result in results) {
-              pdfHighlightStatus[result['path']!] = false;
-            }
-            for (var result in results) {
-              HighlightService.highlightPdfAsync(result['path']!, query,int.tryParse(result['pageIndex'] ?? '0')!, highlightedPdfs,pdfHighlightStatus);
-            }
+    SearchService.searchInPdfs(context, query, _saveSearchQuery, (results) {
+      setState(() {
+        if (results.isEmpty) {
+          _clearSearch();
+          currentQuery = '';
+          showSearchHistory = true;
+        } else {
+          searchResults = results;
+          isLoadingNotifier.value = false;
+          showSearchHistory = false;
+          pdfHighlightStatus.clear();
+          for (var result in results) {
+            pdfHighlightStatus[result['path']!] = false;
           }
-        });
-      },
-      (loading) {
-        setState(() {
-          isLoadingNotifier.value = loading;
-        });
-      },
-      currentFilters
-    );
+          for (var result in results) {
+            HighlightService.highlightPdfAsync(
+                result['path']!,
+                query,
+                int.tryParse(result['pageIndex'] ?? '0')!,
+                highlightedPdfs,
+                pdfHighlightStatus);
+          }
+        }
+      });
+    }, (loading) {
+      setState(() {
+        isLoadingNotifier.value = loading;
+      });
+    }, currentFilters);
   }
 
-
-  Future<void> _highlightPdfAsync(String pdfPath, String searchText, int pageIndex) async {
+  Future<void> _highlightPdfAsync(
+      String pdfPath, String searchText, int pageIndex) async {
     /*
       Args: 
         1.PdfPath=pdf Relative Path
         2.searchText = Text to be searched
         3.pageIndex = Starting page to perform highlighting
     */
-    await compute(HighlightService.highlightPdf, [pdfPath, searchText.toLowerCase(), pageIndex.toString()]); 
+    await compute(HighlightService.highlightPdf,
+        [pdfPath, searchText.toLowerCase(), pageIndex.toString()]);
     highlightedPdfs.add(pdfPath);
     pdfHighlightStatus[pdfPath] = true;
     setState(() {});
@@ -306,7 +315,8 @@ void _showEmptyResultAlert() {
   //Show History based on Current Input Query
   void _filterHistory(String query) {
     setState(() {
-      filteredHistory = searchHistory.where((item) => item.contains(query)).toList();
+      filteredHistory =
+          searchHistory.where((item) => item.contains(query)).toList();
       showResults = query == currentQuery && query.isNotEmpty;
     });
   }
@@ -330,25 +340,28 @@ void _showEmptyResultAlert() {
     setState(() {
       searchController.clear();
       _onSearchChanged('');
-      showResults=false;
+      showResults = false;
       FocusScope.of(context).requestFocus(_focusNode);
       showSearchHistory = true;
       searchResults.clear();
       highlightedPdfs.clear();
       currentQuery = '';
       filteredHistory = [];
-      debugPrint("Clearing search, showSearchHistory: $showSearchHistory, searchController.text: ${searchController.text}");
+      debugPrint(
+          "Clearing search, showSearchHistory: $showSearchHistory, searchController.text: ${searchController.text}");
     });
-}
+  }
 
   @override
   void dispose() {
     debounce?.cancel();
     super.dispose();
   }
- @override
+
+  @override
   Widget build(BuildContext context) {
-    _currentLanguageSelection = context.locale.toString(); // Fetch current language
+    _currentLanguageSelection =
+        context.locale.toString(); // Fetch current language
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -367,9 +380,12 @@ void _showEmptyResultAlert() {
                       valueListenable: isLoadingNotifier,
                       builder: (context, isLoading, child) {
                         return AbsorbPointer(
-                          absorbing: isLoading, // Disable interactions if loading
+                          absorbing:
+                              isLoading, // Disable interactions if loading
                           child: Opacity(
-                            opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                            opacity: isLoading
+                                ? 0.5
+                                : 1.0, // Reduce opacity if loading
                             child: TextField(
                               controller: searchController,
                               focusNode: _focusNode,
@@ -377,7 +393,8 @@ void _showEmptyResultAlert() {
                                 hintText: 'RES_SEARCH_SEARCH'.tr(),
                                 hintStyle: TextStyle(color: Colors.grey[600]),
                                 border: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
+                                contentPadding:
+                                    const EdgeInsets.symmetric(vertical: 10.0),
                                 suffixIcon: searchController.text.isNotEmpty
                                     ? IconButton(
                                         icon: Icon(Icons.clear),
@@ -395,7 +412,8 @@ void _showEmptyResultAlert() {
                                   } else {
                                     filteredHistory = [];
                                   }
-                                  showResults = value == currentQuery && value.isNotEmpty;
+                                  showResults =
+                                      value == currentQuery && value.isNotEmpty;
                                 });
                               },
                               onSubmitted: (value) => _search(value),
@@ -414,7 +432,8 @@ void _showEmptyResultAlert() {
                   return AbsorbPointer(
                     absorbing: isLoading, // Disable interactions if loading
                     child: Opacity(
-                      opacity: isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                      opacity:
+                          isLoading ? 0.5 : 1.0, // Reduce opacity if loading
                       child: Container(
                         height: 40,
                         width: 40,
@@ -423,7 +442,9 @@ void _showEmptyResultAlert() {
                           shape: BoxShape.circle,
                         ),
                         child: IconButton(
-                          icon: Icon(Icons.mic, color: isMicPressed ? Colors.red : Colors.grey[600]),
+                          icon: Icon(Icons.mic,
+                              color:
+                                  isMicPressed ? Colors.red : Colors.grey[600]),
                           onPressed: _toggleMic,
                         ),
                       ),
@@ -454,9 +475,10 @@ void _showEmptyResultAlert() {
         child: Column(
           children: [
             // Modify the Filter Search button to be wider and open the bottom modal
-            if(selectedPdfPath==null)
+            if (selectedPdfPath == null)
               SizedBox(
-                width: double.infinity, // Make the button as wide as the container
+                width:
+                    double.infinity, // Make the button as wide as the container
                 child: TextButton.icon(
                   onPressed: () {
                     showModalBottomSheet(
@@ -464,17 +486,21 @@ void _showEmptyResultAlert() {
                       isScrollControlled: true,
                       builder: (BuildContext context) {
                         return FilterModal(
-                          currentFilters: selectedFilters, // Pass the current selected filters
+                          currentFilters:
+                              selectedFilters, // Pass the current selected filters
                           onFiltersChanged: (Set<String> updatedFilters) {
                             setState(() {
-                              selectedFilters = updatedFilters; // Update the selected filters in parent state
+                              selectedFilters =
+                                  updatedFilters; // Update the selected filters in parent state
                             });
-                            if(searchController.text!="" && updatedFilters.isEmpty){
+                            if (searchController.text != "" &&
+                                updatedFilters.isEmpty) {
                               _search(searchController.text);
                               return; // Trigger the search with the updated filters
                             }
-                            if(searchController.text!=""){
-                              _search(searchController.text); // Trigger the search with the updated filters
+                            if (searchController.text != "") {
+                              _search(searchController
+                                  .text); // Trigger the search with the updated filters
                             }
                           },
                         );
@@ -482,28 +508,32 @@ void _showEmptyResultAlert() {
                     );
                   },
                   icon: const Icon(Icons.filter_list),
-                  label:  Text('RES_SEARCH_FILTER_TITLE'.tr()),
+                  label: Text('RES_SEARCH_FILTER_TITLE'.tr()),
                   style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: Colors.red,
-                    primary: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
                 ),
               ),
-            
+
             const SizedBox(height: 10),
             Expanded(
               child: Stack(
                 children: [
                   selectedPdfPath == null
                       ? showResults && searchController.text == currentQuery
-                          ? SearchResults.buildResultList(context, searchResults, _highlightAndOpenPdf)
-                          : showSearchHistory || searchController.text.isNotEmpty
+                          ? SearchResults.buildResultList(
+                              context, searchResults, _highlightAndOpenPdf)
+                          : showSearchHistory ||
+                                  searchController.text.isNotEmpty
                               ? SearchResults.buildSearchHistory(
                                   context,
-                                  searchController.text.isNotEmpty ? filteredHistory : searchHistory,
+                                  searchController.text.isNotEmpty
+                                      ? filteredHistory
+                                      : searchHistory,
                                   (query) {
                                     searchController.text = query;
                                     _search(query);
@@ -512,7 +542,8 @@ void _showEmptyResultAlert() {
                                     _deleteSearchQuery(query);
                                   },
                                 )
-                              : const Center(child: Text('No results to display'))
+                              : const Center(
+                                  child: Text('No results to display'))
                       : isHighlighting
                           ? Center(child: SimpleLoadingIndicator())
                           : SearchResults.buildPdfViewer(
@@ -531,7 +562,9 @@ void _showEmptyResultAlert() {
                   ValueListenableBuilder<bool>(
                     valueListenable: isLoadingNotifier,
                     builder: (context, isLoading, child) {
-                      return isLoading ? Center(child: SimpleLoadingIndicator()) : const SizedBox.shrink();
+                      return isLoading
+                          ? Center(child: SimpleLoadingIndicator())
+                          : const SizedBox.shrink();
                     },
                   ),
                 ],
