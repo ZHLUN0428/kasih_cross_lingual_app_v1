@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class FilterModal extends StatefulWidget {
-  final Set<String> currentFilters; // Set of selected filters' titles from parent
+  final Set<String>
+      currentFilters; // Set of selected filters' titles from parent
   final ValueChanged<Set<String>> onFiltersChanged;
 
   const FilterModal({
@@ -18,25 +19,38 @@ class FilterModal extends StatefulWidget {
 
 class _FilterModalState extends State<FilterModal> {
   late Set<String> selectedFilters; // Local copy of selected filters
-  late Set<String> previousFilters; // Copy of filters when the modal was first opened
+  late Set<String>
+      previousFilters; // Copy of filters when the modal was first opened
 
   final List<Map<String, String>> filterOptions = [
-    {'imagePath': 'assets/backgrounds/general_caring.png', 'title': 'HOME_DAILY_CARE_TXT'.tr()},
-    {'imagePath': 'assets/backgrounds/taking_care.png', 'title': 'HOME_DEMENTIA_CARE_TXT'.tr()},
-    {'imagePath': 'assets/backgrounds/wound_care.jpg', 'title': 'HOME_WOUND_CARE_TXT'.tr()},
+    {
+      'imagePath': 'assets/backgrounds/general_caring.png',
+      'title': 'HOME_DAILY_CARE_TXT'.tr()
+    },
+    {
+      'imagePath': 'assets/backgrounds/taking_care.png',
+      'title': 'HOME_DEMENTIA_CARE_TXT'.tr()
+    },
+    {
+      'imagePath': 'assets/backgrounds/wound_care.jpg',
+      'title': 'HOME_WOUND_CARE_TXT'.tr()
+    },
   ];
 
   @override
   void initState() {
     super.initState();
-    selectedFilters = Set.from(widget.currentFilters); // Initialize with current filters' titles
-    previousFilters = Set.from(widget.currentFilters); // Initialize previousFilters with the same filters
+    selectedFilters = Set.from(
+        widget.currentFilters); // Initialize with current filters' titles
+    previousFilters = Set.from(widget
+        .currentFilters); // Initialize previousFilters with the same filters
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height * 0.8, // 80% of the screen height
+      height:
+          MediaQuery.of(context).size.height * 0.8, // 80% of the screen height
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,13 +93,15 @@ class _FilterModalState extends State<FilterModal> {
   // Method to build the buttons directly below the tiles
   Widget _buildButtons() {
     return Padding(
-      padding: const EdgeInsets.only(top: 10.0), // Optional padding for aesthetics
+      padding:
+          const EdgeInsets.only(top: 10.0), // Optional padding for aesthetics
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           ElevatedButton(
             onPressed: () {
-              Navigator.pop(context); // Close the modal without applying filters
+              Navigator.pop(
+                  context); // Close the modal without applying filters
             },
             style: ElevatedButton.styleFrom(
               primary: Colors.grey, // Grey color for Cancel button
@@ -97,10 +113,11 @@ class _FilterModalState extends State<FilterModal> {
           ),
           ElevatedButton(
             onPressed: () {
-              if (!setEquals(previousFilters, selectedFilters)) { // Correct set comparison
+              if (!setEquals(previousFilters, selectedFilters)) {
+                // Correct set comparison
                 Navigator.pop(context);
-                widget.onFiltersChanged(selectedFilters); 
-                 // Apply selected filters only if changed
+                widget.onFiltersChanged(selectedFilters);
+                // Apply selected filters only if changed
               } else {
                 Navigator.pop(context); // Close the modal
               }
@@ -120,80 +137,84 @@ class _FilterModalState extends State<FilterModal> {
 
   // Method to build each filter option tile with a blue border if selected
   Widget _buildFilterOptionTile(String imagePath, String title) {
-  bool isSelected = selectedFilters.contains(title); // Check if this filter is selected
-  return GestureDetector(
-    onTap: () {
-      setState(() {
-        if (isSelected) {
-          selectedFilters.remove(title); // Deselect if already selected
-        } else {
-          selectedFilters.add(title); // Select if not already selected
-        }
-      });
-    },
-    child: Stack(
-      children: [
-        Container(
-          margin: const EdgeInsets.only(bottom: 16.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.5),
-                spreadRadius: 1,
-                blurRadius: 5,
-                offset: const Offset(0, 3),
-              ),
-            ],
-            border: Border.all(
-              color: isSelected ? Colors.blue : Colors.transparent, // Blue border if selected
-              width: isSelected ? 1.0 : 0, // Thicker border if selected
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16.0),
-            child: ColorFiltered(
-              colorFilter: ColorFilter.mode(
-                isSelected
-                    ? const Color.fromRGBO(0, 0, 255, 0.3) // More prominent blue overlay if selected
-                    : Colors.transparent,
-                BlendMode.srcOver,
-              ),
-              child: Container(
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(imagePath),
-                    fit: BoxFit.cover,
-                  ),
+    bool isSelected =
+        selectedFilters.contains(title); // Check if this filter is selected
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          if (isSelected) {
+            selectedFilters.remove(title); // Deselect if already selected
+          } else {
+            selectedFilters.add(title); // Select if not already selected
+          }
+        });
+      },
+      child: Stack(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(bottom: 16.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.0),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.5),
+                  spreadRadius: 1,
+                  blurRadius: 5,
+                  offset: const Offset(0, 3),
                 ),
-                height: MediaQuery.of(context).size.height * 0.15,
+              ],
+              border: Border.all(
+                color: isSelected
+                    ? Colors.blue
+                    : Colors.transparent, // Blue border if selected
+                width: isSelected ? 1.0 : 0, // Thicker border if selected
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16.0),
+              child: ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  isSelected
+                      ? const Color.fromRGBO(0, 0, 255,
+                          0.3) // More prominent blue overlay if selected
+                      : Colors.transparent,
+                  BlendMode.srcOver,
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(imagePath),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  height: MediaQuery.of(context).size.height * 0.15,
+                ),
               ),
             ),
           ),
-        ),
-        if (isSelected) // Checkmark icon only if selected
-          Positioned(
-            top: 8.0,
-            right: 8.0,
-            child: Icon(
-              Icons.check_circle,
-              color: Colors.blueAccent,
-              size: 30.0,
+          if (isSelected) // Checkmark icon only if selected
+            Positioned(
+              top: 8.0,
+              right: 8.0,
+              child: Icon(
+                Icons.check_circle,
+                color: Colors.blueAccent,
+                size: 30.0,
+              ),
             ),
-          ),
-        Positioned.fill(
-          child: Center(
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 24 / MediaQuery.of(context).textScaleFactor,
-                color: Colors.white,
+          Positioned.fill(
+            child: Center(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 24 / MediaQuery.of(context).textScaleFactor,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
-}
+        ],
+      ),
+    );
+  }
 }

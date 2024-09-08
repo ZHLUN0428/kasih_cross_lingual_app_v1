@@ -2,31 +2,41 @@ List<Map<String, String>> createBehavior() {
   return [
     {
       "category": "behavior_inquiry",
-      "urlImage": "assets/resource/sentences/care/medical_behaviour/麻煩帶我去看醫生.png",
+      "urlImage":
+          "assets/resource/sentences/care/medical_behaviour/麻煩帶我去看醫生.png",
       "zh": "麻煩帶我去看醫生",
       "id": "Tolong antar saya ke dokter",
       "en": "Please take me to see a doctor",
       "tai": "麻煩𤆬我去予醫生看",
       "hakka": "",
-      "tailo": "ma5-huan5 tshua3 gua2 khi3 hoo7 i1-sing1-khuann3",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_tai.wav"
+      "tailo": "ma5-huan5 tshua7-gua2 khi3 hoo7 i1-sing1-khuann3",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/麻煩帶我去看醫生_tai.wav"
     },
     {
       "category": "behavior_inquiry",
-      "urlImage": "assets/resource/sentences/care/medical_behaviour/今天量體溫了嗎.png",
+      "urlImage":
+          "assets/resource/sentences/care/medical_behaviour/今天量體溫了嗎.png",
       "zh": "今天量體溫了嗎",
       "en": "Has the patient taken their temperature today?",
       "id": "Apakah hari ini sudah mengukur suhu?",
       "tai": "今仔日量體溫未",
       "hakka": "",
-      "tailo": "kin1-a2-jit8 niu5 the2-un1 be7",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_tai.wav"
+      "tailo": "kin1-a2-jit8 niu5 the2-un1 bue7",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天量體溫了嗎_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -37,10 +47,14 @@ List<Map<String, String>> createBehavior() {
       "tai": "愛注射無",
       "hakka": "",
       "tailo": "ai3 tsu3-sia7--bo5",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_tai.wav"
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要打針嗎_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -50,11 +64,15 @@ List<Map<String, String>> createBehavior() {
       "id": "Apakah perlu mengganti perban?",
       "tai": "愛換藥仔無",
       "hakka": "",
-      "tailo": "ai3 uann7 ioh8-a2 bo5",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_tai.wav"
+      "tailo": "ai3 uann7 ioh8-a2--bo5",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要換藥嗎_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -65,24 +83,33 @@ List<Map<String, String>> createBehavior() {
       "tai": "請按時食藥仔",
       "hakka": "",
       "tailo": "tshiann2 an3-si5 tsiah8 ioh8-a2",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_tai.wav"
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請按時吃藥_tai.wav"
     },
     {
       "category": "behavior_inquiry",
-      "urlImage": "assets/resource/sentences/care/medical_behaviour/我會幫你開藥方.png",
+      "urlImage":
+          "assets/resource/sentences/care/medical_behaviour/我會幫你開藥方.png",
       "zh": "我會幫你開藥方",
       "en": "I will prescribe medicine for you.",
       "id": "Saya akan meresepkan obat untuk Anda.",
       "tai": "我會幫你開藥仔",
       "hakka": "",
-      "tailo": "gua2 e7 pang1 li2 khui1 ioh8-a2",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_tai.wav"
+      "tailo": "gua2-e7 pang1 -li2 khui1 ioh8-a2 ",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我會幫你開藥方_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -93,10 +120,14 @@ List<Map<String, String>> createBehavior() {
       "tai": "愛加歇睏",
       "hakka": "",
       "tailo": "ai3 ke1 hioh4-khun3",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_tai.wav"
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/請多休息_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -106,25 +137,34 @@ List<Map<String, String>> createBehavior() {
       "id": "Penyakit ini menular.",
       "tai": "這個病會湠",
       "hakka": "",
-      "tailo": "tsit4 ko3 penn7 e7 thuann3",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_tai.wav"
+      "tailo": "tsit4-e5 penn7 e7-thuann3",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/這個病會傳染_tai.wav"
     },
     {
       "category": "behavior_inquiry",
-      "urlImage": "assets/resource/sentences/care/medical_behaviour/需要進行手術嗎.png",
+      "urlImage":
+          "assets/resource/sentences/care/medical_behaviour/需要進行手術嗎.png",
       "zh": "需要進行手術嗎",
       "en": "Is surgery necessary?",
       "id": "Apakah diperlukan operasi?",
       "tai": "敢愛手術無",
       "hakka": "",
-      "tailo": "kam2 ai3 tshiu2-sut8--bo5",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_tai.wav"
+      "tailo": "kam2-ai3 tshiu2-sut8--bo5 ",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/需要進行手術嗎_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -134,11 +174,15 @@ List<Map<String, String>> createBehavior() {
       "id": "Saya akan mengambilkan obat untukmu.",
       "tai": "我去幫你提藥仔",
       "hakka": "",
-      "tailo": "gua2 khi3 pang1 li2 theh8 ioh8-a2",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_tai.wav"
+      "tailo": "gua2-khi3 pang1 li2 theh8 ioh8-a2 ",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/我去幫你拿藥_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -148,11 +192,15 @@ List<Map<String, String>> createBehavior() {
       "en": "Do you want to go to the doctor",
       "tai": "欲去予醫生看--無",
       "hakka": "",
-      "tailo": "beh4-khi3 hoo7-i1-sing1-khuann3 bo5",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_tai.wav"
+      "tailo": "beh4-khi3 hoo7-i1-sing1-khuann3--bo5",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/要不要看醫生_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -162,11 +210,15 @@ List<Map<String, String>> createBehavior() {
       "en": "I want to go to the doctor",
       "tai": "希望去予醫生看",
       "hakka": "",
-      "tailo": "hi1-bang7-khi3 hoo7 i1-sing1-khuann3",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_tai.wav"
+      "tailo": "hi1-bang7-khi3 hoo7 i1-sing1 khuann3",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/希望去看醫生_tai.wav"
     },
     {
       "category": "behavior_inquiry",
@@ -176,11 +228,15 @@ List<Map<String, String>> createBehavior() {
       "en": "Has the patient taken medicine today",
       "tai": "今仔日敢食藥仔矣",
       "hakka": "",
-      "tailo": "kin1-a2-jit8 kam2 tsiah8 ioh8-a2--ah4",
-      "zh_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_zh.wav",
-      "id_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_id.wav",
-      "en_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_en.wav",
-      "tai_voice": "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_tai.wav"
+      "tailo": "kin1-a2-jit8 kam2-tsiah8 ioh8-a2--ah4",
+      "zh_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_zh.wav",
+      "id_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_id.wav",
+      "en_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_en.wav",
+      "tai_voice":
+          "assets/resource/sentences_voice_data/care/medical_behaviour/今天吃藥了嗎_tai.wav"
     },
   ];
 }

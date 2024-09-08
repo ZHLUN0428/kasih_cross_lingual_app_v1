@@ -48,7 +48,7 @@ class _CaringTipsState extends State<CaringTips> {
 
     List<List<dynamic>> data = [
       [
-        "RES_CARE_SKILLS".tr(),
+        "HOME_DAILY_CARE_TXT".tr(),
         "assets/backgrounds/general_caring.png",
         () {
           // Widget widgetHolder = const PDFViewerPage(
@@ -58,7 +58,7 @@ class _CaringTipsState extends State<CaringTips> {
         }
       ],
       [
-        "RES_CARE_DEMENPATIENTS".tr(),
+        "HOME_DEMENTIA_CARE_TXT".tr(),
         "assets/backgrounds/taking_care.png",
         () {
           Widget widgetHolder = BookSelect(currentPage: widget.currentPage);
