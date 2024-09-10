@@ -9,6 +9,7 @@ import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class FoodLayerPage extends StatefulWidget {
   const FoodLayerPage({super.key, required this.currentPage});
+
   final IndexControl currentPage;
 
   @override
@@ -37,19 +38,6 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     final double listMargin = contextWidth * 0.04;
 
     return Scaffold(
-      // appBar: AppBar(
-      //   backgroundColor: Colors.red,
-      //   toolbarHeight: MediaQuery.of(context).size.height * 0.08,
-      //   flexibleSpace: Container(
-      //     margin: EdgeInsets.only(top: contextHeight * 0.02),
-      //     child: Container(
-      //       alignment: Alignment.center,
-      //       child: const Image(
-      //         image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
-      //       ),
-      //     ),
-      //   ),
-      // ),
       body: FutureBuilder<List<Map<String, dynamic>>>(
         future: _cardItems,
         builder: (context, snapshot) {
@@ -62,36 +50,54 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
             return Container(
               margin: EdgeInsets.only(left: listMargin, right: listMargin),
               child: ListView.separated(
-                itemCount: cardItems.length, // card number
+                itemCount: cardItems.length + 1, // Include the special card
                 separatorBuilder: (context, index) {
                   return SizedBox(height: contextHeight * 0.01); // card space
                 },
-                // build card
                 itemBuilder: (context, index) {
-                  final item = cardItems[index];
-                  String primaryLanguage = item['ind_name'],
-                      secondaryLanguage = item["zh_name"];
-                  if (IndexControl.languageTag == "zh") {
-                    primaryLanguage = item['zh_name'];
-                    secondaryLanguage = item['ind_name'];
-                  }
-                  return buildListItem(primaryLanguage, secondaryLanguage,
-                      Colors.white, item['img'], () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => FoodDetailPage(
-                          foodRecipes: item,
-                        ),
-                      ),
+                  if (index == cardItems.length) {
+                    // Special card at the bottom
+                    return buildListItem(
+                      IndexControl.languageTag == "zh"
+                          ? '更多食譜'
+                          : 'More recipes',
+                      IndexControl.languageTag == "zh"
+                          ? 'More recipes'
+                          : '更多食譜',
+                      const Color.fromARGB(255, 246, 208, 208),
+                      'assets/recipe/special_card.png',
+                      () {
+                        _launchURL(
+                            'https://agency.powerhr.com.tw/tw/html/news/index.php?kid=117');
+                      },
+                      isSpecialCard: true,
+                    );
+                  } else {
+                    final item = cardItems[index];
+                    String primaryLanguage = item['ind_name'],
+                        secondaryLanguage = item["zh_name"];
+                    if (IndexControl.languageTag == "zh") {
+                      primaryLanguage = item['zh_name'];
+                      secondaryLanguage = item['ind_name'];
+                    }
+                    return buildListItem(
+                      primaryLanguage,
+                      secondaryLanguage,
+                      Colors.white,
+                      item['img'],
+                      () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => FoodDetailPage(
+                              foodRecipes: item,
+                            ),
+                          ),
+                        );
+                      },
+                      isSpecialCard: false,
                     );
                   }
-                      // () {
-                      //   Widget widgetHolder =
-                      //       FoodDetailPage(currentPage: widget.currentPage,foodRecipes: item,);
-                      //   widget.currentPage.pagePush(context.widget, widgetHolder);
-                      // },
-                      );
                 },
               ),
             );
@@ -101,17 +107,19 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     );
   }
 
-  Widget buildListItem(
-    String zhName,
-    String indName,
-    Color color,
-    String imagePath,
-    Function()? onTap,
-  ) {
+  Widget buildListItem(String zhName, String indName, Color color,
+      String imagePath, Function()? onTap,
+      {bool isSpecialCard = false}) {
     final double contextHeight = MediaQuery.of(context).size.height;
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        if (isSpecialCard) {
+          _launchURL('https://example.com'); // Direct link for special card
+        } else {
+          onTap?.call(); // Regular tap action
+        }
+      },
       child: Card(
         elevation: 4,
         shape: RoundedRectangleBorder(
