@@ -66,10 +66,7 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                           : '更多食譜',
                       const Color.fromARGB(255, 246, 208, 208),
                       'assets/recipe/special_card.png',
-                      () {
-                        _launchURL(
-                            'https://agency.powerhr.com.tw/tw/html/news/index.php?kid=117');
-                      },
+                      () {},
                       isSpecialCard: true,
                     );
                   } else {
@@ -115,7 +112,8 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     return InkWell(
       onTap: () {
         if (isSpecialCard) {
-          _launchURL('https://example.com'); // Direct link for special card
+          _launchURL(
+              'https://agency.powerhr.com.tw/tw/html/news/index.php?kid=117'); // Direct link for special card
         } else {
           onTap?.call(); // Regular tap action
         }
