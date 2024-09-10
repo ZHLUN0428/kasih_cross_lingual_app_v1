@@ -1,4 +1,5 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; //頁面多語言
@@ -22,7 +23,7 @@ void main() async {
   );
   await FirebaseAppCheck.instance
       .activate(androidProvider: AndroidProvider.playIntegrity);
-
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   await EasyLocalization.ensureInitialized();
 
   // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
