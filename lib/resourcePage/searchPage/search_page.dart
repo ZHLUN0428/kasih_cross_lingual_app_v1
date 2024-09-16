@@ -15,9 +15,9 @@ import '../../controls/control_page_and_auth.dart';
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:record_platform_interface/src/types/audio_encoder.dart';
 import 'dart:convert';
-
+import 'package:http/http.dart' as http;
+import 'package:archive/archive.dart';
 /*
 To add more PDF to search Function simply add the path in ./services/pdf_servies
 */
@@ -49,7 +49,7 @@ class _SearchPageState extends State<SearchPage> {
   int? selectedPageIndex;
   int? currentPage = 0;
   int? totalPage;
-  List<Map<String, String>> searchResults = [];
+  List<Map<String, dynamic>> searchResults = [];
   List<String> searchHistory = [];
   bool showSearchHistory = true;
   String currentQuery = ''; //SearchBar Value
@@ -240,7 +240,61 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  void _search(String query) {
+  // void _search(String query) {
+  //   if (query == "") {
+  //     SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
+  //     return;
+  //   }
+  //   if (query == currentQuery && currentFilters == selectedFilters) {
+  //     return;
+  //   }
+  //   if (selectedFilters.isEmpty) {
+  //     SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
+  //     return;
+  //   }
+  //   currentFilters = selectedFilters;
+  //   setState(() {
+  //     isLoadingNotifier.value = true;
+  //     showResults = true;
+  //     searchResults.clear();
+  //     highlightedPdfs.clear();
+  //     currentQuery = query;
+  //   });
+
+  //   FocusScope.of(context).unfocus();
+
+  //   SearchService.searchInPdfs(context, query, _saveSearchQuery, (results) {
+  //     setState(() {
+  //       if (results.isEmpty) {
+  //         _clearSearch();
+  //         currentQuery = '';
+  //         showSearchHistory = true;
+  //       } else {
+  //         searchResults = results;
+  //         isLoadingNotifier.value = false;
+  //         showSearchHistory = false;
+  //         pdfHighlightStatus.clear();
+  //         for (var result in results) {
+  //           pdfHighlightStatus[result['path']!] = false;
+  //         }
+  //         for (var result in results) {
+  //           HighlightService.highlightPdfAsync(
+  //               result['path']!,
+  //               query,
+  //               int.tryParse(result['pageIndex'] ?? '0')!,
+  //               highlightedPdfs,
+  //               pdfHighlightStatus);
+  //         }
+  //       }
+  //     });
+  //   }, (loading) {
+  //     setState(() {
+  //       isLoadingNotifier.value = loading;
+  //     });
+  //   }, currentFilters);
+  // }
+
+  void _search(String query) async {
     if (query == "") {
       SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
       return;
@@ -248,14 +302,7 @@ class _SearchPageState extends State<SearchPage> {
     if (query == currentQuery && currentFilters == selectedFilters) {
       return;
     }
-    if (selectedFilters.isEmpty) {
-      SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
-      print("Emptyyy");
-      return;
-    }
-    print('Hello HelloHello');
-    // query = query.toLowerCase();
-    currentFilters = selectedFilters;
+    await _saveSearchQuery(query);
     setState(() {
       isLoadingNotifier.value = true;
       showResults = true;
@@ -264,37 +311,120 @@ class _SearchPageState extends State<SearchPage> {
       currentQuery = query;
     });
 
-    FocusScope.of(context).unfocus();
+    FocusScope.of(context).unfocus(); // Unfocus the keyboard
 
-    SearchService.searchInPdfs(context, query, _saveSearchQuery, (results) {
-      setState(() {
-        if (results.isEmpty) {
-          _clearSearch();
-          currentQuery = '';
-          showSearchHistory = true;
-        } else {
-          searchResults = results;
-          isLoadingNotifier.value = false;
-          showSearchHistory = false;
-          pdfHighlightStatus.clear();
-          for (var result in results) {
-            pdfHighlightStatus[result['path']!] = false;
-          }
-          for (var result in results) {
-            HighlightService.highlightPdfAsync(
-                result['path']!,
-                query,
-                int.tryParse(result['pageIndex'] ?? '0')!,
-                highlightedPdfs,
-                pdfHighlightStatus);
+    try {
+      const String backendUrl = 'http://140.116.245.149:8862/highlight_pdf';
+
+      // Sending POST request to backend
+      final response = await http.post(
+        Uri.parse(backendUrl),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: json.encode({'keyword': query}),
+      );
+
+      if (response.statusCode == 200) {
+        currentQuery = query;
+        // Extract the zip file from response
+        Uint8List zipBytes = response.bodyBytes; // Get the zip file as bytes
+
+        // Decode the zip file using archive package
+        final archive = ZipDecoder().decodeBytes(zipBytes);
+
+        String? jsonData;
+        List<Map<String, dynamic>> results = [];
+        Map<String, dynamic> highlightData = {};
+        // Get the temporary directory for storing the PDF files
+        final tempDir = await getTemporaryDirectory();
+
+        // Loop through the files in the archive
+        for (final file in archive) {
+          if (file.isFile) {
+            final filename = file.name;
+
+            if (filename.endsWith('.json')) {
+              // Extract the JSON file as a string
+              jsonData = utf8.decode(file.content as List<int>);
+              final jsonMap = json.decode(jsonData) as Map<String, dynamic>;
+              jsonMap.forEach((key, value) {
+                // Check if the key is 'dementia_care_zh.pdf' and rename it to 'dementia_care.pdf'
+                if (key == 'dementia_care_zh.pdf') {
+                  highlightData['dementia_care.pdf'] = value;
+                } else {
+                  // Otherwise, just keep the key as it is
+                  highlightData[key] = value;
+                }
+                print(highlightData[key]);
+                print(key);
+              });
+            } else if (filename.endsWith('.pdf')) {
+              String title = '';
+              String image = '';
+              String highlight_page = '';
+              // Extract the PDF files to the temp directory
+              final pdfPath = '${tempDir.path}/$filename';
+              File(pdfPath).writeAsBytesSync(file.content as List<int>);
+              if (filename.contains('daily_care')) {
+                title = "RES_CARE_SKILLS".tr();
+                image = "assets/backgrounds/general_caring.png";
+                highlight_page =
+                    (highlightData['daily_care.pdf'] as List<dynamic>)
+                        .join(', ');
+              } else if (filename.contains('dementia_care')) {
+                title = "RES_CARE_DEMENPATIENTS".tr();
+                image = "assets/backgrounds/taking_care.png";
+                highlight_page =
+                    (highlightData['dementia_care.pdf'] as List<dynamic>)
+                        .join(', ');
+              } else if (filename.contains('wound_care')) {
+                title = "HOME_WOUND_CARE_TXT".tr();
+                image = "assets/backgrounds/wound_care.jpg";
+                highlight_page =
+                    (highlightData['wound_care.pdf'] as List<dynamic>)
+                        .join(', ');
+              }
+              results.add({
+                'path': pdfPath,
+                'title': title,
+                'image': image,
+                'pageIndex': '0',
+              });
+            }
           }
         }
-      });
-    }, (loading) {
+        handleSearchResults(results);
+      } else {
+        // If the backend returns an error
+        SearchService.showResult(context, 'RES_SEARCH'.tr());
+      }
+    } catch (e) {
+      // If there's a network or any other error
+      print("Error during search: $e");
+      SearchService.showResult(context, 'RES_SEARCH_ERROR'.tr());
+    } finally {
       setState(() {
-        isLoadingNotifier.value = loading;
+        isLoadingNotifier.value = false; // Stop the loading indicator
       });
-    }, currentFilters);
+    }
+  }
+
+  void handleSearchResults(List<Map<String, dynamic>> results) {
+    setState(() {
+      if (results.isEmpty) {
+        _clearSearch(); // Clear the search when there are no results
+        currentQuery = ''; // Reset the current query
+        showSearchHistory = true; // Show the search history
+        SearchService.showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
+      } else {
+        searchResults = results; // Set the search results
+        isLoadingNotifier.value = false; // Stop the loading indicator
+        showSearchHistory = false; // Hide the search history
+
+        pdfHighlightStatus.clear(); // Clear the previous highlight statuses
+      }
+    });
   }
 
   Future<void> _highlightPdfAsync(

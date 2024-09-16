@@ -16,7 +16,7 @@ class SearchService {
     Future<void> Function(String) saveSearchQuery,
     Function(List<Map<String, String>>) onResults,
     Function(bool) onLoading,
-     Set<String> filters,
+    Set<String> filters,
   ) async {
     print(filters);
     if (searchText.isEmpty) {
@@ -28,19 +28,23 @@ class SearchService {
 
     bool isChinese = _isChinese(searchText);
     List<String> pdfFiles = isChinese
-        ? PDFService.pdfFiles.where((file) => file != 'resource/dementia_care.pdf').toList()
-        : PDFService.pdfFiles.where((file) => file != 'resource/dementia_care_zh.pdf').toList();
+        ? PDFService.pdfFiles
+            .where((file) => file != 'resource/dementia_care.pdf')
+            .toList()
+        : PDFService.pdfFiles
+            .where((file) => file != 'resource/dementia_care_zh.pdf')
+            .toList();
 
     //{'HOME_DAILY_CARE_TXT'.tr(),'HOME_DEMENTIA_CARE_TXT'.tr(),'HOME_WOUND_CARE_TXT'.tr()}
     print(pdfFiles);
-    if(!filters.contains('HOME_DAILY_CARE_TXT'.tr())){
+    if (!filters.contains('HOME_DAILY_CARE_TXT'.tr())) {
       pdfFiles.remove('resource/daily_care.pdf');
     }
-    if(!filters.contains('HOME_DEMENTIA_CARE_TXT'.tr())){
+    if (!filters.contains('HOME_DEMENTIA_CARE_TXT'.tr())) {
       pdfFiles.remove('resource/dementia_care.pdf');
       pdfFiles.remove('resource/dementia_care_zh.pdf');
     }
-    if(!filters.contains('HOME_WOUND_CARE_TXT'.tr())){
+    if (!filters.contains('HOME_WOUND_CARE_TXT'.tr())) {
       pdfFiles.remove('resource/wound_care.pdf');
     }
 
@@ -71,7 +75,8 @@ class SearchService {
 
       final Directory directory = await getApplicationDocumentsDirectory();
       final String path = directory.path;
-      final String outputFileName = pdfFile.split('/').last.replaceAll('.pdf', '_output.pdf');
+      final String outputFileName =
+          pdfFile.split('/').last.replaceAll('.pdf', '_output.pdf');
       // final String outputFileName = pdfFile;
       final File file = File('$path/$outputFileName');
       await file.writeAsBytes(bytes);
@@ -110,7 +115,6 @@ class SearchService {
     onLoading(false);
   }
 
-
   static void _searchInPdfsIsolate(SendPort sendPort) async {
     final receivePort = ReceivePort();
     sendPort.send(receivePort.sendPort);
@@ -125,7 +129,8 @@ class SearchService {
     final isolateReceivePorts = List<ReceivePort?>.filled(numIsolates, null);
     for (int i = 0; i < numIsolates; i++) {
       isolateReceivePorts[i] = ReceivePort();
-      await Isolate.spawn(_pdfProcessingIsolate, isolateReceivePorts[i]!.sendPort);
+      await Isolate.spawn(
+          _pdfProcessingIsolate, isolateReceivePorts[i]!.sendPort);
       isolatePorts[i] = await isolateReceivePorts[i]!.first as SendPort;
     }
 
@@ -134,7 +139,8 @@ class SearchService {
     for (int i = 0; i < pdfDataList.length; i++) {
       final portIndex = i % numIsolates;
       final responsePort = ReceivePort();
-      isolatePorts[portIndex]!.send([searchText, pdfDataList[i], responsePort.sendPort]);
+      isolatePorts[portIndex]!
+          .send([searchText, pdfDataList[i], responsePort.sendPort]);
       tasks[i] = responsePort.first.then((result) {
         if (result != null) {
           results.add(result as Map<String, dynamic>);
@@ -223,38 +229,38 @@ class SearchService {
   }
 
   static void showResult(BuildContext context, String text) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: Colors.red[50], // Light reddish background color
-        title: Text(
-          'RES_SEARCH_NOT_FOUND_TITLE'.tr(),
-          style: TextStyle(color: Colors.red), // Reddish title text
-        ),
-        content: Scrollbar(
-          child: SingleChildScrollView(
-            child: Text(
-              text,
-              style: TextStyle(color: Colors.red), // Reddish content text
-            ),
-            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.red[50], // Light reddish background color
+          title: Text(
+            'RES_SEARCH_NOT_FOUND_TITLE'.tr(),
+            style: TextStyle(color: Colors.red), // Reddish title text
           ),
-        ),
-        actions: [
-          TextButton(
-            child: Text(
-              'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
-              style: TextStyle(color: Colors.red), // Reddish button text
+          content: Scrollbar(
+            child: SingleChildScrollView(
+              child: Text(
+                text,
+                style: TextStyle(color: Colors.red), // Reddish content text
+              ),
+              physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics()),
             ),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          )
-        ],
-      );
-    },
-  );
-}
-
+          ),
+          actions: [
+            TextButton(
+              child: Text(
+                'RES_SEARCH_NOT_FOUND_CLOSE'.tr(),
+                style: TextStyle(color: Colors.red), // Reddish button text
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            )
+          ],
+        );
+      },
+    );
+  }
 }
