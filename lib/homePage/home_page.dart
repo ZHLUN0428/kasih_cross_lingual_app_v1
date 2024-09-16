@@ -108,8 +108,10 @@ class _HomePageState extends State<HomePage> {
     allItems.sort((a, b) => (a[3] as int).compareTo(b[3] as int));
 
     setState(() {
-      homepageCarouselItems =
-          allItems.map((item) => item.sublist(0, 3)).toList(); // 移除 order 字段
+      if (mounted) {
+        homepageCarouselItems =
+            allItems.map((item) => item.sublist(0, 3)).toList();
+      } // 移除 order 字段
     });
   }
 
