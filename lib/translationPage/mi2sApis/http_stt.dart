@@ -9,7 +9,7 @@ Future<List<String>> speech2text(
   // 印尼文：Indonesia
   // 英文：English
   // 中文：Chinese & Taiwanese
-  // 台語：Chinese & Taiwanese
+  // 台語：TA and ZH Medical V1
   // 客語：Hakka
   switch (origin) {
     case "id":
@@ -22,7 +22,7 @@ Future<List<String>> speech2text(
       langParam = "Chinese & Taiwanese";
       break;
     case "tai":
-      langParam = "Chinese & Taiwanese";
+      langParam = "TA and ZH Medical V1";
       break;
     case "hakka":
       langParam = "Hakka";
