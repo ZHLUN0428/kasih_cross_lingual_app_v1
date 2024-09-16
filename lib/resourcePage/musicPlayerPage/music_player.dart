@@ -170,7 +170,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
               ),
             ),
           );
-          rowChildren.add(SizedBox(width: MediaQuery.of(context).size.width * 0.01));
+          rowChildren
+              .add(SizedBox(width: MediaQuery.of(context).size.width * 0.01));
           rowChildren.add(
             GestureDetector(
               onTap: () async {
@@ -222,10 +223,10 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
           );
           break;
 
-      // 你可以根据需要继续添加其他语言的case
+        // 你可以根据需要继续添加其他语言的case
 
         default:
-        // 如果没有匹配的语言，添加一个默认的小部件或留空
+          // 如果没有匹配的语言，添加一个默认的小部件或留空
           rowChildren.add(Container());
           break;
       }
@@ -283,7 +284,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 onChanged: (String? newValue) {
                   setState(() {
                     currentLanguage = newValue!;
-                    selectedLanguageIndex = dropdownItem.indexWhere((item) => item == newValue);
+                    selectedLanguageIndex =
+                        dropdownItem.indexWhere((item) => item == newValue);
                   });
                 },
                 items: dropdownItem.map((String item) {
@@ -313,7 +315,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: TextField(
                           controller: textEditingController,
-                          decoration:  InputDecoration(
+                          decoration: InputDecoration(
                             hintText: getHintText(IndexControl.languageTag),
                             border: InputBorder.none,
                           ),
@@ -324,11 +326,12 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             //     inputSongName, currentLanguage);
                             // print(inputSongName);
                             // print(currentLanguage);
-                            if(currentLanguage.tr() == "RES_INDONESIAN".tr()){
-                              songDetails = await getSimilarIndSong(inputSongName, currentLanguage);
-                            }
-                            else{
-                              songDetails = await getSongName(inputSongName, currentLanguage);
+                            if (currentLanguage.tr() == "RES_INDONESIAN".tr()) {
+                              songDetails = await getSimilarIndSong(
+                                  inputSongName, currentLanguage);
+                            } else {
+                              songDetails = await getSongName(
+                                  inputSongName, currentLanguage);
                             }
                             setState(() {});
                           },
@@ -375,7 +378,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                     itemBuilder: (context, index) {
                       print("index : $index");
                       print("songDetails.length : ${songDetails.length}");
-                      if (index >= songDetails.length){
+                      if (index >= songDetails.length) {
                         return Container();
                       }
                       final song = songDetails[index];
@@ -392,14 +395,14 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             style: const TextStyle(color: Colors.white),
                           ),
                           trailing: Image.asset(
-                                () {
+                            () {
                               if (song['language'] == "台") {
                                 return 'assets/backgrounds/Song_Background_1.png';
                               } else if (song['language'] == "國") {
                                 return 'assets/backgrounds/Song_Background_2.png';
                               } else if (song['language'] == "印") {
                                 return 'assets/backgrounds/Song_Background_3.png';
-                              } else{
+                              } else {
                                 return 'assets/backgrounds/test.png';
                               }
                             }(),
@@ -425,8 +428,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     );
   }
 
-  Future getSongName(String songName,String language) async {
-
+  Future getSongName(String songName, String language) async {
     String chinese = "RES_CHINESE".tr();
     String taiwanese = "RES_TAIWANESE".tr();
     String indonesian = "RES_INDONESIAN".tr();
@@ -469,20 +471,18 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     }
   }
 
-  Future getSimilarIndSong(String songName,String language) async {
+  Future getSimilarIndSong(String songName, String language) async {
     language = 'IND';
 
     final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
 
     try {
-      final response = await http.post(
-          url,
+      final response = await http.post(url,
           headers: {"Content-Type": "application/json"},
           body: json.encode({
             'song_name': songName,
             'language_code': language,
-          })
-      );
+          }));
       print("response.statusCode is ${response.statusCode}");
 
       if (response.statusCode == 200) {

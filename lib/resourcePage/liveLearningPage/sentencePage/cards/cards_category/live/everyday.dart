@@ -202,7 +202,7 @@ List<Map<String, String>> createEveryday() {
       "category": "everyday",
       "urlImage": "assets/resource/sentences/live/daily_life/出門別忘了帶傘.png",
       "zh": "出門別忘了帶傘",
-      "en": "Don’t forget to take an umbrella when you go out.",
+      "en": "Don't forget to take an umbrella when you go out.",
       "id": "Jangan lupa membawa payung saat keluar.",
       "tai": "出門莫袂記得紮傘",
       "hakka": "",
