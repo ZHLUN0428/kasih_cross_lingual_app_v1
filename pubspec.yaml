@@ -260,6 +260,10 @@ flutter:
     - assets/recipe/
     - assets/recipe.json
     - assets/1955/
+    - assets/resource/daily_care.pdf
+    - assets/resource/dementia_care_zh.pdf
+    - assets/resource/dementia_care.pdf
+    - assets/resource/wound_care.pdf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

@@ -13,8 +13,8 @@ class SearchResults {
           children: [
             InkWell(
               onTap: () {
-                onTap(
-                    result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
+                onTap(result['pdfFile']!,
+                    int.tryParse(result['pageIndex'] ?? '0')!);
               },
               child: Stack(
                 children: [

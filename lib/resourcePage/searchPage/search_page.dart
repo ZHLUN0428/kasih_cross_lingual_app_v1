@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_result.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/loading_indicator.dart';
@@ -294,8 +295,28 @@ class _SearchPageState extends State<SearchPage> {
   //   }, currentFilters);
   // }
 
+  Future<File> loadPdfFromAssets(String assetPath, String filename) async {
+    try {
+      // Load the PDF from assets
+      final ByteData data = await rootBundle.load(assetPath);
+
+      // Get the temporary directory
+      final Directory tempDir = await getTemporaryDirectory();
+      final File tempFile = File('${tempDir.path}/$filename');
+
+      // Write the file to the temporary directory
+      await tempFile.writeAsBytes(data.buffer.asUint8List(), flush: true);
+
+      return tempFile;
+    } catch (e) {
+      throw Exception("Error loading asset: $e");
+    }
+  }
+
   void _search(String query) async {
+    print("query : " + query);
     if (query == "") {
+      print("query : " + query);
       SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
       return;
     }
@@ -314,7 +335,11 @@ class _SearchPageState extends State<SearchPage> {
     FocusScope.of(context).unfocus(); // Unfocus the keyboard
 
     try {
-      const String backendUrl = 'http://140.116.245.149:8862/highlight_pdf';
+      // Ensure the PDF files are loaded from assets
+      await PDFService.loadPdfs();
+
+      const String backendUrl =
+          'http://140.116.245.149:8862/get_highlight_info';
 
       // Sending POST request to backend
       final response = await http.post(
@@ -327,80 +352,92 @@ class _SearchPageState extends State<SearchPage> {
 
       if (response.statusCode == 200) {
         currentQuery = query;
-        // Extract the zip file from response
-        Uint8List zipBytes = response.bodyBytes; // Get the zip file as bytes
+        final highlightData =
+            json.decode(response.body) as Map<String, dynamic>;
+        List<Map<String, dynamic>> searchResults = [];
 
-        // Decode the zip file using archive package
-        final archive = ZipDecoder().decodeBytes(zipBytes);
-
-        String? jsonData;
-        List<Map<String, dynamic>> results = [];
-        Map<String, dynamic> highlightData = {};
-        // Get the temporary directory for storing the PDF files
+        // Get the temporary directory for storing the output PDFs
         final tempDir = await getTemporaryDirectory();
+        // Iterate through the highlight data and process each file
+        for (var entry in highlightData.entries) {
+          String pdfFile = entry.key;
+          var highlights = entry.value;
 
-        // Loop through the files in the archive
-        for (final file in archive) {
-          if (file.isFile) {
-            final filename = file.name;
+          String title = '';
+          String image = '';
+          String pdfPath = '';
 
-            if (filename.endsWith('.json')) {
-              // Extract the JSON file as a string
-              jsonData = utf8.decode(file.content as List<int>);
-              final jsonMap = json.decode(jsonData) as Map<String, dynamic>;
-              jsonMap.forEach((key, value) {
-                // Check if the key is 'dementia_care_zh.pdf' and rename it to 'dementia_care.pdf'
-                if (key == 'dementia_care_zh.pdf') {
-                  highlightData['dementia_care.pdf'] = value;
-                } else {
-                  // Otherwise, just keep the key as it is
-                  highlightData[key] = value;
-                }
-                print(highlightData[key]);
-                print(key);
-              });
-            } else if (filename.endsWith('.pdf')) {
-              String title = '';
-              String image = '';
-              String highlight_page = '';
-              // Extract the PDF files to the temp directory
-              final pdfPath = '${tempDir.path}/$filename';
-              File(pdfPath).writeAsBytesSync(file.content as List<int>);
-              if (filename.contains('daily_care')) {
-                title = "RES_CARE_SKILLS".tr();
-                image = "assets/backgrounds/general_caring.png";
-                highlight_page =
-                    (highlightData['daily_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              } else if (filename.contains('dementia_care')) {
-                title = "RES_CARE_DEMENPATIENTS".tr();
-                image = "assets/backgrounds/taking_care.png";
-                highlight_page =
-                    (highlightData['dementia_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              } else if (filename.contains('wound_care')) {
-                title = "HOME_WOUND_CARE_TXT".tr();
-                image = "assets/backgrounds/wound_care.jpg";
-                highlight_page =
-                    (highlightData['wound_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              }
-              results.add({
-                'path': pdfPath,
-                'title': title,
-                'image': image,
-                'pageIndex': '0',
-              });
-            }
+          // Load the PDF from assets and write to temporary directory
+          File tempPdfFile;
+
+          print(pdfFile);
+
+          // Check the name of each entry and assign title, image, and pdfPath accordingly
+          if (pdfFile.contains('daily_care')) {
+            title = "RES_CARE_SKILLS".tr();
+            image = "assets/backgrounds/general_caring.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/daily_care.pdf', 'daily_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('dementia_care_zh')) {
+            title = "RES_CARE_DEMENPATIENTS".tr();
+            image = "assets/backgrounds/taking_care.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/dementia_care_zh.pdf',
+                'dementia_care_zh_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('dementia_care')) {
+            title = "RES_CARE_DEMENPATIENTS".tr();
+            image = "assets/backgrounds/taking_care.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/dementia_care.pdf', 'dementia_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('wound_care')) {
+            title = "HOME_WOUND_CARE_TXT".tr();
+            image = "assets/backgrounds/wound_care.jpg";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/wound_care.pdf', 'wound_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          }
+          print(title + image + pdfPath + pdfFile);
+
+          searchResults.add({
+            'title': title,
+            'image': image,
+            'pdfFile': pdfPath,
+            'fileName': pdfFile, // Add the base file name for lookup
+          });
+
+          print(searchResults);
+        }
+        handleSearchResults(searchResults);
+        for (var result in searchResults) {
+          String pdfPath = result['pdfFile'];
+          String fileName =
+              result['fileName']; // This is just 'daily_care.pdf' etc.
+          var highlights =
+              highlightData[fileName]; // Use the base file name for lookup
+          print('Processing file: $fileName, PDF Path: $pdfPath');
+
+          if (highlights != null) {
+            final outputPdfPath =
+                '${tempDir.path}/${fileName}_output.pdf'; // Use the base file name for saving
+            await HighlightService.highlightPdf2(
+                pdfPath, // Path to the original PDF
+                highlights, // Highlight data for the current PDF file
+                outputPdfPath, // Output path for the highlighted PDF
+                'Highlight Text' // Replace this with the actual text you want to highlight
+                );
+            print(searchResults);
+            print('Highlighted PDF saved at: $outputPdfPath');
+          } else {
+            print("No highlights available for $fileName");
           }
         }
-        handleSearchResults(results);
       } else {
-        // If the backend returns an error
         SearchService.showResult(context, 'RES_SEARCH'.tr());
       }
     } catch (e) {
-      // If there's a network or any other error
       print("Error during search: $e");
       SearchService.showResult(context, 'RES_SEARCH_ERROR'.tr());
     } finally {
@@ -413,6 +450,8 @@ class _SearchPageState extends State<SearchPage> {
   void handleSearchResults(List<Map<String, dynamic>> results) {
     setState(() {
       if (results.isEmpty) {
+        print("result : ");
+        print(results);
         _clearSearch(); // Clear the search when there are no results
         currentQuery = ''; // Reset the current query
         showSearchHistory = true; // Show the search history
