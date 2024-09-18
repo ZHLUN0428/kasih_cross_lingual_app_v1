@@ -10,6 +10,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/loading_indicato
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import '../../controls/control_page_and_auth.dart';
@@ -18,7 +19,6 @@ import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:archive/archive.dart';
 /*
 To add more PDF to search Function simply add the path in ./services/pdf_servies
 */
@@ -72,7 +72,11 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void initState() {
     super.initState();
-    _loadSearchHistory();
+    loadSearchHistory((List<String> history) {
+      setState(() {
+        searchHistory = history;
+      });
+    });
     audioController = AudioPlayRecordController(refresh);
     PDFService.loadPdfs();
 
@@ -83,13 +87,6 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void refresh() {
-    setState(() {});
-  }
-
-  //Load history from local mobile data
-  Future<void> _loadSearchHistory() async {
-    final prefs = await SharedPreferences.getInstance();
-    searchHistory = prefs.getStringList('searchHistory') ?? [];
     setState(() {});
   }
 
@@ -116,19 +113,24 @@ class _SearchPageState extends State<SearchPage> {
     setState(() {});
   }
 
+  Future<void> waitHighlight(String pdfPath) async {
+    while (!highlightedPdfs.contains(pdfPath)) {
+      await Future.delayed(
+          Duration(milliseconds: 100)); // Wait 100ms before checking again
+    }
+    return;
+  }
+
   void _highlightAndOpenPdf(String pdfPath, int pageIndex) async {
     setState(() {
       isHighlighting = true;
       selectedPdfPath = pdfPath;
       selectedPageIndex = pageIndex;
     });
-
+    print(pdfPath);
     if (!highlightedPdfs.contains(pdfPath)) {
-      await HighlightService.highlightPdfAsync(pdfPath, currentQuery, pageIndex,
-          highlightedPdfs, pdfHighlightStatus);
-      highlightedPdfs.add(pdfPath);
+      await waitHighlight(pdfPath);
     }
-
     setState(() {
       isHighlighting = false;
     });
@@ -241,60 +243,6 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // void _search(String query) {
-  //   if (query == "") {
-  //     SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
-  //     return;
-  //   }
-  //   if (query == currentQuery && currentFilters == selectedFilters) {
-  //     return;
-  //   }
-  //   if (selectedFilters.isEmpty) {
-  //     SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
-  //     return;
-  //   }
-  //   currentFilters = selectedFilters;
-  //   setState(() {
-  //     isLoadingNotifier.value = true;
-  //     showResults = true;
-  //     searchResults.clear();
-  //     highlightedPdfs.clear();
-  //     currentQuery = query;
-  //   });
-
-  //   FocusScope.of(context).unfocus();
-
-  //   SearchService.searchInPdfs(context, query, _saveSearchQuery, (results) {
-  //     setState(() {
-  //       if (results.isEmpty) {
-  //         _clearSearch();
-  //         currentQuery = '';
-  //         showSearchHistory = true;
-  //       } else {
-  //         searchResults = results;
-  //         isLoadingNotifier.value = false;
-  //         showSearchHistory = false;
-  //         pdfHighlightStatus.clear();
-  //         for (var result in results) {
-  //           pdfHighlightStatus[result['path']!] = false;
-  //         }
-  //         for (var result in results) {
-  //           HighlightService.highlightPdfAsync(
-  //               result['path']!,
-  //               query,
-  //               int.tryParse(result['pageIndex'] ?? '0')!,
-  //               highlightedPdfs,
-  //               pdfHighlightStatus);
-  //         }
-  //       }
-  //     });
-  //   }, (loading) {
-  //     setState(() {
-  //       isLoadingNotifier.value = loading;
-  //     });
-  //   }, currentFilters);
-  // }
-
   Future<File> loadPdfFromAssets(String assetPath, String filename) async {
     try {
       // Load the PDF from assets
@@ -314,9 +262,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _search(String query) async {
-    print("query : " + query);
     if (query == "") {
-      print("query : " + query);
       SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
       return;
     }
@@ -357,21 +303,13 @@ class _SearchPageState extends State<SearchPage> {
         List<Map<String, dynamic>> searchResults = [];
 
         // Get the temporary directory for storing the output PDFs
-        final tempDir = await getTemporaryDirectory();
         // Iterate through the highlight data and process each file
         for (var entry in highlightData.entries) {
           String pdfFile = entry.key;
-          var highlights = entry.value;
-
           String title = '';
           String image = '';
           String pdfPath = '';
-
-          // Load the PDF from assets and write to temporary directory
           File tempPdfFile;
-
-          print(pdfFile);
-
           // Check the name of each entry and assign title, image, and pdfPath accordingly
           if (pdfFile.contains('daily_care')) {
             title = "RES_CARE_SKILLS".tr();
@@ -399,7 +337,6 @@ class _SearchPageState extends State<SearchPage> {
                 'assets/resource/wound_care.pdf', 'wound_care_temp.pdf');
             pdfPath = tempPdfFile.path; // Path to the temporary PDF
           }
-          print(title + image + pdfPath + pdfFile);
 
           searchResults.add({
             'title': title,
@@ -407,8 +344,6 @@ class _SearchPageState extends State<SearchPage> {
             'pdfFile': pdfPath,
             'fileName': pdfFile, // Add the base file name for lookup
           });
-
-          print(searchResults);
         }
         handleSearchResults(searchResults);
         for (var result in searchResults) {
@@ -420,16 +355,12 @@ class _SearchPageState extends State<SearchPage> {
           print('Processing file: $fileName, PDF Path: $pdfPath');
 
           if (highlights != null) {
-            final outputPdfPath =
-                '${tempDir.path}/${fileName}_output.pdf'; // Use the base file name for saving
-            await HighlightService.highlightPdf2(
-                pdfPath, // Path to the original PDF
-                highlights, // Highlight data for the current PDF file
-                outputPdfPath, // Output path for the highlighted PDF
-                'Highlight Text' // Replace this with the actual text you want to highlight
-                );
-            print(searchResults);
-            print('Highlighted PDF saved at: $outputPdfPath');
+            await HighlightService.highlightPdf(
+              pdfPath, // Path to the original PDF
+              highlights, // Highlight data for the current PDF file
+              pdfPath, // Output path for the highlighted PDF
+            );
+            highlightedPdfs.add(pdfPath);
           } else {
             print("No highlights available for $fileName");
           }
@@ -450,8 +381,6 @@ class _SearchPageState extends State<SearchPage> {
   void handleSearchResults(List<Map<String, dynamic>> results) {
     setState(() {
       if (results.isEmpty) {
-        print("result : ");
-        print(results);
         _clearSearch(); // Clear the search when there are no results
         currentQuery = ''; // Reset the current query
         showSearchHistory = true; // Show the search history
@@ -464,21 +393,6 @@ class _SearchPageState extends State<SearchPage> {
         pdfHighlightStatus.clear(); // Clear the previous highlight statuses
       }
     });
-  }
-
-  Future<void> _highlightPdfAsync(
-      String pdfPath, String searchText, int pageIndex) async {
-    /*
-      Args: 
-        1.PdfPath=pdf Relative Path
-        2.searchText = Text to be searched
-        3.pageIndex = Starting page to perform highlighting
-    */
-    await compute(HighlightService.highlightPdf,
-        [pdfPath, searchText.toLowerCase(), pageIndex.toString()]);
-    highlightedPdfs.add(pdfPath);
-    pdfHighlightStatus[pdfPath] = true;
-    setState(() {});
   }
 
   //Show History based on Current Input Query
