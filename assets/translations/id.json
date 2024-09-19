@@ -208,6 +208,8 @@
   "RES_TAIWANESE": "Taiwanese",
   "RES_ENGLISH": "Bahasa inggris",
   "RES_INDONESIAN": "bahasa Indonesia",
+  "RES_MUSIC_NOT_FOUND": "Lagu Tidak Ditemukan",
+  "RES_MUSIC_NOT_FOUND_BODY": "Lagu tidak ditemukan didalam sistem kami",
   "SETTINGS_ABOUT_US_NAME": "Nama",
   "SETTINGS_ABOUT_US_POSITION": "Posisi",
   "SETTINGS_ABOUT_US_EXPERTISE": "Keahlian",

@@ -15,7 +15,7 @@ Use docker to open.
 
 1. musicPlayer  
    149 mi2s  
-   /home/mi2s/kasih_diange/app.py
+   /home/mi2s/kasih_service/app.py
 2. translation  
    157 Joshua  
    /home/Joshua/Translation_project/indonesian_translate_api/app.py

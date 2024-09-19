@@ -25,15 +25,18 @@ class _FilterModalState extends State<FilterModal> {
   final List<Map<String, String>> filterOptions = [
     {
       'imagePath': 'assets/backgrounds/general_caring.png',
-      'title': 'HOME_DAILY_CARE_TXT'.tr()
+      'title': 'HOME_DAILY_CARE_TXT'.tr(),
+      'key': 'Daily'
     },
     {
       'imagePath': 'assets/backgrounds/taking_care.png',
-      'title': 'HOME_DEMENTIA_CARE_TXT'.tr()
+      'title': 'HOME_DEMENTIA_CARE_TXT'.tr(),
+      'key': 'Dementia'
     },
     {
       'imagePath': 'assets/backgrounds/wound_care.jpg',
-      'title': 'HOME_WOUND_CARE_TXT'.tr()
+      'title': 'HOME_WOUND_CARE_TXT'.tr(),
+      'key': 'Wound'
     },
   ];
 
@@ -73,6 +76,7 @@ class _FilterModalState extends State<FilterModal> {
                       _buildFilterOptionTile(
                         option['imagePath']!,
                         option['title']!,
+                        option['key']!,
                       ),
                       if (index < filterOptions.length - 1)
                         const SizedBox(height: 10), // Gap between options
@@ -136,16 +140,16 @@ class _FilterModalState extends State<FilterModal> {
   }
 
   // Method to build each filter option tile with a blue border if selected
-  Widget _buildFilterOptionTile(String imagePath, String title) {
+  Widget _buildFilterOptionTile(String imagePath, String title, String key) {
     bool isSelected =
-        selectedFilters.contains(title); // Check if this filter is selected
+        selectedFilters.contains(key); // Check if this filter is selected
     return GestureDetector(
       onTap: () {
         setState(() {
           if (isSelected) {
-            selectedFilters.remove(title); // Deselect if already selected
+            selectedFilters.remove(key); // Deselect if already selected
           } else {
-            selectedFilters.add(title); // Select if not already selected
+            selectedFilters.add(key); // Select if not already selected
           }
         });
       },
