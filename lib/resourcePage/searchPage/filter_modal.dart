@@ -108,7 +108,7 @@ class _FilterModalState extends State<FilterModal> {
                   context); // Close the modal without applying filters
             },
             style: ElevatedButton.styleFrom(
-              primary: Colors.grey, // Grey color for Cancel button
+              backgroundColor: Colors.grey, // Grey color for Cancel button
             ),
             child: Text(
               'HOME_RATE_CANCEL_TXT'.tr(),
@@ -127,7 +127,7 @@ class _FilterModalState extends State<FilterModal> {
               }
             },
             style: ElevatedButton.styleFrom(
-              primary: Colors.red, // Red color for Search button
+              backgroundColor: Colors.red, // Red color for Search button
             ),
             child: Text(
               'RES_SEARCH_SEARCH'.tr(),

@@ -65,29 +65,63 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  bool _upgraderInitialized = false;
+  Upgrader? upgrader;  // Nullable Upgrader instance to avoid initialization error
+
   @override
   void initState() {
     super.initState();
+    _initializeUpgrader();
     _getAppVersion();
-    _getLatestVersion();
-    // Clear saved settings to force showing the update dialog
-    Upgrader.clearSavedSettings();
   }
 
-  // Fetch the current version from the app
+  Future<void> _initializeUpgrader() async {
+    upgrader = Upgrader();  // Initialize upgrader
+
+    try {
+      await upgrader!.initialize();  // Wait for initialization to complete
+
+      // Debugging version information
+      debugPrint('Current Installed Version: ${upgrader!.currentInstalledVersion}');
+      debugPrint('Latest Version from Store: ${upgrader!.currentAppStoreVersion}');
+
+      setState(() {
+        currentVersion = upgrader!.currentInstalledVersion ?? 'Unknown';
+        latestVersion = upgrader!.currentAppStoreVersion ?? '2.6.8';  // Fallback to manual version
+
+        _upgraderInitialized = true;  // Ensure the upgrader is initialized
+      });
+
+      // Force showing the update dialog if versions are different
+      if (currentVersion != latestVersion) {
+        debugPrint('Forcing upgrade dialog since versions differ.');
+        upgrader!.debugDisplayAlways = true;  // Force the upgrade dialog to always appear
+      }
+
+      if (upgrader!.shouldDisplayUpgrade()) {
+        debugPrint("Upgrade will be displayed.");
+      } else {
+        debugPrint("No upgrade will be displayed.");
+      }
+    } catch (error) {
+      debugPrint('Failed to initialize upgrader: $error');
+    }
+  }
+
+  // Method to get current app version
   Future<void> _getAppVersion() async {
-    final PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    setState(() {
-      currentVersion = packageInfo.version;
-    });
-  }
-
-  // Fetch the latest version using Upgrader
-  void _getLatestVersion() {
-    final upgrader = Upgrader();
-    setState(() {
-      latestVersion = upgrader.currentAppStoreVersion ?? '2.6.8';
-    });
+    try {
+      final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      setState(() {
+        currentVersion = packageInfo.version;  // Get installed app version
+        debugPrint('Current Version: $currentVersion');
+      });
+    } catch (e) {
+      debugPrint('Failed to get current version: $e');
+      setState(() {
+        currentVersion = 'Unknown';
+      });
+    }
   }
 
   @override
@@ -109,21 +143,31 @@ class _MyAppState extends State<MyApp> {
         primaryColor: Colors.red,
         primarySwatch: Colors.red,
       ),
-      home: UpgradeAlert(
+      home: _buildHome(),  // Call a method to build the correct home widget
+    );
+  }
+
+  Widget _buildHome() {
+    // If Upgrader is still initializing, show loading spinner
+    if (!_upgraderInitialized) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    // If an upgrade is available, show the UpgradeAlert dialog
+    if (upgrader != null && upgrader!.shouldDisplayUpgrade()) {
+      return UpgradeAlert(
         dialogStyle: UpgradeDialogStyle.cupertino,
         showIgnore: false, // Disable the "Ignore" button
-        showLater:
-            true, // Allow "Later" option so the user can postpone, but it will show again next time
-        canDismissDialog:
-            false, // Prevent dismissing the dialog by tapping outside
-        shouldPopScope: () =>
-            false, // Prevent the back button from dismissing the dialog
-        upgrader: Upgrader(
-          messages: MyCustomUpgraderMessages(), // Use custom messages
-        ), // or UpgradeDialogStyle.material for Android
+        showLater: true, // Allow "Later" option so the user can postpone, but it will show again next time
+        canDismissDialog: false, // Prevent dismissing the dialog by tapping outside
+        shouldPopScope: () => false, // Prevent the back button from dismissing the dialog
+        upgrader: upgrader!, // Provide the initialized Upgrader instance
         child: const DiverseHomeLogin(),
-      ),
-    );
+      );
+    }
+
+    // If no upgrade is available, show the main app screen
+    return const DiverseHomeLogin();
   }
 }
 
@@ -132,7 +176,7 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
   String message(UpgraderMessage messageKey) {
     switch (messageKey) {
       case UpgraderMessage.body:
-        // Inject current and latest version numbers into the translated message
+      // Inject current and latest version numbers into the translated message
         return tr("UPDATE_MESSAGE_BODY", namedArgs: {
           'currentVersion': currentVersion,
           'latestVersion': latestVersion,
