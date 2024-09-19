@@ -3,12 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_result.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/loading_indicator.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import '../../controls/control_page_and_auth.dart';
@@ -17,10 +18,7 @@ import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:archive/archive.dart';
-/*
-To add more PDF to search Function simply add the path in ./services/pdf_servies
-*/
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({Key? key, required this.currentPage}) : super(key: key);
@@ -34,20 +32,11 @@ class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
-  Set<String> selectedFilters = {
-    'HOME_DAILY_CARE_TXT'.tr(),
-    'HOME_DEMENTIA_CARE_TXT'.tr(),
-    'HOME_WOUND_CARE_TXT'.tr()
-  };
-  Set<String> currentFilters = {
-    'HOME_DAILY_CARE_TXT'.tr(),
-    'HOME_DEMENTIA_CARE_TXT'.tr(),
-    'HOME_WOUND_CARE_TXT'.tr()
-  };
+  Set<String> selectedFilters = {'Daily', 'Dementia', 'Wound'};
+  Set<String> currentFilters = {'Daily', 'Dementia', 'Wound'};
   bool isMicPressed = false;
   String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
-  int? currentPage = 0;
   int? totalPage;
   List<Map<String, dynamic>> searchResults = [];
   List<String> searchHistory = [];
@@ -67,11 +56,11 @@ class _SearchPageState extends State<SearchPage> {
   final TranslationRecordControl translationControl =
       TranslationRecordControl(); //STT
   late var _currentLanguageSelection; //Current language
-
+  List<dynamic> pagesWithHighlight = [];
   @override
   void initState() {
     super.initState();
-    _loadSearchHistory();
+    loadSearchHistory((List<String> history) {});
     audioController = AudioPlayRecordController(refresh);
     PDFService.loadPdfs();
 
@@ -82,13 +71,6 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void refresh() {
-    setState(() {});
-  }
-
-  //Load history from local mobile data
-  Future<void> _loadSearchHistory() async {
-    final prefs = await SharedPreferences.getInstance();
-    searchHistory = prefs.getStringList('searchHistory') ?? [];
     setState(() {});
   }
 
@@ -115,19 +97,25 @@ class _SearchPageState extends State<SearchPage> {
     setState(() {});
   }
 
-  void _highlightAndOpenPdf(String pdfPath, int pageIndex) async {
+  Future<void> waitHighlight(String pdfPath) async {
+    while (!highlightedPdfs.contains(pdfPath)) {
+      await Future.delayed(const Duration(
+          milliseconds: 100)); // Wait 100ms before checking again
+    }
+    return;
+  }
+
+  void _checkPdfExist(String pdfPath, int pageIndex,
+      List<dynamic> newPagesWithHighlight) async {
     setState(() {
       isHighlighting = true;
       selectedPdfPath = pdfPath;
       selectedPageIndex = pageIndex;
+      pagesWithHighlight = List.from(newPagesWithHighlight);
     });
-
     if (!highlightedPdfs.contains(pdfPath)) {
-      await HighlightService.highlightPdfAsync(pdfPath, currentQuery, pageIndex,
-          highlightedPdfs, pdfHighlightStatus);
-      highlightedPdfs.add(pdfPath);
+      await waitHighlight(pdfPath);
     }
-
     setState(() {
       isHighlighting = false;
     });
@@ -240,63 +228,31 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // void _search(String query) {
-  //   if (query == "") {
-  //     SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
-  //     return;
-  //   }
-  //   if (query == currentQuery && currentFilters == selectedFilters) {
-  //     return;
-  //   }
-  //   if (selectedFilters.isEmpty) {
-  //     SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
-  //     return;
-  //   }
-  //   currentFilters = selectedFilters;
-  //   setState(() {
-  //     isLoadingNotifier.value = true;
-  //     showResults = true;
-  //     searchResults.clear();
-  //     highlightedPdfs.clear();
-  //     currentQuery = query;
-  //   });
+  Future<File> loadPdfFromAssets(String assetPath, String filename) async {
+    try {
+      // Load the PDF from assets
+      final ByteData data = await rootBundle.load(assetPath);
 
-  //   FocusScope.of(context).unfocus();
+      // Get the temporary directory
+      final Directory tempDir = await getTemporaryDirectory();
+      final File tempFile = File('${tempDir.path}/$filename');
 
-  //   SearchService.searchInPdfs(context, query, _saveSearchQuery, (results) {
-  //     setState(() {
-  //       if (results.isEmpty) {
-  //         _clearSearch();
-  //         currentQuery = '';
-  //         showSearchHistory = true;
-  //       } else {
-  //         searchResults = results;
-  //         isLoadingNotifier.value = false;
-  //         showSearchHistory = false;
-  //         pdfHighlightStatus.clear();
-  //         for (var result in results) {
-  //           pdfHighlightStatus[result['path']!] = false;
-  //         }
-  //         for (var result in results) {
-  //           HighlightService.highlightPdfAsync(
-  //               result['path']!,
-  //               query,
-  //               int.tryParse(result['pageIndex'] ?? '0')!,
-  //               highlightedPdfs,
-  //               pdfHighlightStatus);
-  //         }
-  //       }
-  //     });
-  //   }, (loading) {
-  //     setState(() {
-  //       isLoadingNotifier.value = loading;
-  //     });
-  //   }, currentFilters);
-  // }
+      // Write the file to the temporary directory
+      await tempFile.writeAsBytes(data.buffer.asUint8List(), flush: true);
+
+      return tempFile;
+    } catch (e) {
+      throw Exception("Error loading asset: $e");
+    }
+  }
 
   void _search(String query) async {
     if (query == "") {
       SearchService.showResult(context, 'RES_SEARCH_NO_TEXT'.tr());
+      return;
+    }
+    if (selectedFilters.isEmpty) {
+      SearchService.showResult(context, 'RES_SEARCH_NO_FILTER'.tr());
       return;
     }
     if (query == currentQuery && currentFilters == selectedFilters) {
@@ -309,98 +265,107 @@ class _SearchPageState extends State<SearchPage> {
       searchResults.clear();
       highlightedPdfs.clear();
       currentQuery = query;
+      currentFilters = selectedFilters;
     });
-
     FocusScope.of(context).unfocus(); // Unfocus the keyboard
 
     try {
-      const String backendUrl = 'http://140.116.245.149:8862/highlight_pdf';
+      // Ensure the PDF files are loaded from assets
+      await PDFService.loadPdfs();
 
-      // Sending POST request to backend
+      const String backendUrl =
+          'http://140.116.245.149:8862/get_highlight_info';
+      print(currentFilters);
       final response = await http.post(
         Uri.parse(backendUrl),
         headers: {
           'Content-Type': 'application/json',
         },
-        body: json.encode({'keyword': query}),
+        body: json.encode(
+            {'keyword': query, 'selected_pdf': currentFilters.toList()}),
       );
 
       if (response.statusCode == 200) {
         currentQuery = query;
-        // Extract the zip file from response
-        Uint8List zipBytes = response.bodyBytes; // Get the zip file as bytes
+        final highlightData =
+            json.decode(response.body) as Map<String, dynamic>;
+        if (highlightData['message'] == 'Not Found') {
+          SearchService.showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
+          setState(() {
+            showSearchHistory = true;
+            isLoadingNotifier.value = false;
+            showResults = false;
+            currentQuery = '';
+          });
+          return;
+        }
+        List<Map<String, dynamic>> searchResults = [];
 
-        // Decode the zip file using archive package
-        final archive = ZipDecoder().decodeBytes(zipBytes);
+        // Get the temporary directory for storing the output PDFs
+        // Iterate through the highlight data and process each file
+        for (var entry in highlightData.entries) {
+          String pdfFile = entry.key;
+          String title = '';
+          String image = '';
+          String pdfPath = '';
+          File tempPdfFile;
+          // Check the name of each entry and assign title, image, and pdfPath accordingly
+          if (pdfFile.contains('daily_care')) {
+            title = "RES_CARE_SKILLS".tr();
+            image = "assets/backgrounds/general_caring.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/daily_care.pdf', 'daily_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('dementia_care_zh')) {
+            title = "RES_CARE_DEMENPATIENTS".tr();
+            image = "assets/backgrounds/taking_care.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/dementia_care_zh.pdf',
+                'dementia_care_zh_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('dementia_care')) {
+            title = "RES_CARE_DEMENPATIENTS".tr();
+            image = "assets/backgrounds/taking_care.png";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/dementia_care.pdf', 'dementia_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          } else if (pdfFile.contains('wound_care')) {
+            title = "HOME_WOUND_CARE_TXT".tr();
+            image = "assets/backgrounds/wound_care.jpg";
+            tempPdfFile = await loadPdfFromAssets(
+                'assets/resource/wound_care.pdf', 'wound_care_temp.pdf');
+            pdfPath = tempPdfFile.path; // Path to the temporary PDF
+          }
 
-        String? jsonData;
-        List<Map<String, dynamic>> results = [];
-        Map<String, dynamic> highlightData = {};
-        // Get the temporary directory for storing the PDF files
-        final tempDir = await getTemporaryDirectory();
+          searchResults.add({
+            'title': title,
+            'image': image,
+            'pdfFile': pdfPath,
+            'fileName': pdfFile, // Add the base file name for lookup
+          });
+        }
+        handleSearchResults(searchResults);
+        for (var result in searchResults) {
+          String pdfPath = result['pdfFile'];
+          String fileName = result['fileName'];
+          result['pages'] = highlightData[fileName];
+          print('Processing file: $fileName, PDF Path: $pdfPath');
 
-        // Loop through the files in the archive
-        for (final file in archive) {
-          if (file.isFile) {
-            final filename = file.name;
-
-            if (filename.endsWith('.json')) {
-              // Extract the JSON file as a string
-              jsonData = utf8.decode(file.content as List<int>);
-              final jsonMap = json.decode(jsonData) as Map<String, dynamic>;
-              jsonMap.forEach((key, value) {
-                // Check if the key is 'dementia_care_zh.pdf' and rename it to 'dementia_care.pdf'
-                if (key == 'dementia_care_zh.pdf') {
-                  highlightData['dementia_care.pdf'] = value;
-                } else {
-                  // Otherwise, just keep the key as it is
-                  highlightData[key] = value;
-                }
-                print(highlightData[key]);
-                print(key);
-              });
-            } else if (filename.endsWith('.pdf')) {
-              String title = '';
-              String image = '';
-              String highlight_page = '';
-              // Extract the PDF files to the temp directory
-              final pdfPath = '${tempDir.path}/$filename';
-              File(pdfPath).writeAsBytesSync(file.content as List<int>);
-              if (filename.contains('daily_care')) {
-                title = "RES_CARE_SKILLS".tr();
-                image = "assets/backgrounds/general_caring.png";
-                highlight_page =
-                    (highlightData['daily_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              } else if (filename.contains('dementia_care')) {
-                title = "RES_CARE_DEMENPATIENTS".tr();
-                image = "assets/backgrounds/taking_care.png";
-                highlight_page =
-                    (highlightData['dementia_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              } else if (filename.contains('wound_care')) {
-                title = "HOME_WOUND_CARE_TXT".tr();
-                image = "assets/backgrounds/wound_care.jpg";
-                highlight_page =
-                    (highlightData['wound_care.pdf'] as List<dynamic>)
-                        .join(', ');
-              }
-              results.add({
-                'path': pdfPath,
-                'title': title,
-                'image': image,
-                'pageIndex': '0',
-              });
-            }
+          if (result['pages'] != null) {
+            result['pages'] = await HighlightService.highlightPdf(
+              pdfPath, // Path to the original PDF
+              result['pages'], // Highlight data for the current PDF file
+              pdfPath, // Output path for the highlighted PDF
+            );
+            highlightedPdfs.add(pdfPath);
+          } else {
+            print("No highlights available for $fileName");
           }
         }
-        handleSearchResults(results);
       } else {
-        // If the backend returns an error
         SearchService.showResult(context, 'RES_SEARCH'.tr());
       }
     } catch (e) {
-      // If there's a network or any other error
       print("Error during search: $e");
       SearchService.showResult(context, 'RES_SEARCH_ERROR'.tr());
     } finally {
@@ -413,36 +378,20 @@ class _SearchPageState extends State<SearchPage> {
   void handleSearchResults(List<Map<String, dynamic>> results) {
     setState(() {
       if (results.isEmpty) {
-        _clearSearch(); // Clear the search when there are no results
-        currentQuery = ''; // Reset the current query
-        showSearchHistory = true; // Show the search history
+        _clearSearch();
+        currentQuery = '';
+        showSearchHistory = true;
         SearchService.showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
       } else {
-        searchResults = results; // Set the search results
-        isLoadingNotifier.value = false; // Stop the loading indicator
-        showSearchHistory = false; // Hide the search history
+        searchResults = results;
+        isLoadingNotifier.value = false;
+        showSearchHistory = false;
 
-        pdfHighlightStatus.clear(); // Clear the previous highlight statuses
+        pdfHighlightStatus.clear();
       }
     });
   }
 
-  Future<void> _highlightPdfAsync(
-      String pdfPath, String searchText, int pageIndex) async {
-    /*
-      Args: 
-        1.PdfPath=pdf Relative Path
-        2.searchText = Text to be searched
-        3.pageIndex = Starting page to perform highlighting
-    */
-    await compute(HighlightService.highlightPdf,
-        [pdfPath, searchText.toLowerCase(), pageIndex.toString()]);
-    highlightedPdfs.add(pdfPath);
-    pdfHighlightStatus[pdfPath] = true;
-    setState(() {});
-  }
-
-  //Show History based on Current Input Query
   void _filterHistory(String query) {
     setState(() {
       filteredHistory =
@@ -488,10 +437,32 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
+  bool _navigated = false;
   @override
   Widget build(BuildContext context) {
-    _currentLanguageSelection =
-        context.locale.toString(); // Fetch current language
+    _currentLanguageSelection = context.locale.toString();
+
+    if (selectedPdfPath != null && !_navigated) {
+      _navigated = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => PdfViewerPage(
+              path: selectedPdfPath!,
+              totalPage: totalPage,
+              pagesWithHighlight: pagesWithHighlight,
+            ),
+          ),
+        ).then((_) {
+          setState(() {
+            selectedPdfPath = null;
+            _navigated = false;
+          });
+        });
+      });
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -619,6 +590,7 @@ class _SearchPageState extends State<SearchPage> {
                           currentFilters:
                               selectedFilters, // Pass the current selected filters
                           onFiltersChanged: (Set<String> updatedFilters) {
+                            print(updatedFilters);
                             setState(() {
                               selectedFilters =
                                   updatedFilters; // Update the selected filters in parent state
@@ -626,11 +598,10 @@ class _SearchPageState extends State<SearchPage> {
                             if (searchController.text != "" &&
                                 updatedFilters.isEmpty) {
                               _search(searchController.text);
-                              return; // Trigger the search with the updated filters
+                              return;
                             }
                             if (searchController.text != "") {
-                              _search(searchController
-                                  .text); // Trigger the search with the updated filters
+                              _search(searchController.text);
                             }
                           },
                         );
@@ -648,7 +619,6 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 ),
               ),
-
             const SizedBox(height: 10),
             Expanded(
               child: Stack(
@@ -656,7 +626,7 @@ class _SearchPageState extends State<SearchPage> {
                   selectedPdfPath == null
                       ? showResults && searchController.text == currentQuery
                           ? SearchResults.buildResultList(
-                              context, searchResults, _highlightAndOpenPdf)
+                              context, searchResults, _checkPdfExist)
                           : showSearchHistory ||
                                   searchController.text.isNotEmpty
                               ? SearchResults.buildSearchHistory(
@@ -675,25 +645,22 @@ class _SearchPageState extends State<SearchPage> {
                               : const Center(
                                   child: Text('No results to display'))
                       : isHighlighting
-                          ? Center(child: SimpleLoadingIndicator())
-                          : SearchResults.buildPdfViewer(
-                              context,
-                              selectedPdfPath!,
-                              selectedPageIndex ?? 0,
-                              (page, total) {
-                                setState(() {
-                                  currentPage = page;
-                                  totalPage = total;
-                                });
-                              },
-                              currentPage!,
-                              totalPage ?? 0,
-                            ),
+                          ? const Center(
+                              child: SpinKitDoubleBounce(
+                              color: Colors.redAccent,
+                              size: 50.0,
+                            ))
+                          : const SizedBox
+                              .shrink(), // Empty widget while navigation is in progress
                   ValueListenableBuilder<bool>(
                     valueListenable: isLoadingNotifier,
                     builder: (context, isLoading, child) {
                       return isLoading
-                          ? Center(child: SimpleLoadingIndicator())
+                          ? const Center(
+                              child: SpinKitDoubleBounce(
+                              color: Colors.redAccent,
+                              size: 50.0,
+                            ))
                           : const SizedBox.shrink();
                     },
                   ),

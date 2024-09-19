@@ -3,8 +3,10 @@ import 'package:flutter_pdfview/flutter_pdfview.dart';
 
 class SearchResults {
   //Build result card as in caringTipsPage
-  static Widget buildResultList(BuildContext context,
-      List<Map<String, dynamic>> searchResults, Function(String, int) onTap) {
+  static Widget buildResultList(
+      BuildContext context,
+      List<Map<String, dynamic>> searchResults,
+      Function(String, int, List<dynamic>) onTap) {
     return ListView.builder(
       itemCount: searchResults.length,
       itemBuilder: (context, index) {
@@ -13,8 +15,8 @@ class SearchResults {
           children: [
             InkWell(
               onTap: () {
-                onTap(
-                    result['path']!, int.tryParse(result['pageIndex'] ?? '0')!);
+                onTap(result['pdfFile']!,
+                    int.tryParse(result['pageIndex'] ?? '0')!, result['pages']);
               },
               child: Stack(
                 children: [
@@ -70,49 +72,6 @@ class SearchResults {
     );
   }
 
-  //Custom PDF Viewer
-  static Widget buildPdfViewer(BuildContext context, String path, int pageIndex,
-      Function(int, int) onPageChanged, int currentPage, int totalPage) {
-    return Stack(
-      children: [
-        PDFView(
-          filePath: path,
-          enableSwipe: true,
-          swipeHorizontal: true,
-          autoSpacing: false,
-          pageFling: true,
-          defaultPage: pageIndex,
-          onRender: (pages) {
-            onPageChanged(currentPage, pages!);
-          },
-          onError: (error) {
-            print(error.toString());
-          },
-          onPageError: (page, error) {
-            print('$page: ${error.toString()}');
-          },
-          onPageChanged: (page, total) {
-            onPageChanged(page!, total!);
-          },
-        ),
-        Positioned(
-          bottom: MediaQuery.of(context).size.height * 0.03,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: Text(
-              "${currentPage + 1} / $totalPage",
-              style: TextStyle(
-                fontSize: 24 / MediaQuery.of(context).textScaleFactor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   static Widget buildSearchHistory(
       BuildContext context,
       List<String> searchHistory,
@@ -155,6 +114,154 @@ class SearchResults {
           ),
         );
       },
+    );
+  }
+}
+
+class PdfViewerPage extends StatefulWidget {
+  final String? path;
+  final int? totalPage;
+  final List<dynamic> pagesWithHighlight;
+
+  const PdfViewerPage({
+    Key? key,
+    this.path,
+    this.totalPage,
+    required this.pagesWithHighlight,
+  }) : super(key: key);
+
+  @override
+  _PdfViewerPageState createState() => _PdfViewerPageState();
+}
+
+class _PdfViewerPageState extends State<PdfViewerPage> {
+  int currentPage = 0;
+  int? totalPages = 0;
+  PDFViewController? _pdfViewController;
+  int index = 0;
+  @override
+  void initState() {
+    super.initState();
+    currentPage = (widget.pagesWithHighlight.isNotEmpty)
+        ? widget.pagesWithHighlight[index] - 1
+        : 0;
+    totalPages = widget.totalPage;
+  }
+
+  // Function to navigate to the previous page
+  void _goToPreviousPage() {
+    print(widget.pagesWithHighlight);
+    setState(() {
+      index = (index > 0) ? index - 1 : widget.pagesWithHighlight.length - 1;
+      currentPage = widget.pagesWithHighlight[index] - 1;
+    });
+    _pdfViewController?.setPage(currentPage);
+  }
+
+  // Function to navigate to the next page
+  void _goToNextPage() {
+    if (widget.pagesWithHighlight.isNotEmpty) {
+      setState(() {
+        index = (index < widget.pagesWithHighlight.length - 1) ? index + 1 : 0;
+        currentPage = widget.pagesWithHighlight[index] - 1;
+      });
+      _pdfViewController?.setPage(currentPage);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+      onWillPop: () async {
+        Navigator.pop(context);
+        return false;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.red,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(
+                "${index + 1} / ${widget.pagesWithHighlight.length}",
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(width: 10),
+              IconButton(
+                iconSize: 35,
+                color: Colors.black,
+                icon: Icon(Icons.navigate_before_rounded),
+                onPressed: _goToPreviousPage,
+              ),
+              IconButton(
+                iconSize: 35,
+                color: Colors.black,
+                icon: Icon(Icons.navigate_next_rounded),
+                onPressed: _goToNextPage,
+              ),
+            ],
+          ),
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  Transform.translate(
+                    offset: const Offset(0, -40),
+                    child: PDFView(
+                      filePath: widget.path,
+                      enableSwipe: true,
+                      swipeHorizontal: true,
+                      autoSpacing: false,
+                      pageFling: true,
+                      defaultPage: currentPage,
+                      onRender: (pages) {
+                        setState(() {
+                          totalPages = pages!;
+                        });
+                      },
+                      onViewCreated: (PDFViewController pdfViewController) {
+                        _pdfViewController = pdfViewController;
+                      },
+                      onError: (error) {
+                        print(error.toString());
+                      },
+                      onPageError: (page, error) {
+                        print('$page: ${error.toString()}');
+                      },
+                      onPageChanged: (page, total) {
+                        setState(() {
+                          currentPage = page!;
+                          totalPages = total!;
+                        });
+                      },
+                    ),
+                  ),
+                  Positioned(
+                    bottom: MediaQuery.of(context).size.height * 0.1,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Text(
+                        "${currentPage + 1} / $totalPages",
+                        style: TextStyle(
+                          fontSize: 24 / MediaQuery.of(context).textScaleFactor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

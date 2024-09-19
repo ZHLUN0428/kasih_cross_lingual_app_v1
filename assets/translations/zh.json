@@ -209,6 +209,8 @@
   "RES_TAIWANESE": "台語",
   "RES_ENGLISH": "英語",
   "RES_INDONESIAN": "印尼語",
+  "RES_MUSIC_NOT_FOUND": "找不到音樂",
+  "RES_MUSIC_NOT_FOUND_BODY": "我們的系統中找不到該音樂",
   "SETTINGS_ABOUT_US_NAME": "姓名",
   "SETTINGS_ABOUT_US_POSITION": "職務",
   "SETTINGS_ABOUT_US_EXPERTISE": "專長",
