@@ -1,5 +1,6 @@
 import 'dart:core';
 import 'dart:io';
+import 'package:avatar_glow/avatar_glow.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
@@ -10,7 +11,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:record/record.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:vibration/vibration.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class MusicPlayer extends StatefulWidget {
   const MusicPlayer({super.key});
@@ -42,8 +42,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
   int recordNumber = 0;
   int selectedLanguageIndex = 0;
   final TranslationRecordControl translationControl =
-      TranslationRecordControl();
-  bool isLoading = false;
+  TranslationRecordControl();
 
   void _toggleMic() async {
     setState(() {
@@ -89,7 +88,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
 
       await record.stop();
       var fileBytes =
-          await File(audioController.getCurrentAudioPath()).readAsBytes();
+      await File(audioController.getCurrentAudioPath()).readAsBytes();
       audioController.setBase64String(base64Encode(fileBytes));
       isRecord = false;
 
@@ -103,7 +102,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
           textEditingController.text = value[0].toLowerCase();
           inputSongName = textEditingController.text;
         });
-        songDetails = await getSimilarSong(inputSongName, currentLanguage);
+        songDetails = await getSongName(inputSongName, currentLanguage);
         setState(() {});
       } else {
         return;
@@ -156,7 +155,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   textEditingController.text = "等你重回";
                   inputSongName = textEditingController.text;
                 });
-                songDetails = await getSimilarSong(inputSongName, language);
+                songDetails = await getSongName(inputSongName, language);
                 setState(() {});
               },
               child: Container(
@@ -181,7 +180,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   textEditingController.text = "雨之勃露斯";
                   inputSongName = textEditingController.text;
                 });
-                songDetails = await getSimilarSong(inputSongName, language);
+                songDetails = await getSongName(inputSongName, language);
                 setState(() {});
               },
               child: Container(
@@ -207,7 +206,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   textEditingController.text = "Salam Alaikum";
                   inputSongName = textEditingController.text;
                 });
-                songDetails = await getSimilarSong(inputSongName, language);
+                songDetails = await getSongName(inputSongName, language);
                 setState(() {});
               },
               child: Container(
@@ -225,10 +224,10 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
           );
           break;
 
-        // 你可以根据需要继续添加其他语言的case
+      // 你可以根据需要继续添加其他语言的case
 
         default:
-          // 如果没有匹配的语言，添加一个默认的小部件或留空
+        // 如果没有匹配的语言，添加一个默认的小部件或留空
           rowChildren.add(Container());
           break;
       }
@@ -274,7 +273,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   child: CircleAvatar(
                     radius: 79,
                     foregroundImage:
-                        AssetImage('assets/backgrounds/Song_Logo_1.png'),
+                    AssetImage('assets/backgrounds/Song_Logo_1.png'),
                   ),
                 ),
               ),
@@ -305,55 +304,57 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 children: [
                   const SizedBox(width: 10.0),
                   Expanded(
-                    child: isLoading
-                        ? Container(
-                            color: Colors.black.withOpacity(0.5),
-                            child: Center(
-                              child: SpinKitWanderingCubes(
-                                color: Colors.redAccent,
-                                size: 50.0,
-                              ),
-                            ),
-                          )
-                        : Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20.0),
-                              border: Border.all(
-                                color: Colors.grey,
-                                width: 2.0,
-                              ),
-                            ),
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16.0),
-                              child: TextField(
-                                controller: textEditingController,
-                                decoration: InputDecoration(
-                                  hintText:
-                                      getHintText(IndexControl.languageTag),
-                                  border: InputBorder.none,
-                                ),
-                                onSubmitted: (value) async {
-                                  FocusManager.instance.primaryFocus?.unfocus();
-                                  inputSongName = value;
-                                  // songDetails = await getSimilarSong(
-                                  //     inputSongName, currentLanguage);
-                                  // print(inputSongName);
-                                  // print(currentLanguage);
-                                  songDetails = await getSimilarSong(
-                                      inputSongName, currentLanguage);
-                                  setState(() {});
-                                },
-                              ),
-                            ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20.0),
+                        border: Border.all(
+                          color: Colors.grey,
+                          width: 2.0,
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: TextField(
+                          controller: textEditingController,
+                          decoration: InputDecoration(
+                            hintText: getHintText(IndexControl.languageTag),
+                            border: InputBorder.none,
                           ),
+                          onSubmitted: (value) async {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            inputSongName = value;
+                            if (currentLanguage.tr() == "RES_INDONESIAN".tr()) {
+                              songDetails = await getSimilarIndSong(inputSongName, currentLanguage);
+                            } else {
+                              songDetails = await getSongName(inputSongName, currentLanguage);
+                            }
+                            setState(() {});
+                          },
+                        ),
+                      ),
+                    ),
                   ),
+
                   SizedBox(width: MediaQuery.of(context).size.width * 0.01),
-                  ElevatedButton(
-                    onPressed: _toggleMic,
-                    child: Icon(
-                      Icons.record_voice_over,
-                      color: isMicPressed ? Colors.red : Colors.blue,
+                  AvatarGlow(
+                    endRadius: 40.0, // The glow radius, adjust this to control the glow size
+                    glowColor: Colors.blue, // Set the glow color
+                    animate: isMicPressed,  // Enable glow only when the mic is pressed
+                    duration: const Duration(milliseconds: 1000), // Animation speed
+                    repeat: true, // Keep repeating the glow
+                    repeatPauseDuration: const Duration(milliseconds: 100), // Pause between glow cycles
+                    showTwoGlows: true, // Two-layered glow effect
+                    child: ElevatedButton(
+                      onPressed: _toggleMic,
+                      style: ElevatedButton.styleFrom(
+                        // Removing CircleBorder to keep original rectangular shape
+                        padding: EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0), // Ensure original button size and padding
+                      ),
+                      child: Icon(
+                        Icons.record_voice_over,
+                        color: isMicPressed ? Colors.red : Colors.blue,
+                        size: 30.0, // Maintaining the same icon size as before
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10.0),
@@ -361,7 +362,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
               ),
               Padding(
                 padding:
-                    const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
+                const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
                 child: Row(
                   children: getRecommendSongName(currentLanguage),
                 ),
@@ -404,7 +405,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             style: const TextStyle(color: Colors.white),
                           ),
                           trailing: Image.asset(
-                            () {
+                                () {
                               if (song['language'] == "台") {
                                 return 'assets/backgrounds/Song_Background_1.png';
                               } else if (song['language'] == "國") {
@@ -437,15 +438,54 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     );
   }
 
-  Future getSimilarSong(String songName, String language) async {
-    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
-    if (language.contains('INDO')) {
-      language = 'IND';
-    } else if (language.contains('TAIWANESE')) {
-      language = 'TA';
-    } else if (language.contains('CHINESE')) {
+  Future getSongName(String songName, String language) async {
+    String chinese = "RES_CHINESE".tr();
+    String taiwanese = "RES_TAIWANESE".tr();
+    String indonesian = "RES_INDONESIAN".tr();
+    String english = "RES_ENGLISH".tr();
+    if (language.tr() == chinese) {
       language = 'MA';
+    } else if (language.tr() == taiwanese) {
+      language = 'TA';
+    } else if (language.tr() == english) {
+      language = '';
+    } else if (language.tr() == indonesian) {
+      language = 'IND';
+    } else {
+      language = '';
     }
+
+    final url = Uri.parse('http://140.116.245.149:8862/get_song_details');
+
+    try {
+      final response = await http.post(url,
+          headers: {"Content-Type": "application/json"},
+          body: json.encode({
+            'song_name': songName,
+            'language_code': language,
+          }));
+
+      if (response.statusCode == 200) {
+        // 成功，解析返回的数据
+        final data = jsonDecode(response.body);
+        print('歌曲相關資訊: $data');
+        print(data.runtimeType);
+        return data;
+      } else {
+        // 失败，处理错误
+        final error = jsonDecode(response.body);
+        print('錯誤: ${error['error']}');
+      }
+    } catch (e) {
+      print('请求错误: $e');
+    }
+  }
+
+  Future getSimilarIndSong(String songName, String language) async {
+    language = 'IND';
+
+    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
+
     try {
       final response = await http.post(url,
           headers: {"Content-Type": "application/json"},
@@ -459,9 +499,6 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
         // 成功，解析返回的数据
         final data = jsonDecode(response.body);
         print('最相似的歌曲有: $data');
-        if (data.isEmpty) {
-          _showNoResultsDialog(context); // Show dialog if data is empty
-        }
         print(data.runtimeType);
         return data;
       } else {
@@ -472,35 +509,5 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     } catch (e) {
       print('请求错误: $e');
     }
-  }
-
-  void _showNoResultsDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Colors.red[50], // Light red background color
-          title: Text(
-            'RES_MUSIC_NOT_FOUND'.tr(),
-            style: TextStyle(color: Colors.red), // Red title text
-          ),
-          content: Text(
-            'RES_MUSIC_NOT_FOUND_BODY'.tr(),
-            style: TextStyle(color: Colors.red), // Red content text
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: Text(
-                'OK',
-                style: TextStyle(color: Colors.red), // Red button text
-              ),
-              onPressed: () {
-                Navigator.of(context).pop(); // Close the dialog
-              },
-            ),
-          ],
-        );
-      },
-    );
   }
 }

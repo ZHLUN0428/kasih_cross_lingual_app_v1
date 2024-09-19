@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
@@ -35,7 +36,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   bool isRecord = false; //當前是否正在錄音
   late AudioPlayRecordController audioController;
   final TranslationRecordControl translationControl =
-      TranslationRecordControl();
+  TranslationRecordControl();
   AudioEncoder encoder = AudioEncoder.wav;
   final audioPlayer = AudioPlayer();
   // NOTE all variable
@@ -45,7 +46,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
     FloatingActionButtonLocation.centerDocked,
     offsetX: 0,
-    offsetY: 15,
+    offsetY: 0,
   );
 
   // 動畫
@@ -138,94 +139,96 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
 
-    final dynamic myFloatingButton = SizedBox(
-      height: !isRecord ? floatBtnSize : floatBtnActionSize,
-      width: !isRecord ? floatBtnSize : floatBtnActionSize,
-      child: FloatingActionButton(
-        shape: const CircleBorder(),
-        backgroundColor: _isLongPressed ? Colors.white : Colors.red,
-        onPressed: () async {
-          if (isRecord == false) {
-            // 首先設定，為了使按鈕變白
-            setState(() {
-              isRecord = true;
-              _isLongPressed = true;
-            });
-            // 震動一下 讓你上天，等一下就好了喔寶貝
-            await Vibration.hasVibrator().then(
-              (value) {
-                if (value == true) {
-                  Vibration.vibrate(duration: 10, amplitude: 255);
-                }
-              },
-            );
-            // 等意下要錄音
-            if (await record.hasPermission()) {
-              Directory tempDir = await getTemporaryDirectory();
-              audioController
-                  .setAudioPath('${tempDir.path}/record$recordNumber.wav');
-              recordNumber++;
-              debugPrint(audioController.getCurrentAudioPath());
-
-              await record.start(
-                numChannels: 1,
-                path: audioController.getCurrentAudioPath(),
-                encoder: encoder,
-                bitRate: 128000,
-                samplingRate: 16000,
-              );
+    // AvatarGlow replaces the normal mic button
+    final dynamic myFloatingButton = AvatarGlow(
+      endRadius: 80.0, // Controls how large the glow effect will be
+      glowColor: Colors.red, // Color of the glow
+      animate: isRecord, // Enable the animation only when recording
+      duration: const Duration(milliseconds: 2000), // How fast the glow animates
+      repeat: true, // Repeats the glow effect
+      child: SizedBox(
+        height: floatBtnSize,
+        width: floatBtnSize,
+        child: FloatingActionButton(
+          shape: const CircleBorder(),
+          backgroundColor: _isLongPressed ? Colors.white : Colors.red,
+          onPressed: () async {
+            if (isRecord == false) {
+              // 首先設定，為了使按鈕變白
               setState(() {
                 isRecord = true;
+                _isLongPressed = true;
               });
-            }
-          } else {
-            setState(() {
+              // 震動一下 讓你上天，等一下就好了喔寶貝
+              await Vibration.hasVibrator().then(
+                    (value) {
+                  if (value == true) {
+                    Vibration.vibrate(duration: 10, amplitude: 255);
+                  }
+                },
+              );
+              // 開始錄音
+              if (await record.hasPermission()) {
+                Directory tempDir = await getTemporaryDirectory();
+                audioController.setAudioPath('${tempDir.path}/record$recordNumber.wav');
+                recordNumber++;
+                debugPrint(audioController.getCurrentAudioPath());
+
+                await record.start(
+                  numChannels: 1,
+                  path: audioController.getCurrentAudioPath(),
+                  encoder: encoder,
+                  bitRate: 128000,
+                  samplingRate: 16000,
+                );
+                setState(() {
+                  isRecord = true;
+                });
+              }
+            } else {
+              setState(() {
+                isRecord = false;
+                _isLongPressed = false;
+              });
+              // 停止錄音並翻譯
+              currentPage.setPage(1);
+              await Vibration.hasVibrator().then(
+                    (value) {
+                  if (value == true) {
+                    Vibration.vibrate(duration: 10, amplitude: 255);
+                  }
+                },
+              );
+              await record.stop();
+              var fileBytes = await File(audioController.getCurrentAudioPath()).readAsBytes();
+              audioController.setBase64String(base64Encode(fileBytes));
               isRecord = false;
-              _isLongPressed = false;
-            });
-            // 到翻譯頁面
-            currentPage.setPage(1);
-            // 震動一下，好色
-            await Vibration.hasVibrator().then(
-              (value) {
-                if (value == true) {
-                  Vibration.vibrate(duration: 10, amplitude: 255);
-                }
-              },
-            );
-            await record.stop();
-            var fileBytes =
-                await File(audioController.getCurrentAudioPath()).readAsBytes();
-            audioController.setBase64String(base64Encode(fileBytes));
-            isRecord = false;
 
-            List<String> value = await audioController
-                .recognitionCurrentString(translationControl);
-            // 如果 value 沒有值的話，就要跳過
+              List<String> value = await audioController.recognitionCurrentString(translationControl);
 
-            if (value[0].isEmpty) {
-              translationControl.setCurrentInput("Empty, please try again");
-              translationControl.setCurrentTranslation("");
+              if (value[0].isEmpty) {
+                translationControl.setCurrentInput("Empty, please try again");
+                translationControl.setCurrentTranslation("");
+                refresh();
+                return;
+              }
+
+              TranslationRecord transLog = TranslationRecord(
+                input: value[0],
+                translatedText: value[1],
+                audioPath: value[2],
+                targetLanguage: value[3],
+              );
+              translationControl.append(transLog);
+              currentPage.sendAnalyticTranslation("${audioController.origin}2${audioController.trans}");
               refresh();
-              return;
             }
-
-            TranslationRecord transLog = TranslationRecord(
-              input: value[0],
-              translatedText: value[1],
-              audioPath: value[2],
-              targetLanguage: value[3],
-            );
-            translationControl.append(transLog);
-            currentPage.sendAnalyticTranslation(
-                "${audioController.origin}2${audioController.trans}");
-            refresh();
-          }
-        },
-        child: Icon(
-          Icons.mic_rounded,
-          color: _isLongPressed ? Colors.red : Colors.white,
-          size: 50.0,
+          },
+          child: Icon(
+            Icons.mic_rounded,
+            color: _isLongPressed ? Colors.red : Colors.white,
+            size: 50.0,
+          ),
         ),
       ),
     );
@@ -255,59 +258,59 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                             margin: const EdgeInsets.only(left: 10),
                             child: currentPage.isBackward
                                 ? IconButton(
-                                    onPressed: () {
-                                      currentPage.pagePop();
-                                    },
-                                    icon: const Icon(
-                                      Icons.arrow_back_sharp,
-                                      color: Colors.white,
-                                    ))
+                                onPressed: () {
+                                  currentPage.pagePop();
+                                },
+                                icon: const Icon(
+                                  Icons.arrow_back_sharp,
+                                  color: Colors.white,
+                                ))
                                 : const SizedBox())),
                     Container(
                         alignment: Alignment.center,
                         child: const Image(
                             image: AssetImage(
                                 "assets/backgrounds/Home_KasihLogo.png"))
-                        //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
-                        ),
+                      //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
+                    ),
                     Expanded(
                         child: (currentPage.getCurrentPage() == 1 ||
-                                currentPage.getCurrentPage() == 2)
+                            currentPage.getCurrentPage() == 2)
                             ? (Container(
-                                alignment: Alignment.centerRight,
-                                margin: EdgeInsets.only(
-                                    right: contextHeight * 0.02),
-                                child: IconButton(
-                                  icon: (currentPage.getCurrentPage() == 1
-                                      ? Icon(
-                                          Icons.star,
-                                          size: contextWidth * 0.07,
-                                          color: Colors.white,
-                                        )
-                                      : Icon(
-                                          Icons.search,
-                                          size: contextWidth * 0.07,
-                                          color: Colors.white,
-                                        )),
-                                  onPressed: () {
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) {
-                                          return (currentPage
-                                                      .getCurrentPage() ==
-                                                  1
-                                              ? FavoritePage(
-                                                  translationControl:
-                                                      translationControl,
-                                                )
-                                              : SearchPage(
-                                                  currentPage: currentPage));
-                                        },
-                                      ),
-                                    ).then((value) => {setState(() {})});
+                          alignment: Alignment.centerRight,
+                          margin: EdgeInsets.only(
+                              right: contextHeight * 0.02),
+                          child: IconButton(
+                            icon: (currentPage.getCurrentPage() == 1
+                                ? Icon(
+                              Icons.star,
+                              size: contextWidth * 0.07,
+                              color: Colors.white,
+                            )
+                                : Icon(
+                              Icons.search,
+                              size: contextWidth * 0.07,
+                              color: Colors.white,
+                            )),
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) {
+                                    return (currentPage
+                                        .getCurrentPage() ==
+                                        1
+                                        ? FavoritePage(
+                                      translationControl:
+                                      translationControl,
+                                    )
+                                        : SearchPage(
+                                        currentPage: currentPage));
                                   },
                                 ),
-                              ))
+                              ).then((value) => {setState(() {})});
+                            },
+                          ),
+                        ))
                             : const SizedBox())
                   ],
                 )),
