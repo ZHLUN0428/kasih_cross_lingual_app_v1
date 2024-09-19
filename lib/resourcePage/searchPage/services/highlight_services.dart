@@ -3,18 +3,19 @@ import 'dart:ui';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class HighlightService {
-  static Future<void> highlightPdf(
+  static Future<List<dynamic>> highlightPdf(
     String pdfPath,
-    List<dynamic> highlights, // Accept List of highlights instead of Map
+    List<dynamic> highlights,
     String outputPdfPath,
   ) async {
     // Load the original PDF
     final document = PdfDocument(inputBytes: File(pdfPath).readAsBytesSync());
-
+    Set<int> pages = {};
     // Iterate through each highlight in the list
     for (var highlight in highlights) {
       var pageNumber = highlight['page']; // Get the page number
       var coordinates = highlight['coordinates']; // Get the coordinates
+      pages.add(pageNumber);
       PdfPage page = document.pages[pageNumber - 1];
       double highlightWidth = coordinates['x1'] - coordinates['x0'];
       double highlightHeight = coordinates['y0'] - coordinates['y1'];
@@ -40,5 +41,6 @@ class HighlightService {
     document.dispose();
 
     print('PDF successfully highlighted and saved at: $outputPdfPath');
+    return pages.toList();
   }
 }
