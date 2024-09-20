@@ -330,8 +330,42 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
             height: navbarHeight,
             indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
             selectedIndex: currentPage.getCurrentPage(),
-            destinations: bottomAppbar,
+            destinations: [
+              // Add Padding to the Home button to push it left
+              Padding(
+                padding: const EdgeInsets.only(left: 0.0), // This moves the button left
+                child: NavigationDestination(
+                  icon: const Icon(Icons.home_filled),
+                  label: "MAIN_BOTTOMBAR_HOME_BTN".tr(),
+                ),
+              ),
+              // Add Padding to the Translate button to push it right
+              Padding(
+                padding: const EdgeInsets.only(right: 32.0), // This moves the button right
+                child: NavigationDestination(
+                  icon: const Icon(Icons.translate),
+                  label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
+                ),
+              ),
+              // Add Padding to the Resource button to push it left
+              Padding(
+                padding: const EdgeInsets.only(left: 32.0), // This moves the button left
+                child: NavigationDestination(
+                  icon: const Icon(Icons.difference),
+                  label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
+                ),
+              ),
+              // Add Padding to the Settings button to push it right
+              Padding(
+                padding: const EdgeInsets.only(right: 0.0), // This moves the button right
+                child: NavigationDestination(
+                  icon: const Icon(Icons.settings),
+                  label: "MAIN_BOTTOMBAR_ACCOUNT_BTN".tr(),
+                ),
+              ),
+            ],
           ),
+
 
           floatingActionButton: myFloatingButton,
           floatingActionButtonLocation: fabLocation,

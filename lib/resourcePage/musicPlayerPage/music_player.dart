@@ -338,7 +338,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   SizedBox(width: MediaQuery.of(context).size.width * 0.01),
                   AvatarGlow(
                     endRadius: 40.0, // The glow radius, adjust this to control the glow size
-                    glowColor: Colors.blue, // Set the glow color
+                    glowColor: Colors.red, // Set the glow color
                     animate: isMicPressed,  // Enable glow only when the mic is pressed
                     duration: const Duration(milliseconds: 1000), // Animation speed
                     repeat: true, // Keep repeating the glow
@@ -347,12 +347,12 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                     child: ElevatedButton(
                       onPressed: _toggleMic,
                       style: ElevatedButton.styleFrom(
-                        // Removing CircleBorder to keep original rectangular shape
+                        backgroundColor: isMicPressed ? Colors.white : Colors.red, // Dynamically set background color
                         padding: EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0), // Ensure original button size and padding
                       ),
                       child: Icon(
-                        Icons.record_voice_over,
-                        color: isMicPressed ? Colors.red : Colors.blue,
+                        Icons.mic_rounded,
+                        color: isMicPressed ? Colors.red : Colors.white,
                         size: 30.0, // Maintaining the same icon size as before
                       ),
                     ),
