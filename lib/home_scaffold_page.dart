@@ -163,29 +163,53 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         'HOME_DOWNLOAD_ASSETS_DOWNLOAD_SIZE'.tr() +
         " : " +
         formatBytes(_updateAssetsService.updateSize);
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: Colors.red[50],
         title: Text('HOME_DOWNLOAD_ASSETS_TITLE'.tr()),
         content: Text(bodyMessage),
         actions: [
-          TextButton(
-            onPressed: () {
-              _updateAssetsService.downloadAndUpdateAssets();
-              Navigator.of(context).pop();
-              // Update the assetsIsUpToDate flag
-              setState(() {
-                assetsIsUpToDate = true;
-              });
-            },
-            child: Text('HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr()),
+          Material(
+            borderRadius: BorderRadius.circular(8.0), // Adjust radius as needed
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              child: TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text(
+                  'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),
+                  style: TextStyle(color: Colors.black87),
+                ),
+              ),
+            ),
           ),
-          TextButton(
-            onPressed: () {
-              // Handle cancel action
-              Navigator.of(context).pop();
-            },
-            child: Text('HOME_DOWNLOAD_ASSETS_CANCEL'.tr()),
+          Material(
+            borderRadius: BorderRadius.circular(8.0), // Adjust radius as needed
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.teal,
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              child: TextButton(
+                onPressed: () {
+                  _updateAssetsService.downloadAndUpdateAssets();
+                  Navigator.of(context).pop();
+                  setState(() {
+                    assetsIsUpToDate = true;
+                  });
+                },
+                child: Text(
+                  'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),
+                  style: TextStyle(color: Colors.black87),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -209,7 +233,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
     final double floatBtnSize = contextHeight * 0.08;
-    final double floatBtnActionSize = contextHeight * 0.1;
 
     final dynamic myFloatingButton = AvatarGlow(
       endRadius: 80.0, // Controls how large the glow effect will be
@@ -412,7 +435,71 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
 
             floatingActionButton: myFloatingButton,
             floatingActionButtonLocation: fabLocation,
-          ))
+          )),
+      if (_updateAssetsService.isDownloading)
+        Positioned(
+          top: 40, // Adjust as needed
+          left: 20, // Adjust as needed
+          child: GestureDetector(
+            onTap: () {
+              // Get the current progress value
+              double progress = _updateAssetsService.downloadProgress.value;
+
+              // Show the Tooltip overlay
+              final overlay = Overlay.of(context);
+              if (overlay != null) {
+                OverlayEntry overlayEntry = OverlayEntry(
+                  builder: (context) => Positioned(
+                    top: 45, // Position relative to the indicator
+                    left: 80,
+                    child: DownloadTooltip(
+                      message: ('HOME_DOWNLOAD_ASSETS_DOWNLOADING'.tr() +
+                          ' ${(progress * 100).toStringAsFixed(0)}%'),
+                    ),
+                  ),
+                );
+                overlay.insert(overlayEntry);
+
+                // Remove the overlay after 2 seconds
+                Future.delayed(Duration(seconds: 2), () {
+                  overlayEntry.remove();
+                });
+              }
+            },
+            child: ValueListenableBuilder<double>(
+              valueListenable: _updateAssetsService.downloadProgress,
+              builder: (context, value, child) {
+                if (value > 0.0 && value < 1.0) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10.0, vertical: 10.0),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(6.0),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.download, color: Colors.white, size: 16),
+                        SizedBox(width: 4),
+                        Text(
+                          '${(value * 100).toStringAsFixed(0)}%',
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              decoration: TextDecoration.none),
+                        ),
+                      ],
+                    ),
+                  );
+                } else {
+                  return const SizedBox.shrink();
+                }
+              },
+            ),
+          ),
+        ),
     ]);
   }
 

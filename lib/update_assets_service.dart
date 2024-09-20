@@ -30,8 +30,6 @@ class UpdateAssetsService {
 
   // Method to compare metadata and update the assetsIsUpToDate flag
   Future<void> compareMetadata() async {
-    final clientMetadataVersion = await loadClientMetadataVersion();
-
     print("=========\nChecking Metadata\n===========");
     final response = await http.post(
       Uri.parse('http://140.116.245.149:8863/check-metadata'),
@@ -71,6 +69,7 @@ class UpdateAssetsService {
         return jsonDecode(metadataString);
       } else {
         // Metadata doesn't exist, initialize with default value
+        print('--------------------No Metadata Found');
         Map<String, dynamic> defaultMetadata = {
           "assets": {
             "": {
@@ -186,6 +185,9 @@ class UpdateAssetsService {
           print('Created directory: ${dir.path}');
         }
       }
+      Map<String, dynamic> serverMetadata = await fetchServerMetadata();
+      // Save the updated metadata to shared preferences
+      await saveClientMetadata(serverMetadata);
 
       // Delete the ZIP file after extraction
       await zipFile.delete();
@@ -205,6 +207,22 @@ class UpdateAssetsService {
       downloadProgress.value = 0.0;
       _isDownloading = false;
       return false;
+    }
+  }
+
+  Future<Map<String, dynamic>> fetchServerMetadata() async {
+    try {
+      final response =
+          await http.get(Uri.parse('http://140.116.245.149:8863/metadata'));
+      if (response.statusCode == 200) {
+        return jsonDecode(response.body);
+      } else {
+        print('Failed to fetch server metadata: ${response.statusCode}');
+        return {};
+      }
+    } catch (e) {
+      print('An error occurred while fetching server metadata: $e');
+      return {};
     }
   }
 }
