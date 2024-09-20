@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
@@ -7,11 +6,9 @@ import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:vibration/vibration.dart';
+import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'controls/control_audio_transHistory.dart';
 import 'controls/control_page_and_auth.dart';
-
 import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
 import 'package:record/record.dart';
@@ -41,16 +38,13 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   // NOTE all variable
   late IndexControl currentPage;
   late Widget _body;
-  // floating action button 設定，為了讓他不要動，所以寫在最外面，這樣一來就不會切換頁面而使 build 重新啟動
-  final FloatingActionButtonLocation fabLocation = FloatingButtonCustomLocation(
-    FloatingActionButtonLocation.centerDocked,
-    offsetX: 0,
-    offsetY: 15,
-  );
 
   // 動畫
-
   bool _isLongPressed = false;
+  final UpdateAssetsService _updateAssetsService = UpdateAssetsService();
+  // Asset update status
+  bool assetsIsUpToDate = true; // Set to false to trigger the dialog
+  bool _dialogShown = false; // To prevent showing the dialog multiple times
 
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
@@ -85,7 +79,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         icon: const Icon(Icons.translate),
         label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
       ),
-      // NOTE: 如果他們覺得按鈕擋了 其他按鈕，這邊可以新增 sizedbox 來拉長寬度，不過 body 要換成另外一個
       NavigationDestination(
         icon: const Icon(Icons.difference),
         label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
@@ -106,17 +99,87 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     } else {
       encoder = AudioEncoder.wav;
     }
-
     currentPage = IndexControl(0, refresh, false, context);
     audioController = AudioPlayRecordController(refresh);
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _showRatingDialogIfNeeded(context); // 确保在画面已经构建后检查并显示对话框
+      _showRatingDialogIfNeeded(context); // Existing code for rating dialog
+
+      // Call the async function to check and update assets
+      _checkAndUpdateAssets();
     });
+  }
+
+  Future<void> _checkAndUpdateAssets() async {
+    try {
+      await _updateAssetsService.compareMetadata();
+
+      // After awaiting, check the assetsIsUpToDate flag
+      if (!_updateAssetsService.assetsIsUpToDate && !_dialogShown) {
+        setState(() {
+          _dialogShown = true;
+        });
+        _showDownloadDialog();
+      }
+    } catch (e) {
+      print('An error occurred during asset check: $e');
+      // Optionally, handle the error (e.g., show a message to the user)
+    }
   }
 
   Future<void> _showRatingDialogIfNeeded(BuildContext context) async {
     await RatingDialog.checkAndShowSurvey(context); // RatingDialog 负责所有逻辑
+  }
+
+  String formatBytes(int bytes) {
+    const int kilo = 1024;
+    const int mega = kilo * 1024;
+    const int giga = mega * 1024;
+
+    if (bytes >= giga) {
+      return (bytes / giga).toStringAsFixed(2) + ' GB';
+    } else if (bytes >= mega) {
+      return (bytes / mega).toStringAsFixed(2) + ' MB';
+    } else if (bytes >= kilo) {
+      return (bytes / kilo).toStringAsFixed(2) + ' KB';
+    } else {
+      return bytes.toString() + ' Bytes';
+    }
+  }
+
+  // Implement the download dialog
+  void _showDownloadDialog() {
+    String bodyMessage = "HOME_DOWNLOAD_ASSETS_BODY".tr() +
+        '\n' +
+        'HOME_DOWNLOAD_ASSETS_DOWNLOAD_SIZE'.tr() +
+        " : " +
+        formatBytes(_updateAssetsService.updateSize);
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('HOME_DOWNLOAD_ASSETS_TITLE'.tr()),
+        content: Text(bodyMessage),
+        actions: [
+          TextButton(
+            onPressed: () {
+              _updateAssetsService.downloadAndUpdateAssets();
+              Navigator.of(context).pop();
+              // Update the assetsIsUpToDate flag
+              setState(() {
+                assetsIsUpToDate = true;
+              });
+            },
+            child: Text('HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr()),
+          ),
+          TextButton(
+            onPressed: () {
+              // Handle cancel action
+              Navigator.of(context).pop();
+            },
+            child: Text('HOME_DOWNLOAD_ASSETS_CANCEL'.tr()),
+          ),
+        ],
+      ),
+    );
   }
 
   void goToFavorite(translationHistory) {}
@@ -129,210 +192,186 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // ignore: unused_local_variable
-    final double textScale = MediaQuery.of(context).textScaler.scale(1);
+    final double textScale = MediaQuery.of(context).textScaleFactor;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
-    final double floatBtnSize = contextHeight * 0.08;
-    final double floatBtnActionSize = contextHeight * 0.1;
 
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-
-    final dynamic myFloatingButton = SizedBox(
-      height: !isRecord ? floatBtnSize : floatBtnActionSize,
-      width: !isRecord ? floatBtnSize : floatBtnActionSize,
-      child: FloatingActionButton(
-        shape: const CircleBorder(),
-        backgroundColor: _isLongPressed ? Colors.white : Colors.red,
-        onPressed: () async {
-          if (isRecord == false) {
-            // 首先設定，為了使按鈕變白
-            setState(() {
-              isRecord = true;
-              _isLongPressed = true;
-            });
-            // 震動一下 讓你上天，等一下就好了喔寶貝
-            await Vibration.hasVibrator().then(
-              (value) {
-                if (value == true) {
-                  Vibration.vibrate(duration: 10, amplitude: 255);
-                }
-              },
-            );
-            // 等意下要錄音
-            if (await record.hasPermission()) {
-              Directory tempDir = await getTemporaryDirectory();
-              audioController
-                  .setAudioPath('${tempDir.path}/record$recordNumber.wav');
-              recordNumber++;
-              debugPrint(audioController.getCurrentAudioPath());
-
-              await record.start(
-                numChannels: 1,
-                path: audioController.getCurrentAudioPath(),
-                encoder: encoder,
-                bitRate: 128000,
-                samplingRate: 16000,
-              );
-              setState(() {
-                isRecord = true;
-              });
-            }
-          } else {
-            setState(() {
-              isRecord = false;
-              _isLongPressed = false;
-            });
-            // 到翻譯頁面
-            currentPage.setPage(1);
-            // 震動一下，好色
-            await Vibration.hasVibrator().then(
-              (value) {
-                if (value == true) {
-                  Vibration.vibrate(duration: 10, amplitude: 255);
-                }
-              },
-            );
-            await record.stop();
-            var fileBytes =
-                await File(audioController.getCurrentAudioPath()).readAsBytes();
-            audioController.setBase64String(base64Encode(fileBytes));
-            isRecord = false;
-
-            List<String> value = await audioController
-                .recognitionCurrentString(translationControl);
-            // 如果 value 沒有值的話，就要跳過
-
-            if (value[0].isEmpty) {
-              translationControl.setCurrentInput("Empty, please try again");
-              translationControl.setCurrentTranslation("");
-              refresh();
-              return;
-            }
-
-            TranslationRecord transLog = TranslationRecord(
-              input: value[0],
-              translatedText: value[1],
-              audioPath: value[2],
-              targetLanguage: value[3],
-            );
-            translationControl.append(transLog);
-            currentPage.sendAnalyticTranslation(
-                "${audioController.origin}2${audioController.trans}");
-            refresh();
-          }
-        },
-        child: Icon(
-          Icons.mic_rounded,
-          color: _isLongPressed ? Colors.red : Colors.white,
-          size: 50.0,
-        ),
-      ),
-    );
 
     _body = currentPage.isBackward
         ? currentPage.getCurrentWidget()
         : differentPages[currentPage.getCurrentPage()];
 
-    return PopScope(
-        canPop: false,
-        onPopInvoked: (_) async {
-          if (currentPage.canPop()) {
-            currentPage.pagePop();
-          }
-        },
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.red,
-            toolbarHeight: appbarHeight,
-            flexibleSpace: Container(
+    return Stack(
+      children: [
+        PopScope(
+          canPop: false,
+          onPopInvoked: (_) async {
+            if (currentPage.canPop()) {
+              currentPage.pagePop();
+            }
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.red,
+              toolbarHeight: appbarHeight,
+              flexibleSpace: Container(
                 margin: EdgeInsets.only(top: contextHeight * 0.02),
                 child: Row(
                   children: [
                     Expanded(
-                        child: Container(
-                            alignment: Alignment.centerLeft,
-                            margin: const EdgeInsets.only(left: 10),
-                            child: currentPage.isBackward
-                                ? IconButton(
-                                    onPressed: () {
-                                      currentPage.pagePop();
-                                    },
-                                    icon: const Icon(
-                                      Icons.arrow_back_sharp,
-                                      color: Colors.white,
-                                    ))
-                                : const SizedBox())),
-                    Container(
-                        alignment: Alignment.center,
-                        child: const Image(
-                            image: AssetImage(
-                                "assets/backgrounds/Home_KasihLogo.png"))
-                        //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
-                        ),
-                    Expanded(
-                        child: (currentPage.getCurrentPage() == 1 ||
-                                currentPage.getCurrentPage() == 2)
-                            ? (Container(
-                                alignment: Alignment.centerRight,
-                                margin: EdgeInsets.only(
-                                    right: contextHeight * 0.02),
-                                child: IconButton(
-                                  icon: (currentPage.getCurrentPage() == 1
-                                      ? Icon(
-                                          Icons.star,
-                                          size: contextWidth * 0.07,
-                                          color: Colors.white,
-                                        )
-                                      : Icon(
-                                          Icons.search,
-                                          size: contextWidth * 0.07,
-                                          color: Colors.white,
-                                        )),
-                                  onPressed: () {
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) {
-                                          return (currentPage
-                                                      .getCurrentPage() ==
-                                                  1
-                                              ? FavoritePage(
-                                                  translationControl:
-                                                      translationControl,
-                                                )
-                                              : SearchPage(
-                                                  currentPage: currentPage));
-                                        },
-                                      ),
-                                    ).then((value) => {setState(() {})});
-                                  },
+                      child: Container(
+                        alignment: Alignment.centerLeft,
+                        margin: const EdgeInsets.only(left: 10),
+                        child: currentPage.isBackward
+                            ? IconButton(
+                                onPressed: () {
+                                  currentPage.pagePop();
+                                },
+                                icon: const Icon(
+                                  Icons.arrow_back_sharp,
+                                  color: Colors.white,
                                 ),
-                              ))
-                            : const SizedBox())
+                              )
+                            : const SizedBox(),
+                      ),
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      child: const Image(
+                        image: AssetImage(
+                          "assets/backgrounds/Home_KasihLogo.png",
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: (currentPage.getCurrentPage() == 1 ||
+                              currentPage.getCurrentPage() == 2)
+                          ? Container(
+                              alignment: Alignment.centerRight,
+                              margin:
+                                  EdgeInsets.only(right: contextHeight * 0.02),
+                              child: IconButton(
+                                icon: (currentPage.getCurrentPage() == 1
+                                    ? Icon(
+                                        Icons.star,
+                                        size: contextWidth * 0.07,
+                                        color: Colors.white,
+                                      )
+                                    : Icon(
+                                        Icons.search,
+                                        size: contextWidth * 0.07,
+                                        color: Colors.white,
+                                      )),
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (context) {
+                                        return (currentPage.getCurrentPage() ==
+                                                1
+                                            ? FavoritePage(
+                                                translationControl:
+                                                    translationControl,
+                                              )
+                                            : SearchPage(
+                                                currentPage: currentPage));
+                                      },
+                                    ),
+                                  ).then((value) => {setState(() {})});
+                                },
+                              ),
+                            )
+                          : const SizedBox(),
+                    ),
                   ],
-                )),
+                ),
+              ),
+            ),
+            backgroundColor: Colors.white,
+            resizeToAvoidBottomInset: false,
+            body: _body,
+            bottomNavigationBar: NavigationBar(
+              onDestinationSelected: (int index) {
+                setState(() {
+                  currentPage.setPage(index);
+                });
+              },
+              height: navbarHeight,
+              indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
+              selectedIndex: currentPage.getCurrentPage(),
+              destinations: bottomAppbar,
+            ),
           ),
-          backgroundColor: Colors.white,
-          resizeToAvoidBottomInset: false,
-          // 不要讓鍵盤擠壓頁面
-          // body: differentPages[currentPageIndex > 2 ? currentPageIndex - 1 : currentPageIndex],    // NOTE: 這個就是如果上面被替換要換的 body
-          body: _body,
-          // 下面的選單
-          bottomNavigationBar: NavigationBar(
-            onDestinationSelected: (int index) {
-              setState(() {
-                currentPage.setPage(index);
-              });
-            },
-            height: navbarHeight,
-            indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
-            selectedIndex: currentPage.getCurrentPage(),
-            destinations: bottomAppbar,
-          ),
+        ),
 
-          floatingActionButton: myFloatingButton,
-          floatingActionButtonLocation: fabLocation,
-        ));
+        // **Only Show the Percentage Widget if isDownloading is true**
+        if (_updateAssetsService.isDownloading)
+          Positioned(
+            top: 40, // Adjust as needed
+            left: 20, // Adjust as needed
+            child: GestureDetector(
+              onTap: () {
+                // Get the current progress value
+                double progress = _updateAssetsService.downloadProgress.value;
+
+                // Show the Tooltip overlay
+                final overlay = Overlay.of(context);
+                if (overlay != null) {
+                  OverlayEntry overlayEntry = OverlayEntry(
+                    builder: (context) => Positioned(
+                      top: 45, // Position relative to the indicator
+                      left: 80,
+                      child: DownloadTooltip(
+                        message: ('HOME_DOWNLOAD_ASSETS_DOWNLOADING'.tr() +
+                            ' ${(progress * 100).toStringAsFixed(0)}%'),
+                      ),
+                    ),
+                  );
+                  overlay.insert(overlayEntry);
+
+                  // Remove the overlay after 2 seconds
+                  Future.delayed(Duration(seconds: 2), () {
+                    overlayEntry.remove();
+                  });
+                }
+              },
+              child: ValueListenableBuilder<double>(
+                valueListenable: _updateAssetsService.downloadProgress,
+                builder: (context, value, child) {
+                  if (value > 0.0 && value < 1.0) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 10.0),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.7),
+                        borderRadius: BorderRadius.circular(6.0),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.download, color: Colors.white, size: 16),
+                          SizedBox(width: 4),
+                          Text(
+                            '${(value * 100).toStringAsFixed(0)}%',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                                decoration: TextDecoration.none),
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return const SizedBox.shrink();
+                  }
+                },
+              ),
+            ),
+          ),
+      ],
+    );
   }
 
   refresh() {
@@ -340,17 +379,60 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   }
 }
 
-class FloatingButtonCustomLocation extends FloatingActionButtonLocation {
-  late FloatingActionButtonLocation location;
-  late final double offsetX;
-  late final double offsetY;
+class DownloadTooltip extends StatelessWidget {
+  final String message;
 
-  FloatingButtonCustomLocation(this.location,
-      {this.offsetX = 0, this.offsetY = 0});
+  const DownloadTooltip({required this.message, Key? key}) : super(key: key);
 
   @override
-  Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
-    Offset offset = location.getOffset(scaffoldGeometry);
-    return Offset(offset.dx + offsetX, offset.dy + offsetY);
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Triangle Arrow pointing left
+        CustomPaint(
+          size: Size(15, 15), // Adjust size as needed
+          painter: TrianglePainter(),
+        ),
+        // Tooltip Container
+        Container(
+          margin: const EdgeInsets.only(
+              left: 4.0), // Space between triangle and container
+          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.8),
+            borderRadius: BorderRadius.circular(6.0),
+          ),
+          child: Text(
+            message,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12.0,
+              decoration: TextDecoration.none, // Ensures no underline
+            ),
+          ),
+        ),
+      ],
+    );
   }
+}
+
+class TrianglePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.black.withOpacity(0.8)
+      ..style = PaintingStyle.fill; // Ensures the triangle is filled
+
+    final path = Path();
+    path.moveTo(size.width, 0); // Top-right corner
+    path.lineTo(0, size.height / 2); // Center-left
+    path.lineTo(size.width, size.height); // Bottom-right corner
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }

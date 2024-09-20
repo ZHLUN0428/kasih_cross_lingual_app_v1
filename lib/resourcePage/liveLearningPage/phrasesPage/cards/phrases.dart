@@ -1,34 +1,63 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/functions/card_dialog.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
+import 'package:path_provider/path_provider.dart';
 import 'card_function.dart';
 import '../../../../../controls/control_page_and_auth.dart';
+import 'package:path/path.dart' as path;
 
 class Phrases extends StatefulWidget {
-  const Phrases(
-      {super.key,
-      required this.currentPage,
-      required this.category,
-      required this.audioPlayerService});
+  const Phrases({
+    super.key,
+    required this.currentPage,
+    required this.category,
+    required this.audioPlayerService,
+  });
   final String category;
   final IndexControl currentPage;
   final AudioPlayerService audioPlayerService;
 
   @override
-  State<Phrases> createState() => _DailyPhrasesState();
+  State<Phrases> createState() => _PhrasesState();
 }
 
-class _DailyPhrasesState extends State<Phrases> {
+class _PhrasesState extends State<Phrases> {
   late List<Map<String, String>> cards;
   int currentIndex = 0;
-
+  SwiperController swiperController = SwiperController();
+  bool _pathsProcessed = false;
   @override
   void initState() {
     super.initState();
     cards = buildCard()
         .where((card) => card['category'] == widget.category)
         .toList();
+    _processCardPaths();
+  }
+
+  void _processCardPaths() async {
+    if (_pathsProcessed) return; // Exit if already processed
+
+    Directory appDocDir = await getApplicationDocumentsDirectory();
+    String appDocPath = appDocDir.path;
+
+    setState(() {
+      for (var card in cards) {
+        // Update image path
+        card['urlImage'] = path.join(appDocPath, card['urlImage']!);
+
+        // Update audio paths
+        card['zh_voice'] = path.join(appDocPath, card['zh_voice']!);
+        card['id_voice'] = path.join(appDocPath, card['id_voice']!);
+        card['en_voice'] = path.join(appDocPath, card['en_voice']!);
+        card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
+        // Add other language keys if necessary
+      }
+    });
+
+    _pathsProcessed = true; // Mark as processed
   }
 
   @override
@@ -37,8 +66,6 @@ class _DailyPhrasesState extends State<Phrases> {
     widget.audioPlayerService.stop();
     super.dispose();
   }
-
-  SwiperController swiperController = SwiperController();
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +81,7 @@ class _DailyPhrasesState extends State<Phrases> {
     final double imageHeight = availableHeight * 0.32;
     final double betweenSpacingHeight = availableHeight * 0.04;
     final double tileHeight = availableHeight * 0.08;
+
     if (cards.isEmpty) {
       return Container();
     }
@@ -82,10 +110,9 @@ class _DailyPhrasesState extends State<Phrases> {
                 child: SizedBox(
                   width: contextWidth * 0.85,
                   height: imageHeight,
-                  child: Image.asset(
-                    cards[index]['urlImage']!,
-                    fit: BoxFit
-                        .cover, // Ensures the image fills the container while preserving aspect ratio
+                  child: Image.file(
+                    File(cards[index]['urlImage']!),
+                    fit: BoxFit.cover,
                   ),
                 ),
               );
@@ -158,7 +185,6 @@ class _DailyPhrasesState extends State<Phrases> {
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          fontFamily: 'SourceHanSans',
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -192,7 +218,7 @@ class _DailyPhrasesState extends State<Phrases> {
     final textPainter = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       maxLines: 1,
       textDirection: TextDirection.ltr,
@@ -204,8 +230,7 @@ class _DailyPhrasesState extends State<Phrases> {
   String? _getTranslation(String language, String fullSentence) {
     // Adjust this mapping based on your actual logic for translations
     if (language == 'tai') {
-      return cards[currentIndex]
-          ['tailo']; // Assuming 'translation' key contains the translation
+      return cards[currentIndex]['tailo'];
     } else if (language == 'zh') {
       return cards[currentIndex]['pinyin'];
     }
