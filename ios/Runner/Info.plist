@@ -67,5 +67,10 @@
 	<false/>
 	<key>UIRequiresFullScreen</key>
 	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string> <!-- Portrait mode only -->
+        <string>UIInterfaceOrientationPortraitUpsideDown</string> <!-- Optional, for upside-down portrait -->
+    </array>
 </dict>
 </plist>
