@@ -56,7 +56,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
 
   // Asset update status
   bool assetsIsUpToDate = true; // Set to false to trigger the dialog
-  bool _dialogShown = false; // To prevent showing the dialog multiple times
 
   // 基本目錄都在這邊做設定
   List<Widget> _buildScreen() {
@@ -83,21 +82,40 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   // 底下 appbar 的參數都在這邊設定
   List<Widget> _buildBottomAppbar() {
     return [
-      NavigationDestination(
-        icon: const Icon(Icons.home_filled),
-        label: "MAIN_BOTTOMBAR_HOME_BTN".tr(),
+      // Add Padding to the Home button to push it left
+      Padding(
+        padding: const EdgeInsets.only(left: 0.0), // This moves the button left
+        child: NavigationDestination(
+          icon: const Icon(Icons.home_filled),
+          label: "MAIN_BOTTOMBAR_HOME_BTN".tr(),
+        ),
       ),
-      NavigationDestination(
-        icon: const Icon(Icons.translate),
-        label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
+      // Add Padding to the Translate button to push it right
+      Padding(
+        padding:
+            const EdgeInsets.only(right: 32.0), // This moves the button right
+        child: NavigationDestination(
+          icon: const Icon(Icons.translate),
+          label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
+        ),
       ),
-      NavigationDestination(
-        icon: const Icon(Icons.difference),
-        label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
+      // Add Padding to the Resource button to push it left
+      Padding(
+        padding:
+            const EdgeInsets.only(left: 32.0), // This moves the button left
+        child: NavigationDestination(
+          icon: const Icon(Icons.difference),
+          label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
+        ),
       ),
-      NavigationDestination(
-        icon: const Icon(Icons.settings),
-        label: "MAIN_BOTTOMBAR_ACCOUNT_BTN".tr(),
+      // Add Padding to the Settings button to push it right
+      Padding(
+        padding:
+            const EdgeInsets.only(right: 0.0), // This moves the button right
+        child: NavigationDestination(
+          icon: const Icon(Icons.settings),
+          label: "MAIN_BOTTOMBAR_ACCOUNT_BTN".tr(),
+        ),
       ),
     ];
   }
@@ -122,11 +140,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   }
 
   Future<void> _checkAndUpdateAssets(BuildContext context) async {
-    final _updateAssetsService =
+    final updateAssetsService =
         Provider.of<UpdateAssetsService>(context, listen: false);
     try {
-      await _updateAssetsService.compareMetadata();
-      await _updateAssetsService.loadClientMetadataVersion();
+      await updateAssetsService.compareMetadata();
+      await updateAssetsService.loadClientMetadataVersion();
     } catch (e) {
       print('An error occurred during asset check: $e');
     }
@@ -142,13 +160,13 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     const int giga = mega * 1024;
 
     if (bytes >= giga) {
-      return (bytes / giga).toStringAsFixed(2) + ' GB';
+      return '${(bytes / giga).toStringAsFixed(2)} GB';
     } else if (bytes >= mega) {
-      return (bytes / mega).toStringAsFixed(2) + ' MB';
+      return '${(bytes / mega).toStringAsFixed(2)} MB';
     } else if (bytes >= kilo) {
-      return (bytes / kilo).toStringAsFixed(2) + ' KB';
+      return '${(bytes / kilo).toStringAsFixed(2)} KB';
     } else {
-      return bytes.toString() + ' Bytes';
+      return '$bytes Bytes';
     }
   }
 
@@ -386,7 +404,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                 context,
                 MaterialPageRoute(
                   builder: (context) =>
-                      DownloadPage(), // Replace this with your page
+                      const DownloadPage(), // Replace this with your page
                 ),
               );
             },
@@ -404,8 +422,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.download, color: Colors.white, size: 16),
-                        SizedBox(width: 4),
+                        const Icon(Icons.download,
+                            color: Colors.white, size: 16),
+                        const SizedBox(width: 4),
                         Text(
                           '${(value * 100).toStringAsFixed(0)}%',
                           style: const TextStyle(

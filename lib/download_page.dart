@@ -6,8 +6,10 @@ import 'package:provider/provider.dart';
 import 'dart:math';
 
 class DownloadPage extends StatefulWidget {
+  const DownloadPage({super.key});
+
   @override
-  _DownloadPageState createState() => _DownloadPageState();
+  State<DownloadPage> createState() => _DownloadPageState();
 }
 
 class _DownloadPageState extends State<DownloadPage> {
@@ -47,20 +49,18 @@ class _DownloadPageState extends State<DownloadPage> {
       const int giga = mega * 1024;
 
       if (bytes >= giga) {
-        return (bytes / giga).toStringAsFixed(2) + ' GB';
+        return '${(bytes / giga).toStringAsFixed(2)} GB';
       } else if (bytes >= mega) {
-        return (bytes / mega).toStringAsFixed(2) + ' MB';
+        return '${(bytes / mega).toStringAsFixed(2)} MB';
       } else if (bytes >= kilo) {
-        return (bytes / kilo).toStringAsFixed(2) + ' KB';
+        return '${(bytes / kilo).toStringAsFixed(2)} KB';
       } else {
-        return bytes.toString() + ' Bytes';
+        return '$bytes Bytes';
       }
     }
 
-    String bodyMessage = "HOME_DOWNLOAD_ASSETS_BODY1".tr() +
-        formatBytes(updateAssetsService.updateSize) +
-        ')\n' +
-        "HOME_DOWNLOAD_ASSETS_BODY2".tr();
+    String bodyMessage =
+        '${"HOME_DOWNLOAD_ASSETS_BODY1".tr()}${formatBytes(updateAssetsService.updateSize)})\n${"HOME_DOWNLOAD_ASSETS_BODY2".tr()}';
 
     if (!updateAssetsService.isDownloading &&
         updateAssetsService.assetsIsUpToDate.value) {
@@ -81,8 +81,8 @@ class _DownloadPageState extends State<DownloadPage> {
               height: contextHeight * 0.45,
               enlargeCenterPage: true,
               viewportFraction: 0.8,
-              autoPlayInterval: Duration(seconds: 2),
-              autoPlayAnimationDuration: Duration(milliseconds: 800),
+              autoPlayInterval: const Duration(seconds: 2),
+              autoPlayAnimationDuration: const Duration(milliseconds: 800),
             ),
             items: imagePaths.map((imagePath) {
               return Builder(
@@ -103,7 +103,7 @@ class _DownloadPageState extends State<DownloadPage> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SizedBox(height: contextHeight * 0.04),
-                      Container(
+                      SizedBox(
                         width: contextWidth * 0.85,
                         child: ValueListenableBuilder<double>(
                           valueListenable: updateAssetsService.downloadProgress,
@@ -112,8 +112,8 @@ class _DownloadPageState extends State<DownloadPage> {
                               borderRadius: BorderRadius.circular(12.0),
                               child: LinearProgressIndicator(
                                 value: value,
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.green),
+                                valueColor: const AlwaysStoppedAnimation<Color>(
+                                    Colors.green),
                                 minHeight: 12.0,
                                 backgroundColor: Colors.grey[300],
                               ),
@@ -127,7 +127,7 @@ class _DownloadPageState extends State<DownloadPage> {
                         builder: (context, value, child) {
                           return Text(
                             '${(value * 100).toStringAsFixed(0)}%',
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 28.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -138,22 +138,22 @@ class _DownloadPageState extends State<DownloadPage> {
                   ),
                 )
               : Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(32.0),
                   child: Text(
                     bodyMessage,
-                    style: TextStyle(fontSize: 18.0),
+                    style: const TextStyle(fontSize: 18.0),
                   ),
                 ),
 
           // Spacer(),
-          SizedBox(height: contextHeight * 0.017),
+          SizedBox(height: contextHeight * 0.005),
           // Buttons Section
           updateAssetsService.isDownloading
               ? Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Text(
                     randomDownloadingSentence,
-                    style: TextStyle(fontSize: 22.0),
+                    style: const TextStyle(fontSize: 22.0),
                   ),
                 )
               : Column(
@@ -164,7 +164,7 @@ class _DownloadPageState extends State<DownloadPage> {
                       children: [
                         Material(
                           borderRadius: BorderRadius.circular(8.0),
-                          elevation: 11.0,
+                          elevation: 6.0,
                           shadowColor: Colors.black,
                           child: Container(
                             width: 150,
@@ -179,7 +179,7 @@ class _DownloadPageState extends State<DownloadPage> {
                               },
                               child: Text(
                                 'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.black87,
                                   fontSize: 20.0,
                                 ),
@@ -189,13 +189,13 @@ class _DownloadPageState extends State<DownloadPage> {
                         ),
                         Material(
                           borderRadius: BorderRadius.circular(8.0),
-                          elevation: 11.0,
+                          elevation: 6.0,
                           shadowColor: Colors.black,
                           child: Container(
                             width: 150,
                             height: 60,
                             decoration: BoxDecoration(
-                              color: Colors.teal,
+                              color: Colors.green,
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             child: TextButton(
@@ -204,8 +204,8 @@ class _DownloadPageState extends State<DownloadPage> {
                               },
                               child: Text(
                                 'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),
-                                style: TextStyle(
-                                  color: Colors.black87,
+                                style: const TextStyle(
+                                  color: Colors.white,
                                   fontSize: 20.0,
                                 ),
                               ),

@@ -60,9 +60,9 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                     return buildListItem(
                       IndexControl.languageTag == "zh"
                           ? '更多食譜'
-                          : 'More recipes',
+                          : 'Lebih banyak resep',
                       IndexControl.languageTag == "zh"
-                          ? 'More recipes'
+                          ? 'Lebih banyak resep'
                           : '更多食譜',
                       const Color.fromARGB(255, 246, 208, 208),
                       'assets/recipe/special_card.png',
