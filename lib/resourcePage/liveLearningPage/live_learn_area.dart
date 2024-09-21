@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/download_page.dart';
+import 'package:kasih_cross_lingual_app/update_assets_service.dart';
+import 'package:provider/provider.dart';
 import 'phrasesPage/useful_phrases.dart';
 import 'sentencePage/sentece_page.dart';
 import 'caringTipsPage/caring_tips.dart';
@@ -16,6 +19,7 @@ class LiveLearnArea extends StatefulWidget {
 class _ResourcePageState extends State<LiveLearnArea> {
   @override
   Widget build(BuildContext context) {
+    final updateAssetsService = Provider.of<UpdateAssetsService>(context);
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // final double textScale = MediaQuery.of(context).textScaler.scale(1);
@@ -42,22 +46,44 @@ class _ResourcePageState extends State<LiveLearnArea> {
         "assets/backgrounds/useful_phrases.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = UsefulPhrases(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          if (!updateAssetsService.hasAssets) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DownloadPage(),
+              ),
+            );
+          } else {
+            widget.currentPage.pagePush(
+              context.widget,
+              UsefulPhrases(currentPage: widget.currentPage),
+            );
+          }
         }
       ],
       [
-        "RES_SENTENCE_TXT".tr(),
+        "RES_MAIN_PHRASES".tr(),
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = Sentences(
-            currentPage: widget.currentPage,
-          );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          print(updateAssetsService.assetsIsUpToDate);
+          print(updateAssetsService.hasAssets);
+          updateAssetsService.loadClientMetadataVersion();
+
+          if (!updateAssetsService.hasAssets) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DownloadPage(),
+              ),
+            );
+          } else {
+            widget.currentPage.pagePush(
+              context.widget,
+              Sentences(currentPage: widget.currentPage),
+            );
+          }
         }
       ],
     ];

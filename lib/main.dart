@@ -1,5 +1,7 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:kasih_cross_lingual_app/update_assets_service.dart';
+import 'package:provider/provider.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; //頁面多語言
@@ -58,7 +60,12 @@ void main() async {
       fallbackLocale: const Locale('en', ''),
       saveLocale: true,
       startLocale: startLocale,
-      child: const MyApp(),
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => UpdateAssetsService()),
+        ],
+        child: MyApp(),
+      ),
     ),
   );
 }

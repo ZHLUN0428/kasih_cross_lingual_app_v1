@@ -13,7 +13,7 @@ https://apps.apple.com/tw/app/kasih-%E5%8D%A1%E6%B0%B4/id6469258149
 
 Use docker to open.
 
-1. musicPlayer  
+1. musicPlayer & search
    149 mi2s  
    /home/mi2s/kasih_service/app.py
 2. translation  

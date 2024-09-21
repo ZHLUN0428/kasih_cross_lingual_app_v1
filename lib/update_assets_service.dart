@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path/path.dart' as path;
 import 'package:flutter/foundation.dart'; // For ValueNotifier
 
-class UpdateAssetsService {
+class UpdateAssetsService with ChangeNotifier {
   // Singleton pattern (optional)
   static final UpdateAssetsService _instance = UpdateAssetsService._internal();
 
@@ -21,10 +21,11 @@ class UpdateAssetsService {
   // Variables to store the update status
   bool assetsIsUpToDate = true;
   bool _isDownloading = false;
+  bool _hasAssets = true;
   int updateSize = 0;
   // Public getter to expose _isDownloading
   bool get isDownloading => _isDownloading;
-
+  bool get hasAssets => _hasAssets;
   // Notifier for download progress (0.0 to 1.0)
   ValueNotifier<double> downloadProgress = ValueNotifier<double>(0.0);
 
@@ -109,6 +110,8 @@ class UpdateAssetsService {
       String ver =
           metadata['assets']?['']?['metadata.json']?['version']?.toString() ??
               '0.0';
+      if (ver == '0.0') _hasAssets = false;
+      notifyListeners();
       print('Metadata version : $ver');
       return ver;
     } catch (e) {
@@ -125,8 +128,10 @@ class UpdateAssetsService {
     }
 
     _isDownloading = true;
+    notifyListeners();
     downloadProgress.value = 0.0;
-
+    print('--------------------');
+    print(_isDownloading);
     try {
       // Initialize Dio
       Dio dio = Dio();
@@ -198,7 +203,8 @@ class UpdateAssetsService {
 
       // Reset isDownloading flag
       _isDownloading = false;
-
+      _hasAssets = true;
+      notifyListeners();
       // Optionally, handle further actions like updating metadata
 
       return true;

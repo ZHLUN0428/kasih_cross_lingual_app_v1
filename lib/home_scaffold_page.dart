@@ -4,11 +4,13 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/download_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
+import 'package:provider/provider.dart';
 import 'controls/control_audio_transHistory.dart';
 import 'controls/control_page_and_auth.dart';
 import 'homePage/home_page.dart'; // 主目錄
@@ -51,7 +53,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
 
   // 動畫
   bool _isLongPressed = false;
-  final UpdateAssetsService _updateAssetsService = UpdateAssetsService();
+
   // Asset update status
   bool assetsIsUpToDate = true; // Set to false to trigger the dialog
   bool _dialogShown = false; // To prevent showing the dialog multiple times
@@ -115,24 +117,33 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
       _showRatingDialogIfNeeded(context); // Existing code for rating dialog
 
       // Call the async function to check and update assets
-      _checkAndUpdateAssets();
+      _checkAndUpdateAssets(context);
     });
   }
 
-  Future<void> _checkAndUpdateAssets() async {
+  Future<void> _checkAndUpdateAssets(BuildContext context) async {
+    final _updateAssetsService =
+        Provider.of<UpdateAssetsService>(context, listen: false);
     try {
       await _updateAssetsService.compareMetadata();
-
-      // After awaiting, check the assetsIsUpToDate flag
+      await _updateAssetsService
+          .loadClientMetadataVersion(); // After awaiting, check the assetsIsUpToDate flag
       if (!_updateAssetsService.assetsIsUpToDate && !_dialogShown) {
         setState(() {
           _dialogShown = true;
         });
-        _showDownloadDialog();
+
+        // Navigate to the new DownloadPage
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                DownloadPage(), // Ensure DownloadPage is imported
+          ),
+        );
       }
     } catch (e) {
       print('An error occurred during asset check: $e');
-      // Optionally, handle the error (e.g., show a message to the user)
     }
   }
 
@@ -157,71 +168,14 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   }
 
   // Implement the download dialog
-  void _showDownloadDialog() {
-    String bodyMessage = "HOME_DOWNLOAD_ASSETS_BODY".tr() +
-        '\n' +
-        'HOME_DOWNLOAD_ASSETS_DOWNLOAD_SIZE'.tr() +
-        " : " +
-        formatBytes(_updateAssetsService.updateSize);
-
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.red[50],
-        title: Text('HOME_DOWNLOAD_ASSETS_TITLE'.tr()),
-        content: Text(bodyMessage),
-        actions: [
-          Material(
-            borderRadius: BorderRadius.circular(8.0), // Adjust radius as needed
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(8.0),
-              ),
-              child: TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text(
-                  'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),
-                  style: TextStyle(color: Colors.black87),
-                ),
-              ),
-            ),
-          ),
-          Material(
-            borderRadius: BorderRadius.circular(8.0), // Adjust radius as needed
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.teal,
-                borderRadius: BorderRadius.circular(8.0),
-              ),
-              child: TextButton(
-                onPressed: () {
-                  _updateAssetsService.downloadAndUpdateAssets();
-                  Navigator.of(context).pop();
-                  setState(() {
-                    assetsIsUpToDate = true;
-                  });
-                },
-                child: Text(
-                  'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),
-                  style: TextStyle(color: Colors.black87),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   void goToFavorite(translationHistory) {}
 
   @override
   Widget build(BuildContext context) {
     // 錄音使用
-
+    final updateAssetsService =
+        Provider.of<UpdateAssetsService>(context, listen: true);
     final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
@@ -229,7 +183,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double textScale = MediaQuery.of(context).textScaleFactor;
     final double appbarHeight = contextHeight * 0.08; // 設定上面高度
     final double navbarHeight = contextHeight * 0.1; // 設定底下高度
-
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
     final double floatBtnSize = contextHeight * 0.08;
@@ -436,38 +391,22 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
             floatingActionButton: myFloatingButton,
             floatingActionButtonLocation: fabLocation,
           )),
-      if (_updateAssetsService.isDownloading)
+      if (updateAssetsService.isDownloading)
         Positioned(
-          top: 40, // Adjust as needed
-          left: 20, // Adjust as needed
+          top: screenHeight * 0.05,
+          left: screenWidth * 0.07,
           child: GestureDetector(
             onTap: () {
-              // Get the current progress value
-              double progress = _updateAssetsService.downloadProgress.value;
-
-              // Show the Tooltip overlay
-              final overlay = Overlay.of(context);
-              if (overlay != null) {
-                OverlayEntry overlayEntry = OverlayEntry(
-                  builder: (context) => Positioned(
-                    top: 45, // Position relative to the indicator
-                    left: 80,
-                    child: DownloadTooltip(
-                      message: ('HOME_DOWNLOAD_ASSETS_DOWNLOADING'.tr() +
-                          ' ${(progress * 100).toStringAsFixed(0)}%'),
-                    ),
-                  ),
-                );
-                overlay.insert(overlayEntry);
-
-                // Remove the overlay after 2 seconds
-                Future.delayed(Duration(seconds: 2), () {
-                  overlayEntry.remove();
-                });
-              }
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      DownloadPage(), // Replace this with your page
+                ),
+              );
             },
             child: ValueListenableBuilder<double>(
-              valueListenable: _updateAssetsService.downloadProgress,
+              valueListenable: updateAssetsService.downloadProgress,
               builder: (context, value, child) {
                 if (value > 0.0 && value < 1.0) {
                   return Container(
@@ -506,64 +445,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   refresh() {
     setState(() {});
   }
-}
-
-class DownloadTooltip extends StatelessWidget {
-  final String message;
-
-  const DownloadTooltip({required this.message, Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Triangle Arrow pointing left
-        CustomPaint(
-          size: Size(15, 15), // Adjust size as needed
-          painter: TrianglePainter(),
-        ),
-        // Tooltip Container
-        Container(
-          margin: const EdgeInsets.only(
-              left: 4.0), // Space between triangle and container
-          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.8),
-            borderRadius: BorderRadius.circular(6.0),
-          ),
-          child: Text(
-            message,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12.0,
-              decoration: TextDecoration.none, // Ensures no underline
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class TrianglePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.black.withOpacity(0.8)
-      ..style = PaintingStyle.fill; // Ensures the triangle is filled
-
-    final path = Path();
-    path.moveTo(size.width, 0); // Top-right corner
-    path.lineTo(0, size.height / 2); // Center-left
-    path.lineTo(size.width, size.height); // Bottom-right corner
-    path.close();
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
 class FloatingButtonCustomLocation extends FloatingActionButtonLocation {
