@@ -60,7 +60,11 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void initState() {
     super.initState();
-    loadSearchHistory((List<String> history) {});
+    loadSearchHistory((List<String> history) {
+      setState(() {
+        searchHistory = history;
+      });
+    });
     audioController = AudioPlayRecordController(refresh);
     PDFService.loadPdfs();
 
