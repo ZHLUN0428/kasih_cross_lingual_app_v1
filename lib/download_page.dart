@@ -62,6 +62,11 @@ class _DownloadPageState extends State<DownloadPage> {
         ')\n' +
         "HOME_DOWNLOAD_ASSETS_BODY2".tr();
 
+    if (!updateAssetsService.isDownloading &&
+        updateAssetsService.assetsIsUpToDate.value) {
+      Future.microtask(() => Navigator.of(context).pop());
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('HOME_DOWNLOAD_ASSETS_TITLE'.tr()),

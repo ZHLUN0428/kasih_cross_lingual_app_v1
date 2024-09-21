@@ -126,29 +126,14 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         Provider.of<UpdateAssetsService>(context, listen: false);
     try {
       await _updateAssetsService.compareMetadata();
-      await _updateAssetsService
-          .loadClientMetadataVersion(); // After awaiting, check the assetsIsUpToDate flag
-      if (!_updateAssetsService.assetsIsUpToDate && !_dialogShown) {
-        setState(() {
-          _dialogShown = true;
-        });
-
-        // Navigate to the new DownloadPage
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                DownloadPage(), // Ensure DownloadPage is imported
-          ),
-        );
-      }
+      await _updateAssetsService.loadClientMetadataVersion();
     } catch (e) {
       print('An error occurred during asset check: $e');
     }
   }
 
   Future<void> _showRatingDialogIfNeeded(BuildContext context) async {
-    await RatingDialog.checkAndShowSurvey(context); // RatingDialog 负责所有逻辑
+    await RatingDialog.checkAndShowSurvey(context);
   }
 
   String formatBytes(int bytes) {

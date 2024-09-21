@@ -19,7 +19,7 @@ class UpdateAssetsService with ChangeNotifier {
   UpdateAssetsService._internal();
 
   // Variables to store the update status
-  bool assetsIsUpToDate = true;
+  ValueNotifier<bool> assetsIsUpToDate = ValueNotifier<bool>(false);
   bool _isDownloading = false;
   bool _hasAssets = true;
   int updateSize = 0;
@@ -46,12 +46,12 @@ class UpdateAssetsService with ChangeNotifier {
         print("==================\nAssets are Up To Date");
         print(updateSize);
         print("\n==================\n");
-        assetsIsUpToDate = true;
+        assetsIsUpToDate.value = true;
       } else {
         print("==================\nAssets are Not Up To Date");
         print(updateSize);
         print("\n==================\n");
-        assetsIsUpToDate = false;
+        assetsIsUpToDate.value = false;
       }
     } else {
       // Handle error response
@@ -202,6 +202,7 @@ class UpdateAssetsService with ChangeNotifier {
       downloadProgress.value = 1.0;
 
       // Reset isDownloading flag
+      assetsIsUpToDate.value = true;
       _isDownloading = false;
       _hasAssets = true;
       notifyListeners();

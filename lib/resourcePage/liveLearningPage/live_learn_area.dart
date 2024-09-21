@@ -46,7 +46,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         "assets/backgrounds/useful_phrases.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          if (!updateAssetsService.hasAssets) {
+          if (!updateAssetsService.assetsIsUpToDate.value) {
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -62,7 +62,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         }
       ],
       [
-        "RES_MAIN_PHRASES".tr(),
+        "RES_SENTENCE_TXT".tr(),
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
@@ -71,7 +71,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
           print(updateAssetsService.hasAssets);
           updateAssetsService.loadClientMetadataVersion();
 
-          if (!updateAssetsService.hasAssets) {
+          if (!updateAssetsService.assetsIsUpToDate.value) {
             Navigator.push(
               context,
               MaterialPageRoute(
