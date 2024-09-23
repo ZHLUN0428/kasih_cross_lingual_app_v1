@@ -52,6 +52,7 @@ class UpdateAssetsService with ChangeNotifier {
         print("\n==================\n");
         assetsIsUpToDate.value = false;
       }
+      notifyListeners();
     } else {
       print('----------------\n');
       // Handle error response
