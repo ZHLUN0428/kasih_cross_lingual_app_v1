@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
+import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_result.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
@@ -32,13 +36,26 @@ class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
-  Set<String> selectedFilters = {'Daily', 'Dementia', 'Wound'};
-  Set<String> currentFilters = {'Daily', 'Dementia', 'Wound'};
+  Set<String> selectedFilters = {
+    'Daily',
+    'Dementia',
+    'Wound',
+    'Phrases',
+    'Sentences'
+  };
+  Set<String> currentFilters = {
+    'Daily',
+    'Dementia',
+    'Wound',
+    'Phrases',
+    'Sentences'
+  };
   bool isMicPressed = false;
   String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
   int? totalPage;
   List<Map<String, dynamic>> searchResults = [];
+  List<Map<String, dynamic>> cardResults = [];
   List<String> searchHistory = [];
   bool showSearchHistory = true;
   String currentQuery = ''; //SearchBar Value
@@ -124,6 +141,8 @@ class _SearchPageState extends State<SearchPage> {
       isHighlighting = false;
     });
   }
+
+  void buildCard() {}
 
   //Handle STT and state update when recording
   void _toggleMic() async {
@@ -271,15 +290,21 @@ class _SearchPageState extends State<SearchPage> {
       currentQuery = query;
       currentFilters = selectedFilters;
     });
-    FocusScope.of(context).unfocus(); // Unfocus the keyboard
-
+    List<Map<String, String>> searchPhrasesCardResult = [];
+    List<Map<String, String>> searchSentencesCardResult = [];
+    FocusScope.of(context).unfocus();
+    if (currentFilters.contains('Phrases')) {
+      searchPhrasesCardResult = await findPhrasesCard(query);
+    }
+    if (currentFilters.contains('Sentences')) {
+      searchSentencesCardResult = await findSentencesCard(query);
+    }
     try {
       // Ensure the PDF files are loaded from assets
       await PDFService.loadPdfs();
 
       const String backendUrl =
           'http://140.116.245.149:8862/get_highlight_info';
-      print(currentFilters);
       final response = await http.post(
         Uri.parse(backendUrl),
         headers: {
@@ -294,19 +319,9 @@ class _SearchPageState extends State<SearchPage> {
         final highlightData =
             json.decode(response.body) as Map<String, dynamic>;
         if (highlightData['message'] == 'Not Found') {
-          SearchService.showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
-          setState(() {
-            showSearchHistory = true;
-            isLoadingNotifier.value = false;
-            showResults = false;
-            currentQuery = '';
-          });
-          return;
+          highlightData.clear();
         }
         List<Map<String, dynamic>> searchResults = [];
-
-        // Get the temporary directory for storing the output PDFs
-        // Iterate through the highlight data and process each file
         for (var entry in highlightData.entries) {
           String pdfFile = entry.key;
           String title = '';
@@ -345,16 +360,34 @@ class _SearchPageState extends State<SearchPage> {
             'title': title,
             'image': image,
             'pdfFile': pdfPath,
-            'fileName': pdfFile, // Add the base file name for lookup
+            'fileName': pdfFile,
+            'isPdf': true
+          });
+        }
+        List<Map<String, dynamic>> searchResultsCopy = searchResults.toList();
+        if (searchPhrasesCardResult.isNotEmpty) {
+          searchResults.add({
+            'title': "RES_MAIN_PHRASES".tr(),
+            'image': "assets/backgrounds/phrases.png",
+            'isPdf': false,
+            'item': searchPhrasesCardResult,
+            'isPhrases': true,
+          });
+        }
+        if (searchSentencesCardResult.isNotEmpty) {
+          searchResults.add({
+            'title': "RES_SENTENCE_TXT".tr(),
+            'image': "assets/backgrounds/sentences.png",
+            'isPdf': false,
+            'item': searchSentencesCardResult,
+            'isPhrases': false,
           });
         }
         handleSearchResults(searchResults);
-        for (var result in searchResults) {
+        for (var result in searchResultsCopy) {
           String pdfPath = result['pdfFile'];
           String fileName = result['fileName'];
           result['pages'] = highlightData[fileName];
-          print('Processing file: $fileName, PDF Path: $pdfPath');
-
           if (result['pages'] != null) {
             result['pages'] = await HighlightService.highlightPdf(
               pdfPath, // Path to the original PDF
@@ -384,13 +417,12 @@ class _SearchPageState extends State<SearchPage> {
       if (results.isEmpty) {
         _clearSearch();
         currentQuery = '';
-        showSearchHistory = true;
+        showSearchHistory = false;
         SearchService.showResult(context, 'RES_SEARCH_NOT_FOUND_BODY'.tr());
       } else {
         searchResults = results;
         isLoadingNotifier.value = false;
         showSearchHistory = false;
-
         pdfHighlightStatus.clear();
       }
     });
@@ -630,7 +662,11 @@ class _SearchPageState extends State<SearchPage> {
                   selectedPdfPath == null
                       ? showResults && searchController.text == currentQuery
                           ? SearchResults.buildResultList(
-                              context, searchResults, _checkPdfExist)
+                              context,
+                              searchResults,
+                              _checkPdfExist,
+                              widget.currentPage,
+                              AudioPlayerService())
                           : showSearchHistory ||
                                   searchController.text.isNotEmpty
                               ? SearchResults.buildSearchHistory(

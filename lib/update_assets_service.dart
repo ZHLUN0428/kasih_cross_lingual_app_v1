@@ -40,20 +40,21 @@ class UpdateAssetsService with ChangeNotifier {
 
     if (response.statusCode == 200) {
       final result = jsonDecode(response.body);
-      print(result);
-      updateSize = result['changes_size_bytes'];
       if (result['is_up_to_date'] == true) {
         print("==================\nAssets are Up To Date");
         print(updateSize);
         print("\n==================\n");
         assetsIsUpToDate.value = true;
       } else {
+        updateSize = result['changes_size_bytes'];
         print("==================\nAssets are Not Up To Date");
         print(updateSize);
         print("\n==================\n");
         assetsIsUpToDate.value = false;
       }
+      notifyListeners();
     } else {
+      print('----------------\n');
       // Handle error response
       print('Error: ${response.statusCode}');
     }

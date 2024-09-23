@@ -1,74 +1,126 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
+import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/phrases.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/sentences.dart';
 
 class SearchResults {
-  //Build result card as in caringTipsPage
   static Widget buildResultList(
-      BuildContext context,
-      List<Map<String, dynamic>> searchResults,
-      Function(String, int, List<dynamic>) onTap) {
+    BuildContext context,
+    List<Map<String, dynamic>> items,
+    Function(String, int, List<dynamic>) onTapSearchResult, // For PDFs
+    IndexControl currentPage,
+    AudioPlayerService audioPlayerService,
+  ) {
     return ListView.builder(
-      itemCount: searchResults.length,
+      itemCount: items.length,
       itemBuilder: (context, index) {
-        final result = searchResults[index];
-        return Column(
-          children: [
-            InkWell(
-              onTap: () {
-                onTap(result['pdfFile']!,
-                    int.tryParse(result['pageIndex'] ?? '0')!, result['pages']);
-              },
-              child: Stack(
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 16.0),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16.0),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.5),
-                          spreadRadius: 1,
-                          blurRadius: 5,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16.0),
-                      child: ColorFiltered(
-                        colorFilter: const ColorFilter.mode(
-                          Color.fromRGBO(206, 59, 59, 0.3),
-                          BlendMode.srcOver,
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(result['image']!),
-                              fit: BoxFit.cover,
-                            ),
+        final result = items[index];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+          child: InkWell(
+            onTap: () {
+              if (result['isPdf'] == true) {
+                onTapSearchResult(
+                  result['pdfFile']!,
+                  int.tryParse(result['pageIndex'] ?? '0')!,
+                  result['pages'],
+                );
+              } else if (result['isPhrases'] == true) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => _buildPhrases(
+                        currentPage, audioPlayerService, result['item']),
+                  ),
+                );
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => _buildSentences(
+                        currentPage, audioPlayerService, result['item']),
+                  ),
+                );
+              }
+            },
+            child: Stack(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16.0),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.5),
+                        spreadRadius: 1,
+                        blurRadius: 5,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16.0),
+                    child: ColorFiltered(
+                      colorFilter: const ColorFilter.mode(
+                        Color.fromRGBO(206, 59, 59, 0.3),
+                        BlendMode.srcOver,
+                      ),
+                      child: Container(
+                        height: MediaQuery.of(context).size.height * 0.15,
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage(result['image']!),
+                            fit: BoxFit.cover,
                           ),
-                          height: MediaQuery.of(context).size.height * 0.15,
                         ),
                       ),
                     ),
                   ),
-                  Positioned.fill(
-                    child: Center(
-                      child: Text(
-                        result['title']!,
-                        style: TextStyle(
-                          fontSize: 24 / MediaQuery.of(context).textScaleFactor,
-                          color: Colors.white,
-                        ),
+                ),
+                Positioned.fill(
+                  child: Center(
+                    child: Text(
+                      result['title']!,
+                      style: TextStyle(
+                        fontSize: 24 / MediaQuery.of(context).textScaleFactor,
+                        color: Colors.white,
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         );
       },
+    );
+  }
+
+  static Widget _buildPhrases(IndexControl currentPage,
+      AudioPlayerService audioPlayerService, List<Map<String, String>> items) {
+    List<String> names = items.map((item) => item['zh'] ?? '').toList();
+    return Phrases(
+      currentPage: currentPage,
+      audioPlayerService: audioPlayerService,
+      category: '',
+      name: names,
+      search: true,
+    );
+  }
+
+  static Widget _buildSentences(
+    IndexControl currentPage,
+    AudioPlayerService audioPlayerService,
+    List<Map<String, String>> items,
+  ) {
+    List<String> names = items.map((item) => item['zh'] ?? '').toList();
+    return Sentences(
+      currentPage: currentPage,
+      audioPlayerService: audioPlayerService,
+      category: '',
+      name: names,
+      search: true,
     );
   }
 
@@ -150,7 +202,6 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
 
   // Function to navigate to the previous page
   void _goToPreviousPage() {
-    print(widget.pagesWithHighlight);
     setState(() {
       index = (index > 0) ? index - 1 : widget.pagesWithHighlight.length - 1;
       currentPage = widget.pagesWithHighlight[index] - 1;

@@ -67,10 +67,6 @@ class _ResourcePageState extends State<LiveLearnArea> {
         "assets/backgrounds/useful_phrases.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          print(updateAssetsService.assetsIsUpToDate);
-          print(updateAssetsService.hasAssets);
-          updateAssetsService.loadClientMetadataVersion();
-
           if (!updateAssetsService.assetsIsUpToDate.value) {
             Navigator.push(
               context,
