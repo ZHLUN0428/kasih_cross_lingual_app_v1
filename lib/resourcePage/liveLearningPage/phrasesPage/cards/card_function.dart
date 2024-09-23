@@ -29,7 +29,6 @@
 // institution                                     =>other/institutions
 // climate                                         =>other/environment and climate
 
-
 import 'cards_category/care/medical_equipment.dart';
 import 'cards_category/cloth/accessory.dart';
 import 'cards_category/cloth/cloth.dart';
@@ -59,37 +58,36 @@ import 'cards_category/transportation/traffic_tool.dart';
 import 'cards_category/care/behavior.dart';
 import 'cards_category/fun/social.dart';
 
-List<Map<String,String>> medicalEquipment=createMedicalEquipment();
-List<Map<String,String>> behavior=createBehavior();
-List<Map<String,String>> accessory=createAccessory();
-List<Map<String,String>> cloth=createCloth();
-List<Map<String,String>> educationMeasure=createEducationMeasure();
-List<Map<String,String>> educationTool=createEducationTool();
-List<Map<String,String>> dairy=createDairy();
-List<Map<String,String>> drink=createDrink();
-List<Map<String,String>> fruit=createFruit();
-List<Map<String,String>> grain=createGrain();
-List<Map<String,String>> meat=createMeat();
-List<Map<String,String>> nut=createNut();
-List<Map<String,String>> oil=createOil();
-List<Map<String,String>> seasoning=createSeasoning();
-List<Map<String,String>> vegetable=createVegetable();
-List<Map<String,String>> entertainment=createEntertainment();
-List<Map<String,String>> facilities=createFacilities();
-List<Map<String,String>> social=createSocial();
-List<Map<String,String>> sport=createSport();
-List<Map<String,String>> furniture=createFurniture();
-List<Map<String,String>> houseware=createHouseware();
-List<Map<String,String>> space=createSpace();
-List<Map<String,String>> climate=createClimate();
-List<Map<String,String>> institution=createInstitution();
-List<Map<String,String>> other=createOther();
-List<Map<String,String>> things=createThings();
-List<Map<String,String>> supply=createSupply();
-List<Map<String,String>> trafficTool=createTrafficTool();
+List<Map<String, String>> medicalEquipment = createMedicalEquipment();
+List<Map<String, String>> behavior = createBehavior();
+List<Map<String, String>> accessory = createAccessory();
+List<Map<String, String>> cloth = createCloth();
+List<Map<String, String>> educationMeasure = createEducationMeasure();
+List<Map<String, String>> educationTool = createEducationTool();
+List<Map<String, String>> dairy = createDairy();
+List<Map<String, String>> drink = createDrink();
+List<Map<String, String>> fruit = createFruit();
+List<Map<String, String>> grain = createGrain();
+List<Map<String, String>> meat = createMeat();
+List<Map<String, String>> nut = createNut();
+List<Map<String, String>> oil = createOil();
+List<Map<String, String>> seasoning = createSeasoning();
+List<Map<String, String>> vegetable = createVegetable();
+List<Map<String, String>> entertainment = createEntertainment();
+List<Map<String, String>> facilities = createFacilities();
+List<Map<String, String>> social = createSocial();
+List<Map<String, String>> sport = createSport();
+List<Map<String, String>> furniture = createFurniture();
+List<Map<String, String>> houseware = createHouseware();
+List<Map<String, String>> space = createSpace();
+List<Map<String, String>> climate = createClimate();
+List<Map<String, String>> institution = createInstitution();
+List<Map<String, String>> other = createOther();
+List<Map<String, String>> things = createThings();
+List<Map<String, String>> supply = createSupply();
+List<Map<String, String>> trafficTool = createTrafficTool();
 
-List<Map<String, String>> buildCard() {
-  return [
+List<Map<String, String>> allPhraseCard = [
   ...medicalEquipment,
   ...behavior,
   ...accessory,
@@ -118,5 +116,19 @@ List<Map<String, String>> buildCard() {
   ...things,
   ...supply,
   ...trafficTool,
-  ];
+];
+List<Map<String, String>> buildPhrasesCard() {
+  return allPhraseCard;
+}
+
+Future<List<Map<String, String>>> findPhrasesCard(String query) async {
+  return allPhraseCard.where((map) {
+    String lowerQuery = query.toLowerCase();
+
+    return (map["zh"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["id"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["en"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tai"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false);
+  }).toList();
 }

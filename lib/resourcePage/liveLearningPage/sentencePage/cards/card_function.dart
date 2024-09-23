@@ -1,4 +1,3 @@
-
 import 'cards_category/transportation/activity.dart';
 import 'cards_category/transportation/vehicle.dart';
 import 'cards_category/care/condition.dart';
@@ -48,40 +47,39 @@ leisure         =>fun/leisure_and_entertainment
 social          =>fun/social activities
 sports          =>fun/sports
 sentence_other  =>other/others
-*/ 
+*/
 
 //Care
-List<Map<String, String>> condition=createCondition();
-List<Map<String, String>> behavior=createBehavior();
-List<Map<String, String>> guide=createGuide();
+List<Map<String, String>> condition = createCondition();
+List<Map<String, String>> behavior = createBehavior();
+List<Map<String, String>> guide = createGuide();
 //Food
-List<Map<String, String>> daily=createDaily();
-List<Map<String, String>> cooking=createCooking();
-List<Map<String, String>> market=createMarket();
-List<Map<String, String>> restaurant=createRestaurant();
+List<Map<String, String>> daily = createDaily();
+List<Map<String, String>> cooking = createCooking();
+List<Map<String, String>> market = createMarket();
+List<Map<String, String>> restaurant = createRestaurant();
 //Cloth
-List<Map<String, String>> washing=createWashing();
-List<Map<String, String>> wearing=createWearing();
-List<Map<String, String>> shopping=createShopping();
+List<Map<String, String>> washing = createWashing();
+List<Map<String, String>> wearing = createWearing();
+List<Map<String, String>> shopping = createShopping();
 //Live
-List<Map<String, String>> neighborhood=createNeighborhood();
-List<Map<String, String>> family=createFamily();
-List<Map<String, String>> everyday=createEveryday();
-List<Map<String, String>> environment=createEnvironment();
+List<Map<String, String>> neighborhood = createNeighborhood();
+List<Map<String, String>> family = createFamily();
+List<Map<String, String>> everyday = createEveryday();
+List<Map<String, String>> environment = createEnvironment();
 //Transportation
-List<Map<String, String>> activity=createActivity();
-List<Map<String, String>> vehicle=createVehicle();
+List<Map<String, String>> activity = createActivity();
+List<Map<String, String>> vehicle = createVehicle();
 //Education
-List<Map<String, String>> mentalHealth=createMental();
-List<Map<String, String>> hobby=createHobby();
+List<Map<String, String>> mentalHealth = createMental();
+List<Map<String, String>> hobby = createHobby();
 //Fun
-List<Map<String, String>> leisure=createLeisure();
-List<Map<String, String>> social=createSocial();
-List<Map<String, String>> sports=createSports();
+List<Map<String, String>> leisure = createLeisure();
+List<Map<String, String>> social = createSocial();
+List<Map<String, String>> sports = createSports();
 //Other
-List<Map<String, String>> others=createOthers();
-List<Map<String, String>> buildCard() {
-  return [
+List<Map<String, String>> others = createOthers();
+List<Map<String, String>> allSentencesCard = [
   ...guide,
   ...behavior,
   ...condition,
@@ -104,12 +102,19 @@ List<Map<String, String>> buildCard() {
   ...sports,
   ...social,
   ...others
-
-  ];
-  
+];
+List<Map<String, String>> buildSentencesCard() {
+  return allSentencesCard;
 }
 
+Future<List<Map<String, String>>> findSentencesCard(String query) async {
+  return allSentencesCard.where((map) {
+    String lowerQuery = query.toLowerCase();
 
-
-
-
+    return (map["zh"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["id"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["en"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tai"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false);
+  }).toList();
+}
