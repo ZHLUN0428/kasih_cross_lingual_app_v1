@@ -72,6 +72,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   bool _upgraderInitialized = false;
+  bool _upgradeAlertShown = false; // Track if the update dialog has been shown
   Upgrader? upgrader;  // Nullable Upgrader instance to avoid initialization error
 
   @override
@@ -98,13 +99,13 @@ class _MyAppState extends State<MyApp> {
         _upgraderInitialized = true;  // Ensure the upgrader is initialized
       });
 
-      // Force showing the update dialog if versions are different
-      if (currentVersion != latestVersion) {
+      // Only show the update dialog if it hasn't been shown before
+      if (currentVersion != latestVersion && !_upgradeAlertShown) {
         debugPrint('Forcing upgrade dialog since versions differ.');
         upgrader!.debugDisplayAlways = true;  // Force the upgrade dialog to always appear
       }
 
-      if (upgrader!.shouldDisplayUpgrade()) {
+      if (upgrader!.shouldDisplayUpgrade() && !_upgradeAlertShown) {
         debugPrint("Upgrade will be displayed.");
       } else {
         debugPrint("No upgrade will be displayed.");
@@ -159,8 +160,9 @@ class _MyAppState extends State<MyApp> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // If an upgrade is available, show the UpgradeAlert dialog
-    if (upgrader != null && upgrader!.shouldDisplayUpgrade()) {
+    // If an upgrade is available and the alert hasn't been shown yet
+    if (upgrader != null && upgrader!.shouldDisplayUpgrade() && !_upgradeAlertShown) {
+      _upgradeAlertShown = true; // Mark the alert as shown
       return UpgradeAlert(
         dialogStyle: UpgradeDialogStyle.cupertino,
         showIgnore: false, // Disable the "Ignore" button
@@ -172,7 +174,7 @@ class _MyAppState extends State<MyApp> {
       );
     }
 
-    // If no upgrade is available, show the main app screen
+    // If no upgrade is available or alert has already been shown, show the main app screen
     return const DiverseHomeLogin();
   }
 }
