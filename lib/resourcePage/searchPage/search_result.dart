@@ -202,7 +202,6 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
 
   // Function to navigate to the previous page
   void _goToPreviousPage() {
-    print(widget.pagesWithHighlight);
     setState(() {
       index = (index > 0) ? index - 1 : widget.pagesWithHighlight.length - 1;
       currentPage = widget.pagesWithHighlight[index] - 1;

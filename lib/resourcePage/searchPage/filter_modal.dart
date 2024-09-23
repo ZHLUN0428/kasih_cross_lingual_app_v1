@@ -38,6 +38,16 @@ class _FilterModalState extends State<FilterModal> {
       'title': 'HOME_WOUND_CARE_TXT'.tr(),
       'key': 'Wound'
     },
+    {
+      'imagePath': 'assets/backgrounds/phrases.png',
+      'title': 'RES_MAIN_PHRASES'.tr(),
+      'key': 'Phrases'
+    },
+    {
+      'imagePath': 'assets/backgrounds/sentences.png',
+      'title': 'RES_SENTENCE_TXT'.tr(),
+      'key': 'Sentences'
+    },
   ];
 
   @override

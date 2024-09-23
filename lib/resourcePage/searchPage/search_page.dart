@@ -36,8 +36,20 @@ class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<bool> isLoadingNotifier = ValueNotifier<bool>(false);
-  Set<String> selectedFilters = {'Daily', 'Dementia', 'Wound'};
-  Set<String> currentFilters = {'Daily', 'Dementia', 'Wound'};
+  Set<String> selectedFilters = {
+    'Daily',
+    'Dementia',
+    'Wound',
+    'Phrases',
+    'Sentences'
+  };
+  Set<String> currentFilters = {
+    'Daily',
+    'Dementia',
+    'Wound',
+    'Phrases',
+    'Sentences'
+  };
   bool isMicPressed = false;
   String? selectedPdfPath; //Pdf path for viewing pdf
   int? selectedPageIndex;
@@ -278,11 +290,15 @@ class _SearchPageState extends State<SearchPage> {
       currentQuery = query;
       currentFilters = selectedFilters;
     });
+    List<Map<String, String>> searchPhrasesCardResult = [];
+    List<Map<String, String>> searchSentencesCardResult = [];
     FocusScope.of(context).unfocus();
-    List<Map<String, String>> searchPhrasesCardResult =
-        await findPhrasesCard(query);
-    List<Map<String, String>> searchSentencesCardResult =
-        await findSentencesCard(query);
+    if (currentFilters.contains('Phrases')) {
+      searchPhrasesCardResult = await findPhrasesCard(query);
+    }
+    if (currentFilters.contains('Sentences')) {
+      searchSentencesCardResult = await findSentencesCard(query);
+    }
     try {
       // Ensure the PDF files are loaded from assets
       await PDFService.loadPdfs();
@@ -352,7 +368,7 @@ class _SearchPageState extends State<SearchPage> {
         if (searchPhrasesCardResult.isNotEmpty) {
           searchResults.add({
             'title': "RES_MAIN_PHRASES".tr(),
-            'image': "assets/backgrounds/phrase_sentence_background.png",
+            'image': "assets/backgrounds/phrases.png",
             'isPdf': false,
             'item': searchPhrasesCardResult,
             'isPhrases': true,
@@ -361,23 +377,17 @@ class _SearchPageState extends State<SearchPage> {
         if (searchSentencesCardResult.isNotEmpty) {
           searchResults.add({
             'title': "RES_SENTENCE_TXT".tr(),
-            'image': "assets/backgrounds/phrase_sentence_background.png",
+            'image': "assets/backgrounds/sentences.png",
             'isPdf': false,
             'item': searchSentencesCardResult,
             'isPhrases': false,
           });
         }
-        print('(((((((((((((((())))))))))))))))');
-        print(searchSentencesCardResult);
-        print(searchPhrasesCardResult);
-        print(searchResults);
         handleSearchResults(searchResults);
         for (var result in searchResultsCopy) {
           String pdfPath = result['pdfFile'];
           String fileName = result['fileName'];
           result['pages'] = highlightData[fileName];
-          print('Processing file: $fileName, PDF Path: $pdfPath');
-
           if (result['pages'] != null) {
             result['pages'] = await HighlightService.highlightPdf(
               pdfPath, // Path to the original PDF
