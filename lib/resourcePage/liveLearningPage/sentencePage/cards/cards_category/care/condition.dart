@@ -2,8 +2,7 @@ List<Map<String, String>> createCondition() {
   return [
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你流鼻涕嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你流鼻涕嗎.png",
       "zh": "你流鼻涕嗎",
       "en": "Are you having a runny nose?",
       "id": "Apakah Anda pilek?",
@@ -11,18 +10,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2 u7 lau5 phinn7-tsui2--bo5 ",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你流鼻涕嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你發燒了嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你發燒了嗎.png",
       "zh": "你發燒了嗎",
       "en": "Do you have a fever?",
       "id": "Apakah Anda demam?",
@@ -30,18 +28,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2 u7 huat4-sio1--bo5 ",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你發燒了嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你想吐嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你想吐嗎.png",
       "zh": "你想吐嗎",
       "en": "Do you feel like vomiting?",
       "id": "Apakah Anda ingin muntah?",
@@ -49,18 +46,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2 kam2-si7 siunn7-beh4 thoo3 ",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你想吐嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你牙痛嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你牙痛嗎.png",
       "zh": "你牙痛嗎",
       "en": "Do you have a toothache?",
       "id": "Apakah Anda sakit gigi?",
@@ -68,18 +64,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2 tshui3-khi2 thiann3 si7--bo5 ",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你牙痛嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你胃痛嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你胃痛嗎.png",
       "zh": "你胃痛嗎",
       "en": "Is your stomach hurting?",
       "id": "Apakah perut Anda sakit?",
@@ -87,18 +82,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2 ui7 thiann3 si7--bo5",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你胃痛嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/這裡痛嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/這裡痛嗎.png",
       "zh": "這裡痛嗎",
       "en": "Does it hurt here?",
       "id": "Apakah sakit di sini?",
@@ -106,18 +100,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "kam2-si7 tsia1 ti7-thiann3 ",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/這裡痛嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/身體感到疲倦.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/身體感到疲倦.png",
       "zh": "身體感到疲倦",
       "id": "Badan terasa lelah",
       "en": "I feel tired",
@@ -125,18 +118,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "lang5 kam2-kak4 sian7-sian7",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/身體感到疲倦_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/被蚊蟲咬到了嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/被蚊蟲咬到了嗎.png",
       "zh": "被蚊蟲咬到了嗎",
       "id": "Apakah digigit nyamuk",
       "en": "Have you been bitten by a mosquito",
@@ -144,18 +136,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "kam2-si7-hoo7 bang2-thang5 ting3-tioh8",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/被蚊蟲咬到了嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/受傷了嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/受傷了嗎.png",
       "zh": "受傷了嗎",
       "id": "Apakah terluka",
       "en": "Are you hurt",
@@ -163,18 +154,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "kam2-u7 tioh8-siong1--bo5",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/受傷了嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/傷口還在痛嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/傷口還在痛嗎.png",
       "zh": "傷口還在痛嗎",
       "id": "Apakah lukanya masih sakit",
       "en": "Does the wound still hurt",
@@ -182,18 +172,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "khang1-tshui3 koh4 u7 ti7 thiann3--bo5",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/傷口還在痛嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/你還好嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/你還好嗎.png",
       "zh": "你還好嗎",
       "id": "Apakah anda baik-baik saja",
       "en": "Are you alright",
@@ -201,18 +190,17 @@ List<Map<String, String>> createCondition() {
       "tailo": "li2-lang5  kam2-kak4 an2-tsuann2",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你還好嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你還好嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你還好嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你還好嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你還好嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/你還好嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/你還好嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/你還好嗎_tai.wav"
     },
     {
       "category": "condition",
-      "urlImage":
-          "assets/resource/sentences/care/discomfort_condition/不舒服嗎.png",
+      "urlImage": "resource/sentences/care/discomfort_condition/不舒服嗎.png",
       "zh": "不舒服嗎",
       "id": "Apakah anda tidak enak badan",
       "en": "Do you feel unwell",
@@ -220,13 +208,13 @@ List<Map<String, String>> createCondition() {
       "tailo": "kam2-si7 kam2-kak4 bo5-song2-khuai3",
       "hakka": "",
       "zh_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_zh.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_id.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_en.wav",
+          "resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_tai.wav"
+          "resource/sentences_voice_data/care/discomfort_condition/不舒服嗎_tai.wav"
     },
   ];
 }

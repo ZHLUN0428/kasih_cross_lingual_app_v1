@@ -3,7 +3,7 @@ List<Map<String, String>> createActivity() {
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/到公園走走好了.png",
+          "resource/sentences/transportation/outdoor_activities/到公園走走好了.png",
       "zh": "到公園走走好了",
       "en": "Let's go to the park for a stroll",
       "id": "Pergi jalan-jalan ke taman saja",
@@ -11,18 +11,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "lai5-khi3-kong1-hng5 kiann5-kiann5--leh4 ho2--bo5",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/到公園走走好了_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/去哪裡了.png",
+          "resource/sentences/transportation/outdoor_activities/去哪裡了.png",
       "zh": "去哪裡了",
       "en": "Where did you go?",
       "id": "Pergi kemanakah?",
@@ -30,18 +30,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "khi3-to2-ui7--ah4",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/去哪裡了_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/好的我先查地址.png",
+          "resource/sentences/transportation/outdoor_activities/好的我先查地址.png",
       "zh": "好的我先查地址",
       "en": "OK, I'll first check the address",
       "id": "Baik, saya periksa alamat terlebih dahulu",
@@ -49,18 +49,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "ho2, gua2-sing1-tsha5-te7-tsi2",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/好的我先查地址_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/就在附近.png",
+          "resource/sentences/transportation/outdoor_activities/就在附近.png",
       "zh": "就在附近",
       "en": "It's close by",
       "id": "Ada di sekitar sini",
@@ -68,18 +68,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "tioh8 ti7 hu3-kin7",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/就在附近_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/就在附近_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/就在附近_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/就在附近_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/就在附近_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/就在附近_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/就在附近_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/就在附近_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/想出去散步嗎.png",
+          "resource/sentences/transportation/outdoor_activities/想出去散步嗎.png",
       "zh": "想出去散步嗎",
       "en": "Do you want to go out for a walk?",
       "id": "Apakah ingin pergi keluar jalan-jalan?",
@@ -87,18 +87,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "kam2-si7-siunn7-tshut4-khi3 san3-poo7",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/想出去散步嗎_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/我們回家拿.png",
+          "resource/sentences/transportation/outdoor_activities/我們回家拿.png",
       "zh": "我們回家拿",
       "en": "Let's go back home to get it",
       "id": "Kita pulang ke rumah untuk mengambil",
@@ -106,18 +106,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "lan2 tng2--khi3 theh8",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們回家拿_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/我們往後坐一點.png",
+          "resource/sentences/transportation/outdoor_activities/我們往後坐一點.png",
       "zh": "我們往後坐一點",
       "en": "Let's sit further back",
       "id": "Kita duduk ke arah belakang sedikit",
@@ -125,18 +125,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "lan2-tse7 kha2-hau7-bin7 tsit8-sut4-ah4",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們往後坐一點_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/距離很遠嗎.png",
+          "resource/sentences/transportation/outdoor_activities/距離很遠嗎.png",
       "zh": "距離很遠嗎",
       "en": "Is it far away?",
       "id": "Apakah jaraknya sangat jauh?",
@@ -144,18 +144,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "kam2-si7-li1-tsiok4 hng7",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/距離很遠嗎_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/天氣怎麼樣.png",
+          "resource/sentences/transportation/outdoor_activities/天氣怎麼樣.png",
       "zh": "天氣怎麼樣",
       "en": "How's the weather?",
       "id": "Bagaimana cuacanya?",
@@ -163,18 +163,18 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "thinn1-khi3 an2-tsuann2",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/天氣怎麼樣_tai.wav"
     },
     {
       "category": "activity",
       "urlImage":
-          "assets/resource/sentences/transportation/outdoor_activities/我們去海邊吧.png",
+          "resource/sentences/transportation/outdoor_activities/我們去海邊吧.png",
       "zh": "我們去海邊吧",
       "en": "Let's go to the beach.",
       "id": "Mari kita pergi ke pantai.",
@@ -182,13 +182,13 @@ List<Map<String, String>> createActivity() {
       "hakka": "",
       "tailo": "lan2-lai5-khi3 hai2-pinn1-a2",
       "zh_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_zh.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_zh.wav",
       "id_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_id.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_id.wav",
       "en_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_en.wav",
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_en.wav",
       "tai_voice":
-          "assets/resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_tai.wav"
+          "resource/sentences_voice_data/transportation/outdoor_activities/我們去海邊吧_tai.wav"
     }
   ];
 }
