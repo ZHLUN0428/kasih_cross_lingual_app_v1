@@ -132,49 +132,48 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                 child: Container(
                   alignment: Alignment.center,
                   width: double.infinity,
-                  height: contextHeight * 0.05,
+                  height: 50, // Fixed height for consistency
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween, // Ensure even spacing
                     children: <Widget>[
-                      // Left dropdown (using PopupMenuButton)
+                      // Left dropdown
                       Expanded(
-                        child: Container(
-                          height: 50, // Fixed height for both dropdowns
-                          child: Align(
-                            alignment: Alignment.center,
-                            child: PopupMenuButton<String>(
-                              onSelected: (String value) {
-                                setState(() {
-                                  fromLanguage = value;
-                                  widget.audioControl.setfromLanguage(fromLanguage);
-                                });
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center, // Center the text
-                                children: [
-                                  Text(
-                                    languageListMap[widget.audioControl.getFromLanguage()]!,
-                                    style: TextStyle(
-                                      fontSize: 16, // Adjust text size as needed
-                                    ),
+                        child: Center(
+                          child: PopupMenuButton<String>(
+                            onSelected: (String value) {
+                              setState(() {
+                                fromLanguage = value;
+                                widget.audioControl.setfromLanguage(fromLanguage);
+                              });
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center, // Ensures text and icon are vertically centered
+                              children: [
+                                Text(
+                                  languageListMap[widget.audioControl.getFromLanguage()]!,
+                                  style: TextStyle(
+                                    fontSize: 16,
                                   ),
-                                  SizedBox(width: 5), // Add some spacing between the text and the icon
-                                  Icon(Icons.arrow_drop_down),
-                                ],
-                              ),
-                              itemBuilder: (BuildContext context) {
-                                return _buildLanguageSet(); // This ensures a list of PopupMenuItem<String>
-                              },
+                                ),
+                                SizedBox(width: 5),
+                                Icon(Icons.arrow_drop_down),
+                              ],
                             ),
+                            itemBuilder: (BuildContext context) {
+                              return _buildLanguageSet();
+                            },
                           ),
                         ),
                       ),
-                      // Swap icon
-                      SizedBox(
+                      // Swap icon (two-headed arrow)
+                      Padding( // Use padding to fine-tune the vertical alignment
+                        padding: const EdgeInsets.symmetric(vertical: 2.0), // Adjust this to fine-tune vertical alignment
                         child: IconButton(
                           icon: Icon(
                             Icons.compare_arrows_sharp,
                             color: Colors.red[200],
-                            size: 30,
+                            size: 28,  // Adjust the size to make sure it’s visually balanced
                           ),
                           onPressed: () {
                             setState(() {
@@ -187,36 +186,33 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           },
                         ),
                       ),
-                      // Right dropdown (using PopupMenuButton)
+                      // Right dropdown
                       Expanded(
-                        child: Container(
-                          height: 50, // Fixed height for both dropdowns
-                          child: Align(
-                            alignment: Alignment.center,
-                            child: PopupMenuButton<String>(
-                              onSelected: (String value) {
-                                setState(() {
-                                  toLanguage = value;
-                                  widget.audioControl.setToLanguage(toLanguage);
-                                });
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center, // Center the text
-                                children: [
-                                  Text(
-                                    languageListMap[widget.audioControl.getToLanguage()]!,
-                                    style: TextStyle(
-                                      fontSize: 16, // Adjust text size as needed
-                                    ),
+                        child: Center(
+                          child: PopupMenuButton<String>(
+                            onSelected: (String value) {
+                              setState(() {
+                                toLanguage = value;
+                                widget.audioControl.setToLanguage(toLanguage);
+                              });
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center, // Ensure the text and icon are vertically aligned
+                              children: [
+                                Text(
+                                  languageListMap[widget.audioControl.getToLanguage()]!,
+                                  style: TextStyle(
+                                    fontSize: 16,
                                   ),
-                                  SizedBox(width: 5), // Add some spacing between the text and the icon
-                                  Icon(Icons.arrow_drop_down),
-                                ],
-                              ),
-                              itemBuilder: (BuildContext context) {
-                                return _buildLanguageSet(); // This ensures a list of PopupMenuItem<String>
-                              },
+                                ),
+                                SizedBox(width: 5),
+                                Icon(Icons.arrow_drop_down),
+                              ],
                             ),
+                            itemBuilder: (BuildContext context) {
+                              return _buildLanguageSet();
+                            },
                           ),
                         ),
                       ),
@@ -226,7 +222,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
               ),
               //Enter Text here
               Container(
-                // alignment:Alignment.center,
+                alignment:Alignment.center,
                 margin: const EdgeInsets.only(top: 10),
                 width: double.infinity,
                 height: contextHeight * 0.28,
