@@ -63,6 +63,7 @@ void main() async {
       child: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => UpdateAssetsService()),
+          ChangeNotifierProvider(create: (_) => inCardState()),
         ],
         child: MyApp(),
       ),
@@ -80,7 +81,8 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   bool _upgraderInitialized = false;
   bool _upgradeAlertShown = false; // Track if the update dialog has been shown
-  Upgrader? upgrader;  // Nullable Upgrader instance to avoid initialization error
+  Upgrader?
+      upgrader; // Nullable Upgrader instance to avoid initialization error
   @override
   void initState() {
     super.initState();
@@ -171,7 +173,9 @@ class _MyAppState extends State<MyApp> {
     }
 
     // If an upgrade is available and the alert hasn't been shown yet
-    if (upgrader != null && upgrader!.shouldDisplayUpgrade() && !_upgradeAlertShown) {
+    if (upgrader != null &&
+        upgrader!.shouldDisplayUpgrade() &&
+        !_upgradeAlertShown) {
       _upgradeAlertShown = true; // Mark the alert as shown
       return UpgradeAlert(
         dialogStyle: UpgradeDialogStyle.cupertino,
@@ -238,4 +242,14 @@ void errorAlertPopOut() async {
       );
     },
   );
+}
+
+class inCardState extends ChangeNotifier {
+  bool isInCardsLayout = false;
+
+  void setInCardsLayout(bool value) {
+    print("isInCardsLayout is being set to: $value"); // Debugging print
+    isInCardsLayout = value;
+    notifyListeners(); // Ensure listeners are notified
+  }
 }

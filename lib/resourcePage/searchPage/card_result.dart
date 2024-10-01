@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/download_page.dart';
 import 'package:kasih_cross_lingual_app/functions/card_layout.dart';
+import 'package:kasih_cross_lingual_app/functions/card_tutorial.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
@@ -44,7 +45,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => DownloadPage(),
+            builder: (context) => const DownloadPage(),
           ),
         );
       } else {
@@ -84,7 +85,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
         appBar: AppBar(
           backgroundColor: Colors.red,
         ),
-        body: Center(
+        body: const Center(
           child: Text("No matching results found."),
         ),
       );
@@ -92,7 +93,65 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Colors.red,
+        flexibleSpace: Container(
+          margin: EdgeInsets.only(top: contextHeight * 0.02),
+          child: Row(
+            mainAxisAlignment:
+                MainAxisAlignment.end, // Align buttons to the right
+            children: [
+              Expanded(
+                child: Container(
+                  alignment: Alignment.centerLeft,
+                  margin: const EdgeInsets.only(left: 10),
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back_sharp,
+                      color: Colors.white,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+              ),
+              Container(
+                alignment: Alignment.center,
+                child: const Image(
+                  image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  alignment: Alignment.centerRight,
+                  margin: EdgeInsets.only(right: contextHeight * 0.02),
+                  child: Row(
+                    mainAxisAlignment:
+                        MainAxisAlignment.end, // Align buttons to the right
+                    children: [
+                      // Conditionally show the Information button
+                      IconButton(
+                        icon: Icon(
+                          Icons.info,
+                          size: contextWidth * 0.07,
+                          color: Colors.white,
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const TutorialPage()),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

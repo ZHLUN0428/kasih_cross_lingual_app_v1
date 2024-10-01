@@ -22,10 +22,12 @@ class UpdateAssetsService with ChangeNotifier {
   ValueNotifier<bool> assetsIsUpToDate = ValueNotifier<bool>(false);
   bool _isDownloading = false;
   bool _hasAssets = true;
+  bool _isCheckingMetadata = true;
   int updateSize = 0;
   // Public getter to expose _isDownloading
   bool get isDownloading => _isDownloading;
   bool get hasAssets => _hasAssets;
+  bool get isCheckingMetadata => _isCheckingMetadata;
   // Notifier for download progress (0.0 to 1.0)
   ValueNotifier<double> downloadProgress = ValueNotifier<double>(0.0);
 
@@ -52,6 +54,7 @@ class UpdateAssetsService with ChangeNotifier {
         print("\n==================\n");
         assetsIsUpToDate.value = false;
       }
+      _isCheckingMetadata = false;
       notifyListeners();
     } else {
       print('----------------\n');

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/functions/card_layout.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/card_result.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
 import 'card_function.dart';
 import '../../../../../controls/control_page_and_auth.dart';
 import 'package:path/path.dart' as path;
@@ -81,6 +83,12 @@ class _PhrasesState extends State<Phrases> {
     // Stop any audio playing when the widget is disposed
     widget.audioPlayerService.stop();
     super.dispose();
+  }
+
+  @override
+  void deactivate() {
+    Provider.of<inCardState>(context, listen: false).setInCardsLayout(false);
+    super.deactivate();
   }
 
   @override

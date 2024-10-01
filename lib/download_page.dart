@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import 'dart:math';
@@ -64,7 +65,7 @@ class _DownloadPageState extends State<DownloadPage> {
 
     if (!updateAssetsService.isDownloading &&
         updateAssetsService.assetsIsUpToDate.value) {
-      Future.microtask(() => Navigator.of(context).pop());
+      Future.microtask(() => Navigator.of(context).pop(true));
     }
 
     return Scaffold(
@@ -72,156 +73,166 @@ class _DownloadPageState extends State<DownloadPage> {
         backgroundColor: Colors.red,
       ),
       resizeToAvoidBottomInset: true,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: contextHeight * 0.017),
-            CarouselSlider(
-              options: CarouselOptions(
-                autoPlay: true,
-                height: contextHeight * 0.45,
-                enlargeCenterPage: true,
-                viewportFraction: 0.8,
-                autoPlayInterval: const Duration(seconds: 2),
-                autoPlayAnimationDuration: const Duration(milliseconds: 800),
+      body: updateAssetsService.isCheckingMetadata
+          ? const Center(
+              child: SpinKitWanderingCubes(
+                color: Colors.redAccent,
+                size: 50.0,
               ),
-              items: imagePaths.map((imagePath) {
-                return Builder(
-                  builder: (BuildContext context) {
-                    return Image.asset(
-                      imagePath,
-                      fit: BoxFit.contain,
-                      width: double.infinity,
-                    );
-                  },
-                );
-              }).toList(),
-            ),
-            SizedBox(height: contextHeight * 0.017),
-            updateAssetsService.isDownloading
-                ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(height: contextHeight * 0.04),
-                        SizedBox(
-                          width: contextWidth * 0.85,
-                          child: ValueListenableBuilder<double>(
-                            valueListenable:
-                                updateAssetsService.downloadProgress,
-                            builder: (context, value, child) {
-                              return ClipRRect(
-                                borderRadius: BorderRadius.circular(12.0),
-                                child: LinearProgressIndicator(
-                                  value: value,
-                                  valueColor:
-                                      const AlwaysStoppedAnimation<Color>(
-                                          Colors.green),
-                                  minHeight: 12.0,
-                                  backgroundColor: Colors.grey[300],
+            )
+          : SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: contextHeight * 0.017),
+                  CarouselSlider(
+                    options: CarouselOptions(
+                      autoPlay: true,
+                      height: contextHeight * 0.45,
+                      enlargeCenterPage: true,
+                      viewportFraction: 0.8,
+                      autoPlayInterval: const Duration(seconds: 2),
+                      autoPlayAnimationDuration:
+                          const Duration(milliseconds: 800),
+                    ),
+                    items: imagePaths.map((imagePath) {
+                      return Builder(
+                        builder: (BuildContext context) {
+                          return Image.asset(
+                            imagePath,
+                            fit: BoxFit.contain,
+                            width: double.infinity,
+                          );
+                        },
+                      );
+                    }).toList(),
+                  ),
+                  SizedBox(height: contextHeight * 0.017),
+                  updateAssetsService.isDownloading
+                      ? Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(height: contextHeight * 0.04),
+                              SizedBox(
+                                width: contextWidth * 0.85,
+                                child: ValueListenableBuilder<double>(
+                                  valueListenable:
+                                      updateAssetsService.downloadProgress,
+                                  builder: (context, value, child) {
+                                    return ClipRRect(
+                                      borderRadius: BorderRadius.circular(12.0),
+                                      child: LinearProgressIndicator(
+                                        value: value,
+                                        valueColor:
+                                            const AlwaysStoppedAnimation<Color>(
+                                                Colors.green),
+                                        minHeight: 12.0,
+                                        backgroundColor: Colors.grey[300],
+                                      ),
+                                    );
+                                  },
                                 ),
-                              );
-                            },
+                              ),
+                              SizedBox(height: contextHeight * 0.017),
+                              ValueListenableBuilder<double>(
+                                valueListenable:
+                                    updateAssetsService.downloadProgress,
+                                builder: (context, value, child) {
+                                  return Text(
+                                    '${(value * 100).toStringAsFixed(0)}%',
+                                    style: const TextStyle(
+                                      fontSize: 28.0,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.all(32.0),
+                          child: Text(
+                            bodyMessage,
+                            style: const TextStyle(fontSize: 18.0),
                           ),
                         ),
-                        SizedBox(height: contextHeight * 0.017),
-                        ValueListenableBuilder<double>(
-                          valueListenable: updateAssetsService.downloadProgress,
-                          builder: (context, value, child) {
-                            return Text(
-                              '${(value * 100).toStringAsFixed(0)}%',
-                              style: const TextStyle(
-                                fontSize: 28.0,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.all(32.0),
-                    child: Text(
-                      bodyMessage,
-                      style: const TextStyle(fontSize: 18.0),
-                    ),
-                  ),
 
-            // Spacer(),
-            SizedBox(height: contextHeight * 0.005),
-            // Buttons Section
-            updateAssetsService.isDownloading
-                ? Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Text(
-                      randomDownloadingSentence,
-                      style: const TextStyle(fontSize: 22.0),
-                    ),
-                  )
-                : Column(
-                    children: [
-                      SizedBox(height: contextHeight * 0.03),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Material(
-                            borderRadius: BorderRadius.circular(8.0),
-                            elevation: 6.0,
-                            shadowColor: Colors.black,
-                            child: Container(
-                              width: 150,
-                              height: 60,
-                              decoration: BoxDecoration(
-                                color: Colors.grey[400],
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              child: TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: Text(
-                                  'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),
-                                  style: const TextStyle(
-                                    color: Colors.black87,
-                                    fontSize: 20.0,
+                  // Spacer(),
+                  SizedBox(height: contextHeight * 0.005),
+                  // Buttons Section
+                  updateAssetsService.isDownloading
+                      ? Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Text(
+                            randomDownloadingSentence,
+                            style: const TextStyle(fontSize: 22.0),
+                          ),
+                        )
+                      : Column(
+                          children: [
+                            SizedBox(height: contextHeight * 0.03),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                Material(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  elevation: 6.0,
+                                  shadowColor: Colors.black,
+                                  child: Container(
+                                    width: 150,
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[400],
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                    child: TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Text(
+                                        'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),
+                                        style: const TextStyle(
+                                          color: Colors.black87,
+                                          fontSize: 20.0,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                          ),
-                          Material(
-                            borderRadius: BorderRadius.circular(8.0),
-                            elevation: 6.0,
-                            shadowColor: Colors.black,
-                            child: Container(
-                              width: 150,
-                              height: 60,
-                              decoration: BoxDecoration(
-                                color: Colors.green,
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              child: TextButton(
-                                onPressed: () {
-                                  updateAssetsService.downloadAndUpdateAssets();
-                                },
-                                child: Text(
-                                  'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20.0,
+                                Material(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  elevation: 6.0,
+                                  shadowColor: Colors.black,
+                                  child: Container(
+                                    width: 150,
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                      color: Colors.green,
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                    child: TextButton(
+                                      onPressed: () {
+                                        updateAssetsService
+                                            .downloadAndUpdateAssets();
+                                      },
+                                      child: Text(
+                                        'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 20.0,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-          ],
-        ),
-      ),
+                              ],
+                            )
+                          ],
+                        ),
+                ],
+              ),
+            ),
     );
   }
 }
