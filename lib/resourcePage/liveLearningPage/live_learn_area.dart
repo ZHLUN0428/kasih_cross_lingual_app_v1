@@ -27,6 +27,46 @@ class _ResourcePageState extends State<LiveLearnArea> {
     //buildListItem(String title, Color color, String imagePath,
     //Function()? onTap, double textScale)
     // 改成用這邊新增
+    Future<void> _navigateToDownloadAndThen(Widget targetPage) async {
+      bool downloadSuccess = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => DownloadPage(),
+        ),
+      );
+
+      if (downloadSuccess && updateAssetsService.assetsIsUpToDate.value) {
+        widget.currentPage.pagePush(context.widget, targetPage);
+      }
+    }
+
+    void _navigateToUsefulPhrases() async {
+      if (!updateAssetsService.assetsIsUpToDate.value) {
+        await _navigateToDownloadAndThen(
+          UsefulPhrases(currentPage: widget.currentPage),
+        );
+      } else {
+        widget.currentPage.pagePush(
+          context.widget,
+          UsefulPhrases(currentPage: widget.currentPage),
+        );
+      }
+    }
+
+    void _navigateToSentences() async {
+      if (!updateAssetsService.assetsIsUpToDate.value ||
+          updateAssetsService.isCheckingMetadata) {
+        await _navigateToDownloadAndThen(
+          Sentences(currentPage: widget.currentPage),
+        );
+      } else {
+        widget.currentPage.pagePush(
+          context.widget,
+          Sentences(currentPage: widget.currentPage),
+        );
+      }
+    }
+
     List<List<dynamic>> cardItems = [
       [
         "RES_MAIN_CARE".tr(),
@@ -45,20 +85,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
-          // 點擊卡片時，導航到目標頁面
-          if (!updateAssetsService.assetsIsUpToDate.value) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => DownloadPage(),
-              ),
-            );
-          } else {
-            widget.currentPage.pagePush(
-              context.widget,
-              UsefulPhrases(currentPage: widget.currentPage),
-            );
-          }
+          _navigateToUsefulPhrases();
         }
       ],
       [
@@ -66,20 +93,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
-          // 點擊卡片時，導航到目標頁面
-          if (!updateAssetsService.assetsIsUpToDate.value) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => DownloadPage(),
-              ),
-            );
-          } else {
-            widget.currentPage.pagePush(
-              context.widget,
-              Sentences(currentPage: widget.currentPage),
-            );
-          }
+          _navigateToSentences();
         }
       ],
     ];

@@ -5,6 +5,8 @@ import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/download_page.dart';
+import 'package:kasih_cross_lingual_app/functions/card_tutorial.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
@@ -332,44 +334,78 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                           //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
                           ),
                       Expanded(
-                          child: (currentPage.getCurrentPage() == 1 ||
-                                  currentPage.getCurrentPage() == 2)
-                              ? (Container(
-                                  alignment: Alignment.centerRight,
-                                  margin: EdgeInsets.only(
-                                      right: contextHeight * 0.02),
-                                  child: IconButton(
-                                    icon: (currentPage.getCurrentPage() == 1
-                                        ? Icon(
-                                            Icons.star,
-                                            size: contextWidth * 0.07,
-                                            color: Colors.white,
-                                          )
-                                        : Icon(
-                                            Icons.search,
-                                            size: contextWidth * 0.07,
-                                            color: Colors.white,
-                                          )),
-                                    onPressed: () {
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                          builder: (context) {
-                                            return (currentPage
-                                                        .getCurrentPage() ==
-                                                    1
-                                                ? FavoritePage(
-                                                    translationControl:
-                                                        translationControl,
-                                                  )
-                                                : SearchPage(
-                                                    currentPage: currentPage));
-                                          },
-                                        ),
-                                      ).then((value) => {setState(() {})});
-                                    },
-                                  ),
-                                ))
-                              : const SizedBox())
+                        child: (currentPage.getCurrentPage() == 1 ||
+                                currentPage.getCurrentPage() == 2)
+                            ? Container(
+                                alignment: Alignment.centerRight,
+                                margin: EdgeInsets.only(
+                                    right: contextHeight * 0.02),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment
+                                      .end, // Align buttons to the right
+                                  children: [
+                                    // Conditionally show the Information button
+                                    Consumer2<inCardState, UpdateAssetsService>(
+                                      builder: (context, cardState,
+                                          assetService, child) {
+                                        return cardState.isInCardsLayout &&
+                                                assetService
+                                                    .assetsIsUpToDate.value
+                                            ? IconButton(
+                                                icon: Icon(
+                                                  Icons.info,
+                                                  size: contextWidth * 0.07,
+                                                  color: Colors.white,
+                                                ),
+                                                onPressed: () {
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            TutorialPage()),
+                                                  );
+                                                },
+                                              )
+                                            : const SizedBox();
+                                      },
+                                    ),
+                                    // Star/Search icon
+                                    IconButton(
+                                      icon: (currentPage.getCurrentPage() == 1
+                                          ? Icon(
+                                              Icons.star,
+                                              size: contextWidth * 0.07,
+                                              color: Colors.white,
+                                            )
+                                          : Icon(
+                                              Icons.search,
+                                              size: contextWidth * 0.07,
+                                              color: Colors.white,
+                                            )),
+                                      onPressed: () {
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                            builder: (context) {
+                                              return (currentPage
+                                                          .getCurrentPage() ==
+                                                      1
+                                                  ? FavoritePage(
+                                                      translationControl:
+                                                          translationControl,
+                                                    )
+                                                  : SearchPage(
+                                                      currentPage:
+                                                          currentPage));
+                                            },
+                                          ),
+                                        ).then((value) => {setState(() {})});
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : const SizedBox(),
+                      )
                     ],
                   )),
             ),

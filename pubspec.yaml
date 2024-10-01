@@ -95,6 +95,7 @@ dependencies:
   archive: ^3.6.1
   flutter_spinkit: ^5.2.1
   infinite_carousel: ^1.1.1
+  showcaseview: ^2.0.0
 
 flutter_launcher_icons:
   android: "launcher_icon"
