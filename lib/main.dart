@@ -2,6 +2,7 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
+import 'package:toastification/toastification.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart'; //頁面多語言
@@ -153,16 +154,18 @@ class _MyAppState extends State<MyApp> {
       systemNavigationBarColor: Colors.transparent,
     ));
 
-    return MaterialApp(
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: Colors.red,
-        primarySwatch: Colors.red,
+    return ToastificationWrapper(
+      child: MaterialApp(
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          primaryColor: Colors.red,
+          primarySwatch: Colors.red,
+        ),
+        home: _buildHome(), // Call a method to build the correct home widget
       ),
-      home: _buildHome(), // Call a method to build the correct home widget
     );
   }
 

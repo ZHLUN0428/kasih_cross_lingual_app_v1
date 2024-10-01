@@ -262,12 +262,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
               isRecord = false;
 
               List<String> value = await audioController
-                  .recognitionCurrentString(translationControl);
+                  .recognitionCurrentString(translationControl, context,
+                      screenHeight: screenHeight);
 
-              if (value[0].isEmpty) {
-                translationControl.setCurrentInput("Empty, please try again");
-                translationControl.setCurrentTranslation("");
-                refresh();
+              if (value[0].isEmpty || value[0] == '<{silent}>') {
                 return;
               }
 
@@ -278,7 +276,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                 targetLanguage: value[3],
               );
               translationControl.append(transLog);
-              currentPage.sendAnalyticTranslation(
+              await currentPage.sendAnalyticTranslation(
                   "${audioController.origin}2${audioController.trans}");
               refresh();
             }

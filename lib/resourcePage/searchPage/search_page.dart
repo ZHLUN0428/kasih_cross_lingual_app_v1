@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -197,8 +196,8 @@ class _SearchPageState extends State<SearchPage> {
       audioController.setToLanguage(_currentLanguageSelection);
 
       List<String> value = await audioController
-          .recognitionCurrentString(translationControl, noTts: true);
-      if (value[0].isNotEmpty) {
+          .recognitionCurrentString(translationControl, context, noTts: true);
+      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
         setState(() {
           searchController.text = value[0].toLowerCase();
         });
@@ -208,7 +207,11 @@ class _SearchPageState extends State<SearchPage> {
         showResults = true;
         // Check if search results are empty and show an alert
       } else {
-        _showEmptyResultAlert();
+        // _showEmptyResultAlert();
+        setState(() {
+          isLoadingNotifier.value = false;
+        });
+        return;
       }
 
       isLoadingNotifier.value = false; // Set loading state to false when done
@@ -223,7 +226,7 @@ class _SearchPageState extends State<SearchPage> {
           backgroundColor: Colors.red[50], // Light reddish background color
           title: Text(
             'RES_SEARCH_STT_FAIL_TITLE'.tr(),
-            style: TextStyle(color: Colors.red), // Reddish title text
+            style: const TextStyle(color: Colors.red), // Reddish title text
           ),
           content: Scrollbar(
             child: SingleChildScrollView(

@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:toastification/toastification.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:record/record.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
@@ -42,7 +43,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
   int recordNumber = 0;
   int selectedLanguageIndex = 0;
   final TranslationRecordControl translationControl =
-  TranslationRecordControl();
+      TranslationRecordControl();
 
   void _toggleMic() async {
     setState(() {
@@ -88,7 +89,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
 
       await record.stop();
       var fileBytes =
-      await File(audioController.getCurrentAudioPath()).readAsBytes();
+          await File(audioController.getCurrentAudioPath()).readAsBytes();
       audioController.setBase64String(base64Encode(fileBytes));
       isRecord = false;
 
@@ -96,8 +97,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
       audioController.setToLanguage(languageIndex[selectedLanguageIndex]);
 
       List<String> value = await audioController
-          .recognitionCurrentString(translationControl, noTts: true);
-      if (value[0].isNotEmpty) {
+          .recognitionCurrentString(translationControl, context, noTts: true);
+      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
         setState(() {
           textEditingController.text = value[0].toLowerCase();
           inputSongName = textEditingController.text;
@@ -224,10 +225,10 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
           );
           break;
 
-      // 你可以根据需要继续添加其他语言的case
+        // 你可以根据需要继续添加其他语言的case
 
         default:
-        // 如果没有匹配的语言，添加一个默认的小部件或留空
+          // 如果没有匹配的语言，添加一个默认的小部件或留空
           rowChildren.add(Container());
           break;
       }
@@ -273,7 +274,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                   child: CircleAvatar(
                     radius: 79,
                     foregroundImage:
-                    AssetImage('assets/backgrounds/Song_Logo_1.png'),
+                        AssetImage('assets/backgrounds/Song_Logo_1.png'),
                   ),
                 ),
               ),
@@ -324,9 +325,11 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             FocusManager.instance.primaryFocus?.unfocus();
                             inputSongName = value;
                             if (currentLanguage.tr() == "RES_INDONESIAN".tr()) {
-                              songDetails = await getSimilarIndSong(inputSongName, currentLanguage);
+                              songDetails = await getSimilarIndSong(
+                                  inputSongName, currentLanguage);
                             } else {
-                              songDetails = await getSongName(inputSongName, currentLanguage);
+                              songDetails = await getSongName(
+                                  inputSongName, currentLanguage);
                             }
                             setState(() {});
                           },
@@ -334,21 +337,29 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                       ),
                     ),
                   ),
-
                   SizedBox(width: MediaQuery.of(context).size.width * 0.01),
                   AvatarGlow(
-                    endRadius: 40.0, // The glow radius, adjust this to control the glow size
+                    endRadius:
+                        40.0, // The glow radius, adjust this to control the glow size
                     glowColor: Colors.red, // Set the glow color
-                    animate: isMicPressed,  // Enable glow only when the mic is pressed
-                    duration: const Duration(milliseconds: 1000), // Animation speed
+                    animate:
+                        isMicPressed, // Enable glow only when the mic is pressed
+                    duration:
+                        const Duration(milliseconds: 1000), // Animation speed
                     repeat: true, // Keep repeating the glow
-                    repeatPauseDuration: const Duration(milliseconds: 100), // Pause between glow cycles
+                    repeatPauseDuration: const Duration(
+                        milliseconds: 100), // Pause between glow cycles
                     showTwoGlows: true, // Two-layered glow effect
                     child: ElevatedButton(
                       onPressed: _toggleMic,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: isMicPressed ? Colors.white : Colors.red, // Dynamically set background color
-                        padding: EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0), // Ensure original button size and padding
+                        backgroundColor: isMicPressed
+                            ? Colors.white
+                            : Colors.red, // Dynamically set background color
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 14.0,
+                            vertical:
+                                10.0), // Ensure original button size and padding
                       ),
                       child: Icon(
                         Icons.mic_rounded,
@@ -362,7 +373,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
               ),
               Padding(
                 padding:
-                const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
+                    const EdgeInsets.symmetric(vertical: 2, horizontal: 20.0),
                 child: Row(
                   children: getRecommendSongName(currentLanguage),
                 ),
@@ -405,7 +416,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                             style: const TextStyle(color: Colors.white),
                           ),
                           trailing: Image.asset(
-                                () {
+                            () {
                               if (song['language'] == "台") {
                                 return 'assets/backgrounds/Song_Background_1.png';
                               } else if (song['language'] == "國") {
