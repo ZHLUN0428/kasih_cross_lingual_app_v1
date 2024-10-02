@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
+import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:record/record.dart';
@@ -507,7 +509,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 'song_name': songName,
                 'language_code': language,
               }))
-          .timeout(const Duration(seconds: 3), onTimeout: () {
+          .timeout(const Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
         return http.Response("Request Time Out", 404);
       });
       setState(() {
@@ -530,26 +532,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
       }
     } catch (e) {
       print('请求错误: $e');
-      showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            backgroundColor: Colors.red[50],
-            title: Text('RES_SEARCH_STT_FAIL_TITLE'.tr(),
-                style: const TextStyle(color: Colors.red)),
-            content: Text('STT_TIMEOUT'.tr(),
-                style: const TextStyle(color: Colors.red)),
-            actions: <Widget>[
-              TextButton(
-                child: const Text('OK', style: TextStyle(color: Colors.red)),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-            ],
-          );
-        },
-      );
+      // ignore: use_build_context_synchronously
+      ServerTimeoutDialog.showTimeoutDialog(context);
       return [];
     }
   }

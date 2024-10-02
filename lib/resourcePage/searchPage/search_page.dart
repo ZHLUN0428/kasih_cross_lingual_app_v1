@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
@@ -13,6 +14,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_ser
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
+import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import '../../controls/control_page_and_auth.dart';
@@ -308,14 +310,18 @@ class _SearchPageState extends State<SearchPage> {
 
       const String backendUrl =
           'http://140.116.245.149:8862/get_highlight_info';
-      final response = await http.post(
+      final response = await http
+          .post(
         Uri.parse(backendUrl),
         headers: {
           'Content-Type': 'application/json',
         },
         body: json.encode(
             {'keyword': query, 'selected_pdf': currentFilters.toList()}),
-      );
+      )
+          .timeout(const Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
+        return http.Response("Request Time Out", 404);
+      });
 
       if (response.statusCode == 200) {
         currentQuery = query;
@@ -403,7 +409,8 @@ class _SearchPageState extends State<SearchPage> {
           }
         }
       } else {
-        SearchService.showResult(context, 'RES_SEARCH'.tr());
+        // ignore: use_build_context_synchronously
+        ServerTimeoutDialog.showTimeoutDialog(context);
       }
     } catch (e) {
       print("Error during search: $e");

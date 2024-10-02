@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'translate.dart';
 import 'server.dart';
 
@@ -44,7 +45,7 @@ Future<List<String>> speech2text(String base64String, String origin,
       "source": "kasih",
     }),
   )
-      .timeout(const Duration(seconds: 20), onTimeout: () {
+      .timeout(const Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
     return http.Response("Request Time Out", 404);
   });
 
@@ -59,26 +60,7 @@ Future<List<String>> speech2text(String base64String, String origin,
   } else {
     // Show error dialog
     // ignore: use_build_context_synchronously
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Colors.red[50],
-          title: Text('RES_SEARCH_STT_FAIL_TITLE'.tr(),
-              style: const TextStyle(color: Colors.red)),
-          content: Text('STT_TIMEOUT'.tr(),
-              style: const TextStyle(color: Colors.red)),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('OK', style: TextStyle(color: Colors.red)),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
+    ServerTimeoutDialog.showTimeoutDialog(context);
     throw Exception('Failed to request server.');
   }
 }
