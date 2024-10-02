@@ -498,8 +498,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     } else {
       language = '';
     }
-
-    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
+    final url = Uri.parse(MUSIC_SEARCH_SERVER);
     await Future.delayed(const Duration(milliseconds: 1000));
     try {
       final response = await http
@@ -533,7 +532,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     } catch (e) {
       print('请求错误: $e');
       // ignore: use_build_context_synchronously
-      ServerTimeoutDialog.showTimeoutDialog(context);
+      ServerTimeoutDialog.showTimeoutDialog(context, 'music');
       return [];
     }
   }

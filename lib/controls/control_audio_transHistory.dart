@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/functions/toast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:toastification/toastification.dart';
@@ -135,8 +136,19 @@ class TranslationRecordControl {
     return translationHistory.length;
   }
 
-  void play(int index) async {
+  void play(int index, BuildContext context) async {
     final audioPlayer = AudioPlayer();
+    if (translationHistory[index].audioPath == 'None') {
+      showCustomToast(
+          context: context,
+          title: '',
+          body: 'TRANS_AUDIO_NOT_FOUND'.tr(),
+          type: ToastificationType.warning,
+          alignment: Alignment.bottomCenter,
+          icon: const Icon(Icons.warning, color: Colors.white),
+          duration: const Duration(seconds: 2),
+          backgroundColor: Colors.red[400]);
+    }
     if (Platform.isIOS) {
       audioPlayer.play(DeviceFileSource(translationHistory[index].audioPath));
     } else if (Platform.isAndroid) {
@@ -266,33 +278,20 @@ class AudioPlayRecordController {
       recordControl.setCurrentInput(beforeTranslatedString);
       recordControl.setCurrentTranslation(afterTranslatedString);
     } else {
-      Toastification().show(
-        alignment: Alignment.bottomCenter,
-        autoCloseDuration: const Duration(seconds: 2),
-        showProgressBar: false,
-        type: ToastificationType.warning,
-        backgroundColor: Colors.red[400],
-        borderRadius: BorderRadius.circular(12),
-        margin:
-            EdgeInsets.symmetric(horizontal: 20, vertical: screenHeight * 0.15),
-        padding: const EdgeInsets.all(8),
-        description: Text(
-          'TRANS_SILENT'.tr(),
-          style: const TextStyle(fontSize: 18),
-        ),
-        icon: const Icon(Icons.warning, color: Colors.white),
-        showIcon: true,
-        closeButtonShowType: CloseButtonShowType.always,
-        animationDuration: const Duration(milliseconds: 300),
-        dragToClose: true,
-        dismissDirection: DismissDirection.horizontal,
-        closeOnClick: true,
-        applyBlurEffect: false,
-      );
+      // ignore: use_build_context_synchronously
+      showCustomToast(
+          context: context,
+          title: '',
+          body: 'TRANS_SILENT'.tr(),
+          type: ToastificationType.warning,
+          alignment: Alignment.bottomCenter,
+          icon: const Icon(Icons.warning, color: Colors.white),
+          duration: const Duration(seconds: 2),
+          backgroundColor: Colors.red[400]);
     }
     refresh();
     // 翻譯完成之後立刻拿去合成
-    if (!noTts) {
+    if (!noTts && beforeTranslatedString != '<{silent}>') {
       final Text2Speech tts = Text2Speech();
       await tts.connect(afterTranslatedString, trans, context).then((value) {
         currentTranslatedAudioPath = value;

@@ -421,7 +421,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                             ),
                                             onTap: () {
                                               widget.translationControl
-                                                  .play(reverseIndex);
+                                                  .play(reverseIndex, context);
                                             },
                                             splashColor: Colors.pink[50],
                                             child: Icon(

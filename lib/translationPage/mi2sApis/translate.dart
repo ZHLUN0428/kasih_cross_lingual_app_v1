@@ -82,7 +82,7 @@ Future<String> translate(String translation_text, String orgin, String trans,
     print(response.statusCode.toString());
     print('Response body: ${response.body}');
     // ignore: use_build_context_synchronously
-    ServerTimeoutDialog.showTimeoutDialog(context);
+    ServerTimeoutDialog.showTimeoutDialog(context, 'translate');
     throw Exception('Failed to request server.');
   }
 }

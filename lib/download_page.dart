@@ -70,7 +70,7 @@ class _DownloadPageState extends State<DownloadPage> {
       Navigator.of(context).pop(true);
       if (updateAssetsService.serverError) {
         Future.delayed(Duration.zero, () {
-          ServerTimeoutDialog.showTimeoutDialog(context);
+          ServerTimeoutDialog.showTimeoutDialog(context, 'download');
         });
       }
     }

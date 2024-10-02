@@ -308,8 +308,7 @@ class _SearchPageState extends State<SearchPage> {
       // Ensure the PDF files are loaded from assets
       await PDFService.loadPdfs();
 
-      const String backendUrl =
-          'http://140.116.245.149:8862/get_highlight_info';
+      const String backendUrl = PDF_SEARCH_SERVER;
       final response = await http
           .post(
         Uri.parse(backendUrl),
@@ -410,7 +409,7 @@ class _SearchPageState extends State<SearchPage> {
         }
       } else {
         // ignore: use_build_context_synchronously
-        ServerTimeoutDialog.showTimeoutDialog(context);
+        ServerTimeoutDialog.showTimeoutDialog(context, 'pdf');
       }
     } catch (e) {
       print("Error during search: $e");

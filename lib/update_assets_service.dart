@@ -5,11 +5,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:archive/archive.dart';
+import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path/path.dart' as path;
 import 'package:flutter/foundation.dart';
-import 'package:toastification/toastification.dart'; // For ValueNotifier
 
 class UpdateAssetsService with ChangeNotifier {
   // Singleton pattern (optional)
@@ -41,7 +41,7 @@ class UpdateAssetsService with ChangeNotifier {
     print("=========\nChecking Metadata\n===========");
     final response = await http
         .post(
-      Uri.parse('http://140.116.245.149:8863/check-metadata'),
+      Uri.parse('$ASSET_SERVER/check-metadata'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(await loadClientMetadata()),
     )
@@ -166,7 +166,7 @@ class UpdateAssetsService with ChangeNotifier {
       // Start the download
       try {
         await dio.download(
-          'http://140.116.245.149:8863/download-updates',
+          '$ASSET_SERVER/download-updates',
           zipPath,
           data: jsonEncode(await loadClientMetadata()), // Sending POST data
           options: Options(
@@ -183,6 +183,7 @@ class UpdateAssetsService with ChangeNotifier {
           },
         );
       } on DioException catch (e) {
+        debugPrint(e.toString());
         _isDownloading = false;
         downloadProgress.value = 0.0;
         notifyListeners();
@@ -273,8 +274,7 @@ class UpdateAssetsService with ChangeNotifier {
 
   Future<Map<String, dynamic>> fetchServerMetadata() async {
     try {
-      final response =
-          await http.get(Uri.parse('http://140.116.245.149:8863/metadata'));
+      final response = await http.get(Uri.parse('$ASSET_SERVER/metadata'));
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
       } else {

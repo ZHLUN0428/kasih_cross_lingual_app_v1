@@ -43,7 +43,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
 
     void _navigateToUsefulPhrases() async {
       if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
-        ServerTimeoutDialog.showTimeoutDialog(context);
+        ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
         return;
       }
       if (!updateAssetsService.assetsIsUpToDate.value) {
@@ -60,7 +60,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
 
     void _navigateToSentences() async {
       if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
-        ServerTimeoutDialog.showTimeoutDialog(context);
+        ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
         return;
       }
       if (!updateAssetsService.assetsIsUpToDate.value ||
