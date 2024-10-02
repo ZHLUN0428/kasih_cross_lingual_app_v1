@@ -1,11 +1,13 @@
 // ignore_for_file: non_constant_identifier_names, avoid_print
 
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'server.dart';
 
-Future<String> translate(
-    String translation_text, String orgin, String trans) async {
+Future<String> translate(String translation_text, String orgin, String trans,
+    BuildContext context) async {
   var model = 'zh2id_kevin';
   if (orgin == "zh") {
     if (trans == "en") {
@@ -59,24 +61,28 @@ Future<String> translate(
     }
   }
 
-  final response = await http.post(
+  final response = await http
+      .post(
     Uri.parse(TRANS_SERVER),
     headers: <String, String>{
       'Content-Type': 'application/json',
     },
     body: jsonEncode(
         <String, String>{"translation_text": translation_text, "model": model}),
-  );
+  )
+      .timeout(const Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
+    return http.Response("Request Time Out", 404);
+  });
 
   if (response.statusCode == 200) {
-    print("wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww");
     var trans_response = jsonDecode(response.body);
     print(trans_response['after_translation']);
     return trans_response['after_translation'];
   } else {
-    print("ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
     print(response.statusCode.toString());
     print('Response body: ${response.body}');
+    // ignore: use_build_context_synchronously
+    ServerTimeoutDialog.showTimeoutDialog(context);
     throw Exception('Failed to request server.');
   }
 }

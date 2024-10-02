@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
@@ -52,7 +51,8 @@ Future<List<String>> speech2text(String base64String, String origin,
   if (response.statusCode == 200) {
     var textResponse = response.body.toString();
     var translationText = textResponse.trim();
-    var transResult = await translate(translationText, origin, trans);
+    // ignore: use_build_context_synchronously
+    var transResult = await translate(translationText, origin, trans, context);
     List<String> results = []; // result[0]:辨識結果 ; result[1]:翻譯結果
     results.add(translationText.toString());
     results.add(transResult.toString());
