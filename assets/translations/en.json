@@ -54,6 +54,8 @@
   "HOME_DOWNLOAD_ASSETS_DOWNLOADING_MESSAGE3": "Nearly completed, thank you for your patience!",
   "HOME_DOWNLOAD_ASSETS_DOWNLOADING_MESSAGE4": "Accelerating download, you will get the card feature soon!",
   "HOME_DOWNLOAD_ASSETS_DOWNLOAD_SIZE": "Download Size",
+  "HOME_DOWNLAOD_FAIL": "Download Failed",
+  "HOME_DOWNLAOD_BODY": "Disconnected From Server",
   "TRANS_LANGUAGE_IDN": "Indonesian",
   "TRANS_LANGUAGE_TAI": "Taiwanese",
   "TRANS_LANGUAGE_ZH": "Chinese",

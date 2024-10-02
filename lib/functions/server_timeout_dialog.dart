@@ -18,9 +18,9 @@ class ServerTimeoutDialog {
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text(
-                'OK',
-                style: TextStyle(color: Colors.red),
+              child: Text(
+                'ALERT_ACCEPT'.tr(),
+                style: const TextStyle(color: Colors.red),
               ),
               onPressed: () {
                 Navigator.of(context).pop();

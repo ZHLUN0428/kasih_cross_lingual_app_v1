@@ -54,6 +54,8 @@
   "HOME_DOWNLOAD_ASSETS_DOWNLOADING_MESSAGE2": "Pengunduhan sedang berlangsung, harap sabar menunggu...",
   "HOME_DOWNLOAD_ASSETS_DOWNLOADING_MESSAGE3": "Hampir selesai, terima kasih atas kesabaran Anda!",
   "HOME_DOWNLOAD_ASSETS_DOWNLOADING_MESSAGE4": "Mempercepat pengunduhan, kamu akan segera mendapatkan fitur kartu!",
+  "HOME_DOWNLAOD_FAIL": "Gagal Mengunduh",
+  "HOME_DOWNLAOD_BODY": "Koneksi Terputus dari Server",
   "TRANS_LANGUAGE_IDN": "Indonesia",
   "TRANS_LANGUAGE_TAI": "Taiwan",
   "TRANS_LANGUAGE_ZH": "Mandarin",

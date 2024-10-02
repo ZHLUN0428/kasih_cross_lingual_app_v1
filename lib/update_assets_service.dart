@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:archive/archive.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path/path.dart' as path;
-import 'package:flutter/foundation.dart'; // For ValueNotifier
+import 'package:flutter/foundation.dart';
+import 'package:toastification/toastification.dart'; // For ValueNotifier
 
 class UpdateAssetsService with ChangeNotifier {
   // Singleton pattern (optional)
@@ -21,11 +24,13 @@ class UpdateAssetsService with ChangeNotifier {
   // Variables to store the update status
   ValueNotifier<bool> assetsIsUpToDate = ValueNotifier<bool>(false);
   bool _isDownloading = false;
-  bool _hasAssets = true;
+  bool _hasAssets = false;
   bool _isCheckingMetadata = true;
   int updateSize = 0;
+  bool _serverError = false;
   // Public getter to expose _isDownloading
   bool get isDownloading => _isDownloading;
+  bool get serverError => _serverError;
   bool get hasAssets => _hasAssets;
   bool get isCheckingMetadata => _isCheckingMetadata;
   // Notifier for download progress (0.0 to 1.0)
@@ -34,13 +39,21 @@ class UpdateAssetsService with ChangeNotifier {
   // Method to compare metadata and update the assetsIsUpToDate flag
   Future<void> compareMetadata() async {
     print("=========\nChecking Metadata\n===========");
-    final response = await http.post(
+    final response = await http
+        .post(
       Uri.parse('http://140.116.245.149:8863/check-metadata'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(await loadClientMetadata()),
-    );
+    )
+        .timeout(Duration(seconds: 15), onTimeout: () {
+      _isCheckingMetadata = false;
+      _serverError = true;
+      notifyListeners();
+      return http.Response("Request Time Out", 404);
+    });
 
     if (response.statusCode == 200) {
+      _serverError = false;
       final result = jsonDecode(response.body);
       if (result['is_up_to_date'] == true) {
         print("==================\nAssets are Up To Date");
@@ -58,8 +71,10 @@ class UpdateAssetsService with ChangeNotifier {
       notifyListeners();
     } else {
       print('----------------\n');
+      _serverError = true;
       // Handle error response
       print('Error: ${response.statusCode}');
+      notifyListeners();
     }
   }
 
@@ -70,6 +85,7 @@ class UpdateAssetsService with ChangeNotifier {
       String? metadataString = prefs.getString('client_metadata');
 
       if (metadataString != null) {
+        _hasAssets = true;
         // Metadata exists, parse and return it
         return jsonDecode(metadataString);
       } else {
@@ -125,7 +141,7 @@ class UpdateAssetsService with ChangeNotifier {
   }
 
   // Method to download and update assets
-  Future<bool> downloadAndUpdateAssets() async {
+  Future<bool> downloadAndUpdateAssets(context) async {
     if (_isDownloading) {
       print('Download already in progress.');
       return false;
@@ -148,22 +164,56 @@ class UpdateAssetsService with ChangeNotifier {
       print("\n++++++++++++++");
 
       // Start the download
-      await dio.download(
-        'http://140.116.245.149:8863/download-updates',
-        zipPath,
-        data: jsonEncode(await loadClientMetadata()), // Sending POST data
-        options: Options(
-          headers: {'Content-Type': 'application/json'},
-          method: 'POST',
-        ),
-        onReceiveProgress: (received, total) {
-          if (total != -1) {
-            double progress = received / total;
-            downloadProgress.value = progress;
-            print('Download progress: ${(progress * 100).toStringAsFixed(0)}%');
-          }
-        },
-      );
+      try {
+        await dio.download(
+          'http://140.116.245.149:8863/download-updates',
+          zipPath,
+          data: jsonEncode(await loadClientMetadata()), // Sending POST data
+          options: Options(
+            headers: {'Content-Type': 'application/json'},
+            method: 'POST',
+          ),
+          onReceiveProgress: (received, total) {
+            if (total != -1) {
+              double progress = received / total;
+              downloadProgress.value = progress;
+              print(
+                  'Download progress: ${(progress * 100).toStringAsFixed(0)}%');
+            }
+          },
+        );
+      } on DioException catch (e) {
+        _isDownloading = false;
+        downloadProgress.value = 0.0;
+        notifyListeners();
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              backgroundColor: Colors.red[50], // Light red background
+              title: Text(
+                'HOME_DOWNLAOD_FAIL'.tr(),
+                style: const TextStyle(color: Colors.red),
+              ),
+              content: Text(
+                'HOME_DOWNLAOD_BODY'.tr(),
+                style: const TextStyle(color: Colors.red),
+              ),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(
+                    'ALERT_ACCEPT'.tr(),
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      }
 
       // After download completes
       print('Download completed. Extracting ZIP file.');
