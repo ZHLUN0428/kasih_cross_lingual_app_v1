@@ -294,7 +294,7 @@ class AudioPlayRecordController {
     // 翻譯完成之後立刻拿去合成
     if (!noTts) {
       final Text2Speech tts = Text2Speech();
-      await tts.connect(afterTranslatedString, trans).then((value) {
+      await tts.connect(afterTranslatedString, trans, context).then((value) {
         currentTranslatedAudioPath = value;
       });
     }

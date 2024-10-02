@@ -3,7 +3,9 @@
 import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:audioplayers/audioplayers.dart';
 
@@ -23,7 +25,8 @@ class Text2Speech {
   // Connect to socket
   // parameter: call back function, speech synthesized text, speech language
   // default model is man
-  Future<String> connect(String strings, String language) async {
+  Future<String> connect(
+      String strings, String language, BuildContext context) async {
     String speaker = "";
     String outmsg = "";
     int port = 9996;
@@ -112,6 +115,28 @@ class Text2Speech {
       // catch error
     }).catchError((e) {
       debugPrint("socket無法連接: $e");
+      // ignore: use_build_context_synchronously
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            backgroundColor: Colors.red[50],
+            title: Text('RES_SEARCH_STT_FAIL_TITLE'.tr(),
+                style: const TextStyle(color: Colors.red)),
+            content: Text('STT_TIMEOUT'.tr(),
+                style: const TextStyle(color: Colors.red)),
+            actions: <Widget>[
+              TextButton(
+                child: const Text('OK', style: TextStyle(color: Colors.red)),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          );
+        },
+      );
+      throw Exception('Failed to request server.');
     });
     return pathToReadAudio;
   }

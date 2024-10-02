@@ -7,11 +7,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:toastification/toastification.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:record/record.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:vibration/vibration.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class MusicPlayer extends StatefulWidget {
   const MusicPlayer({super.key});
@@ -42,6 +42,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
   final record = Record();
   int recordNumber = 0;
   int selectedLanguageIndex = 0;
+  bool _notFound = false;
+  bool _isLoading = false;
   final TranslationRecordControl translationControl =
       TranslationRecordControl();
 
@@ -142,7 +144,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
-    final double contextWidth = MediaQuery.of(context).size.width;
+    // final double contextWidth = MediaQuery.of(context).size.width;
 
     List<Widget> getRecommendSongName(String language) {
       List<Widget> rowChildren = [];
@@ -324,13 +326,8 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                           onSubmitted: (value) async {
                             FocusManager.instance.primaryFocus?.unfocus();
                             inputSongName = value;
-                            if (currentLanguage.tr() == "RES_INDONESIAN".tr()) {
-                              songDetails = await getSimilarIndSong(
-                                  inputSongName, currentLanguage);
-                            } else {
-                              songDetails = await getSongName(
-                                  inputSongName, currentLanguage);
-                            }
+                            songDetails = await getSongName(
+                                inputSongName, currentLanguage);
                             setState(() {});
                           },
                         ),
@@ -383,64 +380,95 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
               ),
               Container(
                 alignment: Alignment.center,
-                child: Container(
-                  margin: EdgeInsets.only(
-                      left: MediaQuery.of(context).size.width * 0.03,
-                      right: MediaQuery.of(context).size.width * 0.03),
-                  height: MediaQuery.of(context).size.height * 0.45,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: ListView.separated(
-                    separatorBuilder: (context, index) => SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.01,
-                    ),
-                    itemCount: songDetails.length,
-                    itemBuilder: (context, index) {
-                      print("index : $index");
-                      print("songDetails.length : ${songDetails.length}");
-                      if (index >= songDetails.length) {
-                        return Container();
-                      }
-                      final song = songDetails[index];
-                      final songUrl = song['url'];
-                      return Card(
-                        color: Colors.blueGrey.withOpacity(0.9),
-                        child: ListTile(
-                          title: Text(
-                            song['song_name'] ?? '未知歌曲',
-                            style: const TextStyle(color: Colors.white),
+                child: _isLoading
+                    ? const SpinKitSpinningLines(
+                        color: Colors.red,
+                        size: 90.0,
+                      )
+                    : _notFound
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.music_off,
+                                color: Colors.red,
+                                size: 48.0,
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                'RES_MUSIC_NOT_FOUND'.tr(),
+                                style: const TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 24.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          )
+                        : Container(
+                            margin: EdgeInsets.only(
+                                left: MediaQuery.of(context).size.width * 0.03,
+                                right:
+                                    MediaQuery.of(context).size.width * 0.03),
+                            height: MediaQuery.of(context).size.height * 0.45,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: ListView.separated(
+                              separatorBuilder: (context, index) => SizedBox(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.01,
+                              ),
+                              itemCount: songDetails.length,
+                              itemBuilder: (context, index) {
+                                print("index : $index");
+                                print(
+                                    "songDetails.length : ${songDetails.length}");
+                                if (index >= songDetails.length) {
+                                  return Container();
+                                }
+                                final song = songDetails[index];
+                                final songUrl = song['url'];
+                                return Card(
+                                  color: Colors.blueGrey.withOpacity(0.9),
+                                  child: ListTile(
+                                    title: Text(
+                                      song['song_name'] ?? '未知歌曲',
+                                      style:
+                                          const TextStyle(color: Colors.white),
+                                    ),
+                                    subtitle: Text(
+                                      '歌手: ${song['artist'] ?? '未知歌手'}',
+                                      style:
+                                          const TextStyle(color: Colors.white),
+                                    ),
+                                    trailing: Image.asset(
+                                      () {
+                                        if (song['language'] == "台") {
+                                          return 'assets/backgrounds/Song_Background_1.png';
+                                        } else if (song['language'] == "國") {
+                                          return 'assets/backgrounds/Song_Background_2.png';
+                                        } else if (song['language'] == "印") {
+                                          return 'assets/backgrounds/Song_Background_3.png';
+                                        } else {
+                                          return 'assets/backgrounds/test.png';
+                                        }
+                                      }(),
+                                      width: 100,
+                                      height: 100,
+                                    ),
+                                    // trailing: Text('流行度: ${song['popularity'] ?? '未知'}',style: TextStyle(color: Colors.white),),
+                                    onTap: () async {
+                                      final uri = Uri.parse(
+                                          'https://www.youtube.com/watch?v=$songUrl');
+                                      await launchUrl(uri);
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
                           ),
-                          subtitle: Text(
-                            '歌手: ${song['artist'] ?? '未知歌手'}',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          trailing: Image.asset(
-                            () {
-                              if (song['language'] == "台") {
-                                return 'assets/backgrounds/Song_Background_1.png';
-                              } else if (song['language'] == "國") {
-                                return 'assets/backgrounds/Song_Background_2.png';
-                              } else if (song['language'] == "印") {
-                                return 'assets/backgrounds/Song_Background_3.png';
-                              } else {
-                                return 'assets/backgrounds/test.png';
-                              }
-                            }(),
-                            width: 100,
-                            height: 100,
-                          ),
-                          // trailing: Text('流行度: ${song['popularity'] ?? '未知'}',style: TextStyle(color: Colors.white),),
-                          onTap: () async {
-                            final uri = Uri.parse(
-                                'https://www.youtube.com/watch?v=$songUrl');
-                            await launchUrl(uri);
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ),
               ),
             ],
           ),
@@ -450,6 +478,9 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
   }
 
   Future getSongName(String songName, String language) async {
+    setState(() {
+      _isLoading = true;
+    });
     String chinese = "RES_CHINESE".tr();
     String taiwanese = "RES_TAIWANESE".tr();
     String indonesian = "RES_INDONESIAN".tr();
@@ -466,59 +497,60 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
       language = '';
     }
 
-    final url = Uri.parse('http://140.116.245.149:8862/get_song_details');
-
+    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
+    await Future.delayed(const Duration(milliseconds: 1000));
     try {
-      final response = await http.post(url,
-          headers: {"Content-Type": "application/json"},
-          body: json.encode({
-            'song_name': songName,
-            'language_code': language,
-          }));
-
+      final response = await http
+          .post(url,
+              headers: {"Content-Type": "application/json"},
+              body: json.encode({
+                'song_name': songName,
+                'language_code': language,
+              }))
+          .timeout(const Duration(seconds: 3), onTimeout: () {
+        return http.Response("Request Time Out", 404);
+      });
+      setState(() {
+        _isLoading = false;
+      });
       if (response.statusCode == 200) {
         // 成功，解析返回的数据
         final data = jsonDecode(response.body);
         print('歌曲相關資訊: $data');
         print(data.runtimeType);
+        setState(() {
+          _notFound = !data.isNotEmpty ? true : false;
+        });
         return data;
       } else {
         // 失败，处理错误
         final error = jsonDecode(response.body);
         print('錯誤: ${error['error']}');
+        // ignore: use_build_context_synchronously
       }
     } catch (e) {
       print('请求错误: $e');
-    }
-  }
-
-  Future getSimilarIndSong(String songName, String language) async {
-    language = 'IND';
-
-    final url = Uri.parse('http://140.116.245.149:8862/get_similar_song');
-
-    try {
-      final response = await http.post(url,
-          headers: {"Content-Type": "application/json"},
-          body: json.encode({
-            'song_name': songName,
-            'language_code': language,
-          }));
-      print("response.statusCode is ${response.statusCode}");
-
-      if (response.statusCode == 200) {
-        // 成功，解析返回的数据
-        final data = jsonDecode(response.body);
-        print('最相似的歌曲有: $data');
-        print(data.runtimeType);
-        return data;
-      } else {
-        // 失败，处理错误
-        final error = jsonDecode(response.body);
-        print('錯誤: ${error['error']}');
-      }
-    } catch (e) {
-      print('请求错误: $e');
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            backgroundColor: Colors.red[50],
+            title: Text('RES_SEARCH_STT_FAIL_TITLE'.tr(),
+                style: const TextStyle(color: Colors.red)),
+            content: Text('STT_TIMEOUT'.tr(),
+                style: const TextStyle(color: Colors.red)),
+            actions: <Widget>[
+              TextButton(
+                child: const Text('OK', style: TextStyle(color: Colors.red)),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          );
+        },
+      );
+      return [];
     }
   }
 }
