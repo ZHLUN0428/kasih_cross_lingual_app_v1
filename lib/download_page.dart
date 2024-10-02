@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import 'dart:math';
@@ -63,9 +64,15 @@ class _DownloadPageState extends State<DownloadPage> {
     String bodyMessage =
         '${"HOME_DOWNLOAD_ASSETS_BODY1".tr()}${formatBytes(updateAssetsService.updateSize)})\n${"HOME_DOWNLOAD_ASSETS_BODY2".tr()}';
 
-    if (!updateAssetsService.isDownloading &&
-        updateAssetsService.assetsIsUpToDate.value) {
-      Future.microtask(() => Navigator.of(context).pop(true));
+    if ((!updateAssetsService.isDownloading &&
+            updateAssetsService.assetsIsUpToDate.value) ||
+        updateAssetsService.serverError) {
+      Navigator.of(context).pop(true);
+      if (updateAssetsService.serverError) {
+        Future.delayed(Duration.zero, () {
+          ServerTimeoutDialog.showTimeoutDialog(context, 'download');
+        });
+      }
     }
 
     return Scaffold(
@@ -214,7 +221,7 @@ class _DownloadPageState extends State<DownloadPage> {
                                     child: TextButton(
                                       onPressed: () {
                                         updateAssetsService
-                                            .downloadAndUpdateAssets();
+                                            .downloadAndUpdateAssets(context);
                                       },
                                       child: Text(
                                         'HOME_DOWNLOAD_ASSETS_DOWNLOAD'.tr(),

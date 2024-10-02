@@ -1,10 +1,12 @@
 // ignore_for_file: file_names
 
 import 'dart:convert';
-
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/functions/toast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:toastification/toastification.dart';
 import 'dart:io';
 // mi2s Api 在這邊把語音辨識弄好，然後把他丟到 beforeTranslatedString
 import '../translationPage/mi2sApis/http_stt.dart';
@@ -69,13 +71,15 @@ class TranslationRecordControl {
     }
   }
 
-  void togglestarIcon(int index,{bool existInStarred=false}) {
+  void togglestarIcon(int index, {bool existInStarred = false}) {
     debugPrint(index.toString());
-    if(!translationHistory[index].isStarred&&existInStarred){
-      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+    if (!translationHistory[index].isStarred && existInStarred) {
+      translationHistory[index].isStarred =
+          !translationHistory[index].isStarred;
     }
     if (!translationHistory[index].isStarred) {
-      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+      translationHistory[index].isStarred =
+          !translationHistory[index].isStarred;
       addStarred(translationHistory[index]);
     } else {
       removeStarred(translationHistory[index].input);
@@ -91,9 +95,11 @@ class TranslationRecordControl {
 
   void removeStarred(String input) {
     starredTranslations.removeWhere((record) => record.input == input);
-    int index = translationHistory.indexWhere((record) => record.input == input);
+    int index =
+        translationHistory.indexWhere((record) => record.input == input);
     if (index != -1) {
-      translationHistory[index].isStarred = !translationHistory[index].isStarred;
+      translationHistory[index].isStarred =
+          !translationHistory[index].isStarred;
     }
     saveStarredTranslations();
   }
@@ -130,8 +136,19 @@ class TranslationRecordControl {
     return translationHistory.length;
   }
 
-  void play(int index) async {
+  void play(int index, BuildContext context) async {
     final audioPlayer = AudioPlayer();
+    if (translationHistory[index].audioPath == 'None') {
+      showCustomToast(
+          context: context,
+          title: '',
+          body: 'TRANS_AUDIO_NOT_FOUND'.tr(),
+          type: ToastificationType.warning,
+          alignment: Alignment.bottomCenter,
+          icon: const Icon(Icons.warning, color: Colors.white),
+          duration: const Duration(seconds: 2),
+          backgroundColor: Colors.red[400]);
+    }
     if (Platform.isIOS) {
       audioPlayer.play(DeviceFileSource(translationHistory[index].audioPath));
     } else if (Platform.isAndroid) {
@@ -158,7 +175,9 @@ class TranslationRecordControl {
 
   Future<void> saveStarredTranslations() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    List<String> jsonList = starredTranslations.map((record) => jsonEncode(record.toJson())).toList();
+    List<String> jsonList = starredTranslations
+        .map((record) => jsonEncode(record.toJson()))
+        .toList();
     prefs.setStringList('starredTranslations', jsonList);
   }
 
@@ -166,10 +185,14 @@ class TranslationRecordControl {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     List<String>? jsonList = prefs.getStringList('starredTranslations');
     if (jsonList != null) {
-      starredTranslations = jsonList.map((jsonString) => TranslationRecord.fromJson(jsonDecode(jsonString))).toList();
+      starredTranslations = jsonList
+          .map((jsonString) =>
+              TranslationRecord.fromJson(jsonDecode(jsonString)))
+          .toList();
       // Ensure all starred translations are marked as starred in the main history
       for (var starred in starredTranslations) {
-        int index = translationHistory.indexWhere((record) => record.input == starred.input);
+        int index = translationHistory
+            .indexWhere((record) => record.input == starred.input);
         if (index != -1) {
           translationHistory[index].isStarred = true;
         } else {
@@ -236,27 +259,41 @@ class AudioPlayRecordController {
   }
 
   Future<List<String>> recognitionCurrentString(
-      TranslationRecordControl recordControl,{bool noTts=false}) async {
+      TranslationRecordControl recordControl, BuildContext context,
+      {bool noTts = false, double screenHeight = 0}) async {
     // 從設定好的 pref 中得到資料
 
     debugPrint(origin);
     debugPrint(trans);
 
     // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
-    await speech2text(base64String, origin, trans).then((value) {
+    await speech2text(base64String, origin, trans, context).then((value) {
       beforeTranslatedString = value[0];
       afterTranslatedString = value[1];
       debugPrint(value[0]);
       debugPrint(value[1]);
     });
-
-    recordControl.setCurrentInput(beforeTranslatedString);
-    recordControl.setCurrentTranslation(afterTranslatedString);
+    if (beforeTranslatedString.isNotEmpty &&
+        beforeTranslatedString != '<{silent}>') {
+      recordControl.setCurrentInput(beforeTranslatedString);
+      recordControl.setCurrentTranslation(afterTranslatedString);
+    } else {
+      // ignore: use_build_context_synchronously
+      showCustomToast(
+          context: context,
+          title: '',
+          body: 'TRANS_SILENT'.tr(),
+          type: ToastificationType.warning,
+          alignment: Alignment.bottomCenter,
+          icon: const Icon(Icons.warning, color: Colors.white),
+          duration: const Duration(seconds: 2),
+          backgroundColor: Colors.red[400]);
+    }
     refresh();
     // 翻譯完成之後立刻拿去合成
-    if(!noTts){
+    if (!noTts && beforeTranslatedString != '<{silent}>') {
       final Text2Speech tts = Text2Speech();
-      await tts.connect(afterTranslatedString, trans).then((value) {
+      await tts.connect(afterTranslatedString, trans, context).then((value) {
         currentTranslatedAudioPath = value;
       });
     }

@@ -148,7 +148,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                     ),
                                     onTap: () {
                                       widget.translationControl
-                                          .play(reverseIndex);
+                                          .play(reverseIndex, context);
                                     },
                                     splashColor: Colors.pink[50],
                                     child: Icon(
@@ -173,23 +173,25 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                     )),
                                 const SizedBox(width: 16),
                                 InkWell(
-                                    customBorder: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    onTap: () {
-                                      setState(() {
-                                        widget.translationControl
-                                            .togglestarIcon(reverseIndex);
-                                      });
-                                    },
-                                    child: Icon(
-                                      widget.translationControl.isRecordStarred(widget.translationControl
-                                      .getItem(reverseIndex)
-                                      .input)
-                                          ? Icons.grade_sharp
-                                          : Icons.grade_outlined,
-                                      color: Colors.red[200],
-                                    ),),
+                                  customBorder: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  onTap: () {
+                                    setState(() {
+                                      widget.translationControl
+                                          .togglestarIcon(reverseIndex);
+                                    });
+                                  },
+                                  child: Icon(
+                                    widget.translationControl.isRecordStarred(
+                                            widget.translationControl
+                                                .getItem(reverseIndex)
+                                                .input)
+                                        ? Icons.grade_sharp
+                                        : Icons.grade_outlined,
+                                    color: Colors.red[200],
+                                  ),
+                                ),
                               ],
                             )
                           ],

@@ -20,7 +20,8 @@ class FavoritePage extends StatefulWidget {
 }
 
 class _FavoritePageState extends State<FavoritePage> {
-  final TextEditingController textTranslateTextController = TextEditingController();
+  final TextEditingController textTranslateTextController =
+      TextEditingController();
 
   List<IndexedTranslationRecord> favoriteItems = [];
 
@@ -32,7 +33,8 @@ class _FavoritePageState extends State<FavoritePage> {
 
   void loadFavoriteItems() {
     favoriteItems = [];
-    List<TranslationRecord> starredTranslations = widget.translationControl.starredTranslations;
+    List<TranslationRecord> starredTranslations =
+        widget.translationControl.starredTranslations;
     for (int i = 0; i < starredTranslations.length; i++) {
       favoriteItems.add(IndexedTranslationRecord(i, starredTranslations[i]));
     }
@@ -96,7 +98,8 @@ class _FavoritePageState extends State<FavoritePage> {
         backgroundColor: Colors.red,
       ),
       body: Padding(
-        padding: EdgeInsets.only(top: contextHeight * 0.02), // Margin from the top of AppBar
+        padding: EdgeInsets.only(
+            top: contextHeight * 0.02), // Margin from the top of AppBar
         child: Column(
           children: <Widget>[
             favoriteItems.isEmpty
@@ -118,17 +121,22 @@ class _FavoritePageState extends State<FavoritePage> {
                       ),
                       itemCount: favoriteItems.length,
                       itemBuilder: (BuildContext context, int index) {
-                        IndexedTranslationRecord indexedRecord = favoriteItems[index];
+                        IndexedTranslationRecord indexedRecord =
+                            favoriteItems[index];
                         TranslationRecord record = indexedRecord.record;
                         return Padding(
-                          padding: EdgeInsets.symmetric(horizontal: contextWidth * 0.03), // Add margin from the sides
+                          padding: EdgeInsets.symmetric(
+                              horizontal: contextWidth *
+                                  0.03), // Add margin from the sides
                           child: IntrinsicHeight(
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
-                              margin: EdgeInsets.symmetric(horizontal: contextWidth * 0.03), // Add margin inside the border
+                              margin: EdgeInsets.symmetric(
+                                  horizontal: contextWidth *
+                                      0.03), // Add margin inside the border
                               padding: EdgeInsets.only(
                                 top: contextHeight * 0.01,
                                 bottom: contextHeight * 0.01,
@@ -145,7 +153,8 @@ class _FavoritePageState extends State<FavoritePage> {
                                     ),
                                   ),
                                   Container(
-                                    margin: EdgeInsets.only(top: contextHeight * 0.01),
+                                    margin: EdgeInsets.only(
+                                        top: contextHeight * 0.01),
                                     child: Text(
                                       record.translatedText,
                                       style: TextStyle(
@@ -159,10 +168,12 @@ class _FavoritePageState extends State<FavoritePage> {
                                       const Spacer(),
                                       InkWell(
                                         customBorder: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                         onTap: () {
-                                          widget.translationControl.play(indexedRecord.index);
+                                          widget.translationControl.play(
+                                              indexedRecord.index, context);
                                           print("index: $index");
                                         },
                                         splashColor: Colors.pink[50],
@@ -174,7 +185,8 @@ class _FavoritePageState extends State<FavoritePage> {
                                       const SizedBox(width: 10),
                                       InkWell(
                                         customBorder: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                         onTap: () {
                                           Clipboard.setData(ClipboardData(
@@ -185,7 +197,8 @@ class _FavoritePageState extends State<FavoritePage> {
                                             toastLength: Toast.LENGTH_SHORT,
                                             gravity: ToastGravity.BOTTOM,
                                             timeInSecForIosWeb: 1,
-                                            backgroundColor: Color.fromARGB(255, 104, 103, 103),
+                                            backgroundColor: Color.fromARGB(
+                                                255, 104, 103, 103),
                                             textColor: Colors.white,
                                             fontSize: 16.0,
                                           );
@@ -198,10 +211,12 @@ class _FavoritePageState extends State<FavoritePage> {
                                       const SizedBox(width: 10),
                                       InkWell(
                                         customBorder: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                         onTap: () {
-                                          showAlertDialog(context, index, record.input);
+                                          showAlertDialog(
+                                              context, index, record.input);
                                         },
                                         child: Icon(
                                           Icons.delete_outline,

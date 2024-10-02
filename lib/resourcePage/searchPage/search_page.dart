@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
@@ -14,6 +14,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_ser
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
+import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import '../../controls/control_page_and_auth.dart';
@@ -197,8 +198,8 @@ class _SearchPageState extends State<SearchPage> {
       audioController.setToLanguage(_currentLanguageSelection);
 
       List<String> value = await audioController
-          .recognitionCurrentString(translationControl, noTts: true);
-      if (value[0].isNotEmpty) {
+          .recognitionCurrentString(translationControl, context, noTts: true);
+      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
         setState(() {
           searchController.text = value[0].toLowerCase();
         });
@@ -208,7 +209,11 @@ class _SearchPageState extends State<SearchPage> {
         showResults = true;
         // Check if search results are empty and show an alert
       } else {
-        _showEmptyResultAlert();
+        // _showEmptyResultAlert();
+        setState(() {
+          isLoadingNotifier.value = false;
+        });
+        return;
       }
 
       isLoadingNotifier.value = false; // Set loading state to false when done
@@ -223,7 +228,7 @@ class _SearchPageState extends State<SearchPage> {
           backgroundColor: Colors.red[50], // Light reddish background color
           title: Text(
             'RES_SEARCH_STT_FAIL_TITLE'.tr(),
-            style: TextStyle(color: Colors.red), // Reddish title text
+            style: const TextStyle(color: Colors.red), // Reddish title text
           ),
           content: Scrollbar(
             child: SingleChildScrollView(
@@ -303,16 +308,19 @@ class _SearchPageState extends State<SearchPage> {
       // Ensure the PDF files are loaded from assets
       await PDFService.loadPdfs();
 
-      const String backendUrl =
-          'http://140.116.245.149:8862/get_highlight_info';
-      final response = await http.post(
+      const String backendUrl = PDF_SEARCH_SERVER;
+      final response = await http
+          .post(
         Uri.parse(backendUrl),
         headers: {
           'Content-Type': 'application/json',
         },
         body: json.encode(
             {'keyword': query, 'selected_pdf': currentFilters.toList()}),
-      );
+      )
+          .timeout(const Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
+        return http.Response("Request Time Out", 404);
+      });
 
       if (response.statusCode == 200) {
         currentQuery = query;
@@ -400,7 +408,8 @@ class _SearchPageState extends State<SearchPage> {
           }
         }
       } else {
-        SearchService.showResult(context, 'RES_SEARCH'.tr());
+        // ignore: use_build_context_synchronously
+        ServerTimeoutDialog.showTimeoutDialog(context, 'pdf');
       }
     } catch (e) {
       print("Error during search: $e");
