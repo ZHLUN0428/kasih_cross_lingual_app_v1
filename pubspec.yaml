@@ -70,13 +70,13 @@ dependencies:
   path: ^1.8.0
 
   # 用來管控登入
-  firebase_core: ^2.16.0
-  firebase_auth: ^4.10.0
+  firebase_core: ^2.27.0
+  firebase_auth: ^4.17.8
   firebase_analytics: ^10.8.0
   firebase_app_check: ^0.2.0
   firebase_performance: ^0.9.2+6
   firebase_database: ^10.2.6
-  firebase_in_app_messaging: ^0.7.0+1
+  firebase_in_app_messaging: ^0.7.4+17
 
   # 他們想要左右滑動
   flutter_swipe_detector: ^2.0.0
