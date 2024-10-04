@@ -54,10 +54,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const MusicPlayer()),
+          Widget itemHolder = MusicPlayerPage(
+            currentPage: widget.currentPage,
           );
+          widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
       [

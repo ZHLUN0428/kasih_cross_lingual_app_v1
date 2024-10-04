@@ -15,14 +15,15 @@ import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:vibration/vibration.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-class MusicPlayer extends StatefulWidget {
-  const MusicPlayer({super.key});
+class MusicPlayerPage extends StatefulWidget {
+  const MusicPlayerPage({super.key, required this.currentPage});
+  final IndexControl currentPage;
 
   @override
-  State<MusicPlayer> createState() => _MusicPlayerPageState();
+  State<MusicPlayerPage> createState() => _MusicPlayerPageState();
 }
 
-class _MusicPlayerPageState extends State<MusicPlayer> {
+class _MusicPlayerPageState extends State<MusicPlayerPage> {
   String currentLanguage = 'RES_CHINESE';
   // List<String> dropdownItem = ['國語', '台語', '客語', '印尼語'];
   List<String> dropdownItem = [
@@ -164,12 +165,12 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 setState(() {});
               },
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                 decoration: BoxDecoration(
                   color: Colors.blueGrey.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(30),
                 ),
-                child: Text(
+                child: const Text(
                   "等你重回",
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
@@ -189,12 +190,12 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 setState(() {});
               },
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                 decoration: BoxDecoration(
                   color: Colors.blueGrey.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(30),
                 ),
-                child: Text(
+                child: const Text(
                   "雨之勃露斯",
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
@@ -215,12 +216,12 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                 setState(() {});
               },
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                 decoration: BoxDecoration(
                   color: Colors.blueGrey.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(30),
                 ),
-                child: Text(
+                child: const Text(
                   "Salam Alaikum",
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
@@ -241,19 +242,6 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.red,
-        toolbarHeight: MediaQuery.of(context).size.height * 0.08,
-        flexibleSpace: Container(
-          margin: EdgeInsets.only(top: contextHeight * 0.02),
-          child: Container(
-            alignment: Alignment.center,
-            child: const Image(
-              image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
-            ),
-          ),
-        ),
-      ),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
@@ -355,7 +343,7 @@ class _MusicPlayerPageState extends State<MusicPlayer> {
                         backgroundColor: isMicPressed
                             ? Colors.white
                             : Colors.red, // Dynamically set background color
-                        padding: EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                             horizontal: 14.0,
                             vertical:
                                 10.0), // Ensure original button size and padding
