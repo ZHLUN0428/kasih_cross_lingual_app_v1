@@ -42,9 +42,9 @@ class _SetConfigPageState extends State<SetConfigPage> {
             launchUrl(Uri.parse(
                 "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
           }, Icons.question_answer),
-          _buildBtn("ACC_INVESTIGATE".tr(), () {
-            launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
-          }, Icons.important_devices_outlined),
+          // _buildBtn("ACC_INVESTIGATE".tr(), () {
+          //   launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
+          // }, Icons.important_devices_outlined),
           _buildBtn("ACC_ABOUT_US".tr(), () {
             Widget widgetHolder = AboutUs(currentPage: widget.currentPage);
             widget.currentPage.pagePush(context.widget, widgetHolder);
