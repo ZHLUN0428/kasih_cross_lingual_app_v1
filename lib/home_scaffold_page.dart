@@ -360,7 +360,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                                     context,
                                                     MaterialPageRoute(
                                                         builder: (context) =>
-                                                            TutorialPage()),
+                                                            const TutorialPage()),
                                                   );
                                                 },
                                               )

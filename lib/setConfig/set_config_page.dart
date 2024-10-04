@@ -38,11 +38,10 @@ class _SetConfigPageState extends State<SetConfigPage> {
                 context.widget, widgetHolder); // 在這行就會自動 setstate 所以不需要特別弄
             widget.currentPage.refresh();
           }, Icons.language_rounded),
-          // 目前改成跳出問卷視窗
-          // _buildBtn("ACC_FAQ_BTN".tr(), () async {
-          //   launchUrl(Uri.parse(
-          //       "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
-          // }, Icons.question_answer),
+          _buildBtn("ACC_FAQ_BTN".tr(), () async {
+            launchUrl(Uri.parse(
+                "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link"));
+          }, Icons.question_answer),
           // _buildBtn("ACC_INVESTIGATE".tr(), () {
           //   launchUrl(Uri.parse("ACC_COLLECTFOURM".tr()));
           // }, Icons.important_devices_outlined),
