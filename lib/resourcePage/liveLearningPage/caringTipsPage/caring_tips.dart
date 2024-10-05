@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/caringTipsPage/book_selection.dart';
 import '../../../controls/control_page_and_auth.dart';
 import '../../../functions/PDF_viewer_page.dart';
@@ -53,6 +54,7 @@ class _CaringTipsState extends State<CaringTips> {
         () {
           // Widget widgetHolder = const PDFViewerPage(
           // pdfAssetPath: 'assets/resource/daily_care.pdf');
+          sendAnalytic('PDF', 'pdf_Name', 'Daily Care');
           Widget widgetHolder = PDFScreen(path: woundCarePdf);
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
@@ -61,8 +63,8 @@ class _CaringTipsState extends State<CaringTips> {
         "HOME_DEMENTIA_CARE_TXT".tr(),
         "assets/backgrounds/taking_care.png",
         () {
+          sendAnalytic('PDF', 'pdf_Name', 'Dementia Care');
           Widget widgetHolder = BookSelect(currentPage: widget.currentPage);
-
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
@@ -72,6 +74,7 @@ class _CaringTipsState extends State<CaringTips> {
         () {
           // Widget widgetHolder = const PDFViewerPage(
           //     pdfAssetPath: 'assets/resource/wound_care.pdf');
+          sendAnalytic('PDF', 'pdf_Name', 'Wound Care');
           Widget widgetHolder = PDFScreen(path: dailyCarePdf);
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }

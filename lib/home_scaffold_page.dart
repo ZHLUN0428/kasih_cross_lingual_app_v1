@@ -77,7 +77,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
       SetConfigPage(
         // 設定葉面
         currentPage: currentPage,
-      )
+      ),
     ];
   }
 
@@ -276,7 +276,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                 targetLanguage: value[3],
               );
               translationControl.append(transLog);
-              await currentPage.sendAnalyticTranslation(
+              sendAnalytic('translate', 'translate_id',
                   "${audioController.origin}2${audioController.trans}");
               refresh();
             }
@@ -360,7 +360,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                                     context,
                                                     MaterialPageRoute(
                                                         builder: (context) =>
-                                                            TutorialPage()),
+                                                            const TutorialPage()),
                                                   );
                                                 },
                                               )
@@ -381,22 +381,78 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                               color: Colors.white,
                                             )),
                                       onPressed: () {
-                                        Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                            builder: (context) {
-                                              return (currentPage
+                                        Navigator.of(context)
+                                            .push(
+                                              PageRouteBuilder(
+                                                pageBuilder: (context,
+                                                    animation,
+                                                    secondaryAnimation) {
+                                                  if (currentPage
                                                           .getCurrentPage() ==
-                                                      1
-                                                  ? FavoritePage(
+                                                      1) {
+                                                    return FavoritePage(
                                                       translationControl:
                                                           translationControl,
-                                                    )
-                                                  : SearchPage(
-                                                      currentPage:
-                                                          currentPage));
-                                            },
-                                          ),
-                                        ).then((value) => {setState(() {})});
+                                                    );
+                                                  } else {
+                                                    return SearchPage(
+                                                      currentPage: currentPage,
+                                                      floatingActionButton:
+                                                          myFloatingButton,
+                                                      floatingActionButtonLocation:
+                                                          fabLocation,
+                                                      bottomNavigationBar:
+                                                          NavigationBar(
+                                                        onDestinationSelected:
+                                                            (int index) {
+                                                          setState(() {
+                                                            currentPage
+                                                                .setPage(index);
+                                                          });
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                        },
+                                                        height: navbarHeight,
+                                                        indicatorColor:
+                                                            const Color
+                                                                .fromRGBO(239,
+                                                                190, 190, 1.0),
+                                                        selectedIndex: currentPage
+                                                            .getCurrentPage(),
+                                                        destinations:
+                                                            bottomAppbar,
+                                                      ),
+                                                    );
+                                                  }
+                                                },
+                                                transitionsBuilder: (context,
+                                                    animation,
+                                                    secondaryAnimation,
+                                                    child) {
+                                                  const begin = 0.0;
+                                                  const end = 1.0;
+                                                  const curve =
+                                                      Curves.easeInOut;
+
+                                                  var tween = Tween(
+                                                          begin: begin,
+                                                          end: end)
+                                                      .chain(CurveTween(
+                                                          curve: curve));
+
+                                                  return FadeTransition(
+                                                    opacity:
+                                                        animation.drive(tween),
+                                                    child: child,
+                                                  );
+                                                },
+                                                transitionDuration: const Duration(
+                                                    milliseconds:
+                                                        150), // Shorter duration for a less noticeable transition
+                                              ),
+                                            )
+                                            .then((value) => setState(
+                                                () {})); // Refresh state when returning from the page
                                       },
                                     ),
                                   ],

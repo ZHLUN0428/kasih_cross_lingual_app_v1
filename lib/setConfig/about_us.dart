@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controls/control_page_and_auth.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -12,7 +13,8 @@ class AboutUs extends StatefulWidget {
 }
 
 class _AboutUsState extends State<AboutUs> {
-  bool _isExpanded = false; // This controls whether the "More" section is expanded
+  bool _isExpanded =
+      false; // This controls whether the "More" section is expanded
 
   List<Map<String, String>> mi2sContact = [
     {
@@ -20,7 +22,7 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/prof.jpg",
       "Position": "教授／App顧問",
       "Introduction":
-      "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
+          "自然語言處理/對話系統、網路探勘/文件探勘/醫學資訊探勘、資訊檢索跨語資訊檢索/醫學資訊檢索、多語語音辨識(台語/客語/華語)、機器翻譯.",
       "Email": "whlu@mail.ncku.edu.tw",
       "Phone": "062353535",
       "Facebook": "https://www.facebook.com"
@@ -84,7 +86,7 @@ class _AboutUsState extends State<AboutUs> {
       "PictUrl": "assets/developers/chiu.png",
       "Position": "教授／計畫主持人",
       "Introduction":
-      "高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
+          "高齡健康促進、資訊科技在活躍老化與高齡衛生教育和疾病管理的應用(糖尿病、失智、憂鬱、衰弱與老年病症候群)、失能發展、長期追蹤資料分析、華人APP健康資訊收集與分析",
       "Email": "cjchiu@mail.ncku.edu.tw"
     },
     {
@@ -118,7 +120,8 @@ class _AboutUsState extends State<AboutUs> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('SETTINGS_ABOUT_US_CONTACT'.tr()), // Title for "Contact Us"
+          title:
+              Text('SETTINGS_ABOUT_US_CONTACT'.tr()), // Title for "Contact Us"
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -128,25 +131,31 @@ class _AboutUsState extends State<AboutUs> {
                 title: Text('062353535'), // Show the actual phone number
                 onTap: () {
                   Navigator.of(context).pop(); // Close the dialog
-                  _launchUrl('tel:062353535'); // Immediately launch phone dialer
+                  _launchUrl(
+                      'tel:062353535'); // Immediately launch phone dialer
                 },
               ),
               // Email Option with the actual email
               ListTile(
                 leading: Icon(Icons.email, color: Colors.blue),
-                title: Text('chiu.assistant@gmail.com'), // Show the actual email
+                title:
+                    Text('chiu.assistant@gmail.com'), // Show the actual email
                 onTap: () {
                   Navigator.of(context).pop(); // Close the dialog
-                  _launchUrl('mailto:chiu.assistant@gmail.com'); // Immediately open email client
+                  _launchUrl(
+                      'mailto:chiu.assistant@gmail.com'); // Immediately open email client
                 },
               ),
               // Facebook Option with the actual link
               ListTile(
                 leading: Icon(Icons.facebook, color: Colors.blue),
-                title: Text('https://www.facebook.com/KasihAPP?mibextid=ZbWKwL_id'), // Show the actual Facebook link
+                title: Text(
+                    'https://www.facebook.com/KasihAPP?mibextid=ZbWKwL_id'), // Show the actual Facebook link
                 onTap: () {
                   Navigator.of(context).pop(); // Close the dialog
-                  _launchUrl('https://www.facebook.com/KasihAPP?mibextid=ZbWKwL_id'); // Immediately open Facebook in the browser
+                  sendAnalytic('Kasih FB', '', '');
+                  _launchUrl(
+                      'https://www.facebook.com/KasihAPP?mibextid=ZbWKwL_id'); // Immediately open Facebook in the browser
                 },
               ),
             ],
@@ -165,7 +174,8 @@ class _AboutUsState extends State<AboutUs> {
   }
 
   // Show dialog to confirm action before launching URL
-  void _showContactDialog(BuildContext context, String contactType, String info) {
+  void _showContactDialog(
+      BuildContext context, String contactType, String info) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -173,10 +183,10 @@ class _AboutUsState extends State<AboutUs> {
           title: Text(contactType == 'Phone'
               ? 'SETTINGS_ABOUT_US_CONTACT_PHONE'.tr()
               : contactType == 'Email'
-              ? 'SETTINGS_ABOUT_US_CONTACT_EMAIL'.tr()
-              : 'SETTINGS_ABOUT_US_CONTACT_FACEBOOK'.tr()
-          ),
-          content: Text('${'SETTINGS_ABOUT_US_CONTACT_TEXT'.tr()} $contactType: $info?'),
+                  ? 'SETTINGS_ABOUT_US_CONTACT_EMAIL'.tr()
+                  : 'SETTINGS_ABOUT_US_CONTACT_FACEBOOK'.tr()),
+          content: Text(
+              '${'SETTINGS_ABOUT_US_CONTACT_TEXT'.tr()} $contactType: $info?'),
           actions: <Widget>[
             TextButton(
               onPressed: () {
@@ -217,7 +227,8 @@ class _AboutUsState extends State<AboutUs> {
 
           Padding(
             padding: EdgeInsets.only(
-              left: contextWidth * 0.03, // Adjust this value to move the card right
+              left: contextWidth *
+                  0.03, // Adjust this value to move the card right
               right: contextWidth * 0.03, // To give padding on both sides
             ),
             child: Card(
@@ -225,7 +236,8 @@ class _AboutUsState extends State<AboutUs> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
-              color: Colors.purple[50],  // You can set your desired purple color here
+              color: Colors
+                  .purple[50], // You can set your desired purple color here
               child: Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: Column(
@@ -233,21 +245,26 @@ class _AboutUsState extends State<AboutUs> {
                   children: [
                     const Text(
                       '補助機構：國科會人文處以包容為導向之科技計畫',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
                     const Text(
                       '執行機構：國立成功大學「以科技創造更包容的高齡與多文化社會：外籍看護工照顧不同高齡者狀況下生活支持、環境友善、與有品質的高齡照護永續研究」計畫',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
                     const Text(
                       '合作單位：GWO台灣外籍工作者發展協會',
-                      style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 16.0, fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 10.0), // Space between text and icons
+                    const SizedBox(
+                        height: 10.0), // Space between text and icons
                     Center(
                       child: ElevatedButton(
                         onPressed: () {
-                          _showContactOptions(context); // Show the new pop-up with all three options
+                          _showContactOptions(
+                              context); // Show the new pop-up with all three options
                         },
                         child: Text('SETTINGS_ABOUT_US_CONTACT'.tr()),
                       ),

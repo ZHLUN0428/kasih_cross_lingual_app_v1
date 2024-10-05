@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 
 import '../../controls/control_page_and_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -16,6 +17,11 @@ class SocialResources extends StatefulWidget {
 
 class _SocialResourcesState extends State<SocialResources> {
   // Sample phonebook data
+  @override
+  void initState() {
+    super.initState();
+    sendAnalytic('緊急電話號碼', '', '');
+  }
 
   @override
   Widget build(BuildContext context) {

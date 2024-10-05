@@ -93,6 +93,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appbarHeight,
         automaticallyImplyLeading: false,
         backgroundColor: Colors.red,
         flexibleSpace: Container(

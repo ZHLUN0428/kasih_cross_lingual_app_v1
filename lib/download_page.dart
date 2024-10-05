@@ -45,6 +45,7 @@ class _DownloadPageState extends State<DownloadPage> {
         downloadingSentences[Random().nextInt(downloadingSentences.length)];
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08;
     String formatBytes(int bytes) {
       const int kilo = 1024;
       const int mega = kilo * 1024;
@@ -77,6 +78,7 @@ class _DownloadPageState extends State<DownloadPage> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appbarHeight,
         backgroundColor: Colors.red,
       ),
       resizeToAvoidBottomInset: true,

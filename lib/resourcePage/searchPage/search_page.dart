@@ -26,9 +26,19 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({Key? key, required this.currentPage}) : super(key: key);
+  const SearchPage({
+    Key? key,
+    required this.currentPage,
+    required this.bottomNavigationBar,
+    required this.floatingActionButton,
+    required this.floatingActionButtonLocation,
+  }) : super(key: key);
 
   final IndexControl currentPage;
+  final NavigationBar bottomNavigationBar; // Accept the NavigationBar here
+  final Widget floatingActionButton;
+  final FloatingActionButtonLocation floatingActionButtonLocation;
+
   @override
   _SearchPageState createState() => _SearchPageState();
 }
@@ -486,18 +496,31 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     _currentLanguageSelection = context.locale.toString();
-
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double appbarHeight = contextHeight * 0.08;
     if (selectedPdfPath != null && !_navigated) {
       _navigated = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => PdfViewerPage(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                PdfViewerPage(
+              appCurrentPage: widget.currentPage,
+              bottomAppBar: widget.bottomNavigationBar,
               path: selectedPdfPath!,
               totalPage: totalPage,
               pagesWithHighlight: pagesWithHighlight,
             ),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+            transitionDuration: const Duration(
+                milliseconds: 300), // Subtle fade effect duration
           ),
         ).then((_) {
           setState(() {
@@ -509,7 +532,12 @@ class _SearchPageState extends State<SearchPage> {
     }
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      bottomNavigationBar: widget.bottomNavigationBar,
+      // floatingActionButton: widget.floatingActionButton,
+      // floatingActionButtonLocation: widget.floatingActionButtonLocation,
       appBar: AppBar(
+        toolbarHeight: appbarHeight,
         title: Row(
           children: [
             if (selectedPdfPath == null) ...[

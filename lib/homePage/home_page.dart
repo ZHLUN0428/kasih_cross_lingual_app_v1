@@ -12,6 +12,7 @@ import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../resourcePage/recipePage/food_layer.dart';
 import '1955_line_contact_page.dart';
+import '../resourcePage/musicPlayerPage/music_player.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;
@@ -271,7 +272,10 @@ class _HomePageState extends State<HomePage> {
                             backgroundColor: Colors.white,
                             foregroundColor: Colors.red[100]),
                         onPressed: () {
-                          launchUrl(Uri.parse("ACC_QUESTIONFOURM".tr()));
+                          Widget widgetHolder =
+                              MusicPlayerPage(currentPage: widget.currentPage);
+                          widget.currentPage
+                              .pagePush(context.widget, widgetHolder);
                         },
                         child: Stack(
                           children: [
@@ -286,7 +290,7 @@ class _HomePageState extends State<HomePage> {
                                     child: Image(
                                       colorBlendMode: BlendMode.darken,
                                       image: AssetImage(
-                                          "assets/backgrounds/home_pressuretest.png"),
+                                          "assets/backgrounds/musicPlayer.png"),
                                     ),
                                   ),
                                 )),
@@ -297,7 +301,7 @@ class _HomePageState extends State<HomePage> {
                                   height: bottomTwoCardHeight * 0.6,
                                   width: bottomTwoCardWidth * 0.8,
                                   child: Text(
-                                    "HOME_PRESSURE_TEST_TXT".tr(),
+                                    "RES_MUSIC_PLAYER".tr(),
                                     style: TextStyle(
                                       color: const Color(0xFF3E454F),
                                       fontSize: 22 / textScale,

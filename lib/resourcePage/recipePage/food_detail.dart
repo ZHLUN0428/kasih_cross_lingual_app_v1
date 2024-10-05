@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
@@ -29,6 +30,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
       secondaryLanguage = widget.foodRecipes['ind_name'];
       primaryIngredient = widget.foodRecipes['ingredient'];
     }
+    sendAnalytic('台灣菜譜', 'food_name', widget.foodRecipes['zh_name']);
 
     return Scaffold(
       appBar: AppBar(

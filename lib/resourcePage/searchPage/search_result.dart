@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/phrases.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/sentences.dart';
 
@@ -174,13 +175,16 @@ class PdfViewerPage extends StatefulWidget {
   final String? path;
   final int? totalPage;
   final List<dynamic> pagesWithHighlight;
-
-  const PdfViewerPage({
-    Key? key,
-    this.path,
-    this.totalPage,
-    required this.pagesWithHighlight,
-  }) : super(key: key);
+  final NavigationBar bottomAppBar;
+  final IndexControl appCurrentPage;
+  const PdfViewerPage(
+      {Key? key,
+      this.path,
+      this.totalPage,
+      required this.pagesWithHighlight,
+      required this.bottomAppBar,
+      required this.appCurrentPage})
+      : super(key: key);
 
   @override
   _PdfViewerPageState createState() => _PdfViewerPageState();
@@ -198,6 +202,13 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
         ? widget.pagesWithHighlight[index] - 1
         : 0;
     totalPages = widget.totalPage;
+    if (widget.path!.contains('daily')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Daily Care');
+    } else if (widget.path!.contains('dementia')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Dementia Care');
+    } else if (widget.path!.contains('wound')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Wound Care');
+    }
   }
 
   // Function to navigate to the previous page
@@ -222,13 +233,35 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
 
   @override
   Widget build(BuildContext context) {
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double appbarHeight = contextHeight * 0.08;
     return WillPopScope(
       onWillPop: () async {
         Navigator.pop(context);
         return false;
       },
       child: Scaffold(
+        bottomNavigationBar: NavigationBar(
+          onDestinationSelected: (int index) {
+            //Prop is manually passed in because Pdfviewer bottomAppBar need to pop 2x
+            //Pop twice to pop from pdfViewer then pop from Search page
+            if (mounted) {
+              setState(() {
+                widget.appCurrentPage.setPage(index);
+              });
+            }
+            Navigator.of(context).pop();
+            if (mounted) {
+              Navigator.of(context).pop();
+            }
+          },
+          height: widget.bottomAppBar.height,
+          indicatorColor: widget.bottomAppBar.indicatorColor,
+          selectedIndex: widget.bottomAppBar.selectedIndex,
+          destinations: widget.bottomAppBar.destinations,
+        ),
         appBar: AppBar(
+          toolbarHeight: appbarHeight,
           backgroundColor: Colors.red,
           title: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -263,7 +296,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
               child: Stack(
                 children: [
                   Transform.translate(
-                    offset: const Offset(0, -40),
+                    offset: const Offset(0, -0),
                     child: PDFView(
                       filePath: widget.path,
                       enableSwipe: true,
@@ -294,7 +327,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
                     ),
                   ),
                   Positioned(
-                    bottom: MediaQuery.of(context).size.height * 0.1,
+                    bottom: MediaQuery.of(context).size.height * 0.03,
                     left: 0,
                     right: 0,
                     child: Center(

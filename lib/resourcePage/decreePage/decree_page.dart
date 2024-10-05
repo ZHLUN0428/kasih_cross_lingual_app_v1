@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 
 import '../../controls/control_page_and_auth.dart';
 import '../../functions/PDF_viewer_page.dart';
@@ -82,6 +83,9 @@ class _RelatedDecreeState extends State<RelatedDecree> {
               backgroundColor: Colors.white,
               foregroundColor: Colors.red[100]),
           onPressed: () {
+            RegExp regExp = RegExp(r'\/([a-zA-Z0-9_]+)\.pdf$');
+            String? decreeId = regExp.firstMatch(decreeUrl)?.group(1);
+            sendAnalytic('相關法令', 'language', decreeId);
             Widget widgetHolder = PDFScreen(path: decreeUrl);
             widget.currentPage.pagePush(context.widget, widgetHolder);
           },
