@@ -143,8 +143,8 @@ class SearchResults {
             padding: const EdgeInsets.symmetric(vertical: 5.0),
             child: Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.0),
                   child: Icon(Icons.history, color: Colors.grey),
                 ),
                 Expanded(
@@ -263,31 +263,58 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
         appBar: AppBar(
           toolbarHeight: appbarHeight,
           backgroundColor: Colors.red,
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                "${index + 1} / ${widget.pagesWithHighlight.length}",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+          automaticallyImplyLeading: false,
+          flexibleSpace: Container(
+            margin: EdgeInsets.only(top: contextHeight * 0.02),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    alignment: Alignment.centerLeft,
+                    margin: const EdgeInsets.only(left: 10),
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.arrow_back_sharp,
+                        color: Colors.white,
+                      ),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              IconButton(
-                iconSize: 35,
-                color: Colors.black,
-                icon: Icon(Icons.navigate_before_rounded),
-                onPressed: _goToPreviousPage,
-              ),
-              IconButton(
-                iconSize: 35,
-                color: Colors.black,
-                icon: Icon(Icons.navigate_next_rounded),
-                onPressed: _goToNextPage,
-              ),
-            ],
+                Container(
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "${index + 1} / ${widget.pagesWithHighlight.length}",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      IconButton(
+                        iconSize: 35,
+                        color: Colors.white,
+                        icon: const Icon(Icons.navigate_before_rounded),
+                        onPressed: _goToPreviousPage,
+                      ),
+                      IconButton(
+                        iconSize: 35,
+                        color: Colors.white,
+                        icon: const Icon(Icons.navigate_next_rounded),
+                        onPressed: _goToNextPage,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10), // Spacer for alignment
+              ],
+            ),
           ),
         ),
         body: Column(

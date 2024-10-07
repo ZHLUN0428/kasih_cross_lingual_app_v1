@@ -42,12 +42,22 @@ class _SentencesState extends State<Sentences> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => SearchResultsPage(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                SearchResultsPage(
               name: widget.name,
               audioPlayerService: widget.audioPlayerService,
               isPhrases: false,
             ),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+            transitionDuration: const Duration(
+                milliseconds: 400), // Subtle fade effect duration
           ),
         );
       });

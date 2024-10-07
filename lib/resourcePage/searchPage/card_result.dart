@@ -38,16 +38,21 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
   @override
   void initState() {
     super.initState();
+    // Ensure the callback is scheduled after the current frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final updateAssetsService =
           Provider.of<UpdateAssetsService>(context, listen: false);
+      // Check if assets are up-to-date
       if (!updateAssetsService.assetsIsUpToDate.value) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const DownloadPage(),
-          ),
-        );
+        // Use a delayed Future to ensure the navigation happens after build phase
+        Future.delayed(Duration.zero, () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const DownloadPage(),
+            ),
+          );
+        });
       } else {
         cards = widget.isPhrases
             ? buildPhrasesCard()
@@ -180,16 +185,19 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
     Directory appDocDir = await getApplicationDocumentsDirectory();
     String appDocPath = appDocDir.path;
 
-    setState(() {
-      for (var card in cards) {
-        card['urlImage'] = path.join(appDocPath, card['urlImage']!);
-        card['zh_voice'] = path.join(appDocPath, card['zh_voice']!);
-        card['id_voice'] = path.join(appDocPath, card['id_voice']!);
-        card['en_voice'] = path.join(appDocPath, card['en_voice']!);
-        card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
-      }
-    });
+    // Use a post-frame callback to avoid calling setState during build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setState(() {
+        for (var card in cards) {
+          card['urlImage'] = path.join(appDocPath, card['urlImage']!);
+          card['zh_voice'] = path.join(appDocPath, card['zh_voice']!);
+          card['id_voice'] = path.join(appDocPath, card['id_voice']!);
+          card['en_voice'] = path.join(appDocPath, card['en_voice']!);
+          card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
+        }
+      });
 
-    _pathsProcessed = true; // Mark as processed
+      _pathsProcessed = true; // Mark as processed
+    });
   }
 }

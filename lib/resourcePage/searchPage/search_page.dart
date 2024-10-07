@@ -497,6 +497,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     _currentLanguageSelection = context.locale.toString();
     final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
     final double appbarHeight = contextHeight * 0.08;
     if (selectedPdfPath != null && !_navigated) {
       _navigated = true;
@@ -538,112 +539,130 @@ class _SearchPageState extends State<SearchPage> {
       // floatingActionButtonLocation: widget.floatingActionButtonLocation,
       appBar: AppBar(
         toolbarHeight: appbarHeight,
-        title: Row(
-          children: [
-            if (selectedPdfPath == null) ...[
-              Expanded(
-                child: Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(20.0),
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.red,
+        flexibleSpace: Container(
+          margin: EdgeInsets.only(top: contextHeight * 0.02),
+          child: Row(
+            children: [
+              // Back button
+              Container(
+                alignment: Alignment.centerLeft,
+                margin: const EdgeInsets.only(left: 10),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.arrow_back_sharp,
+                    color: Colors.white,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                    child: ValueListenableBuilder<bool>(
-                      valueListenable: isLoadingNotifier,
-                      builder: (context, isLoading, child) {
-                        return AbsorbPointer(
-                          absorbing:
-                              isLoading, // Disable interactions if loading
-                          child: Opacity(
-                            opacity: isLoading
-                                ? 0.5
-                                : 1.0, // Reduce opacity if loading
-                            child: TextField(
-                              controller: searchController,
-                              focusNode: _focusNode,
-                              decoration: InputDecoration(
-                                hintText: 'RES_SEARCH_SEARCH'.tr(),
-                                hintStyle: TextStyle(color: Colors.grey[600]),
-                                border: InputBorder.none,
-                                contentPadding:
-                                    const EdgeInsets.symmetric(vertical: 10.0),
-                                suffixIcon: searchController.text.isNotEmpty
-                                    ? IconButton(
-                                        icon: Icon(Icons.clear),
-                                        onPressed: _clearSearch,
-                                      )
-                                    : null,
+                  onPressed: () {
+                    if (selectedPdfPath != null) {
+                      setState(() {
+                        selectedPdfPath = null;
+                        selectedPageIndex = null;
+                      });
+                    } else {
+                      Navigator.pop(context);
+                    }
+                  },
+                ),
+              ),
+              // Search bar
+              if (selectedPdfPath == null) ...[
+                SizedBox(
+                  width: contextWidth * 0.7,
+                  child: Container(
+                    // width: conte,
+                    height: appbarHeight * 0.65,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: isLoadingNotifier,
+                        builder: (context, isLoading, child) {
+                          return AbsorbPointer(
+                            absorbing:
+                                isLoading, // Disable interactions if loading
+                            child: Opacity(
+                              opacity: isLoading
+                                  ? 0.5
+                                  : 1.0, // Reduce opacity if loading
+                              child: TextField(
+                                controller: searchController,
+                                focusNode: _focusNode,
+                                decoration: InputDecoration(
+                                  hintText: 'RES_SEARCH_SEARCH'.tr(),
+                                  hintStyle: TextStyle(color: Colors.grey[600]),
+                                  border: InputBorder.none,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10.0),
+                                  suffixIcon: searchController.text.isNotEmpty
+                                      ? IconButton(
+                                          icon: Icon(Icons.clear),
+                                          onPressed: _clearSearch,
+                                        )
+                                      : null,
+                                ),
+                                style: const TextStyle(color: Colors.black),
+                                onChanged: (value) {
+                                  _onSearchChanged(value);
+                                  setState(() {
+                                    showSearchHistory = value.isEmpty;
+                                    if (value.isNotEmpty) {
+                                      _filterHistory(value);
+                                    } else {
+                                      filteredHistory = [];
+                                    }
+                                    showResults = value == currentQuery &&
+                                        value.isNotEmpty;
+                                  });
+                                },
+                                onSubmitted: (value) => _search(value),
                               ),
-                              style: const TextStyle(color: Colors.black),
-                              onChanged: (value) {
-                                _onSearchChanged(value);
-                                setState(() {
-                                  showSearchHistory = value.isEmpty;
-                                  if (value.isNotEmpty) {
-                                    _filterHistory(value);
-                                  } else {
-                                    filteredHistory = [];
-                                  }
-                                  showResults =
-                                      value == currentQuery && value.isNotEmpty;
-                                });
-                              },
-                              onSubmitted: (value) => _search(value),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              ValueListenableBuilder<bool>(
-                valueListenable: isLoadingNotifier,
-                builder: (context, isLoading, child) {
-                  return AbsorbPointer(
-                    absorbing: isLoading, // Disable interactions if loading
-                    child: Opacity(
-                      opacity:
-                          isLoading ? 0.5 : 1.0, // Reduce opacity if loading
-                      child: Container(
-                        height: 40,
-                        width: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          icon: Icon(Icons.mic,
-                              color:
-                                  isMicPressed ? Colors.red : Colors.grey[600]),
-                          onPressed: _toggleMic,
+                const SizedBox(width: 8),
+                // Microphone button
+                ValueListenableBuilder<bool>(
+                  valueListenable: isLoadingNotifier,
+                  builder: (context, isLoading, child) {
+                    return AbsorbPointer(
+                      absorbing: isLoading, // Disable interactions if loading
+                      child: Opacity(
+                        opacity:
+                            isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                        child: Container(
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            icon: Icon(Icons.mic,
+                                color: isMicPressed
+                                    ? Colors.red
+                                    : Colors.grey[600]),
+                            onPressed: _toggleMic,
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
+              ],
             ],
-          ],
-        ),
-        backgroundColor: Colors.red,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            if (selectedPdfPath != null) {
-              setState(() {
-                selectedPdfPath = null;
-                selectedPageIndex = null;
-              });
-            } else {
-              Navigator.pop(context);
-            }
-          },
+          ),
         ),
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
