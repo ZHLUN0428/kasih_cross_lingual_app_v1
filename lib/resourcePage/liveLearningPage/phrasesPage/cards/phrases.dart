@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'card_function.dart';
 import '../../../../../controls/control_page_and_auth.dart';
 import 'package:path/path.dart' as path;
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class Phrases extends StatefulWidget {
   const Phrases({
@@ -35,9 +36,13 @@ class _PhrasesState extends State<Phrases> {
   int currentIndex = 0;
   SwiperController swiperController = SwiperController();
   bool _pathsProcessed = false;
+  bool isLoading = true;
   @override
   void initState() {
     super.initState();
+    for (var card in cards) {
+      precacheImage(AssetImage(card['urlImage']!), context);
+    }
     if (widget.search) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(
@@ -47,7 +52,7 @@ class _PhrasesState extends State<Phrases> {
                 SearchResultsPage(
               name: widget.name,
               audioPlayerService: widget.audioPlayerService,
-              isPhrases: true,
+              isPhrases: false,
             ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
@@ -57,7 +62,7 @@ class _PhrasesState extends State<Phrases> {
               );
             },
             transitionDuration: const Duration(
-                milliseconds: 350), // Subtle and quick transition
+                milliseconds: 400), // Subtle fade effect duration
           ),
         );
       });
@@ -66,6 +71,9 @@ class _PhrasesState extends State<Phrases> {
           .where((card) => card['category'] == widget.category)
           .toList();
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<inCardState>(context, listen: false).setInCardsLayout(true);
+    });
     _processCardPaths();
   }
 
@@ -77,28 +85,31 @@ class _PhrasesState extends State<Phrases> {
 
     setState(() {
       for (var card in cards) {
+        // Update image path
         card['urlImage'] = path.join(appDocPath, card['urlImage']!);
+
+        // Update audio paths
         card['zh_voice'] = path.join(appDocPath, card['zh_voice']!);
         card['id_voice'] = path.join(appDocPath, card['id_voice']!);
         card['en_voice'] = path.join(appDocPath, card['en_voice']!);
         card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
       }
+      isLoading = false;
     });
 
     _pathsProcessed = true; // Mark as processed
   }
 
   @override
-  void dispose() {
-    // Stop any audio playing when the widget is disposed
-    widget.audioPlayerService.stop();
-    super.dispose();
-  }
-
-  @override
   void deactivate() {
     Provider.of<inCardState>(context, listen: false).setInCardsLayout(false);
     super.deactivate();
+  }
+
+  @override
+  void dispose() {
+    widget.audioPlayerService.stop();
+    super.dispose();
   }
 
   @override
@@ -113,6 +124,16 @@ class _PhrasesState extends State<Phrases> {
 
     final double imageHeight = availableHeight * 0.32;
     final double tileHeight = availableHeight * 0.08;
+
+    if (isLoading) {
+      return const Center(
+        child: SpinKitRing(
+          color: Colors.red,
+          size: 50.0,
+          lineWidth: 4.0,
+        ),
+      );
+    }
 
     if (cards.isEmpty) {
       return Container();
