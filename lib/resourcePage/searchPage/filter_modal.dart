@@ -207,7 +207,7 @@ class _FilterModalState extends State<FilterModal> {
             ),
           ),
           if (isSelected) // Checkmark icon only if selected
-            Positioned(
+            const Positioned(
               top: 8.0,
               right: 8.0,
               child: Icon(

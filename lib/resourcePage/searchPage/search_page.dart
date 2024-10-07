@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/functions/recording_wave.dart';
 import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
@@ -199,8 +200,11 @@ class _SearchPageState extends State<SearchPage> {
       if (hasVibrator == true) {
         Vibration.vibrate(duration: 10, amplitude: 255);
       }
-      isLoadingNotifier.value = true;
       await record.stop();
+      setState(() {
+        isLoadingNotifier.value = true;
+        isResultListDisabled = false;
+      });
       var fileBytes =
           await File(audioController.getCurrentAudioPath()).readAsBytes();
       audioController.setBase64String(base64Encode(fileBytes));
@@ -676,89 +680,93 @@ class _SearchPageState extends State<SearchPage> {
         ),
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            // Modify the Filter Search button to be wider and open the bottom modal
-            if (selectedPdfPath == null)
-              SizedBox(
-                width:
-                    double.infinity, // Make the button as wide as the container
-                child: TextButton.icon(
-                  onPressed: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (BuildContext context) {
-                        return FilterModal(
-                          currentFilters:
-                              selectedFilters, // Pass the current selected filters
-                          onFiltersChanged: (Set<String> updatedFilters) {
-                            print(updatedFilters);
-                            setState(() {
-                              selectedFilters =
-                                  updatedFilters; // Update the selected filters in parent state
-                            });
-                            if (searchController.text != "" &&
-                                updatedFilters.isEmpty) {
-                              _search(searchController.text);
-                              return;
-                            }
-                            if (searchController.text != "") {
-                              _search(searchController.text);
-                            }
-                          },
-                        );
-                      },
-                    );
-                  },
-                  icon: const Icon(Icons.filter_list),
-                  label: Text('RES_SEARCH_FILTER_TITLE'.tr()),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.red,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                  ),
-                ),
-              ),
-            const SizedBox(height: 10),
+      body: Column(
+        children: [
+          if (selectedPdfPath == null)
             Expanded(
               child: Stack(
                 children: [
-                  selectedPdfPath == null
-                      ? showResults && searchController.text == currentQuery
-                          ? SearchResults.buildResultList(
-                              context,
-                              searchResults,
-                              _checkPdfExist,
-                              widget.currentPage,
-                              AudioPlayerService(),
-                              isResultListDisabled)
-                          : showSearchHistory ||
-                                  searchController.text.isNotEmpty
-                              ? SearchResults.buildSearchHistory(
-                                  context,
-                                  searchController.text.isNotEmpty
-                                      ? filteredHistory
-                                      : searchHistory, (query) {
-                                  searchController.text = query;
-                                  _search(query);
-                                }, (query) {
-                                  _deleteSearchQuery(query);
-                                }, isResultListDisabled)
-                              : const Center(
-                                  child: Text('No results to display'))
-                      : isHighlighting
-                          ? const Center(
-                              child: SpinKitDoubleBounce(
-                              color: Colors.redAccent,
-                              size: 50.0,
-                            ))
-                          : const SizedBox
-                              .shrink(), // Empty widget while navigation is in progress
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: TextButton.icon(
+                            onPressed: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                builder: (BuildContext context) {
+                                  return FilterModal(
+                                    currentFilters:
+                                        selectedFilters, // Pass the current selected filters
+                                    onFiltersChanged:
+                                        (Set<String> updatedFilters) {
+                                      setState(() {
+                                        selectedFilters = updatedFilters;
+                                      });
+                                      if (searchController.text != "" &&
+                                          updatedFilters.isEmpty) {
+                                        _search(searchController.text);
+                                        return;
+                                      }
+                                      if (searchController.text != "") {
+                                        _search(searchController.text);
+                                      }
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                            icon: const Icon(Icons.filter_list),
+                            label: Text('RES_SEARCH_FILTER_TITLE'.tr()),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.red,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Expanded(
+                          child: selectedPdfPath == null
+                              ? showResults &&
+                                      searchController.text == currentQuery
+                                  ? SearchResults.buildResultList(
+                                      context,
+                                      searchResults,
+                                      _checkPdfExist,
+                                      widget.currentPage,
+                                      AudioPlayerService(),
+                                      isResultListDisabled)
+                                  : showSearchHistory ||
+                                          searchController.text.isNotEmpty
+                                      ? SearchResults.buildSearchHistory(
+                                          context,
+                                          searchController.text.isNotEmpty
+                                              ? filteredHistory
+                                              : searchHistory, (query) {
+                                          searchController.text = query;
+                                          _search(query);
+                                        }, (query) {
+                                          _deleteSearchQuery(query);
+                                        }, isResultListDisabled)
+                                      : const Center(
+                                          child: Text('No results to display'))
+                              : isHighlighting
+                                  ? const Center(
+                                      child: SpinKitDoubleBounce(
+                                      color: Colors.redAccent,
+                                      size: 50.0,
+                                    ))
+                                  : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                  ),
                   ValueListenableBuilder<bool>(
                     valueListenable: isLoadingNotifier,
                     builder: (context, isLoading, child) {
@@ -771,11 +779,19 @@ class _SearchPageState extends State<SearchPage> {
                           : const SizedBox.shrink();
                     },
                   ),
+                  if (isResultListDisabled)
+                    Positioned.fill(
+                      child: Container(
+                        color: Colors.black.withOpacity(0.5),
+                        child: const Center(
+                          child: CustomRecordingWaveWidget(),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }
