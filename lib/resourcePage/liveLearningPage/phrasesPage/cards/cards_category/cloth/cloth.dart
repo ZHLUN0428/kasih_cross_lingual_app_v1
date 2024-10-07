@@ -4,7 +4,7 @@ List<Map<String, String>> createCloth() {
       "category": "cloth",
       "urlImage": "resource/phrases/cloth/clothing/上衣.png",
       "zh": "上衣",
-      "id": "blouse",
+      "id": "baju",
       "en": "clothes",
       "tai": "衫",
       "hakka": "",

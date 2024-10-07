@@ -118,7 +118,7 @@ List<Map<String, String>> createEveryday() {
     {
       "category": "everyday",
       "urlImage": "resource/sentences/live/daily_life/我們一起吃早餐吧.png",
-      "zh": "咱作伙來食早頓",
+      "zh": "我們一起吃早餐吧",
       "en": "Let's have breakfast together.",
       "id": "Mari kita sarapan bersama.",
       "tai": "咱作伙來食早頓",

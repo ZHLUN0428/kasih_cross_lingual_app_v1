@@ -111,11 +111,11 @@ List<Map<String, String>> createSupply() {
     {
       "category": "supply",
       "urlImage": "resource/phrases/transportation/travel_supplies/面紙.png",
-      "zh": "面紙",
-      "id": "Tisu wajah",
+      "zh": "衛生紙",
+      "id": "Tisu",
       "en": "tissue paper",
       "tailo": "bin7-tsua2",
-      "tai": "面紙",
+      "tai": "衛生紙",
       "hakka": "",
       "zh_voice":
           "resource/phrases_voice_data/transportation/travel_supplies/面紙_zh.wav",

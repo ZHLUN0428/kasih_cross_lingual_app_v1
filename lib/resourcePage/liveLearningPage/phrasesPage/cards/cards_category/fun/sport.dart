@@ -117,7 +117,7 @@ List<Map<String, String>> createSport() {
       "urlImage": "resource/phrases/fun/sports/打高爾夫球.png",
       "zh": "打高爾夫球",
       "id": "bermain golf",
-      "en": "golfing",
+      "en": "playing golf",
       "tai": "拍 高爾夫",
       "hakka": "",
       "tailo": "phah4 ko1-ni2-hu1",

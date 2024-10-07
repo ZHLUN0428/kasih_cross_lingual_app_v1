@@ -159,7 +159,7 @@ List<Map<String, String>> createFurniture() {
       "urlImage": "resource/phrases/live/furniture/電扇.png",
       "zh": "電扇",
       "id": "kipas angin",
-      "en": "fan",
+      "en": "electric fan",
       "tai": "電扇",
       "hakka": "",
       "tailo": "tian7-sinn3",
