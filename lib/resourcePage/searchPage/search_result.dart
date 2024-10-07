@@ -8,12 +8,12 @@ import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePa
 
 class SearchResults {
   static Widget buildResultList(
-    BuildContext context,
-    List<Map<String, dynamic>> items,
-    Function(String, int, List<dynamic>) onTapSearchResult, // For PDFs
-    IndexControl currentPage,
-    AudioPlayerService audioPlayerService,
-  ) {
+      BuildContext context,
+      List<Map<String, dynamic>> items,
+      Function(String, int, List<dynamic>) onTapSearchResult, // For PDFs
+      IndexControl currentPage,
+      AudioPlayerService audioPlayerService,
+      bool isListDisabled) {
     return ListView.builder(
       itemCount: items.length,
       itemBuilder: (context, index) {
@@ -21,31 +21,33 @@ class SearchResults {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
           child: InkWell(
-            onTap: () {
-              if (result['isPdf'] == true) {
-                onTapSearchResult(
-                  result['pdfFile']!,
-                  int.tryParse(result['pageIndex'] ?? '0')!,
-                  result['pages'],
-                );
-              } else if (result['isPhrases'] == true) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => _buildPhrases(
-                        currentPage, audioPlayerService, result['item']),
-                  ),
-                );
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => _buildSentences(
-                        currentPage, audioPlayerService, result['item']),
-                  ),
-                );
-              }
-            },
+            onTap: isListDisabled
+                ? null // Disable onTap when the list is disabled
+                : () {
+                    if (result['isPdf'] == true) {
+                      onTapSearchResult(
+                        result['pdfFile']!,
+                        int.tryParse(result['pageIndex'] ?? '0')!,
+                        result['pages'],
+                      );
+                    } else if (result['isPhrases'] == true) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => _buildPhrases(
+                              currentPage, audioPlayerService, result['item']),
+                        ),
+                      );
+                    } else {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => _buildSentences(
+                              currentPage, audioPlayerService, result['item']),
+                        ),
+                      );
+                    }
+                  },
             child: Stack(
               children: [
                 Container(
@@ -63,8 +65,11 @@ class SearchResults {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(16.0),
                     child: ColorFiltered(
-                      colorFilter: const ColorFilter.mode(
-                        Color.fromRGBO(206, 59, 59, 0.3),
+                      colorFilter: ColorFilter.mode(
+                        isListDisabled
+                            ? Colors.grey
+                                .withOpacity(0.5) // Grey out when disabled
+                            : const Color.fromRGBO(206, 59, 59, 0.3),
                         BlendMode.srcOver,
                       ),
                       child: Container(
@@ -85,7 +90,9 @@ class SearchResults {
                       result['title']!,
                       style: TextStyle(
                         fontSize: 24 / MediaQuery.of(context).textScaleFactor,
-                        color: Colors.white,
+                        color: isListDisabled
+                            ? Colors.grey // Grey text when disabled
+                            : Colors.white,
                       ),
                     ),
                   ),
@@ -129,37 +136,58 @@ class SearchResults {
       BuildContext context,
       List<String> searchHistory,
       Function(String) onTap,
-      Function(String) onDelete) {
-    print(searchHistory);
+      Function(String) onDelete,
+      bool isDisabled) {
     return ListView.builder(
       itemCount: searchHistory.length,
       itemBuilder: (context, index) {
         final query = searchHistory[index];
         return GestureDetector(
-          onTap: () {
-            onTap(query);
-          },
+          onTap: isDisabled
+              ? null // Disable onTap if isDisabled is true
+              : () {
+                  onTap(query);
+                },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 5.0),
             child: Row(
               children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4.0),
-                  child: Icon(Icons.history, color: Colors.grey),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  child: Icon(
+                    Icons.history,
+                    color: isDisabled
+                        ? Colors.grey[400]
+                        : Colors.grey, // Grey out the icon if disabled
+                  ),
                 ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 37.0),
-                    child: Text(query),
+                    child: Text(
+                      query,
+                      style: TextStyle(
+                        color: isDisabled
+                            ? Colors.grey[400]
+                            : Colors.black, // Grey out the text if disabled
+                      ),
+                    ),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 0.0),
                   child: IconButton(
-                    icon: Icon(Icons.close, color: Colors.grey),
-                    onPressed: () {
-                      onDelete(query);
-                    },
+                    icon: Icon(
+                      Icons.close,
+                      color: isDisabled
+                          ? Colors.grey[400]
+                          : Colors.grey, // Grey out the close icon if disabled
+                    ),
+                    onPressed: isDisabled
+                        ? null // Disable delete button if isDisabled is true
+                        : () {
+                            onDelete(query);
+                          },
                   ),
                 ),
               ],

@@ -211,6 +211,7 @@ class AudioPlayRecordController {
   String afterTranslatedString = "";
   String origin = "id";
   String trans = "tai";
+  bool error = false;
 
   VoidCallback refresh;
 
@@ -268,11 +269,17 @@ class AudioPlayRecordController {
 
     // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
     await speech2text(base64String, origin, trans, context).then((value) {
+      if (value.isEmpty) {
+        error = true;
+        return;
+      }
+
       beforeTranslatedString = value[0];
       afterTranslatedString = value[1];
       debugPrint(value[0]);
       debugPrint(value[1]);
     });
+    if (error) return [];
     if (beforeTranslatedString.isNotEmpty &&
         beforeTranslatedString != '<{silent}>') {
       recordControl.setCurrentInput(beforeTranslatedString);

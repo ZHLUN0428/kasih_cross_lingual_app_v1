@@ -78,6 +78,7 @@ class _SearchPageState extends State<SearchPage> {
   bool isHighlighting = false;
   final record = Record();
   int recordNumber = 0;
+  bool isResultListDisabled = false;
   AudioEncoder encoder = AudioEncoder.wav;
   bool isRecord = false; //當前是否正在錄音
   late AudioPlayRecordController audioController; //Audio Saver
@@ -164,6 +165,7 @@ class _SearchPageState extends State<SearchPage> {
       // Start recording
       setState(() {
         isRecord = true;
+        isResultListDisabled = true;
       });
 
       bool? hasVibrator = await Vibration.hasVibrator();
@@ -198,7 +200,6 @@ class _SearchPageState extends State<SearchPage> {
         Vibration.vibrate(duration: 10, amplitude: 255);
       }
       isLoadingNotifier.value = true;
-      searchResults = [];
       await record.stop();
       var fileBytes =
           await File(audioController.getCurrentAudioPath()).readAsBytes();
@@ -209,24 +210,35 @@ class _SearchPageState extends State<SearchPage> {
 
       List<String> value = await audioController
           .recognitionCurrentString(translationControl, context, noTts: true);
-      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
+      setState(() {
+        isResultListDisabled = false;
+        isLoadingNotifier.value = false;
+      });
+      if (value.isNotEmpty && value[0].isNotEmpty && value[0] != '<{silent}>') {
         setState(() {
-          searchController.text = value[0].toLowerCase();
+          searchController.text = value[0]
+              .toLowerCase()
+              .replaceAll('.', '')
+              .replaceAll('!', '')
+              .replaceAll('?', '');
+
+          searchResults = [];
         });
         // Automatically focus the search bar and open the keyboard
         FocusScope.of(context).requestFocus(_focusNode);
-        _search(value[0].toLowerCase());
+        _search(searchController.text);
         showResults = true;
         // Check if search results are empty and show an alert
       } else {
-        // _showEmptyResultAlert();
         setState(() {
-          isLoadingNotifier.value = false;
+          if (searchResults.isNotEmpty) {
+            showResults = true;
+          } else {
+            showSearchHistory = true;
+          }
         });
         return;
       }
-
-      isLoadingNotifier.value = false; // Set loading state to false when done
     }
   }
 
@@ -590,6 +602,7 @@ class _SearchPageState extends State<SearchPage> {
                                   ? 0.5
                                   : 1.0, // Reduce opacity if loading
                               child: TextField(
+                                enabled: !isResultListDisabled,
                                 controller: searchController,
                                 focusNode: _focusNode,
                                 decoration: InputDecoration(
@@ -722,22 +735,20 @@ class _SearchPageState extends State<SearchPage> {
                               searchResults,
                               _checkPdfExist,
                               widget.currentPage,
-                              AudioPlayerService())
+                              AudioPlayerService(),
+                              isResultListDisabled)
                           : showSearchHistory ||
                                   searchController.text.isNotEmpty
                               ? SearchResults.buildSearchHistory(
                                   context,
                                   searchController.text.isNotEmpty
                                       ? filteredHistory
-                                      : searchHistory,
-                                  (query) {
-                                    searchController.text = query;
-                                    _search(query);
-                                  },
-                                  (query) {
-                                    _deleteSearchQuery(query);
-                                  },
-                                )
+                                      : searchHistory, (query) {
+                                  searchController.text = query;
+                                  _search(query);
+                                }, (query) {
+                                  _deleteSearchQuery(query);
+                                }, isResultListDisabled)
                               : const Center(
                                   child: Text('No results to display'))
                       : isHighlighting
