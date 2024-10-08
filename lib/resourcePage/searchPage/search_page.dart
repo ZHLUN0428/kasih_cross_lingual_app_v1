@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/functions/recording_wave.dart';
 import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
@@ -26,9 +27,19 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({Key? key, required this.currentPage}) : super(key: key);
+  const SearchPage({
+    Key? key,
+    required this.currentPage,
+    required this.bottomNavigationBar,
+    required this.floatingActionButton,
+    required this.floatingActionButtonLocation,
+  }) : super(key: key);
 
   final IndexControl currentPage;
+  final NavigationBar bottomNavigationBar; // Accept the NavigationBar here
+  final Widget floatingActionButton;
+  final FloatingActionButtonLocation floatingActionButtonLocation;
+
   @override
   _SearchPageState createState() => _SearchPageState();
 }
@@ -68,6 +79,7 @@ class _SearchPageState extends State<SearchPage> {
   bool isHighlighting = false;
   final record = Record();
   int recordNumber = 0;
+  bool isResultListDisabled = false;
   AudioEncoder encoder = AudioEncoder.wav;
   bool isRecord = false; //當前是否正在錄音
   late AudioPlayRecordController audioController; //Audio Saver
@@ -154,6 +166,7 @@ class _SearchPageState extends State<SearchPage> {
       // Start recording
       setState(() {
         isRecord = true;
+        isResultListDisabled = true;
       });
 
       bool? hasVibrator = await Vibration.hasVibrator();
@@ -187,9 +200,11 @@ class _SearchPageState extends State<SearchPage> {
       if (hasVibrator == true) {
         Vibration.vibrate(duration: 10, amplitude: 255);
       }
-      isLoadingNotifier.value = true;
-      searchResults = [];
       await record.stop();
+      setState(() {
+        isLoadingNotifier.value = true;
+        isResultListDisabled = false;
+      });
       var fileBytes =
           await File(audioController.getCurrentAudioPath()).readAsBytes();
       audioController.setBase64String(base64Encode(fileBytes));
@@ -199,24 +214,35 @@ class _SearchPageState extends State<SearchPage> {
 
       List<String> value = await audioController
           .recognitionCurrentString(translationControl, context, noTts: true);
-      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
+      setState(() {
+        isResultListDisabled = false;
+        isLoadingNotifier.value = false;
+      });
+      if (value.isNotEmpty && value[0].isNotEmpty && value[0] != '<{silent}>') {
         setState(() {
-          searchController.text = value[0].toLowerCase();
+          searchController.text = value[0]
+              .toLowerCase()
+              .replaceAll('.', '')
+              .replaceAll('!', '')
+              .replaceAll('?', '');
+
+          searchResults = [];
         });
         // Automatically focus the search bar and open the keyboard
         FocusScope.of(context).requestFocus(_focusNode);
-        _search(value[0].toLowerCase());
+        _search(searchController.text);
         showResults = true;
         // Check if search results are empty and show an alert
       } else {
-        // _showEmptyResultAlert();
         setState(() {
-          isLoadingNotifier.value = false;
+          if (searchResults.isNotEmpty) {
+            showResults = true;
+          } else {
+            showSearchHistory = true;
+          }
         });
         return;
       }
-
-      isLoadingNotifier.value = false; // Set loading state to false when done
     }
   }
 
@@ -486,18 +512,32 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     _currentLanguageSelection = context.locale.toString();
-
+    final double contextHeight = MediaQuery.of(context).size.height;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08;
     if (selectedPdfPath != null && !_navigated) {
       _navigated = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => PdfViewerPage(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                PdfViewerPage(
+              appCurrentPage: widget.currentPage,
+              bottomAppBar: widget.bottomNavigationBar,
               path: selectedPdfPath!,
               totalPage: totalPage,
               pagesWithHighlight: pagesWithHighlight,
             ),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+            transitionDuration: const Duration(
+                milliseconds: 300), // Subtle fade effect duration
           ),
         ).then((_) {
           setState(() {
@@ -509,198 +549,224 @@ class _SearchPageState extends State<SearchPage> {
     }
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      bottomNavigationBar: widget.bottomNavigationBar,
+      // floatingActionButton: widget.floatingActionButton,
+      // floatingActionButtonLocation: widget.floatingActionButtonLocation,
       appBar: AppBar(
-        title: Row(
-          children: [
-            if (selectedPdfPath == null) ...[
-              Expanded(
-                child: Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(20.0),
+        toolbarHeight: appbarHeight,
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.red,
+        flexibleSpace: Container(
+          margin: EdgeInsets.only(top: contextHeight * 0.02),
+          child: Row(
+            children: [
+              // Back button
+              Container(
+                alignment: Alignment.centerLeft,
+                margin: const EdgeInsets.only(left: 10),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.arrow_back_sharp,
+                    color: Colors.white,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                    child: ValueListenableBuilder<bool>(
-                      valueListenable: isLoadingNotifier,
-                      builder: (context, isLoading, child) {
-                        return AbsorbPointer(
-                          absorbing:
-                              isLoading, // Disable interactions if loading
-                          child: Opacity(
-                            opacity: isLoading
-                                ? 0.5
-                                : 1.0, // Reduce opacity if loading
-                            child: TextField(
-                              controller: searchController,
-                              focusNode: _focusNode,
-                              decoration: InputDecoration(
-                                hintText: 'RES_SEARCH_SEARCH'.tr(),
-                                hintStyle: TextStyle(color: Colors.grey[600]),
-                                border: InputBorder.none,
-                                contentPadding:
-                                    const EdgeInsets.symmetric(vertical: 10.0),
-                                suffixIcon: searchController.text.isNotEmpty
-                                    ? IconButton(
-                                        icon: Icon(Icons.clear),
-                                        onPressed: _clearSearch,
-                                      )
-                                    : null,
-                              ),
-                              style: const TextStyle(color: Colors.black),
-                              onChanged: (value) {
-                                _onSearchChanged(value);
-                                setState(() {
-                                  showSearchHistory = value.isEmpty;
-                                  if (value.isNotEmpty) {
-                                    _filterHistory(value);
-                                  } else {
-                                    filteredHistory = [];
-                                  }
-                                  showResults =
-                                      value == currentQuery && value.isNotEmpty;
-                                });
-                              },
-                              onSubmitted: (value) => _search(value),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+                  onPressed: () {
+                    if (selectedPdfPath != null) {
+                      setState(() {
+                        selectedPdfPath = null;
+                        selectedPageIndex = null;
+                      });
+                    } else {
+                      Navigator.pop(context);
+                    }
+                  },
                 ),
               ),
-              const SizedBox(width: 10),
-              ValueListenableBuilder<bool>(
-                valueListenable: isLoadingNotifier,
-                builder: (context, isLoading, child) {
-                  return AbsorbPointer(
-                    absorbing: isLoading, // Disable interactions if loading
-                    child: Opacity(
-                      opacity:
-                          isLoading ? 0.5 : 1.0, // Reduce opacity if loading
-                      child: Container(
-                        height: 40,
-                        width: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          icon: Icon(Icons.mic,
-                              color:
-                                  isMicPressed ? Colors.red : Colors.grey[600]),
-                          onPressed: _toggleMic,
-                        ),
+              // Search bar
+              if (selectedPdfPath == null) ...[
+                SizedBox(
+                  width: contextWidth * 0.7,
+                  child: Container(
+                    // width: conte,
+                    height: appbarHeight * 0.65,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: isLoadingNotifier,
+                        builder: (context, isLoading, child) {
+                          return AbsorbPointer(
+                            absorbing:
+                                isLoading, // Disable interactions if loading
+                            child: Opacity(
+                              opacity: isLoading
+                                  ? 0.5
+                                  : 1.0, // Reduce opacity if loading
+                              child: TextField(
+                                enabled: !isResultListDisabled,
+                                controller: searchController,
+                                focusNode: _focusNode,
+                                decoration: InputDecoration(
+                                  hintText: 'RES_SEARCH_SEARCH'.tr(),
+                                  hintStyle: TextStyle(color: Colors.grey[600]),
+                                  border: InputBorder.none,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10.0),
+                                  suffixIcon: searchController.text.isNotEmpty
+                                      ? IconButton(
+                                          icon: Icon(Icons.clear),
+                                          onPressed: _clearSearch,
+                                        )
+                                      : null,
+                                ),
+                                style: const TextStyle(color: Colors.black),
+                                onChanged: (value) {
+                                  _onSearchChanged(value);
+                                  setState(() {
+                                    showSearchHistory = value.isEmpty;
+                                    if (value.isNotEmpty) {
+                                      _filterHistory(value);
+                                    } else {
+                                      filteredHistory = [];
+                                    }
+                                    showResults = value == currentQuery &&
+                                        value.isNotEmpty;
+                                  });
+                                },
+                                onSubmitted: (value) => _search(value),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  );
-                },
-              ),
-            ],
-          ],
-        ),
-        backgroundColor: Colors.red,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            if (selectedPdfPath != null) {
-              setState(() {
-                selectedPdfPath = null;
-                selectedPageIndex = null;
-              });
-            } else {
-              Navigator.pop(context);
-            }
-          },
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            // Modify the Filter Search button to be wider and open the bottom modal
-            if (selectedPdfPath == null)
-              SizedBox(
-                width:
-                    double.infinity, // Make the button as wide as the container
-                child: TextButton.icon(
-                  onPressed: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (BuildContext context) {
-                        return FilterModal(
-                          currentFilters:
-                              selectedFilters, // Pass the current selected filters
-                          onFiltersChanged: (Set<String> updatedFilters) {
-                            print(updatedFilters);
-                            setState(() {
-                              selectedFilters =
-                                  updatedFilters; // Update the selected filters in parent state
-                            });
-                            if (searchController.text != "" &&
-                                updatedFilters.isEmpty) {
-                              _search(searchController.text);
-                              return;
-                            }
-                            if (searchController.text != "") {
-                              _search(searchController.text);
-                            }
-                          },
-                        );
-                      },
-                    );
-                  },
-                  icon: const Icon(Icons.filter_list),
-                  label: Text('RES_SEARCH_FILTER_TITLE'.tr()),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.red,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
                   ),
                 ),
-              ),
-            const SizedBox(height: 10),
+                const SizedBox(width: 8),
+                // Microphone button
+                ValueListenableBuilder<bool>(
+                  valueListenable: isLoadingNotifier,
+                  builder: (context, isLoading, child) {
+                    return AbsorbPointer(
+                      absorbing: isLoading, // Disable interactions if loading
+                      child: Opacity(
+                        opacity:
+                            isLoading ? 0.5 : 1.0, // Reduce opacity if loading
+                        child: Container(
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            icon: Icon(Icons.mic,
+                                color: isMicPressed
+                                    ? Colors.red
+                                    : Colors.grey[600]),
+                            onPressed: _toggleMic,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+
+      body: Column(
+        children: [
+          if (selectedPdfPath == null)
             Expanded(
               child: Stack(
                 children: [
-                  selectedPdfPath == null
-                      ? showResults && searchController.text == currentQuery
-                          ? SearchResults.buildResultList(
-                              context,
-                              searchResults,
-                              _checkPdfExist,
-                              widget.currentPage,
-                              AudioPlayerService())
-                          : showSearchHistory ||
-                                  searchController.text.isNotEmpty
-                              ? SearchResults.buildSearchHistory(
-                                  context,
-                                  searchController.text.isNotEmpty
-                                      ? filteredHistory
-                                      : searchHistory,
-                                  (query) {
-                                    searchController.text = query;
-                                    _search(query);
-                                  },
-                                  (query) {
-                                    _deleteSearchQuery(query);
-                                  },
-                                )
-                              : const Center(
-                                  child: Text('No results to display'))
-                      : isHighlighting
-                          ? const Center(
-                              child: SpinKitDoubleBounce(
-                              color: Colors.redAccent,
-                              size: 50.0,
-                            ))
-                          : const SizedBox
-                              .shrink(), // Empty widget while navigation is in progress
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: TextButton.icon(
+                            onPressed: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                builder: (BuildContext context) {
+                                  return FilterModal(
+                                    currentFilters:
+                                        selectedFilters, // Pass the current selected filters
+                                    onFiltersChanged:
+                                        (Set<String> updatedFilters) {
+                                      setState(() {
+                                        selectedFilters = updatedFilters;
+                                      });
+                                      if (searchController.text != "" &&
+                                          updatedFilters.isEmpty) {
+                                        _search(searchController.text);
+                                        return;
+                                      }
+                                      if (searchController.text != "") {
+                                        _search(searchController.text);
+                                      }
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                            icon: const Icon(Icons.filter_list),
+                            label: Text('RES_SEARCH_FILTER_TITLE'.tr()),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.red,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Expanded(
+                          child: selectedPdfPath == null
+                              ? showResults &&
+                                      searchController.text == currentQuery
+                                  ? SearchResults.buildResultList(
+                                      context,
+                                      searchResults,
+                                      _checkPdfExist,
+                                      widget.currentPage,
+                                      AudioPlayerService(),
+                                      isResultListDisabled)
+                                  : showSearchHistory ||
+                                          searchController.text.isNotEmpty
+                                      ? SearchResults.buildSearchHistory(
+                                          context,
+                                          searchController.text.isNotEmpty
+                                              ? filteredHistory
+                                              : searchHistory, (query) {
+                                          searchController.text = query;
+                                          _search(query);
+                                        }, (query) {
+                                          _deleteSearchQuery(query);
+                                        }, isResultListDisabled)
+                                      : const Center(
+                                          child: Text('No results to display'))
+                              : isHighlighting
+                                  ? const Center(
+                                      child: SpinKitDoubleBounce(
+                                      color: Colors.redAccent,
+                                      size: 50.0,
+                                    ))
+                                  : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                  ),
                   ValueListenableBuilder<bool>(
                     valueListenable: isLoadingNotifier,
                     builder: (context, isLoading, child) {
@@ -713,11 +779,19 @@ class _SearchPageState extends State<SearchPage> {
                           : const SizedBox.shrink();
                     },
                   ),
+                  if (isResultListDisabled)
+                    Positioned.fill(
+                      child: Container(
+                        color: Colors.black.withOpacity(0.5),
+                        child: const Center(
+                          child: CustomRecordingWaveWidget(),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

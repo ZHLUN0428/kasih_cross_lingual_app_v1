@@ -41,7 +41,7 @@ List<Map<String, String>> createCondition() {
       "urlImage": "resource/sentences/care/discomfort_condition/你想吐嗎.png",
       "zh": "你想吐嗎",
       "en": "Do you feel like vomiting?",
-      "id": "Apakah Anda ingin muntah?",
+      "id": "Apakah Anda merasa ingin muntah?",
       "tai": "你敢是想欲吐",
       "tailo": "li2 kam2-si7 siunn7-beh4 thoo3 ",
       "hakka": "",

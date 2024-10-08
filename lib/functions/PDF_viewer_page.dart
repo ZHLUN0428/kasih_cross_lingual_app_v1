@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:path_provider/path_provider.dart';
 
 // this function is deprived, feel free to remove it
@@ -23,7 +24,14 @@ class _PDFViewerPageState extends State<PDFViewerPage> {
     super.initState();
     String path = widget.pdfAssetPath;
     List pathList = widget.pdfAssetPath.split('/');
-
+    print(path);
+    if (widget.pdfAssetPath.contains('daily')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Daily Care');
+    } else if (widget.pdfAssetPath.contains('dementia')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Dementia Care');
+    } else if (widget.pdfAssetPath.contains('wound')) {
+      sendAnalytic('PDF', 'pdf_Name', 'Wound Care');
+    }
     fromAsset(path, pathList[pathList.length - 1]).then((f) {
       setState(() {
         pdfAssetPath = f.path;

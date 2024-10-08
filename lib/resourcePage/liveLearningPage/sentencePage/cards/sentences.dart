@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'card_function.dart';
 import '../../../../../controls/control_page_and_auth.dart';
 import 'package:path/path.dart' as path;
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class Sentences extends StatefulWidget {
   const Sentences({
@@ -35,19 +36,33 @@ class _SentencesState extends State<Sentences> {
   int currentIndex = 0;
   SwiperController swiperController = SwiperController();
   bool _pathsProcessed = false;
+  bool isLoading = true;
   @override
   void initState() {
     super.initState();
+    for (var card in cards) {
+      precacheImage(AssetImage(card['urlImage']!), context);
+    }
     if (widget.search) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => SearchResultsPage(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                SearchResultsPage(
               name: widget.name,
               audioPlayerService: widget.audioPlayerService,
               isPhrases: false,
             ),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+            transitionDuration: const Duration(
+                milliseconds: 400), // Subtle fade effect duration
           ),
         );
       });
@@ -79,6 +94,7 @@ class _SentencesState extends State<Sentences> {
         card['en_voice'] = path.join(appDocPath, card['en_voice']!);
         card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
       }
+      isLoading = false;
     });
 
     _pathsProcessed = true; // Mark as processed
@@ -108,6 +124,16 @@ class _SentencesState extends State<Sentences> {
 
     final double imageHeight = availableHeight * 0.32;
     final double tileHeight = availableHeight * 0.08;
+
+    if (isLoading) {
+      return const Center(
+        child: SpinKitRing(
+          color: Colors.red,
+          size: 50.0,
+          lineWidth: 4.0,
+        ),
+      );
+    }
 
     if (cards.isEmpty) {
       return Container();

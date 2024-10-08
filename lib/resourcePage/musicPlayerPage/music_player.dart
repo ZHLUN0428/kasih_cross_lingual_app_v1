@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -450,6 +451,8 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
                                     ),
                                     // trailing: Text('流行度: ${song['popularity'] ?? '未知'}',style: TextStyle(color: Colors.white),),
                                     onTap: () async {
+                                      sendAnalytic(
+                                          '點歌', 'language', song['language']);
                                       final uri = Uri.parse(
                                           'https://www.youtube.com/watch?v=$songUrl');
                                       await launchUrl(uri);

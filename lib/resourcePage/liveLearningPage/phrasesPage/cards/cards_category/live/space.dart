@@ -143,7 +143,7 @@ List<Map<String, String>> createSpace() {
     {
       "category": "space",
       "urlImage": "resource/phrases/live/room/儲藏室.png",
-      "zh": "儲藏室",
+      "zh": "倉庫",
       "id": "gudang",
       "en": "storage room",
       "tai": "倉庫",

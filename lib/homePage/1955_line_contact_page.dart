@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
@@ -23,6 +24,7 @@ class LineContactPage extends StatelessWidget {
   final IndexControl currentPage;
 
   Future<void> _launchUrl(String lineId) async {
+    sendAnalytic('移工服務Line', '', '');
     final Uri uri = Uri.parse('https://line.me/R/ti/p/$lineId');
     await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
   }

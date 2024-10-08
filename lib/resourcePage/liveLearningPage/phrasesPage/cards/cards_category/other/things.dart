@@ -90,7 +90,7 @@ List<Map<String, String>> createThings() {
       "zh": "水桶",
       "id": "ember",
       "en": "bucket",
-      "tailo": "tua7-liap8-tshang1-thau5",
+      "tailo": "tsui2-thang2",
       "tai": "水桶",
       "hakka": "",
       "zh_voice": "resource/phrases_voice_data/other/things/水桶_zh.wav",

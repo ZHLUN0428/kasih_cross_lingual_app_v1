@@ -117,7 +117,7 @@ List<Map<String, String>> createSocial() {
       "urlImage": "resource/phrases/fun/social events/宗教活動.png",
       "zh": "宗教活動",
       "id": "acara keagamaan",
-      "en": "religious activity",
+      "en": "religious event",
       "tai": "宗教活動",
       "hakka": "",
       "tailo": "tsong1-kau3 uah8-tang7",

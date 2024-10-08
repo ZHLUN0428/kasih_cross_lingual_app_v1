@@ -7,7 +7,6 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 // 文字翻譯
 import 'package:easy_localization/easy_localization.dart';
 
-
 // 這個物件用來控制要到哪裡以及頁面的長寬高
 class IndexControl {
   // currentIndex 只能給主頁使用
@@ -24,7 +23,7 @@ class IndexControl {
   // 用來記錄 firebase 的使用量
   static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
-  FirebaseAnalyticsObserver(analytics: analytics);
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   // 用來記錄 pushed 進去的東西以及現在需要回傳的東西
   List<Widget> widgetStack = [];
@@ -32,11 +31,11 @@ class IndexControl {
   Widget poppedWiget = const Placeholder(); // 需要有 init 值，所以放 placeholder
   // 建構式
   IndexControl(
-      this.currentIndex,
-      this.refresh,
-      this.isBackward,
-      this.context,
-      );
+    this.currentIndex,
+    this.refresh,
+    this.isBackward,
+    this.context,
+  );
 
   int getCurrentPage() {
     return currentIndex;
@@ -111,9 +110,18 @@ class IndexControl {
     return widgetStack.isNotEmpty;
   }
 
-  void runToCertainPage(Widget pushItem, Widget newItem, int pageNo) {
-    debugPrint(pushItem.toString());
+  void runToCertainPage(Widget? pushItem, Widget? newItem, int pageNo) {
     currentIndex = pageNo;
+
+    // If no widget is passed, simply navigate to the page
+    if (pushItem == null || newItem == null) {
+      debugPrint('Navigated to page $pageNo');
+      _sendAnalyticsEvent('Page $pageNo');
+      return; // Exit without pushing any widget
+    }
+
+    // Original logic to push the widget if both pushItem and newItem are provided
+    debugPrint(pushItem.toString());
     // 因為邏輯是當 0 的時候會直接回傳 currentIndex 的目錄
     // 我不想去改上面的邏輯，所以先放一個東西進去
     pagePush(const Placeholder(), const Placeholder());
@@ -135,7 +143,7 @@ class IndexControl {
     refresh();
   }
 
-  String currentLanguage(String value){
+  String currentLanguage(String value) {
     languageTag = value;
     return languageTag;
   }

@@ -130,7 +130,7 @@ List<Map<String, String>> createOther() {
       "category": "other",
       "urlImage": "resource/phrases/other/others/飲水機.png",
       "zh": "飲水機",
-      "id": "dispenser air",
+      "id": "dispenser air minum",
       "en": "water dispenser",
       "tai": "飲水機",
       "hakka": "",

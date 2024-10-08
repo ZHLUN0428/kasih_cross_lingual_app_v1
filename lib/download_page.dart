@@ -45,6 +45,7 @@ class _DownloadPageState extends State<DownloadPage> {
         downloadingSentences[Random().nextInt(downloadingSentences.length)];
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08;
     String formatBytes(int bytes) {
       const int kilo = 1024;
       const int mega = kilo * 1024;
@@ -67,6 +68,9 @@ class _DownloadPageState extends State<DownloadPage> {
     if ((!updateAssetsService.isDownloading &&
             updateAssetsService.assetsIsUpToDate.value) ||
         updateAssetsService.serverError) {
+      print(updateAssetsService.isDownloading);
+      print(updateAssetsService.assetsIsUpToDate.value);
+      print(updateAssetsService.serverError);
       Navigator.of(context).pop(true);
       if (updateAssetsService.serverError) {
         Future.delayed(Duration.zero, () {
@@ -77,6 +81,7 @@ class _DownloadPageState extends State<DownloadPage> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: appbarHeight,
         backgroundColor: Colors.red,
       ),
       resizeToAvoidBottomInset: true,
@@ -195,7 +200,7 @@ class _DownloadPageState extends State<DownloadPage> {
                                     ),
                                     child: TextButton(
                                       onPressed: () {
-                                        Navigator.of(context).pop();
+                                        Navigator.of(context).pop(false);
                                       },
                                       child: Text(
                                         'HOME_DOWNLOAD_ASSETS_CANCEL'.tr(),

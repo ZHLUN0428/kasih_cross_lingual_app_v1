@@ -1,5 +1,6 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+// import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
@@ -32,7 +33,7 @@ void main() async {
   );
   await FirebaseAppCheck.instance
       .activate(androidProvider: AndroidProvider.playIntegrity);
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  // FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   await EasyLocalization.ensureInitialized();
 
   // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
@@ -227,32 +228,31 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
   }
 }
 
-void errorAlertPopOut() async {
-  return showDialog<void>(
-    context: navigatorKey.currentContext!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text("ALERT_ERROR_TITLE".tr()),
-        content: Text("ALERT_ERROR_CONTENT".tr()),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: Text("ALERT_ACCEPT".tr()),
-          ),
-        ],
-      );
-    },
-  );
+FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+Future<void> sendAnalytic(
+    String name, String? eventName, String? eventId) async {
+  eventName != null
+      ? await analytics.logEvent(
+          name: name,
+          parameters: <String, dynamic>{
+            eventName: eventId,
+          },
+        )
+      : await analytics.logEvent(
+          name: name,
+        );
+
+  debugPrint(name.toString());
+  debugPrint('log analytics event succeeded');
 }
 
 class inCardState extends ChangeNotifier {
   bool isInCardsLayout = false;
 
   void setInCardsLayout(bool value) {
-    print("isInCardsLayout is being set to: $value"); // Debugging print
-    isInCardsLayout = value;
-    notifyListeners(); // Ensure listeners are notified
+    Future.microtask(() {
+      isInCardsLayout = value;
+      notifyListeners();
+    });
   }
 }
