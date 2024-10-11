@@ -93,7 +93,9 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _initializeUpgrader() async {
-    upgrader = Upgrader(); // Initialize upgrader
+    upgrader = Upgrader(
+      messages: MyCustomUpgraderMessages(),
+    );
 
     try {
       await upgrader!.initialize(); // Wait for initialization to complete
