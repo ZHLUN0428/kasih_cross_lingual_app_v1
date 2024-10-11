@@ -75,6 +75,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         refresh();
         //台文漢字轉台羅
         String tempTaibun = tempTranslated;
+        String temp=tempTranslated;
         if (fromLanguage == "zh" && toLanguage == "tai") {
           try {
             tempTaibun =
@@ -93,6 +94,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           debugPrint("socket unreachable");
           audioPath = 'None';
         }
+        tempTranslated=temp;
         TranslationRecord translationRecord = TranslationRecord(
             input: input,
             translatedText: tempTranslated,
