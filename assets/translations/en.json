@@ -82,6 +82,7 @@
   "TRANS_FAVORITE_DELETE_DIALOG_BODY": "Are you sure you want to delete this favorite? This action cannot be undone.",
   "TRANS_COPY_MESSAGE": "Copied to clipboard.",
   "TRANS_AUDIO_NOT_FOUND": "Audio File Unavailable",
+  "TRANS_EMPTY_INPUT": "Input is empty!",
   "RES_APPBAR_TXT": "RESOURCE",
   "RES_CARINGTIP_TXT": "Caring Tips",
   "RES_SENTENCE_TXT": "Sentences",

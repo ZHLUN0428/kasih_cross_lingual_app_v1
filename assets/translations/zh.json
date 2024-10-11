@@ -113,6 +113,7 @@
   "TRANS_FAVORITE_DELETE_DIALOG_BODY": "你確定要刪除此收藏嗎？此操作無法撤銷。",
   "TRANS_COPY_MESSAGE": "已複製到剪貼板。",
   "TRANS_AUDIO_NOT_FOUND": "音訊檔案無法使用",
+  "TRANS_EMPTY_INPUT": "輸入為空！",
   "ALERT_ERROR_TITLE": "糟了個糕...",
   "ALERT_ERROR_CONTENT": "出錯了，等等再試試唄～",
   "ALERT_DELETE_TRANSLATION": "刪除此譯文？",

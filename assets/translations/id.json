@@ -82,6 +82,7 @@
   "TRANS_FAVORITE_DELETE_DIALOG_BODY": "Apakah Anda yakin ingin menghapus favorit ini? Tindakan ini tidak dapat dibatalkan.",
   "TRANS_COPY_MESSAGE": "Disalin ke clipboard.",
   "TRANS_AUDIO_NOT_FOUND": "Audio Tidak Tersedia",
+  "TRANS_EMPTY_INPUT": "Tidak ada teks untuk di Terjemahkan!",
   "RES_APPBAR_TXT": "SUMBER",
   "RES_CARINGTIP_TXT": "Tips Merawat",
   "RES_USEFULPHRASE_TXT": "kalimat",
