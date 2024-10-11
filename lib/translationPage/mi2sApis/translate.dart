@@ -48,7 +48,7 @@ Future<String> translate(String translation_text, String orgin, String trans,
       model = 'tai2en';
     } else if (trans == "hakka") {
       model = 'tai2hakka';
-    }
+    } 
   } else if (orgin == "hakka") {
     if (trans == "zh") {
       model = 'hakka2zh';
@@ -58,6 +58,10 @@ Future<String> translate(String translation_text, String orgin, String trans,
       model = 'hakka2en';
     } else if (trans == "tai") {
       model = 'hakka2tai';
+    }
+  } else if(orgin == "taibun"){
+    if(trans == "tailou"){
+      model = 'taibun2tl';
     }
   }
 
