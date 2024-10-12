@@ -272,7 +272,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         fontSize: 16.0,
       );
     }
-  }
+
+    }
 
   String determineModel(String inputLanguage, String targetLanguage) {
     if (inputLanguage == "zh") {
@@ -388,7 +389,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      languageListMap[widget.audioControl
+                                      languageListMap[
+                                        widget.audioControl
                                           .getFromLanguage()]!,
                                       style: TextStyle(
                                         fontSize: 16,
@@ -432,8 +434,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 onSelected: (String value) {
                                   setState(() {
                                     toLanguage = value;
-                                    widget.audioControl
-                                        .setToLanguage(toLanguage);
+                                    widget.audioControl.setToLanguage(toLanguage);
                                   });
                                 },
                                 child: Row(
@@ -441,7 +442,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                   children: [
                                     Text(
                                       languageListMap[
-                                          widget.audioControl.getToLanguage()]!,
+                                          widget.audioControl
+                                          .getToLanguage()]!,
                                       style: TextStyle(
                                         fontSize: 16,
                                       ),
@@ -468,8 +470,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     height: contextHeight * 0.28,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.0),
-                      color: Colors
-                          .grey[300], // Ensure grey background is applied here
+                      color: Colors.grey[300], // Ensure grey background is applied here
                     ),
                     child: Stack(
                       children: [
@@ -483,8 +484,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 languageListMap[
                                     widget.audioControl.getFromLanguage()]!,
                                 style: TextStyle(
-                                    fontSize: 16 / textScale,
-                                    color: Colors.red),
+                                    fontSize: 16 / textScale, color: Colors.red),
                               ),
                             ),
                             SizedBox(
@@ -517,8 +517,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 languageListMap[
                                     widget.audioControl.getToLanguage()]!,
                                 style: TextStyle(
-                                    fontSize: 16 / textScale,
-                                    color: Colors.red),
+                                    fontSize: 16 / textScale, color: Colors.red),
                               ),
                             ),
                             Container(
@@ -537,8 +536,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                           child: IconButton(
                             icon: Icon(Icons.flag, color: Colors.red),
                             onPressed: () {
-                              _showReportErrorDialog(
-                                  context); // Open report dialog
+                              _showReportErrorDialog(context); // Open report dialog
                             },
                           ),
                         ),
@@ -582,8 +580,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     alignment: Alignment.center,
                     child: Container(
                       margin: EdgeInsets.only(
-                          left: contextWidth * 0.03,
-                          right: contextWidth * 0.03),
+                          left: contextWidth * 0.03, right: contextWidth * 0.03),
                       height: MediaQuery.of(context).size.height * 0.3,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10.0),
@@ -601,10 +598,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                 height: contextHeight * 0.02,
                               ),
                               itemCount: widget.translationControl.length(),
-                              itemBuilder: (BuildContext context, int index) {
+                              itemBuilder: 
+                              (BuildContext context, int index) {
                                 int reverseIndex =
-                                    (widget.translationControl.length() - 1) -
-                                        index;
+                                    (widget.translationControl.length() - 1) - index;
                                 return IntrinsicHeight(
                                   child: Container(
                                     decoration: BoxDecoration(
@@ -651,8 +648,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                                     BorderRadius.circular(10),
                                               ),
                                               onTap: () {
-                                                widget.translationControl.play(
-                                                    reverseIndex, context);
+                                                widget.translationControl
+                                                .play(reverseIndex, context);
                                               },
                                               splashColor: Colors.pink[50],
                                               child: Icon(
@@ -673,12 +670,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                                         .getItem(reverseIndex)
                                                         .translatedText));
                                                 Fluttertoast.showToast(
-                                                    msg: 'TRANS_COPY_MESSAGE'
-                                                        .tr(),
+                                                    msg: 
+                                                    'TRANS_COPY_MESSAGE'.tr(),
                                                     toastLength:
                                                         Toast.LENGTH_SHORT,
-                                                    gravity:
-                                                        ToastGravity.BOTTOM,
+                                                    gravity: ToastGravity.BOTTOM,
                                                     timeInSecForIosWeb: 1,
                                                     backgroundColor:
                                                         const Color.fromARGB(
@@ -700,7 +696,8 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                               ),
                                               onTap: () {
                                                 setState(() {
-                                                  widget.translationControl.togglestarIcon(
+                                                  widget.translationControl
+                                                  .togglestarIcon(
                                                       reverseIndex,
                                                       existInStarred: widget
                                                           .translationControl
@@ -715,8 +712,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                                                 widget.translationControl
                                                         .isRecordStarred(widget
                                                             .translationControl
-                                                            .getItem(
-                                                                reverseIndex)
+                                                            .getItem(reverseIndex)
                                                             .input)
                                                     ? Icons.grade_sharp
                                                     : Icons.grade_outlined,
