@@ -87,6 +87,18 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
             context);
         widget.translationControl.setCurrentTranslation(tempTranslated);
         refresh();
+        String tempTaibun = tempTranslated;
+        String temp=tempTranslated;
+        if (fromLanguage == "zh" && toLanguage == "tai") {
+          try {
+            tempTaibun =
+                await translate(tempTaibun, "taibun", "tailou", context);
+            tempTranslated=tempTaibun;
+          } catch (error) {
+            debugPrint("taibun2tailou error");
+          }
+        }
+        tempTranslated=tempTaibun;
         String audioPath = 'None';
         try {
           Text2Speech tts = Text2Speech();
@@ -95,6 +107,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           debugPrint("socket unreachable");
           audioPath = 'None';
         }
+        tempTranslated=temp;
         TranslationRecord translationRecord = TranslationRecord(
             input: input,
             translatedText: tempTranslated,
