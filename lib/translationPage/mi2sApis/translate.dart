@@ -59,6 +59,10 @@ Future<String> translate(String translation_text, String orgin, String trans,
     } else if (trans == "tai") {
       model = 'hakka2tai';
     }
+  } else if(orgin == "taibun"){
+    if(trans == "tailou"){
+      model = 'taibun2tl';
+    }
   }
 
   final response = await http
