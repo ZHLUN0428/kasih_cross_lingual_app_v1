@@ -252,5 +252,20 @@
   "UPDATE_BUTTON_UPDATE": "立即更新",
   "UPDATE_PROMPT": "您現在要更新應用程序嗎?",
   "UPDATE_TITLE": "有更新可用！",
-  "UPDATE_RELEASE_NOTES": "更新內容："
+  "UPDATE_RELEASE_NOTES": "更新內容：",
+  "REPORT_ERROR_TITLE": "回報翻譯錯誤",
+  "REPORT_INPUT_LANGUAGE": "輸入語言",
+  "REPORT_TARGET_LANGUAGE": "目標語言",
+  "REPORT_ORIGINAL_TEXT": "原始輸入",
+  "REPORT_WRONG_TRANSLATION": "錯誤翻譯",
+  "REPORT_CORRECT_TRANSLATION": "正確翻譯",
+  "CANCEL": "取消",
+  "SUBMIT": "提交",
+  "THANK_YOU_TITLE": "謝謝",
+  "THANK_YOU_MESSAGE": "您的報告已提交。",
+  "OK": "確定",
+  "CORRECTION_SUCCESS": "已成功提交更正。",
+  "CORRECTION_FAILED": "提交更正失敗。",
+  "CORRECTION_TIMEOUT": "請求在4秒後超時。",
+  "CORRECTION_ERROR": "提交更正時出錯: {error}"
 }

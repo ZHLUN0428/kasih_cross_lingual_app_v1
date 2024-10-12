@@ -251,5 +251,20 @@
   "UPDATE_BUTTON_UPDATE": "Update Now",
   "UPDATE_PROMPT": "Would you like to update the app now?",
   "UPDATE_TITLE": "Update Available!",
-  "UPDATE_RELEASE_NOTES": "Release Notes:"
+  "UPDATE_RELEASE_NOTES": "Release Notes:",
+  "REPORT_ERROR_TITLE": "Report Translation Error",
+  "REPORT_INPUT_LANGUAGE": "Input Language",
+  "REPORT_TARGET_LANGUAGE": "Target Language",
+  "REPORT_ORIGINAL_TEXT": "Original Input",
+  "REPORT_WRONG_TRANSLATION": "Wrong Translation",
+  "REPORT_CORRECT_TRANSLATION": "Correct Translation",
+  "CANCEL": "Cancel",
+  "SUBMIT": "Submit",
+  "THANK_YOU_TITLE": "Thank you",
+  "THANK_YOU_MESSAGE": "Your report has been submitted.",
+  "OK": "OK",
+  "CORRECTION_SUCCESS": "Correction successfully submitted.",
+  "CORRECTION_FAILED": "Failed to submit correction.",
+  "CORRECTION_TIMEOUT": "Request timed out after 4 seconds.",
+  "CORRECTION_ERROR": "Error submitting correction: {error}"
 }

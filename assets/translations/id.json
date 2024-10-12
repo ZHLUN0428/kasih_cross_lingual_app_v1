@@ -251,5 +251,20 @@
   "UPDATE_BUTTON_UPDATE": "Perbarui Sekarang",
   "UPDATE_PROMPT": "Apakah Anda ingin memperbarui aplikasi sekarang?",
   "UPDATE_TITLE": "Pembaruan Tersedia!",
-  "UPDATE_RELEASE_NOTES": "Catatan Rilis:"
+  "UPDATE_RELEASE_NOTES": "Catatan Rilis:",
+  "REPORT_ERROR_TITLE": "Laporkan Kesalahan Terjemahan",
+  "REPORT_INPUT_LANGUAGE": "Bahasa Masukan",
+  "REPORT_TARGET_LANGUAGE": "Bahasa Tujuan",
+  "REPORT_ORIGINAL_TEXT": "Masukan Asli",
+  "REPORT_WRONG_TRANSLATION": "Terjemahan Salah",
+  "REPORT_CORRECT_TRANSLATION": "Terjemahan Benar",
+  "CANCEL": "Batal",
+  "SUBMIT": "Kirim",
+  "THANK_YOU_TITLE": "Terima kasih",
+  "THANK_YOU_MESSAGE": "Laporan Anda telah dikirim.",
+  "OK": "OK",
+  "CORRECTION_SUCCESS": "Koreksi berhasil dikirim.",
+  "CORRECTION_FAILED": "Gagal mengirim koreksi.",
+  "CORRECTION_TIMEOUT": "Permintaan habis waktu setelah 4 detik.",
+  "CORRECTION_ERROR": "Kesalahan saat mengirim koreksi: {error}"
 }

@@ -115,26 +115,25 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 
   void _showReportErrorDialog(BuildContext context) {
-    TextEditingController correctTranslationController =
-        TextEditingController();
+    TextEditingController correctTranslationController = TextEditingController();
 
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Report Translation Error'.tr()),
+          title: Text('REPORT_ERROR_TITLE'.tr()),  // Use localization for title
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Input Language: ${languageListMap[fromLanguage]}'),
-                Text('Target Language: ${languageListMap[toLanguage]}'),
-                Text('Original Input: ${textTranslateTextController.text}'),
-                Text('Wrong Translation: $bottomTranslatedText'),
+                Text('REPORT_INPUT_LANGUAGE'.tr() + ': ${languageListMap[fromLanguage]}'), // Localized text
+                Text('REPORT_TARGET_LANGUAGE'.tr() + ': ${languageListMap[toLanguage]}'),  // Localized text
+                Text('REPORT_ORIGINAL_TEXT'.tr() + ': ${textTranslateTextController.text}'),  // Localized text
+                Text('REPORT_WRONG_TRANSLATION'.tr() + ': $bottomTranslatedText'),  // Localized text
                 TextField(
                   controller: correctTranslationController,
                   decoration: InputDecoration(
-                    labelText: 'Correct Translation'.tr(),
+                    labelText: 'REPORT_CORRECT_TRANSLATION'.tr(),  // Localized text
                   ),
                 ),
               ],
@@ -143,13 +142,12 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(); // Close dialog without saving
+                Navigator.of(context).pop();  // Close dialog without saving
               },
-              child: Text('Cancel'.tr()),
+              child: Text('CANCEL'.tr()),  // Localized cancel button
             ),
             TextButton(
               onPressed: () {
-                // Save the report and send it to the Flask server
                 String correctTranslation = correctTranslationController.text;
 
                 // Define the model based on the input and target languages
@@ -164,10 +162,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                   model: model,
                 );
 
-                Navigator.of(context).pop(); // Close dialog after saving
-                _showThankYouDialog(context); // Show a thank-you message
+                Navigator.of(context).pop();  // Close dialog after saving
+                _showThankYouDialog(context);  // Show thank you message
               },
-              child: Text('Submit'.tr()),
+              child: Text('SUBMIT'.tr()),  // Localized submit button
             ),
           ],
         );
@@ -180,20 +178,21 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Thank you'.tr()),
-          content: Text('Your report has been submitted.'.tr()),
+          title: Text('THANK_YOU_TITLE'.tr()), // Use localization for title
+          content: Text('THANK_YOU_MESSAGE'.tr()), // Use localization for message
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop();
+                Navigator.of(context).pop(); // Close dialog
               },
-              child: Text('OK'.tr()),
+              child: Text('OK'.tr()), // Use localization for the "OK" button
             ),
           ],
         );
       },
     );
   }
+
 
   // Save error report locally or send to the server
   void _saveErrorReportToServer({
@@ -230,7 +229,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         onTimeout: () {
           print('Request timed out after 4 seconds');
           Fluttertoast.showToast(
-            msg: "Request timed out after 4 seconds",
+            msg: "CORRECTION_TIMEOUT".tr(),
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
             backgroundColor: Colors.orange,
@@ -244,7 +243,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       if (response.statusCode == 200) {
         print('Correction successfully submitted.');
         Fluttertoast.showToast(
-          msg: "Correction successfully submitted.",
+          msg: "CORRECTION_SUCCESS".tr(),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: Colors.green,
@@ -254,7 +253,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       } else {
         print('Failed to submit correction: ${response.body}');
         Fluttertoast.showToast(
-          msg: "Failed to submit correction: ${response.body}",
+          msg: "CORRECTION_FAILED".tr(),
           toastLength: Toast.LENGTH_SHORT,
           backgroundColor: Colors.red,
           textColor: Colors.white,
@@ -264,7 +263,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     } catch (error) {
       print('Connection failed: $error');
       Fluttertoast.showToast(
-        msg: "Error submitting correction: $error",
+        msg: "CORRECTION_ERROR".tr(),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: Colors.red,
@@ -273,6 +272,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       );
     }
   }
+
 
   String determineModel(String inputLanguage, String targetLanguage) {
     if (inputLanguage == "zh") {
