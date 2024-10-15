@@ -89,7 +89,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         refresh();
         String tempTaibun = tempTranslated;
         String temp=tempTranslated;
-        if (fromLanguage == "zh" && toLanguage == "tai") {
+        if (toLanguage == "tai") {
           try {
             tempTaibun =
                 await translate(tempTaibun, "taibun", "tailou", context);
