@@ -51,6 +51,7 @@ class _PhrasesState extends State<Phrases> {
 
       // If search is enabled, navigate to the SearchResultsPage
       if (widget.search) {
+        // ignore: use_build_context_synchronously
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(

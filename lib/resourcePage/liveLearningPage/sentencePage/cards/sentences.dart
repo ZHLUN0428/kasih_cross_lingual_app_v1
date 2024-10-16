@@ -51,6 +51,7 @@ class _PhrasesState extends State<Sentences> {
 
       // If search is enabled, navigate to the SearchResultsPage
       if (widget.search) {
+        // ignore: use_build_context_synchronously
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
@@ -58,7 +59,7 @@ class _PhrasesState extends State<Sentences> {
                 SearchResultsPage(
               name: widget.name,
               audioPlayerService: widget.audioPlayerService,
-              isPhrases: true,
+              isPhrases: false,
             ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {

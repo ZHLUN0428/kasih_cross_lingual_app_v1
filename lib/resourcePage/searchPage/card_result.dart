@@ -38,13 +38,14 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
   @override
   void initState() {
     super.initState();
-    // Ensure the callback is scheduled after the current frame
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final updateAssetsService =
           Provider.of<UpdateAssetsService>(context, listen: false);
+
       // Check if assets are up-to-date
       if (!updateAssetsService.assetsIsUpToDate.value) {
-        // Use a delayed Future to ensure the navigation happens after build phase
+        // Use a delayed Future to ensure the navigation happens after the build phase
         Future.delayed(Duration.zero, () {
           Navigator.pushReplacement(
             context,
@@ -54,17 +55,23 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
           );
         });
       } else {
-        // cards = widget.isPhrases
-        //     ? buildPhrasesCard()
-        //         .where((card) => widget.name.contains(card['zh']))
-        //         .toList()
-        //     : buildSentencesCard()
-        //         .where((card) => widget.name.contains(card['zh']))
-        //         .toList();
-        // _processCardPaths();
-        // setState(() {
-        //   assetsCheckCompleted = true;
-        // });
+        // Await the result of buildPhrasesCard or buildSentencesCard
+        if (widget.isPhrases) {
+          cards = (await buildPhrasesCard())
+              .where((card) => widget.name.contains(card['zh']))
+              .toList();
+        } else {
+          cards = (await buildSentencesCard())
+              .where((card) => widget.name.contains(card['zh']))
+              .toList();
+        }
+
+        // Process the card paths once the data is available
+        _processCardPaths();
+
+        setState(() {
+          assetsCheckCompleted = true;
+        });
       }
     });
   }

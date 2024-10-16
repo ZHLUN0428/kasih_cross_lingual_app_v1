@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 
-List<Map<String, String>> allPhraseCard = [];
+List<Map<String, String>> allSentenceCard = [];
 Future<List<Map<String, String>>> buildSentencesCard() async {
   Directory appDocDir = await getApplicationDocumentsDirectory();
   String appDocPath = appDocDir.path;
@@ -18,7 +18,7 @@ Future<List<Map<String, String>>> buildSentencesCard() async {
     'other',
     'transportation'
   ];
-  allPhraseCard.clear();
+  allSentenceCard.clear();
   for (String category in categories) {
     Directory categoryDir = Directory(path.join(basePath, category));
     if (await categoryDir.exists()) {
@@ -30,19 +30,19 @@ Future<List<Map<String, String>>> buildSentencesCard() async {
         String jsonString = await file.readAsString();
         List<dynamic> Sentences = json.decode(jsonString);
         for (var phrase in Sentences) {
-          allPhraseCard.add(Map<String, String>.from(phrase));
+          allSentenceCard.add(Map<String, String>.from(phrase));
         }
       }
     } else {
       print('Category directory does not exist: $categoryDir');
     }
   }
-  print(allPhraseCard);
-  return allPhraseCard;
+  print(allSentenceCard);
+  return allSentenceCard;
 }
 
 Future<List<Map<String, String>>> findSentencesCard(String query) async {
-  return allPhraseCard.where((map) {
+  return allSentenceCard.where((map) {
     String lowerQuery = query.toLowerCase();
 
     return (map["zh"]?.toLowerCase().contains(lowerQuery) ?? false) ||
