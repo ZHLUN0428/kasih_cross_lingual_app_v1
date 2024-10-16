@@ -52,7 +52,7 @@ class _PhrasesState extends State<Phrases> {
                 SearchResultsPage(
               name: widget.name,
               audioPlayerService: widget.audioPlayerService,
-              isPhrases: false,
+              isPhrases: true,
             ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
