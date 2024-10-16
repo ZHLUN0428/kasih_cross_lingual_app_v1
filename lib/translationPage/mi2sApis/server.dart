@@ -9,4 +9,4 @@ const ASR_WHISPER_SERVER =
 const TIMEOUT_DURATION = 4; //in Seconds
 const PDF_SEARCH_SERVER = "http://140.116.245.149:8862/get_highlight_info";
 const MUSIC_SEARCH_SERVER = 'http://140.116.245.149:8862/get_similar_song';
-const ASSET_SERVER = 'http://140.116.245.149:8863';
+const ASSET_SERVER = 'http://140.116.110.45:8863';

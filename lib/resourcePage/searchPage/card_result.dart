@@ -54,17 +54,17 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
           );
         });
       } else {
-        cards = widget.isPhrases
-            ? buildPhrasesCard()
-                .where((card) => widget.name.contains(card['zh']))
-                .toList()
-            : buildSentencesCard()
-                .where((card) => widget.name.contains(card['zh']))
-                .toList();
-        _processCardPaths();
-        setState(() {
-          assetsCheckCompleted = true;
-        });
+        // cards = widget.isPhrases
+        //     ? buildPhrasesCard()
+        //         .where((card) => widget.name.contains(card['zh']))
+        //         .toList()
+        //     : buildSentencesCard()
+        //         .where((card) => widget.name.contains(card['zh']))
+        //         .toList();
+        // _processCardPaths();
+        // setState(() {
+        //   assetsCheckCompleted = true;
+        // });
       }
     });
   }
