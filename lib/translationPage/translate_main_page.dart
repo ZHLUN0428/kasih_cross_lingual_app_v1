@@ -1,13 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:http/http.dart' as http;
-import 'package:kasih_cross_lingual_app/functions/toast.dart';
 import 'package:toastification/toastification.dart';
-import 'dart:convert';
-
+import 'package:kasih_cross_lingual_app/translationPage/translate_error_report.dart';
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
@@ -15,17 +11,18 @@ import 'mi2sApis/socket_tts.dart';
 import 'mi2sApis/translate.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-//initial dropdown_menu content, left right list are both the same
-
 class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
   final AudioPlayRecordController audioControl;
   final TranslationRecordControl translationControl;
-  const TranslateMainPage(
-      {super.key,
-        required this.currentPage,
-        required this.audioControl,
-        required this.translationControl});
+
+  const TranslateMainPage({
+    super.key,
+    required this.currentPage,
+    required this.audioControl,
+    required this.translationControl,
+  });
+
   @override
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
@@ -40,7 +37,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   String fromLanguage = "id"; // Initial value
   String toLanguage = "tai"; // Initial value
 
-  // Define the languageListMap here, at the top, so that it’s accessible in all methods
+  // Define the languageListMap
   Map<String, String> languageListMap = {
     "id": 'TRANS_LANGUAGE_IDN'.tr(),
     "zh": 'TRANS_LANGUAGE_ZH'.tr(),
@@ -62,18 +59,17 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
         .toList(); // Exclude the opposite language
   }
 
-  // Translation function (not modified)
+  // Translation function
   Future<dynamic> translatefun(String input) async {
     if (input.isEmpty) {
-      showCustomToast(
-          context: context,
-          title: '',
-          body: 'TRANS_EMPTY_INPUT'.tr(),
-          type: ToastificationType.warning,
-          alignment: Alignment.bottomCenter,
-          icon: const Icon(Icons.warning, color: Colors.white),
-          duration: const Duration(seconds: 2),
-          backgroundColor: Colors.red[400]);
+      Fluttertoast.showToast(
+        msg: 'TRANS_EMPTY_INPUT'.tr(),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+        fontSize: 16.0,
+      );
       return;
     }
     setState(() {
@@ -133,218 +129,34 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     }
   }
 
+  // Use the TranslationErrorReport to show report dialog
   void _showReportErrorDialog(BuildContext context) {
-    TextEditingController correctTranslationController = TextEditingController();
-
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('REPORT_ERROR_TITLE'.tr()),  // Use localization for title
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('REPORT_INPUT_LANGUAGE'.tr() + ': ${languageListMap[fromLanguage]}'), // Localized text
-                Text('REPORT_TARGET_LANGUAGE'.tr() + ': ${languageListMap[toLanguage]}'),  // Localized text
-                Text('REPORT_ORIGINAL_TEXT'.tr() + ': ${textTranslateTextController.text}'),  // Localized text
-                Text('REPORT_WRONG_TRANSLATION'.tr() + ': $bottomTranslatedText'),  // Localized text
-                TextField(
-                  controller: correctTranslationController,
-                  decoration: InputDecoration(
-                    labelText: 'REPORT_CORRECT_TRANSLATION'.tr(),  // Localized text
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();  // Close dialog without saving
-              },
-              child: Text('CANCEL'.tr()),  // Localized cancel button
-            ),
-            TextButton(
-              onPressed: () {
-                String correctTranslation = correctTranslationController.text;
-
-                // Define the model based on the input and target languages
-                String model = determineModel(fromLanguage, toLanguage);
-
-                _saveErrorReportToServer(
-                  inputLanguage: fromLanguage,
-                  targetLanguage: toLanguage,
-                  originalText: textTranslateTextController.text,
-                  wrongTranslation: bottomTranslatedText,
-                  correctTranslation: correctTranslation,
-                  model: model,
-                );
-
-                Navigator.of(context).pop();  // Close dialog after saving
-                _showThankYouDialog(context);  // Show thank you message
-              },
-              child: Text('SUBMIT'.tr()),  // Localized submit button
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void _showThankYouDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('THANK_YOU_TITLE'.tr()), // Use localization for title
-          content: Text('THANK_YOU_MESSAGE'.tr()), // Use localization for message
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop(); // Close dialog
-              },
-              child: Text('OK'.tr()), // Use localization for the "OK" button
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  // Save error report locally or send to the server
-  void _saveErrorReportToServer({
-    required String inputLanguage,
-    required String targetLanguage,
-    required String originalText,
-    required String wrongTranslation,
-    required String correctTranslation,
-    required String model,
-  }) async {
-    // Prepare the data to send
-    Map<String, dynamic> errorReport = {
-      'input_language': inputLanguage,
-      'target_language': targetLanguage,
-      'original_text': originalText,
-      'wrong_translation': wrongTranslation,
-      'correct_translation': correctTranslation,
-      'model': model,
-    };
-
-    // Print the data before sending
-    print('Prepared data to send: $errorReport');
-    final url = Uri.parse('http://140.116.245.149:8865/submit_correction');
-    try {
-      print('Attempting to establish connection to server...');
-      final response = await http
-          .post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(errorReport),
-      )
-          .timeout(
-        const Duration(seconds: 4),
-        onTimeout: () {
-          print('Request timed out after 4 seconds');
-          Fluttertoast.showToast(
-            msg: "CORRECTION_TIMEOUT".tr(),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            backgroundColor: Colors.orange,
-            textColor: Colors.white,
-            fontSize: 16.0,
-          );
-          return http.Response('Request Timeout', 408);
-        },
-      );
-
-      if (response.statusCode == 200) {
-        print('Correction successfully submitted.');
-        Fluttertoast.showToast(
-          msg: "CORRECTION_SUCCESS".tr(),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-          fontSize: 16.0,
-        );
-      } else {
-        print('Failed to submit correction: ${response.body}');
-        Fluttertoast.showToast(
-          msg: "CORRECTION_FAILED".tr(),
-          toastLength: Toast.LENGTH_SHORT,
-          backgroundColor: Colors.red,
-          textColor: Colors.white,
-          fontSize: 16.0,
-        );
-      }
-    } catch (error) {
-      print('Connection failed: $error');
+    // Check if both the original text and translation exist
+    if (textTranslateTextController.text.isEmpty || bottomTranslatedText.isEmpty) {
+      // Show a warning using Fluttertoast if either field is empty
       Fluttertoast.showToast(
-        msg: "CORRECTION_ERROR".tr(),
+        msg: 'TRANSLATION_ERROR_EMPTY'.tr(), // Localized message
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
         backgroundColor: Colors.red,
         textColor: Colors.white,
         fontSize: 16.0,
       );
+      return; // Don't show the dialog if validation fails
     }
+
+    // Proceed to show the error report dialog if both fields are valid
+    TranslationErrorReport.showReportErrorDialog(
+      context: context,
+      fromLanguage: fromLanguage,
+      toLanguage: toLanguage,
+      originalText: textTranslateTextController.text,
+      wrongTranslation: bottomTranslatedText,
+      languageListMap: languageListMap,
+    );
   }
 
-  String determineModel(String inputLanguage, String targetLanguage) {
-    if (inputLanguage == "zh") {
-      if (targetLanguage == "en") {
-        return 'zh2en_0406Osborn';
-      } else if (targetLanguage == "id") {
-        return 'zh2id_kevin';
-      } else if (targetLanguage == "tai") {
-        return 'zh2tai';
-      } else if (targetLanguage == "hakka") {
-        return 'zh2hakka';
-      }
-    } else if (inputLanguage == "en") {
-      if (targetLanguage == "zh") {
-        return 'en2zh_0416Osborn';
-      } else if (targetLanguage == "id") {
-        return 'en2id';
-      } else if (targetLanguage == "tai") {
-        return 'en2tai';
-      } else if (targetLanguage == "hakka") {
-        return 'en2hakka';
-      }
-    } else if (inputLanguage == "id") {
-      if (targetLanguage == "zh") {
-        return 'id2zh_kevin';
-      } else if (targetLanguage == "tai") {
-        return 'id2tai';
-      } else if (targetLanguage == "en") {
-        return 'id2en';
-      } else if (targetLanguage == "hakka") {
-        return 'id2hakka';
-      }
-    } else if (inputLanguage == "tai") {
-      if (targetLanguage == "zh") {
-        return 'tai2zh';
-      } else if (targetLanguage == "id") {
-        return "tai2id";
-      } else if (targetLanguage == "en") {
-        return 'tai2en';
-      } else if (targetLanguage == "hakka") {
-        return 'tai2hakka';
-      }
-    } else if (inputLanguage == "hakka") {
-      if (targetLanguage == "zh") {
-        return 'hakka2zh';
-      } else if (targetLanguage == "id") {
-        return "hakka2id";
-      } else if (targetLanguage == "en") {
-        return 'hakka2en';
-      } else if (targetLanguage == "tai") {
-        return 'hakka2tai';
-      }
-    }
-    return 'default_model'; // Return a default model if no match
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -487,8 +299,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                     height: contextHeight * 0.28,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.0),
-                      color: Colors
-                          .grey[300], // Ensure grey background is applied here
+                      color: Colors.grey[300], // Ensure grey background here
                     ),
                     child: Stack(
                       children: [
@@ -564,7 +375,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                       ],
                     ),
                   ),
-                  //Translate History
+                  // Translation History
                   Container(
                     margin: EdgeInsets.only(
                       top: contextHeight * 0.01,
