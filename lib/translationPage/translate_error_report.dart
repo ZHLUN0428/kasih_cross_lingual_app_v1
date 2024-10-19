@@ -48,6 +48,20 @@ class TranslationErrorReport {
             TextButton(
               onPressed: () {
                 String correctTranslation = correctTranslationController.text;
+                // Check if the correction input is empty
+                if (correctTranslation.isEmpty) {
+                  Fluttertoast.showToast(
+                    msg: 'TRANS_EMPTY_INPUT'.tr(),  // Localized message
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                    backgroundColor: Colors.red,
+                    textColor: Colors.white,
+                    fontSize: 16.0,
+                  );
+                  return; // Prevent submission if correction is empty
+                }
+
+                // Define the model based on the input and target languages
                 String model = determineModel(fromLanguage, toLanguage);
                 saveErrorReportToServer(
                   inputLanguage: fromLanguage,

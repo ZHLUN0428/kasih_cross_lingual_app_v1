@@ -135,7 +135,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     if (textTranslateTextController.text.isEmpty || bottomTranslatedText.isEmpty) {
       // Show a warning using Fluttertoast if either field is empty
       Fluttertoast.showToast(
-        msg: 'TRANSLATION_ERROR_EMPTY'.tr(), // Localized message
+        msg: 'TRANS_EMPTY_INPUT'.tr(), // Localized message
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,
