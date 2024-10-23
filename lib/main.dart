@@ -1,27 +1,31 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
-// import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart'; //頁面多語言
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-import 'package:package_info_plus/package_info_plus.dart'; // Import this for getting app version
+import 'package:package_info_plus/package_info_plus.dart';
 import 'diverse_flow.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Global variables to store version information
 String currentVersion = '';
 String latestVersion = '';
+bool check = true;      // Default value
+bool condition = false;  // Default value
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
-  // firebase 初始化
   WidgetsFlutterBinding.ensureInitialized();
+  // Debug the initial condition and check values
+  debugPrint('Initial Condition: $condition, Initial Check: $check');
+
   // Lock the orientation to portrait mode
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -31,12 +35,10 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseAppCheck.instance
-      .activate(androidProvider: AndroidProvider.playIntegrity);
-  // FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
+
   await EasyLocalization.ensureInitialized();
 
-  // 用 easyLocalization 把 MyApp 包起來，如此一來就可以選擇多種語言，字串只需要使用 STH.tr() 即可切換語言
   final platformDispatcher = WidgetsBinding.instance.platformDispatcher;
   Locale systemLocale = platformDispatcher.locale;
   Locale? startLocale;
@@ -47,7 +49,7 @@ void main() async {
   } else if (systemLocale.languageCode.startsWith('en')) {
     startLocale = const Locale('en', '');
   } else {
-    startLocale = null; // 讓 EasyLocalization 自動加載保存的語言
+    startLocale = null;
   }
 
   runApp(
@@ -67,7 +69,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => UpdateAssetsService()),
           ChangeNotifierProvider(create: (_) => inCardState()),
         ],
-        child: MyApp(),
+        child: const MyApp(),
       ),
     ),
   );
@@ -80,45 +82,53 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   bool _upgraderInitialized = false;
   bool _upgradeAlertShown = false; // Track if the update dialog has been shown
-  Upgrader?
-      upgrader; // Nullable Upgrader instance to avoid initialization error
+  Upgrader? upgrader;
+  SharedPreferences? prefs;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    prefs = await SharedPreferences.getInstance();
+
+    debugPrint('Loaded Condition: $condition, Loaded Check: $check');
+    debugPrint('Alert Shown: $_upgradeAlertShown');
+
     _initializeUpgrader();
     _getAppVersion();
   }
 
   Future<void> _initializeUpgrader() async {
-    upgrader = Upgrader(
-      messages: MyCustomUpgraderMessages(),
-    );
+    upgrader = Upgrader(messages: MyCustomUpgraderMessages());
 
     try {
-      await upgrader!.initialize(); // Wait for initialization to complete
-
-      // Debugging version information
-      debugPrint(
-          'Current Installed Version: ${upgrader!.currentInstalledVersion}');
-      debugPrint(
-          'Latest Version from Store: ${upgrader!.currentAppStoreVersion}');
+      await upgrader!.initialize();
+      debugPrint('Current Installed Version: ${upgrader!.currentInstalledVersion}');
+      debugPrint('Latest Version from Store: ${upgrader!.currentAppStoreVersion}');
 
       setState(() {
         currentVersion = upgrader!.currentInstalledVersion ?? 'Unknown';
-        latestVersion = upgrader!.currentAppStoreVersion ??
-            '2.6.8'; // Fallback to manual version
-
-        _upgraderInitialized = true; // Ensure the upgrader is initialized
+        latestVersion = upgrader!.currentAppStoreVersion ?? '2.6.8';
+        _upgraderInitialized = true;
       });
 
-      // Only show the update dialog if it hasn't been shown before
-      if (currentVersion != latestVersion && !_upgradeAlertShown) {
+      // Reset debugDisplayAlways after the first dialog is shown.
+      if (!check) {
+        upgrader!.debugDisplayAlways = false;
+      }
+      debugPrint('Should Display Upgrade (Upgrader Decision): ${upgrader!.shouldDisplayUpgrade()}');
+      if (currentVersion != latestVersion && !_upgradeAlertShown && check) {
         debugPrint('Forcing upgrade dialog since versions differ.');
-        upgrader!.debugDisplayAlways =
-            true; // Force the upgrade dialog to always appear
+        condition = true;
+        check = false;
+        upgrader!.debugDisplayAlways = true;
       }
 
       if (upgrader!.shouldDisplayUpgrade() && !_upgradeAlertShown) {
@@ -126,6 +136,11 @@ class _MyAppState extends State<MyApp> {
       } else {
         debugPrint("No upgrade will be displayed.");
       }
+
+      // Save state to SharedPreferences to persist across lifecycle changes
+      await prefs!.setBool('check', check);
+      await prefs!.setBool('condition', condition);
+      await prefs!.setBool('upgradeAlertShown', _upgradeAlertShown);
     } catch (error) {
       debugPrint('Failed to initialize upgrader: $error');
     }
@@ -136,7 +151,7 @@ class _MyAppState extends State<MyApp> {
     try {
       final PackageInfo packageInfo = await PackageInfo.fromPlatform();
       setState(() {
-        currentVersion = packageInfo.version; // Get installed app version
+        currentVersion = packageInfo.version;
         debugPrint('Current Version: $currentVersion');
       });
     } catch (e) {
@@ -144,6 +159,19 @@ class _MyAppState extends State<MyApp> {
       setState(() {
         currentVersion = 'Unknown';
       });
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    debugPrint('AppLifecycleState changed: $state');
+
+    // Only trigger upgrade check when app is detached
+    if (state == AppLifecycleState.inactive) {
+      debugPrint('App is detached. Checking if the update dialog needs to reappear.');
+      _initializeUpgrader();
+    } else {
+      debugPrint('No upgrade check triggered for state: $state');
     }
   }
 
@@ -167,37 +195,33 @@ class _MyAppState extends State<MyApp> {
           primaryColor: Colors.red,
           primarySwatch: Colors.red,
         ),
-        home: _buildHome(), // Call a method to build the correct home widget
+        home: _buildHome(),
       ),
     );
   }
 
   Widget _buildHome() {
-    // If Upgrader is still initializing, show loading spinner
     if (!_upgraderInitialized) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // If an upgrade is available and the alert hasn't been shown yet
-    if (upgrader != null &&
-        upgrader!.shouldDisplayUpgrade() &&
-        !_upgradeAlertShown) {
-      _upgradeAlertShown = true; // Mark the alert as shown
+    if (condition) {
+      condition = false;
+      check = false;
+      upgrader!.debugDisplayAlways = true;
+      _upgradeAlertShown = true;
+
       return UpgradeAlert(
         dialogStyle: UpgradeDialogStyle.cupertino,
-        showIgnore: false, // Disable the "Ignore" button
-        showLater:
-            true, // Allow "Later" option so the user can postpone, but it will show again next time
-        canDismissDialog:
-            false, // Prevent dismissing the dialog by tapping outside
-        shouldPopScope: () =>
-            false, // Prevent the back button from dismissing the dialog
-        upgrader: upgrader!, // Provide the initialized Upgrader instance
+        showIgnore: false,
+        showLater: true,
+        canDismissDialog: false,
+        shouldPopScope: () => false,
+        upgrader: upgrader!,
         child: const DiverseHomeLogin(),
       );
     }
 
-    // If no upgrade is available or alert has already been shown, show the main app screen
     return const DiverseHomeLogin();
   }
 }
@@ -207,7 +231,6 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
   String message(UpgraderMessage messageKey) {
     switch (messageKey) {
       case UpgraderMessage.body:
-        // Inject current and latest version numbers into the translated message
         return tr("UPDATE_MESSAGE_BODY", namedArgs: {
           'currentVersion': currentVersion,
           'latestVersion': latestVersion,
@@ -231,20 +254,20 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
 }
 
 FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-Future<void> sendAnalytic(
-    String name, String? eventName, String? eventId) async {
+
+Future<void> sendAnalytic(String name, String? eventName, String? eventId) async {
   eventName != null
       ? await analytics.logEvent(
-          name: name,
-          parameters: <String, dynamic>{
-            eventName: eventId,
-          },
-        )
+    name: name,
+    parameters: <String, dynamic>{
+      eventName: eventId,
+    },
+  )
       : await analytics.logEvent(
-          name: name,
-        );
+    name: name,
+  );
 
-  debugPrint(name.toString());
+  debugPrint(name);
   debugPrint('log analytics event succeeded');
 }
 
