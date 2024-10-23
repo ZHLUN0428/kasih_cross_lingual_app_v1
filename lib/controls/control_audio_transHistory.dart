@@ -11,7 +11,7 @@ import 'dart:io';
 // mi2s Api 在這邊把語音辨識弄好，然後把他丟到 beforeTranslatedString
 import '../translationPage/mi2sApis/http_stt.dart';
 import '../translationPage/mi2sApis/socket_tts.dart';
-
+import '../translationPage/mi2sApis/translate.dart';
 class TranslationRecord {
   final String input;
   String translatedText;
@@ -297,13 +297,26 @@ class AudioPlayRecordController {
           backgroundColor: Colors.red[400]);
     }
     refresh();
+    //合成前如果是台語的話，需要台文轉台羅才能合成
+    String tempTaibun=afterTranslatedString;
+    String temp=afterTranslatedString;
+    if (trans== "tai") {
+        try {
+          tempTaibun = await translate(tempTaibun, "taibun", "tailou", context);
+          afterTranslatedString = tempTaibun;
+        } catch (error) {
+          debugPrint("taibun2tailou error");
+        }
+      }
     // 翻譯完成之後立刻拿去合成
+    
     if (!noTts && beforeTranslatedString != '<{silent}>') {
       final Text2Speech tts = Text2Speech();
       await tts.connect(afterTranslatedString, trans, context).then((value) {
         currentTranslatedAudioPath = value;
       });
     }
+    afterTranslatedString=temp;
     return [
       beforeTranslatedString,
       afterTranslatedString,

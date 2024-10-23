@@ -28,10 +28,10 @@ class Sentences extends StatefulWidget {
   final List<String> name;
 
   @override
-  State<Sentences> createState() => _SentencesState();
+  State<Sentences> createState() => _PhrasesState();
 }
 
-class _SentencesState extends State<Sentences> {
+class _PhrasesState extends State<Sentences> {
   late List<Map<String, String>> cards = [];
   int currentIndex = 0;
   SwiperController swiperController = SwiperController();
@@ -40,11 +40,18 @@ class _SentencesState extends State<Sentences> {
   @override
   void initState() {
     super.initState();
-    for (var card in cards) {
-      precacheImage(AssetImage(card['urlImage']!), context);
-    }
-    if (widget.search) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Call async method after initState using a Future to wait for loadCards
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await loadCards(); // Ensure loadCards completes first
+
+      // Precache images after loadCards completes
+      for (var card in cards) {
+        precacheImage(FileImage(File(card['urlImage']!)), context);
+      }
+
+      // If search is enabled, navigate to the SearchResultsPage
+      if (widget.search) {
+        // ignore: use_build_context_synchronously
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
@@ -65,14 +72,21 @@ class _SentencesState extends State<Sentences> {
                 milliseconds: 400), // Subtle fade effect duration
           ),
         );
-      });
-    } else {
-      cards = buildSentencesCard()
-          .where((card) => card['category'] == widget.category)
-          .toList();
-    }
+      }
+    });
+
+    // Set inCardState after loadCards completes
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<inCardState>(context, listen: false).setInCardsLayout(true);
+    });
+  }
+
+  Future<void> loadCards() async {
+    List<Map<String, String>> allCards = await buildSentencesCard();
+    setState(() {
+      cards = allCards
+          .where((card) => card['category'] == widget.category)
+          .toList();
     });
     _processCardPaths();
   }
@@ -80,15 +94,13 @@ class _SentencesState extends State<Sentences> {
   void _processCardPaths() async {
     if (_pathsProcessed) return; // Exit if already processed
 
+    // Get the absolute path to the app's document directory
     Directory appDocDir = await getApplicationDocumentsDirectory();
     String appDocPath = appDocDir.path;
 
     setState(() {
       for (var card in cards) {
-        // Update image path
         card['urlImage'] = path.join(appDocPath, card['urlImage']!);
-
-        // Update audio paths
         card['zh_voice'] = path.join(appDocPath, card['zh_voice']!);
         card['id_voice'] = path.join(appDocPath, card['id_voice']!);
         card['en_voice'] = path.join(appDocPath, card['en_voice']!);
