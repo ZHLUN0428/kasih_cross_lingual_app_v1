@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 // import 'package:easy_localization/easy_localization.dart';
 import 'food_detail.dart';
@@ -50,26 +49,11 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
             return Container(
               margin: EdgeInsets.only(left: listMargin, right: listMargin),
               child: ListView.separated(
-                itemCount: cardItems.length + 1, // Include the special card
-                separatorBuilder: (context, index) {
-                  return SizedBox(height: contextHeight * 0.01); // card space
-                },
-                itemBuilder: (context, index) {
-                  if (index == cardItems.length) {
-                    // Special card at the bottom
-                    return buildListItem(
-                      IndexControl.languageTag == "zh"
-                          ? '更多食譜'
-                          : 'Lebih banyak resep',
-                      IndexControl.languageTag == "zh"
-                          ? 'Lebih banyak resep'
-                          : '更多食譜',
-                      const Color.fromARGB(255, 246, 208, 208),
-                      'assets/recipe/special_card.png',
-                      () {},
-                      isSpecialCard: true,
-                    );
-                  } else {
+                  itemCount: cardItems.length, // Include the special card
+                  separatorBuilder: (context, index) {
+                    return SizedBox(height: contextHeight * 0.01); // card space
+                  },
+                  itemBuilder: (context, index) {
                     final item = cardItems[index];
                     String primaryLanguage = item['ind_name'],
                         secondaryLanguage = item["zh_name"];
@@ -94,9 +78,7 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                       },
                       isSpecialCard: false,
                     );
-                  }
-                },
-              ),
+                  }),
             );
           }
         },
@@ -111,12 +93,7 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
       onTap: () {
-        if (isSpecialCard) {
-          _launchURL(
-              'https://agency.powerhr.com.tw/tw/html/news/index.php?kid=117'); // Direct link for special card
-        } else {
-          onTap?.call(); // Regular tap action
-        }
+        onTap?.call();
       },
       child: Card(
         elevation: 4,
@@ -174,11 +151,5 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
         ),
       ),
     );
-  }
-
-  void _launchURL(String url) async {
-    final uri = Uri.parse(url);
-    print("uri $uri");
-    await launchUrl(uri);
   }
 }
