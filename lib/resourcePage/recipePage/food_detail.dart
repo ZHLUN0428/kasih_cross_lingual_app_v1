@@ -23,11 +23,9 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
     String recipeTitle =
         IndexControl.languageTag == 'zh' ? '食譜鏈結' : 'Tautan resep';
     String primaryLanguage = widget.foodRecipes['ind_name'],
-        secondaryLanguage = widget.foodRecipes["zh_name"],
         primaryIngredient = widget.foodRecipes["ind_ingredient"];
     if (IndexControl.languageTag == "zh") {
       primaryLanguage = widget.foodRecipes['zh_name'];
-      secondaryLanguage = widget.foodRecipes['ind_name'];
       primaryIngredient = widget.foodRecipes['ingredient'];
     }
     sendAnalytic('台灣菜譜', 'food_name', widget.foodRecipes['zh_name']);
@@ -36,6 +34,16 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
       appBar: AppBar(
         backgroundColor: Colors.red,
         toolbarHeight: MediaQuery.of(context).size.height * 0.08,
+        leading: Padding(
+          padding: EdgeInsets.only(
+              bottom: contextHeight * 0.05, left: contextWidth * 0.03), // 調整位置
+          child: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.white), // 返回箭頭
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
         flexibleSpace: Container(
           margin: EdgeInsets.only(top: contextHeight * 0.02),
           child: Container(

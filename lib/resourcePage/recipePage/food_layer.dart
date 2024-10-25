@@ -69,10 +69,15 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                       () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) => FoodDetailPage(
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                                    FoodDetailPage(
                               foodRecipes: item,
                             ),
+                            transitionDuration: Duration.zero, // 移除動畫的時間設定
+                            reverseTransitionDuration:
+                                Duration.zero, // 返回動畫也設為 0
                           ),
                         );
                       },
