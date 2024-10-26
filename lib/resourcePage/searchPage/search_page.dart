@@ -31,14 +31,10 @@ class SearchPage extends StatefulWidget {
     Key? key,
     required this.currentPage,
     required this.bottomNavigationBar,
-    required this.floatingActionButton,
-    required this.floatingActionButtonLocation,
   }) : super(key: key);
 
   final IndexControl currentPage;
   final NavigationBar bottomNavigationBar; // Accept the NavigationBar here
-  final Widget floatingActionButton;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
 
   @override
   _SearchPageState createState() => _SearchPageState();
