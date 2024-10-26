@@ -304,8 +304,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     required double contextWidth,
     required IndexControl currentPage,
   }) {
-    final double appbarHeight = contextHeight * 0.08; // 設定上面高度
-    final double navbarHeight = contextHeight * 0.1; // 設定底下高度
+    final double navbarHeight = contextHeight * 0.1;
 
     return PreferredSize(
       preferredSize: Size.fromHeight(appbarHeight),
@@ -313,15 +312,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         backgroundColor: Colors.red,
         toolbarHeight: appbarHeight,
         flexibleSpace: Container(
-          // Centering the search bar within the AppBar by adding vertical padding
-          margin: const EdgeInsets.only(left: 10),
-          padding: EdgeInsets.only(
-            top: (appbarHeight * 0.65), // Centering adjustment
-          ),
+          margin: EdgeInsets.only(left: 10, top: contextHeight * 0.02),
           child: Row(
             children: [
-              // Conditionally display back button if `LiveLearnArea` is in widgetStack
-
+              // Back button
               IconButton(
                 onPressed: () {
                   currentPage.pagePop();
@@ -331,9 +325,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                   color: Colors.white,
                 ),
               ),
-              // Show an empty SizedBox if not present
-              // Search bar
-              Expanded(
+              Align(
+                alignment:
+                    Alignment.centerLeft, // Vertically align within AppBar
                 child: GestureDetector(
                   onTap: () {
                     Navigator.of(context)
@@ -346,9 +340,11 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                 bottomNavigationBar: NavigationBar(
                                   onDestinationSelected: (int index) {
                                     setState(() {
+                                      currentPage.widgetStack.clear();
                                       currentPage.setPage(index);
                                     });
-                                    Navigator.of(context).pop();
+                                    Navigator.of(context)
+                                        .popUntil((route) => route.isFirst);
                                   },
                                   height: navbarHeight,
                                   indicatorColor:
@@ -380,9 +376,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                         .then((value) => setState(() {}));
                   },
                   child: Container(
-                    width: appbarHeight,
+                    width: contextWidth * 0.7,
                     height: appbarHeight * 0.65,
-                    margin: EdgeInsets.only(right: contextWidth * 0.16),
                     padding:
                         EdgeInsets.symmetric(vertical: contextHeight * 0.01),
                     decoration: BoxDecoration(
