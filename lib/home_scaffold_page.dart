@@ -395,9 +395,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                           padding: EdgeInsets.symmetric(horizontal: 10),
                           child: Icon(Icons.search, color: Colors.grey),
                         ),
-                        const Text(
-                          "Search...",
-                          style: TextStyle(
+                        Text(
+                          '${"RES_SEARCH_SEARCH".tr()}...',
+                          style: const TextStyle(
                             color: Colors.grey,
                             fontSize: 16,
                           ),
