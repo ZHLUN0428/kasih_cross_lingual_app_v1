@@ -40,8 +40,17 @@ class _AboutUsState extends State<AboutUs> {
       'Name': "傅孟楷",
       "PictUrl": "assets/developers/36613.jpg",
       "Position": "PM／程式設計師",
-      "Introduction": "前端開發",
+      "Introduction": "後端開發、前端開發、機器翻譯",
       "Email": "nelson10812137@gmail.com",
+      "Phone": "062353535",
+      "Facebook": "https://www.facebook.com"
+    },
+    {
+      'Name': "吳仲倫",
+      "PictUrl": "",
+      "Position": "程式設計師",
+      "Introduction": "機器翻譯",
+      "Email": "p76131092@gs.ncku.edu.tw",
       "Phone": "062353535",
       "Facebook": "https://www.facebook.com"
     },
@@ -77,6 +86,27 @@ class _AboutUsState extends State<AboutUs> {
       "Position": "印尼語、馬來語語音辨識引擎",
       "Introduction": "全端開發、平行程式設計",
       "Email": "cklkailiang@gmail.com"
+    },
+    {
+      'Name': "王景霈",
+      "PictUrl": "assets/developers/王景霈.jpg",
+      "Position": "程式設計師",
+      "Introduction": "語音合成相關",
+      "Email": "k12795g@gmail.com"
+    },
+    {
+      'Name': "蕭郁霖",
+      "PictUrl": "",
+      "Position": "語音辨識工程師",
+      "Introduction": "語音辨識技術開發",
+      "Email": "p76121518@gs.ncku.edu.tw"
+    },
+    {
+      'Name': "邱家浩",
+      "PictUrl": "",
+      "Position": "程式設計師",
+      "Introduction": "語音合成相關",
+      "Email": "p76131482@gs.ncku.edu.tw"
     },
   ];
 
@@ -286,7 +316,7 @@ class _AboutUsState extends State<AboutUs> {
           ),
 
           // APP/後端團隊 section with animation
-          _buildSectionTitle("APP/後端團隊", contextWidth, leftMargin),
+          _buildSectionTitle("APP/翻譯技術", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -297,7 +327,7 @@ class _AboutUsState extends State<AboutUs> {
           ),
 
           // 合成／辨識後端團隊 section with animation
-          _buildSectionTitle("合成／辨識後端團隊", contextWidth, leftMargin),
+          _buildSectionTitle("合成/辨識技術", contextWidth, leftMargin),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(

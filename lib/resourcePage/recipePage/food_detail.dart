@@ -36,7 +36,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.08,
         leading: Padding(
           padding: EdgeInsets.only(
-              bottom: contextHeight * 0.05, left: contextWidth * 0.03), // 調整位置
+              top: contextHeight * 0.02, left: contextWidth * 0.03), // 調整位置
           child: IconButton(
             icon: const Icon(Icons.arrow_back, color: Colors.white), // 返回箭頭
             onPressed: () {

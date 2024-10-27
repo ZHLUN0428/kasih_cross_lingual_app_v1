@@ -7,6 +7,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/download_page.dart';
 import 'package:kasih_cross_lingual_app/functions/card_tutorial.dart';
 import 'package:kasih_cross_lingual_app/main.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
@@ -175,6 +176,239 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   // Implement the download dialog
 
   void goToFavorite(translationHistory) {}
+  PreferredSizeWidget buildAppBar({
+    required BuildContext context,
+    required double appbarHeight,
+    required double contextHeight,
+    required double contextWidth,
+    required IndexControl currentPage,
+  }) {
+    return AppBar(
+      backgroundColor: Colors.red,
+      toolbarHeight: appbarHeight,
+      flexibleSpace: Container(
+        margin: EdgeInsets.only(top: contextHeight * 0.02),
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                alignment: Alignment.centerLeft,
+                margin: const EdgeInsets.only(left: 10),
+                child: currentPage.isBackward
+                    ? IconButton(
+                        onPressed: () {
+                          currentPage.pagePop();
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back_sharp,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const SizedBox(),
+              ),
+            ),
+            Container(
+              alignment: Alignment.center,
+              child: const Image(
+                image: AssetImage("assets/backgrounds/Home_KasihLogo.png"),
+              ),
+            ),
+            Expanded(
+              child: (currentPage.getCurrentPage() == 1 ||
+                      currentPage.getCurrentPage() == 2)
+                  ? Container(
+                      alignment: Alignment.centerRight,
+                      margin: EdgeInsets.only(right: contextHeight * 0.02),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Consumer2<inCardState, UpdateAssetsService>(
+                            builder: (context, cardState, assetService, child) {
+                              return cardState.isInCardsLayout &&
+                                      assetService.assetsIsUpToDate.value
+                                  ? IconButton(
+                                      icon: Icon(
+                                        Icons.info,
+                                        size: contextWidth * 0.07,
+                                        color: Colors.white,
+                                      ),
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const TutorialPage(),
+                                          ),
+                                        );
+                                      },
+                                    )
+                                  : const SizedBox();
+                            },
+                          ),
+                          IconButton(
+                            icon: (currentPage.getCurrentPage() == 1
+                                ? Icon(
+                                    Icons.star,
+                                    size: contextWidth * 0.07,
+                                    color: Colors.white,
+                                  )
+                                : const SizedBox.shrink()),
+                            onPressed: () {
+                              Navigator.of(context)
+                                  .push(
+                                    PageRouteBuilder(
+                                      pageBuilder: (context, animation,
+                                          secondaryAnimation) {
+                                        return FavoritePage(
+                                          translationControl:
+                                              translationControl,
+                                        );
+                                      },
+                                      transitionsBuilder: (context, animation,
+                                          secondaryAnimation, child) {
+                                        const begin = 0.0;
+                                        const end = 1.0;
+                                        const curve = Curves.easeInOut;
+
+                                        var tween = Tween(
+                                                begin: begin, end: end)
+                                            .chain(CurveTween(curve: curve));
+
+                                        return FadeTransition(
+                                          opacity: animation.drive(tween),
+                                          child: child,
+                                        );
+                                      },
+                                      transitionDuration:
+                                          const Duration(milliseconds: 150),
+                                    ),
+                                  )
+                                  .then((value) => setState(() {}));
+                            },
+                          ),
+                        ],
+                      ),
+                    )
+                  : const SizedBox(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  PreferredSizeWidget buildSearchAppBar({
+    required BuildContext context,
+    required double appbarHeight,
+    required double contextHeight,
+    required double contextWidth,
+    required IndexControl currentPage,
+  }) {
+    final double navbarHeight = contextHeight * 0.1;
+
+    return PreferredSize(
+      preferredSize: Size.fromHeight(appbarHeight),
+      child: AppBar(
+        backgroundColor: Colors.red,
+        toolbarHeight: appbarHeight,
+        flexibleSpace: Container(
+          margin: EdgeInsets.only(
+              left: contextWidth * 0.03, top: contextHeight * 0.02),
+          child: Row(
+            children: [
+              // Back button
+              IconButton(
+                onPressed: () {
+                  currentPage.pagePop();
+                },
+                icon: const Icon(
+                  Icons.arrow_back_sharp,
+                  color: Colors.white,
+                ),
+              ),
+              Align(
+                alignment:
+                    Alignment.centerLeft, // Vertically align within AppBar
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.of(context)
+                        .push(
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) {
+                              return SearchPage(
+                                currentPage: currentPage,
+                                bottomNavigationBar: NavigationBar(
+                                  onDestinationSelected: (int index) {
+                                    setState(() {
+                                      currentPage.widgetStack.clear();
+                                      currentPage.setPage(index);
+                                    });
+                                    Navigator.of(context)
+                                        .popUntil((route) => route.isFirst);
+                                  },
+                                  height: navbarHeight,
+                                  indicatorColor:
+                                      const Color.fromRGBO(239, 190, 190, 1.0),
+                                  selectedIndex: currentPage.getCurrentPage(),
+                                  destinations: _buildBottomAppbar(),
+                                ),
+                              );
+                            },
+                            transitionsBuilder: (context, animation,
+                                secondaryAnimation, child) {
+                              const begin = 0.0;
+                              const end = 1.0;
+                              const curve = Curves.easeInOut;
+
+                              var tween = Tween(begin: begin, end: end).chain(
+                                CurveTween(curve: curve),
+                              );
+
+                              return FadeTransition(
+                                opacity: animation.drive(tween),
+                                child: child,
+                              );
+                            },
+                            transitionDuration:
+                                const Duration(milliseconds: 150),
+                          ),
+                        )
+                        .then((value) => setState(() {}));
+                  },
+                  child: Container(
+                    width: contextWidth * 0.7,
+                    height: appbarHeight * 0.65,
+                    padding:
+                        EdgeInsets.symmetric(vertical: contextHeight * 0.01),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    child: Row(
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          child: Icon(Icons.search, color: Colors.grey),
+                        ),
+                        Text(
+                          '${"RES_SEARCH_SEARCH".tr()}...',
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -303,166 +537,26 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
             }
           },
           child: Scaffold(
-            appBar: AppBar(
-              backgroundColor: Colors.red,
-              toolbarHeight: appbarHeight,
-              flexibleSpace: Container(
-                  margin: EdgeInsets.only(top: contextHeight * 0.02),
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: Container(
-                              alignment: Alignment.centerLeft,
-                              margin: const EdgeInsets.only(left: 10),
-                              child: currentPage.isBackward
-                                  ? IconButton(
-                                      onPressed: () {
-                                        currentPage.pagePop();
-                                      },
-                                      icon: const Icon(
-                                        Icons.arrow_back_sharp,
-                                        color: Colors.white,
-                                      ))
-                                  : const SizedBox())),
-                      Container(
-                          alignment: Alignment.center,
-                          child: const Image(
-                              image: AssetImage(
-                                  "assets/backgrounds/Home_KasihLogo.png"))
-                          //judge if currentPage.getCurrentPage is 1,and if is page 1 add iconbutton
-                          ),
-                      Expanded(
-                        child: (currentPage.getCurrentPage() == 1 ||
-                                currentPage.getCurrentPage() == 2)
-                            ? Container(
-                                alignment: Alignment.centerRight,
-                                margin: EdgeInsets.only(
-                                    right: contextHeight * 0.02),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment
-                                      .end, // Align buttons to the right
-                                  children: [
-                                    // Conditionally show the Information button
-                                    Consumer2<inCardState, UpdateAssetsService>(
-                                      builder: (context, cardState,
-                                          assetService, child) {
-                                        return cardState.isInCardsLayout &&
-                                                assetService
-                                                    .assetsIsUpToDate.value
-                                            ? IconButton(
-                                                icon: Icon(
-                                                  Icons.info,
-                                                  size: contextWidth * 0.07,
-                                                  color: Colors.white,
-                                                ),
-                                                onPressed: () {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const TutorialPage()),
-                                                  );
-                                                },
-                                              )
-                                            : const SizedBox();
-                                      },
-                                    ),
-                                    // Star/Search icon
-                                    IconButton(
-                                      icon: (currentPage.getCurrentPage() == 1
-                                          ? Icon(
-                                              Icons.star,
-                                              size: contextWidth * 0.07,
-                                              color: Colors.white,
-                                            )
-                                          : Icon(
-                                              Icons.search,
-                                              size: contextWidth * 0.07,
-                                              color: Colors.white,
-                                            )),
-                                      onPressed: () {
-                                        Navigator.of(context)
-                                            .push(
-                                              PageRouteBuilder(
-                                                pageBuilder: (context,
-                                                    animation,
-                                                    secondaryAnimation) {
-                                                  if (currentPage
-                                                          .getCurrentPage() ==
-                                                      1) {
-                                                    return FavoritePage(
-                                                      translationControl:
-                                                          translationControl,
-                                                    );
-                                                  } else {
-                                                    return SearchPage(
-                                                      currentPage: currentPage,
-                                                      floatingActionButton:
-                                                          myFloatingButton,
-                                                      floatingActionButtonLocation:
-                                                          fabLocation,
-                                                      bottomNavigationBar:
-                                                          NavigationBar(
-                                                        onDestinationSelected:
-                                                            (int index) {
-                                                          setState(() {
-                                                            currentPage
-                                                                .setPage(index);
-                                                          });
-                                                          Navigator.of(context)
-                                                              .pop();
-                                                        },
-                                                        height: navbarHeight,
-                                                        indicatorColor:
-                                                            const Color
-                                                                .fromRGBO(239,
-                                                                190, 190, 1.0),
-                                                        selectedIndex: currentPage
-                                                            .getCurrentPage(),
-                                                        destinations:
-                                                            bottomAppbar,
-                                                      ),
-                                                    );
-                                                  }
-                                                },
-                                                transitionsBuilder: (context,
-                                                    animation,
-                                                    secondaryAnimation,
-                                                    child) {
-                                                  const begin = 0.0;
-                                                  const end = 1.0;
-                                                  const curve =
-                                                      Curves.easeInOut;
+            appBar: (currentPage.getCurrentPage() == 2 &&
+                    ((currentPage.getCurrentWidget() is LiveLearnArea &&
+                            currentPage.widgetStack.isNotEmpty) ||
+                        currentPage.widgetStack
+                            .any((widget) => widget is LiveLearnArea)))
+                ? buildSearchAppBar(
+                    context: context,
+                    appbarHeight: appbarHeight,
+                    contextHeight: contextHeight,
+                    contextWidth: contextWidth,
+                    currentPage: currentPage,
+                  )
+                : buildAppBar(
+                    context: context,
+                    appbarHeight: appbarHeight,
+                    contextHeight: contextHeight,
+                    contextWidth: contextWidth,
+                    currentPage: currentPage,
+                  ),
 
-                                                  var tween = Tween(
-                                                          begin: begin,
-                                                          end: end)
-                                                      .chain(CurveTween(
-                                                          curve: curve));
-
-                                                  return FadeTransition(
-                                                    opacity:
-                                                        animation.drive(tween),
-                                                    child: child,
-                                                  );
-                                                },
-                                                transitionDuration: const Duration(
-                                                    milliseconds:
-                                                        150), // Shorter duration for a less noticeable transition
-                                              ),
-                                            )
-                                            .then((value) => setState(
-                                                () {})); // Refresh state when returning from the page
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : const SizedBox(),
-                      )
-                    ],
-                  )),
-            ),
             backgroundColor: Colors.white,
             resizeToAvoidBottomInset: false,
             // 不要讓鍵盤擠壓頁面
@@ -472,8 +566,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
             bottomNavigationBar: NavigationBar(
               onDestinationSelected: (int index) {
                 setState(() {
+                  currentPage.widgetStack.clear();
                   currentPage.setPage(index);
                 });
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
               height: navbarHeight,
               indicatorColor: const Color.fromRGBO(239, 190, 190, 1.0),
