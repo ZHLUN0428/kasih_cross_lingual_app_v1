@@ -312,7 +312,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
         backgroundColor: Colors.red,
         toolbarHeight: appbarHeight,
         flexibleSpace: Container(
-          margin: EdgeInsets.only(left: 10, top: contextHeight * 0.02),
+          margin: EdgeInsets.only(
+              left: contextWidth * 0.03, top: contextHeight * 0.02),
           child: Row(
             children: [
               // Back button
