@@ -68,6 +68,6 @@ Future<List<String>> speech2text(String base64String, String origin,
     debugPrint(e.toString());
     // ignore: use_build_context_synchronously
     ServerTimeoutDialog.showTimeoutDialog(context, 'stt');
-    return [];
+    return ["", ""];
   }
 }

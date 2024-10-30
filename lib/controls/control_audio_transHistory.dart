@@ -12,6 +12,7 @@ import 'dart:io';
 import '../translationPage/mi2sApis/http_stt.dart';
 import '../translationPage/mi2sApis/socket_tts.dart';
 import '../translationPage/mi2sApis/translate.dart';
+
 class TranslationRecord {
   final String input;
   String translatedText;
@@ -269,11 +270,12 @@ class AudioPlayRecordController {
 
     // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
     await speech2text(base64String, origin, trans, context).then((value) {
-      if (value.isEmpty) {
+      error = false;
+      if (value.isEmpty ||
+          (value.length == 2 && value[0].isEmpty && value[1].isEmpty)) {
         error = true;
         return;
       }
-
       beforeTranslatedString = value[0];
       afterTranslatedString = value[1];
       debugPrint(value[0]);
@@ -298,25 +300,25 @@ class AudioPlayRecordController {
     }
     refresh();
     //合成前如果是台語的話，需要台文轉台羅才能合成
-    String tempTaibun=afterTranslatedString;
-    String temp=afterTranslatedString;
-    if (trans== "tai") {
-        try {
-          tempTaibun = await translate(tempTaibun, "taibun", "tailou", context);
-          afterTranslatedString = tempTaibun;
-        } catch (error) {
-          debugPrint("taibun2tailou error");
-        }
+    String tempTaibun = afterTranslatedString;
+    String temp = afterTranslatedString;
+    if (trans == "tai") {
+      try {
+        tempTaibun = await translate(tempTaibun, "taibun", "tailou", context);
+        afterTranslatedString = tempTaibun;
+      } catch (error) {
+        debugPrint("taibun2tailou error");
       }
+    }
     // 翻譯完成之後立刻拿去合成
-    
+
     if (!noTts && beforeTranslatedString != '<{silent}>') {
       final Text2Speech tts = Text2Speech();
       await tts.connect(afterTranslatedString, trans, context).then((value) {
         currentTranslatedAudioPath = value;
       });
     }
-    afterTranslatedString=temp;
+    afterTranslatedString = temp;
     return [
       beforeTranslatedString,
       afterTranslatedString,
