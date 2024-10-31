@@ -16,8 +16,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Global variables to store version information
 String currentVersion = '';
 String latestVersion = '';
-bool check = true;      // Default value
-bool condition = false;  // Default value
+bool check = true; // Default value
+bool condition = false; // Default value
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -35,7 +35,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseAppCheck.instance.activate(androidProvider: AndroidProvider.playIntegrity);
+  await FirebaseAppCheck.instance
+      .activate(androidProvider: AndroidProvider.playIntegrity);
 
   await EasyLocalization.ensureInitialized();
 
@@ -110,12 +111,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     try {
       await upgrader!.initialize();
-      debugPrint('Current Installed Version: ${upgrader!.currentInstalledVersion}');
-      debugPrint('Latest Version from Store: ${upgrader!.currentAppStoreVersion}');
+      debugPrint(
+          'Current Installed Version: ${upgrader!.currentInstalledVersion}');
+      debugPrint(
+          'Latest Version from Store: ${upgrader!.currentAppStoreVersion}');
 
       setState(() {
         currentVersion = upgrader!.currentInstalledVersion ?? 'Unknown';
-        latestVersion = upgrader!.currentAppStoreVersion ?? '2.6.8';
+        latestVersion = upgrader!.currentAppStoreVersion ?? currentVersion;
         _upgraderInitialized = true;
       });
 
@@ -123,7 +126,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       if (!check) {
         upgrader!.debugDisplayAlways = false;
       }
-      debugPrint('Should Display Upgrade (Upgrader Decision): ${upgrader!.shouldDisplayUpgrade()}');
+      debugPrint(
+          'Should Display Upgrade (Upgrader Decision): ${upgrader!.shouldDisplayUpgrade()}');
       if (currentVersion != latestVersion && !_upgradeAlertShown && check) {
         debugPrint('Forcing upgrade dialog since versions differ.');
         condition = true;
@@ -168,7 +172,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     // Only trigger upgrade check when app is detached
     if (state == AppLifecycleState.inactive) {
-      debugPrint('App is detached. Checking if the update dialog needs to reappear.');
+      debugPrint(
+          'App is detached. Checking if the update dialog needs to reappear.');
       _initializeUpgrader();
     } else {
       debugPrint('No upgrade check triggered for state: $state');
@@ -255,17 +260,18 @@ class MyCustomUpgraderMessages extends UpgraderMessages {
 
 FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
-Future<void> sendAnalytic(String name, String? eventName, String? eventId) async {
+Future<void> sendAnalytic(
+    String name, String? eventName, String? eventId) async {
   eventName != null
       ? await analytics.logEvent(
-    name: name,
-    parameters: <String, dynamic>{
-      eventName: eventId,
-    },
-  )
+          name: name,
+          parameters: <String, dynamic>{
+            eventName: eventId,
+          },
+        )
       : await analytics.logEvent(
-    name: name,
-  );
+          name: name,
+        );
 
   debugPrint(name);
   debugPrint('log analytics event succeeded');
