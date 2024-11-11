@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:toastification/toastification.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_error_report.dart';
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_transHistory.dart';
@@ -60,7 +59,10 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 
   // Translation function
-  Future<dynamic> translatefun(String input) async {
+  Future<dynamic> translatefun(String input,
+      {String origin = "", String target = ""}) async {
+    if (origin.isNotEmpty) fromLanguage = origin;
+    if (target.isNotEmpty) toLanguage = target;
     if (input.isEmpty) {
       Fluttertoast.showToast(
         msg: 'TRANS_EMPTY_INPUT'.tr(),
