@@ -269,34 +269,27 @@ class AudioPlayRecordController {
     debugPrint(trans);
 
     // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
-    await speech2text(base64String, origin, trans, context).then((value) {
+    await speech2text(base64String, origin, context).then((value) async {
       error = false;
-      if (value.isEmpty ||
-          (value.length == 2 && value[0].isEmpty && value[1].isEmpty)) {
+      if (value.isEmpty) {
         error = true;
         return;
       }
-      beforeTranslatedString = value[0];
-      afterTranslatedString = value[1];
-      debugPrint(value[0]);
-      debugPrint(value[1]);
+      //  ignore: use_build_context_synchronouslyq
+      var transResult = await translate(value, origin, trans, context);
+      List<String> results = []; // result[0]:辨識結果 ; result[1]:翻譯結果
+      results.add(value.toString());
+      results.add(transResult.toString());
+      beforeTranslatedString = results[0];
+      afterTranslatedString = results[1];
+      debugPrint(beforeTranslatedString);
+      debugPrint(afterTranslatedString[1]);
     });
     if (error) return [];
     if (beforeTranslatedString.isNotEmpty &&
         beforeTranslatedString != '<{silent}>') {
       recordControl.setCurrentInput(beforeTranslatedString);
       recordControl.setCurrentTranslation(afterTranslatedString);
-    } else {
-      // ignore: use_build_context_synchronously
-      showCustomToast(
-          context: context,
-          title: '',
-          body: 'TRANS_SILENT'.tr(),
-          type: ToastificationType.warning,
-          alignment: Alignment.bottomCenter,
-          icon: const Icon(Icons.warning, color: Colors.white),
-          duration: const Duration(seconds: 2),
-          backgroundColor: Colors.red[400]);
     }
     refresh();
     //合成前如果是台語的話，需要台文轉台羅才能合成
