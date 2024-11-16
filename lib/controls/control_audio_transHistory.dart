@@ -277,7 +277,7 @@ class AudioPlayRecordController {
       }
       //  ignore: use_build_context_synchronouslyq
       var transResult = await translate(value, origin, trans, context);
-      List<String> results = []; // result[0]:辨識結果 ; result[1]:翻譯結果
+      List<String> results = [];
       results.add(value.toString());
       results.add(transResult.toString());
       beforeTranslatedString = results[0];
