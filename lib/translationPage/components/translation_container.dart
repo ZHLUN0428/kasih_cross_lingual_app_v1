@@ -34,7 +34,7 @@ class TranslationContainer extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(top: 10),
         width: double.infinity,
-        height: contextHeight * 0.44,
+        height: contextHeight * 0.49,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.0),
           color: Colors.grey[300],
@@ -46,8 +46,7 @@ class TranslationContainer extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start, // Aligns to start
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       languageListMap[fromLanguage]!,
@@ -56,18 +55,23 @@ class TranslationContainer extends StatelessWidget {
                         color: Colors.red,
                       ),
                     ),
-                    TextField(
-                      keyboardType: TextInputType.multiline,
-                      minLines: 1,
-                      controller: textTranslateTextController,
-                      decoration: InputDecoration(
-                        hintText: 'TRANS_TXTINPUT'.tr(),
-                        border: InputBorder.none,
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: TextField(
+                          keyboardType: TextInputType.multiline,
+                          minLines: 1,
+                          maxLines: null,
+                          controller: textTranslateTextController,
+                          decoration: InputDecoration(
+                            hintText: 'TRANS_TXTINPUT'.tr(),
+                            border: InputBorder.none,
+                          ),
+                          style: TextStyle(fontSize: 16 / textScale),
+                          focusNode: focusNode,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: onSubmitted,
+                        ),
                       ),
-                      style: TextStyle(fontSize: 16 / textScale),
-                      focusNode: focusNode,
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: onSubmitted,
                     ),
                   ],
                 ),
@@ -79,8 +83,7 @@ class TranslationContainer extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start, // Aligns to start
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         languageListMap[toLanguage]!,
@@ -89,13 +92,14 @@ class TranslationContainer extends StatelessWidget {
                           color: Colors.red,
                         ),
                       ),
-                      // Remove Expanded and align content properly
-                      SingleChildScrollView(
-                        child: Align(
-                          alignment: Alignment.topLeft, // Force left alignment
-                          child: Text(
-                            bottomTranslatedText,
-                            style: TextStyle(fontSize: 16 / textScale),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text(
+                              bottomTranslatedText,
+                              style: TextStyle(fontSize: 16 / textScale),
+                            ),
                           ),
                         ),
                       ),

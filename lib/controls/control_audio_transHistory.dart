@@ -262,7 +262,7 @@ class AudioPlayRecordController {
 
   Future<List<String>> recognitionCurrentString(
       TranslationRecordControl recordControl, BuildContext context,
-      {bool noTts = false, double screenHeight = 0}) async {
+      {bool noTts = false}) async {
     // 從設定好的 pref 中得到資料
 
     debugPrint(origin);

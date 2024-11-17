@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:kasih_cross_lingual_app/translationPage/components/button_container.dart';
 import 'package:kasih_cross_lingual_app/translationPage/components/language_selector.dart';
 import 'package:kasih_cross_lingual_app/translationPage/components/translation_container.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_error_report.dart';
+import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import '../controls/control_page_and_auth.dart';
 import '../controls/control_audio_transHistory.dart';
 import 'translate_history_page.dart';
@@ -35,9 +36,14 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   String bottomTranslatedText = "";
   List<String> userinputlist = [];
   bool _isLoading = false;
-  String fromLanguage = "id"; // Initial value
-  String toLanguage = "tai"; // Initial value
+  String fromLanguage = "id";
+  String toLanguage = "tai";
+  int recordNumber = 0;
+  void refresh() {
+    setState(() {});
+  }
 
+  late AudioPlayRecordController audioController;
   // Define the languageListMap
   Map<String, String> languageListMap = {
     "id": 'TRANS_LANGUAGE_IDN'.tr(),
@@ -51,6 +57,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     super.initState();
     fromLanguage = widget.audioControl.getFromLanguage();
     toLanguage = widget.audioControl.getToLanguage();
+    audioController = AudioPlayRecordController(refresh);
   }
 
   // Method to filter out the selected language on the opposite side
@@ -61,10 +68,11 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 
   // Translation function
-  Future<dynamic> translatefun(String input,
-      {String origin = "", String target = ""}) async {
-    if (origin.isNotEmpty) fromLanguage = origin;
-    if (target.isNotEmpty) toLanguage = target;
+  Future<dynamic> translatefun(
+    String input,
+  ) async {
+    fromLanguage = widget.audioControl.getFromLanguage();
+    toLanguage = widget.audioControl.getToLanguage();
     if (input.isEmpty) {
       Fluttertoast.showToast(
         msg: 'TRANS_EMPTY_INPUT'.tr(),
@@ -93,6 +101,9 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
             widget.audioControl.getToLanguage(),
             context);
         widget.translationControl.setCurrentTranslation(tempTranslated);
+        if (tempTranslated.isEmpty) {
+          return;
+        }
         refresh();
         String tempTaibun = tempTranslated;
         String temp = tempTranslated;
@@ -173,104 +184,144 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     textTranslateTextController.text =
         widget.translationControl.getCurrentInput();
 
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTap: () async {
-        if (MediaQuery.of(context).viewInsets.bottom != 0) {
-          FocusManager.instance.primaryFocus?.unfocus();
-          if (textTranslateTextController.text.isNotEmpty) {
-            await translatefun(textTranslateTextController.text).then((value) {
-              bottomTranslatedText = value.toString();
-            });
-          }
-        }
-      },
-      child: SingleChildScrollView(
-        child: Stack(
-          children: [
-            Container(
-              margin: EdgeInsets.only(
-                  top: contextHeight * 0.02,
-                  left: contextWidth * 0.05,
-                  right: contextWidth * 0.05),
-              child: Column(
-                children: <Widget>[
-                  LanguageSelector(
-                    languageListMap: languageListMap,
-                    fromLanguage: widget.audioControl.getFromLanguage(),
-                    toLanguage: widget.audioControl.getToLanguage(),
-                    onFromLanguageChanged: (String newLanguage) {
-                      setState(() {
-                        widget.audioControl.setfromLanguage(newLanguage);
-                      });
-                    },
-                    onToLanguageChanged: (String newLanguage) {
-                      setState(() {
-                        widget.audioControl.setToLanguage(newLanguage);
-                      });
-                    },
-                    onSwapLanguages: () {
-                      setState(() {
-                        widget.audioControl.swapLanguage();
-                        widget.translationControl.setCurrentInput("");
-                        widget.translationControl.setCurrentTranslation("");
-                      });
-                    },
-                  ),
-                  TranslationContainer(
-                    contextHeight: contextHeight,
-                    textScale: textScale,
-                    languageListMap: languageListMap,
-                    textTranslateTextController: textTranslateTextController,
-                    focusNode: focusnode,
-                    bottomTranslatedText: bottomTranslatedText,
-                    fromLanguage: widget.audioControl.getFromLanguage(),
-                    toLanguage: widget.audioControl.getToLanguage(),
-                    onSubmitted: (string) async {
-                      if (MediaQuery.of(context).viewInsets.bottom != 0) {
-                        FocusManager.instance.primaryFocus?.unfocus();
-                        if (textTranslateTextController.text.isNotEmpty) {
-                          await translatefun(textTranslateTextController.text)
-                              .then((value) {
-                            bottomTranslatedText = value.toString();
-                          });
-                        }
+    return SingleChildScrollView(
+      child: Stack(
+        children: [
+          Container(
+            margin: EdgeInsets.only(
+                top: contextHeight * 0.02,
+                left: contextWidth * 0.05,
+                right: contextWidth * 0.05),
+            child: Column(
+              children: <Widget>[
+                TranslationContainer(
+                  contextHeight: contextHeight,
+                  textScale: textScale,
+                  languageListMap: languageListMap,
+                  textTranslateTextController: textTranslateTextController,
+                  focusNode: focusnode,
+                  bottomTranslatedText: bottomTranslatedText,
+                  fromLanguage: widget.audioControl.getFromLanguage(),
+                  toLanguage: widget.audioControl.getToLanguage(),
+                  onSubmitted: (string) async {
+                    if (MediaQuery.of(context).viewInsets.bottom != 0) {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      if (textTranslateTextController.text.isNotEmpty) {
+                        await translatefun(textTranslateTextController.text)
+                            .then((value) {
+                          bottomTranslatedText = value.toString();
+                        });
                       }
-                    },
-                  ),
-                ],
+                    }
+                  },
+                ),
+                SizedBox(
+                  height: contextHeight * 0.02,
+                ),
+                LanguageSelector(
+                  languageListMap: languageListMap,
+                  fromLanguage: widget.audioControl.getFromLanguage(),
+                  toLanguage: widget.audioControl.getToLanguage(),
+                  onFromLanguageChanged: (String newLanguage) {
+                    setState(() {
+                      widget.audioControl.setfromLanguage(newLanguage);
+                    });
+                  },
+                  onToLanguageChanged: (String newLanguage) {
+                    setState(() {
+                      widget.audioControl.setToLanguage(newLanguage);
+                    });
+                  },
+                  onSwapLanguages: () {
+                    setState(() {
+                      widget.audioControl.swapLanguage();
+                      widget.translationControl.setCurrentInput("");
+                      widget.translationControl.setCurrentTranslation("");
+                    });
+                  },
+                ),
+                ButtonContainer(
+                  onLeftButtonPressed: () => {
+                    Navigator.of(context)
+                        .push(
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) {
+                              return FavoritePage(
+                                translationControl: widget.translationControl,
+                              );
+                            },
+                            transitionsBuilder: (context, animation,
+                                secondaryAnimation, child) {
+                              const begin = 0.0;
+                              const end = 1.0;
+                              const curve = Curves.easeInOut;
+
+                              var tween = Tween(begin: begin, end: end)
+                                  .chain(CurveTween(curve: curve));
+
+                              return FadeTransition(
+                                opacity: animation.drive(tween),
+                                child: child,
+                              );
+                            },
+                            transitionDuration:
+                                const Duration(milliseconds: 150),
+                          ),
+                        )
+                        .then((value) => setState(() {}))
+                  },
+                  onRightButtonPressed: () {
+                    Widget itemHolder = TranslateHistoryPage(
+                      translationControl: widget.translationControl,
+                      currentPage: widget.currentPage,
+                    );
+
+                    widget.currentPage.pagePush(context.widget, itemHolder);
+                  },
+                  leftIcon: Icons.star,
+                  middleIcon: Icons.mic_rounded,
+                  rightIcon: Icons.history,
+                  translationControl: widget.translationControl,
+                  audioController: widget.audioControl,
+                  recordNumber: recordNumber,
+                  isLoading: _isLoading,
+                  refresh: () {
+                    setState(() {});
+                  },
+                )
+              ],
+            ),
+          ),
+          if (_isLoading) ...[
+            Opacity(
+              opacity: 0.5,
+              child: Container(
+                width: double.infinity,
+                height: contextHeight,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(0.0),
+                  color: Colors.black,
+                ),
               ),
             ),
-            if (_isLoading) ...[
-              Opacity(
-                opacity: 0.5,
-                child: Container(
-                  width: double.infinity,
-                  height: contextHeight,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(0.0),
-                    color: Colors.black,
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.4 - 25,
+              left: MediaQuery.of(context).size.width * 0.5 - 25,
+              child: Align(
+                alignment: Alignment.center,
+                child: SizedBox(
+                  width: contextHeight * 0.05,
+                  height: contextHeight * 0.05,
+                  child: SpinKitSquareCircle(
+                    color: Colors.red[300],
+                    size: 50.0,
                   ),
                 ),
               ),
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.4 - 25,
-                left: MediaQuery.of(context).size.width * 0.5 - 25,
-                child: Align(
-                  alignment: Alignment.center,
-                  child: SizedBox(
-                    width: contextHeight * 0.05,
-                    height: contextHeight * 0.05,
-                    child: SpinKitSquareCircle(
-                      color: Colors.red[300],
-                      size: 50.0,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -287,9 +338,5 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
           ),
         )
         .toList();
-  }
-
-  refresh() {
-    setState(() {});
   }
 }

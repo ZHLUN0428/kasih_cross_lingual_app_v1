@@ -1,7 +1,5 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/download_page.dart';
@@ -10,7 +8,6 @@ import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/resource_main_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_page.dart';
-import 'package:kasih_cross_lingual_app/translationPage/translate_favorite.dart';
 import 'package:kasih_cross_lingual_app/translationPage/translate_main_page.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
@@ -20,8 +17,6 @@ import 'homePage/home_page.dart'; // 主目錄
 import 'setConfig/set_config_page.dart'; // 個人化設定
 import 'package:record/record.dart';
 import 'package:kasih_cross_lingual_app/rating_dialog.dart';
-import 'package:vibration/vibration.dart';
-import 'package:path_provider/path_provider.dart';
 
 // 以下為 home page 的骨幹，設計好的頁面都在以下新增
 // 盡量不要動到 config
@@ -55,7 +50,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
   );
 
   // 動畫
-  bool _isLongPressed = false;
 
   // Asset update status
   bool assetsIsUpToDate = true; // Set to false to trigger the dialog
@@ -95,8 +89,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
       ),
       // Add Padding to the Translate button to push it right
       Padding(
-        padding:
-            const EdgeInsets.only(right: 32.0), // This moves the button right
+        padding: const EdgeInsets.only(), // This moves the button right
         child: NavigationDestination(
           icon: const Icon(Icons.translate),
           label: "MAIN_BOTTOMBAR_TRANSLATE_BTN".tr(),
@@ -104,8 +97,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
       ),
       // Add Padding to the Resource button to push it left
       Padding(
-        padding:
-            const EdgeInsets.only(left: 32.0), // This moves the button left
+        padding: const EdgeInsets.only(), // This moves the button left
         child: NavigationDestination(
           icon: const Icon(Icons.difference),
           label: "MAIN_BOTTOMBAR_RESOURCE_BTN".tr(),
@@ -245,47 +237,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                                   : const SizedBox();
                             },
                           ),
-                          IconButton(
-                            icon: (currentPage.getCurrentPage() == 1
-                                ? Icon(
-                                    Icons.star,
-                                    size: contextWidth * 0.07,
-                                    color: Colors.white,
-                                  )
-                                : const SizedBox.shrink()),
-                            onPressed: () {
-                              Navigator.of(context)
-                                  .push(
-                                    PageRouteBuilder(
-                                      pageBuilder: (context, animation,
-                                          secondaryAnimation) {
-                                        return FavoritePage(
-                                          translationControl:
-                                              translationControl,
-                                        );
-                                      },
-                                      transitionsBuilder: (context, animation,
-                                          secondaryAnimation, child) {
-                                        const begin = 0.0;
-                                        const end = 1.0;
-                                        const curve = Curves.easeInOut;
-
-                                        var tween = Tween(
-                                                begin: begin, end: end)
-                                            .chain(CurveTween(curve: curve));
-
-                                        return FadeTransition(
-                                          opacity: animation.drive(tween),
-                                          child: child,
-                                        );
-                                      },
-                                      transitionDuration:
-                                          const Duration(milliseconds: 150),
-                                    ),
-                                  )
-                                  .then((value) => setState(() {}));
-                            },
-                          ),
                         ],
                       ),
                     )
@@ -415,7 +366,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     // 錄音使用
     final updateAssetsService =
         Provider.of<UpdateAssetsService>(context, listen: true);
-    final record = Record();
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
     // ignore: unused_local_variable
@@ -426,103 +376,6 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> differentPages = _buildScreen();
     List<Widget> bottomAppbar = _buildBottomAppbar();
-    final double floatBtnSize = contextHeight * 0.08;
-
-    final dynamic myFloatingButton = AvatarGlow(
-      endRadius: 80.0, // Controls how large the glow effect will be
-      glowColor: Colors.red, // Color of the glow
-      animate: isRecord, // Enable the animation only when recording
-      duration:
-          const Duration(milliseconds: 2000), // How fast the glow animates
-      repeat: true, // Repeats the glow effect
-      child: SizedBox(
-        height: floatBtnSize,
-        width: floatBtnSize,
-        child: FloatingActionButton(
-          shape: const CircleBorder(),
-          backgroundColor: _isLongPressed ? Colors.white : Colors.red,
-          onPressed: () async {
-            if (isRecord == false) {
-              // 首先設定，為了使按鈕變白
-              setState(() {
-                isRecord = true;
-                _isLongPressed = true;
-              });
-              // 震動一下 讓你上天，等一下就好了喔寶貝
-              await Vibration.hasVibrator().then(
-                (value) {
-                  if (value == true) {
-                    Vibration.vibrate(duration: 10, amplitude: 255);
-                  }
-                },
-              );
-              // 開始錄音
-              if (await record.hasPermission()) {
-                Directory tempDir = await getTemporaryDirectory();
-                audioController
-                    .setAudioPath('${tempDir.path}/record$recordNumber.wav');
-                recordNumber++;
-                debugPrint(audioController.getCurrentAudioPath());
-
-                await record.start(
-                  numChannels: 1,
-                  path: audioController.getCurrentAudioPath(),
-                  encoder: encoder,
-                  bitRate: 128000,
-                  samplingRate: 16000,
-                );
-                setState(() {
-                  isRecord = true;
-                });
-              }
-            } else {
-              setState(() {
-                isRecord = false;
-                _isLongPressed = false;
-              });
-              // 停止錄音並翻譯
-              currentPage.setPage(1);
-              await Vibration.hasVibrator().then(
-                (value) {
-                  if (value == true) {
-                    Vibration.vibrate(duration: 10, amplitude: 255);
-                  }
-                },
-              );
-              await record.stop();
-              var fileBytes = await File(audioController.getCurrentAudioPath())
-                  .readAsBytes();
-              audioController.setBase64String(base64Encode(fileBytes));
-              isRecord = false;
-
-              List<String> value = await audioController
-                  .recognitionCurrentString(translationControl, context,
-                      screenHeight: screenHeight);
-
-              if (value[0].isEmpty || value[0] == '<{silent}>') {
-                return;
-              }
-
-              TranslationRecord transLog = TranslationRecord(
-                input: value[0],
-                translatedText: value[1],
-                audioPath: value[2],
-                targetLanguage: value[3],
-              );
-              translationControl.append(transLog);
-              sendAnalytic('translate', 'translate_id',
-                  "${audioController.origin}2${audioController.trans}");
-              refresh();
-            }
-          },
-          child: Icon(
-            Icons.mic_rounded,
-            color: _isLongPressed ? Colors.red : Colors.white,
-            size: 50.0,
-          ),
-        ),
-      ),
-    );
 
     _body = currentPage.isBackward
         ? currentPage.getCurrentWidget()
@@ -577,8 +430,8 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
               destinations: bottomAppbar,
             ),
 
-            floatingActionButton: myFloatingButton,
-            floatingActionButtonLocation: fabLocation,
+            // floatingActionButton: myFloatingButton,
+            // floatingActionButtonLocation: fabLocation,
           )),
       if (updateAssetsService.isDownloading)
         Positioned(

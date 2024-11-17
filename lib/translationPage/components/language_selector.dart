@@ -25,7 +25,7 @@ class LanguageSelector extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10.0),
       ),
-      elevation: 1,
+      elevation: 2,
       child: Container(
         alignment: Alignment.center,
         width: double.infinity,
