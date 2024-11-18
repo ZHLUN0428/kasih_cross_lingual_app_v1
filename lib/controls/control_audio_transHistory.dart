@@ -61,29 +61,25 @@ class TranslationRecordControl {
     loadStarredTranslations();
   }
 
-  void setStarred(int index, bool isStarred) {
-    if (index >= 0 && index < translationHistory.length) {
-      translationHistory[index].isStarred = isStarred;
-      if (isStarred) {
-        addStarred(translationHistory[index]);
-      } else {
-        removeStarred(translationHistory[index].input);
-      }
-    }
-  }
-
   void togglestarIcon(int index, {bool existInStarred = false}) {
-    debugPrint(index.toString());
-    if (!translationHistory[index].isStarred && existInStarred) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
+    if (index < 0 || index >= translationHistory.length) {
+      return;
     }
-    if (!translationHistory[index].isStarred) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
-      addStarred(translationHistory[index]);
+
+    TranslationRecord record = translationHistory[index];
+
+    if (!record.isStarred && existInStarred) {
+      record.isStarred = false;
+      removeStarred(record);
+      return;
+    }
+
+    if (!record.isStarred) {
+      record.isStarred = true;
+      addStarred(record);
     } else {
-      removeStarred(translationHistory[index].input);
+      record.isStarred = false;
+      removeStarred(record);
     }
   }
 
@@ -94,19 +90,13 @@ class TranslationRecordControl {
     }
   }
 
-  void removeStarred(String input) {
-    starredTranslations.removeWhere((record) => record.input == input);
-    int index =
-        translationHistory.indexWhere((record) => record.input == input);
-    if (index != -1) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
-    }
+  void removeStarred(TranslationRecord record) {
+    starredTranslations.removeWhere((r) => r.input == record.input);
     saveStarredTranslations();
   }
 
-  bool isRecordStarred(String input) {
-    return starredTranslations.any((record) => record.input == input);
+  bool isRecordStarred(String _record) {
+    return starredTranslations.any((record) => record.input == _record);
   }
 
   void setCurrentInput(String input) {
@@ -165,7 +155,7 @@ class TranslationRecordControl {
 
   void remove(int index) {
     if (index >= 0 && index < translationHistory.length) {
-      removeStarred(translationHistory[index].input);
+      removeStarred(translationHistory[index]);
       translationHistory.removeAt(index);
     }
   }
