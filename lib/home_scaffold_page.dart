@@ -328,7 +328,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                         .then((value) => setState(() {}));
                   },
                   child: Container(
-                    width: contextWidth * 0.7,
+                    width: contextWidth * 0.67,
                     height: appbarHeight * 0.65,
                     padding:
                         EdgeInsets.symmetric(vertical: contextHeight * 0.01),
@@ -353,6 +353,43 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                     ),
                   ),
                 ),
+              ),
+              const SizedBox(width: 8),
+              Consumer2<inCardState, UpdateAssetsService>(
+                builder: (context, cardState, assetService, child) {
+                  if (cardState.isInCardsLayout &&
+                      assetService.assetsIsUpToDate.value) {
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const TutorialPage(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        height: 40,
+                        width: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[100],
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Text(
+                            "i",
+                            style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.grey[700],
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
             ],
           ),

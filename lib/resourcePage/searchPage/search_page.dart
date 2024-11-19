@@ -564,7 +564,7 @@ class _SearchPageState extends State<SearchPage> {
               // Back button
               Container(
                 alignment: Alignment.centerLeft,
-                margin: const EdgeInsets.only(left: 10),
+                margin: EdgeInsets.only(left: contextWidth * 0.03),
                 child: IconButton(
                   icon: const Icon(
                     Icons.arrow_back_sharp,
@@ -585,7 +585,7 @@ class _SearchPageState extends State<SearchPage> {
               // Search bar
               if (selectedPdfPath == null) ...[
                 SizedBox(
-                  width: contextWidth * 0.7,
+                  width: contextWidth * 0.67,
                   child: Container(
                     // width: conte,
                     height: appbarHeight * 0.65,
