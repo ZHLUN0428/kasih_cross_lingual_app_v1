@@ -61,29 +61,25 @@ class TranslationRecordControl {
     loadStarredTranslations();
   }
 
-  void setStarred(int index, bool isStarred) {
-    if (index >= 0 && index < translationHistory.length) {
-      translationHistory[index].isStarred = isStarred;
-      if (isStarred) {
-        addStarred(translationHistory[index]);
-      } else {
-        removeStarred(translationHistory[index].input);
-      }
-    }
-  }
-
   void togglestarIcon(int index, {bool existInStarred = false}) {
-    debugPrint(index.toString());
-    if (!translationHistory[index].isStarred && existInStarred) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
+    if (index < 0 || index >= translationHistory.length) {
+      return;
     }
-    if (!translationHistory[index].isStarred) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
-      addStarred(translationHistory[index]);
+
+    TranslationRecord record = translationHistory[index];
+
+    if (!record.isStarred && existInStarred) {
+      record.isStarred = false;
+      removeStarred(record);
+      return;
+    }
+
+    if (!record.isStarred) {
+      record.isStarred = true;
+      addStarred(record);
     } else {
-      removeStarred(translationHistory[index].input);
+      record.isStarred = false;
+      removeStarred(record);
     }
   }
 
@@ -94,19 +90,13 @@ class TranslationRecordControl {
     }
   }
 
-  void removeStarred(String input) {
-    starredTranslations.removeWhere((record) => record.input == input);
-    int index =
-        translationHistory.indexWhere((record) => record.input == input);
-    if (index != -1) {
-      translationHistory[index].isStarred =
-          !translationHistory[index].isStarred;
-    }
+  void removeStarred(TranslationRecord record) {
+    starredTranslations.removeWhere((r) => r.input == record.input);
     saveStarredTranslations();
   }
 
-  bool isRecordStarred(String input) {
-    return starredTranslations.any((record) => record.input == input);
+  bool isRecordStarred(String _record) {
+    return starredTranslations.any((record) => record.input == _record);
   }
 
   void setCurrentInput(String input) {
@@ -165,7 +155,7 @@ class TranslationRecordControl {
 
   void remove(int index) {
     if (index >= 0 && index < translationHistory.length) {
-      removeStarred(translationHistory[index].input);
+      removeStarred(translationHistory[index]);
       translationHistory.removeAt(index);
     }
   }
@@ -262,41 +252,34 @@ class AudioPlayRecordController {
 
   Future<List<String>> recognitionCurrentString(
       TranslationRecordControl recordControl, BuildContext context,
-      {bool noTts = false, double screenHeight = 0}) async {
+      {bool noTts = false}) async {
     // 從設定好的 pref 中得到資料
 
     debugPrint(origin);
     debugPrint(trans);
 
     // 設定 s2t 之後把內部翻譯好的資料放到當前的資訊裡面
-    await speech2text(base64String, origin, trans, context).then((value) {
+    await speech2text(base64String, origin, context).then((value) async {
       error = false;
-      if (value.isEmpty ||
-          (value.length == 2 && value[0].isEmpty && value[1].isEmpty)) {
+      if (value.isEmpty) {
         error = true;
         return;
       }
-      beforeTranslatedString = value[0];
-      afterTranslatedString = value[1];
-      debugPrint(value[0]);
-      debugPrint(value[1]);
+      //  ignore: use_build_context_synchronouslyq
+      var transResult = await translate(value, origin, trans, context);
+      List<String> results = [];
+      results.add(value.toString());
+      results.add(transResult.toString());
+      beforeTranslatedString = results[0];
+      afterTranslatedString = results[1];
+      debugPrint(beforeTranslatedString);
+      debugPrint(afterTranslatedString[1]);
     });
     if (error) return [];
     if (beforeTranslatedString.isNotEmpty &&
         beforeTranslatedString != '<{silent}>') {
       recordControl.setCurrentInput(beforeTranslatedString);
       recordControl.setCurrentTranslation(afterTranslatedString);
-    } else {
-      // ignore: use_build_context_synchronously
-      showCustomToast(
-          context: context,
-          title: '',
-          body: 'TRANS_SILENT'.tr(),
-          type: ToastificationType.warning,
-          alignment: Alignment.bottomCenter,
-          icon: const Icon(Icons.warning, color: Colors.white),
-          duration: const Duration(seconds: 2),
-          backgroundColor: Colors.red[400]);
     }
     refresh();
     //合成前如果是台語的話，需要台文轉台羅才能合成

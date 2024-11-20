@@ -1,0 +1,204 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
+
+class TranslationContainer extends StatefulWidget {
+  final double contextHeight;
+  final double textScale;
+  final Map<String, String> languageListMap;
+  final String bottomTranslatedText;
+  final String fromLanguage;
+  final String toLanguage;
+  final void Function(String) onSubmitted;
+  final void Function() onClear;
+  final void Function(BuildContext) showReportErrorDialog;
+  final TranslationRecordControl translationControl;
+
+  const TranslationContainer(
+      {super.key,
+      required this.contextHeight,
+      required this.textScale,
+      required this.languageListMap,
+      required this.bottomTranslatedText,
+      required this.fromLanguage,
+      required this.toLanguage,
+      required this.onSubmitted,
+      required this.onClear,
+      required this.translationControl,
+      required this.showReportErrorDialog});
+
+  @override
+  State<TranslationContainer> createState() => _TranslationContainerState();
+}
+
+class _TranslationContainerState extends State<TranslationContainer> {
+  late TextEditingController _textTranslateTextController;
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _textTranslateTextController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _textTranslateTextController.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    int reverseIndex = (widget.translationControl.length() - 1);
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).requestFocus(_focusNode);
+      },
+      child: Container(
+        width: double.infinity,
+        height: widget.contextHeight * 0.49,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.0),
+          color: Colors.grey[300],
+        ),
+        child: Column(
+          children: [
+            Flexible(
+              flex: 1,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(16.0, 16, 16, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.languageListMap[widget.fromLanguage]!,
+                      style: TextStyle(
+                        fontSize: 16 / widget.textScale,
+                        color: Colors.red,
+                      ),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: TextField(
+                          keyboardType: TextInputType.multiline,
+                          minLines: 1,
+                          maxLines: null,
+                          controller: _textTranslateTextController,
+                          decoration: InputDecoration(
+                            hintText: 'TRANS_TXTINPUT'.tr(),
+                            border: InputBorder.none,
+                          ),
+                          style: TextStyle(fontSize: 16 / widget.textScale),
+                          focusNode: _focusNode,
+                          textInputAction: TextInputAction.done,
+                          onChanged: (text) {
+                            setState(() {});
+                          },
+                          onSubmitted: widget.onSubmitted,
+                        ),
+                      ),
+                    ),
+                    // Clear Button Row
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (_textTranslateTextController.text.isNotEmpty)
+                          IconButton(
+                            onPressed: () {
+                              setState(() {
+                                _textTranslateTextController.clear();
+                                widget.onClear();
+                              });
+                            },
+                            icon: const Icon(Icons.clear, color: Colors.red),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (widget.bottomTranslatedText.isNotEmpty)
+              Flexible(
+                flex: 1,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(16.0, 0, 16, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.languageListMap[widget.toLanguage]!,
+                        style: TextStyle(
+                          fontSize: 16 / widget.textScale,
+                          color: Colors.red,
+                        ),
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text(
+                              widget.bottomTranslatedText,
+                              style: TextStyle(fontSize: 16 / widget.textScale),
+                            ),
+                          ),
+                        ),
+                      ),
+                      // Icons Row
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          IconButton(
+                            icon: Icon(
+                              widget.translationControl.isRecordStarred(
+                                      _textTranslateTextController.text)
+                                  ? Icons.star
+                                  : Icons.star_outline,
+                              color: Colors.red,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                widget.translationControl.togglestarIcon(
+                                    widget.translationControl.length() - 1,
+                                    existInStarred: widget.translationControl
+                                        .isRecordStarred(
+                                            _textTranslateTextController.text));
+                              });
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.copy, color: Colors.red),
+                            onPressed: () {
+                              Clipboard.setData(ClipboardData(
+                                  text: widget.bottomTranslatedText));
+                            },
+                          ),
+                          IconButton(
+                            icon:
+                                const Icon(Icons.volume_up, color: Colors.red),
+                            onPressed: () {
+                              widget.translationControl
+                                  .play(reverseIndex, context);
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.warning_amber_outlined,
+                                color: Colors.red),
+                            onPressed: () {
+                              widget.showReportErrorDialog(context);
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

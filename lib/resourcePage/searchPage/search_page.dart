@@ -15,6 +15,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_ser
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
+import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/http_stt.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
@@ -208,15 +209,18 @@ class _SearchPageState extends State<SearchPage> {
       audioController.setfromLanguage(_currentLanguageSelection);
       audioController.setToLanguage(_currentLanguageSelection);
 
-      List<String> value = await audioController
-          .recognitionCurrentString(translationControl, context, noTts: true);
+      var value = await speech2text(
+        audioController.base64String,
+        _currentLanguageSelection,
+        context,
+      );
       setState(() {
         isResultListDisabled = false;
         isLoadingNotifier.value = false;
       });
-      if (value.isNotEmpty && value[0].isNotEmpty && value[0] != '<{silent}>') {
+      if (value.isNotEmpty && value != '<{silent}>') {
         setState(() {
-          searchController.text = value[0]
+          searchController.text = value
               .toLowerCase()
               .replaceAll('.', '')
               .replaceAll('!', '')
@@ -560,7 +564,7 @@ class _SearchPageState extends State<SearchPage> {
               // Back button
               Container(
                 alignment: Alignment.centerLeft,
-                margin: const EdgeInsets.only(left: 10),
+                margin: EdgeInsets.only(left: contextWidth * 0.03),
                 child: IconButton(
                   icon: const Icon(
                     Icons.arrow_back_sharp,
@@ -581,7 +585,7 @@ class _SearchPageState extends State<SearchPage> {
               // Search bar
               if (selectedPdfPath == null) ...[
                 SizedBox(
-                  width: contextWidth * 0.7,
+                  width: contextWidth * 0.67,
                   child: Container(
                     // width: conte,
                     height: appbarHeight * 0.65,

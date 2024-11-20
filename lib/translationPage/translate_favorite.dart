@@ -48,7 +48,8 @@ class _FavoritePageState extends State<FavoritePage> {
     });
   }
 
-  void showAlertDialog(BuildContext context, int index, String inputName) {
+  void showAlertDialog(
+      BuildContext context, int index, TranslationRecord input) {
     // Init
     AlertDialog dialog = AlertDialog(
       title: Text("TRANS_FAVORITE_DELETE_DIALOG_TITLE".tr()),
@@ -63,7 +64,7 @@ class _FavoritePageState extends State<FavoritePage> {
             child: Text("ALERT_DELETE".tr()),
             onPressed: () {
               deleteItem(index);
-              widget.translationControl.removeStarred(inputName);
+              widget.translationControl.removeStarred(input);
               Navigator.pop(context);
             }),
       ],
@@ -216,7 +217,7 @@ class _FavoritePageState extends State<FavoritePage> {
                                         ),
                                         onTap: () {
                                           showAlertDialog(
-                                              context, index, record.input);
+                                              context, index, record);
                                         },
                                         child: Icon(
                                           Icons.delete_outline,

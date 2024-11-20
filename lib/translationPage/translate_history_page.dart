@@ -178,8 +178,9 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                   ),
                                   onTap: () {
                                     setState(() {
-                                      widget.translationControl
-                                          .togglestarIcon(reverseIndex);
+                                      widget.translationControl.togglestarIcon(
+                                        reverseIndex,
+                                      );
                                     });
                                   },
                                   child: Icon(

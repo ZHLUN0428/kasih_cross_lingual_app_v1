@@ -2,12 +2,12 @@
 
 import 'dart:io';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:audioplayers/audioplayers.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'server.dart';
 
@@ -25,101 +25,51 @@ class Text2Speech {
   // Connect to socket
   // parameter: call back function, speech synthesized text, speech language
   // default model is man
+
   Future<String> connect(
       String strings, String language, BuildContext context) async {
-    String speaker = "";
-    String outmsg = "";
-    int port = 9996;
+    Map<String, dynamic> data = {"text": strings, "language": language};
 
-    if (language == "tai") {
-      speaker = "2897";
-      language = "tw_tl";
-    } else if (language == "zh") {
-      port = 9998;
-      speaker = "2788";
-    } else if (language == "en") {
-      speaker = "2897";
-    } else if (language == "id") {
-      speaker = "2897";
-    } else if (language == "hakka") {
-      return await connectHakka(strings);
-    }
-
-    outmsg = "10012@@@" +
-        token +
-        "@@@" +
-        language +
-        "@@@" +
-        speaker +
-        "@@@" +
-        strings +
-        "EOT";
-    debugPrint(outmsg);
-    //將outmsg轉成byte[]
-    List<int> outbyte = utf8.encode(outmsg);
-    debugPrint(outbyte.toString());
-    //用於計算outmsg和語音檔案串接後的byte數
-    var g = Uint32List(4);
-    // little endian 轉 big endian
-    g[0] = ((outbyte.length & 0xff000000) >>> 24);
-    g[1] = ((outbyte.length & 0x00ff0000) >>> 16);
-    g[2] = ((outbyte.length & 0x0000ff00) >>> 8);
-    g[3] = ((outbyte.length & 0x000000ff));
-
-    Directory tempDir = await path_provider.getTemporaryDirectory();
-    // define file path
-    String pathToReadAudio = '${tempDir.path}/SpeechSynthesis_$cnt.wav';
-
-    cnt++;
-    await Socket.connect(TTS_SERVER, port).then((socket) async {
-      debugPrint('------Successfully connected------');
-      // 向socket傳送資料
-      if (language == "zh") {
-        socket.add(byteconcate(g, outbyte));
-      } else {
-        socket.add(outbyte);
-      }
-      socket.flush();
-      // socket監聽
-      socket.listen((dataByte) async {
-        debugPrint('------Data from socket------');
-        // Get dataByte from socket
-        // 用於串接兩個byte[]
-        data = byteconcate(data, dataByte);
-      }, onDone: () async {
-        debugPrint("------Data form socket is done------");
-        socket.destroy();
-
-        late String jsonString;
-        late Map<String, dynamic> jsonData;
-        late List<int> audioBytes;
-
-        jsonString = utf8.decode(data);
-        jsonData = json.decode(jsonString);
-        if (jsonData['status'] == false) {
-          return;
-        }
-        audioBytes = base64.decode(jsonData['bytes']);
-
-        // create file
-        var file = File(pathToReadAudio);
-        // write the data to file in byte
-
-        await file.writeAsBytes(audioBytes, flush: true);
-        // call back function
-
-        audioPlayer.play(Platform.isIOS
-            ? DeviceFileSource(pathToReadAudio)
-            : UrlSource(pathToReadAudio));
+    try {
+      final response =
+          await HttpClient().postUrl(Uri.parse(TTS_SERVER)).then((req) {
+        req.headers.set('Content-Type', 'application/json');
+        req.add(utf8.encode(json.encode(data)));
+        return req.close();
+      }).timeout(Duration(seconds: TIMEOUT_DURATION), onTimeout: () {
+        ServerTimeoutDialog.showTimeoutDialog(context, 'tts');
+        throw Exception('Failed to request server.');
       });
-      // catch error
-    }).catchError((e) {
-      debugPrint("socket無法連接: $e");
-      // ignore: use_build_context_synchronously
+
+      if (response.statusCode == 200) {
+        final jsonString = await response.transform(utf8.decoder).join();
+        final responseData = json.decode(jsonString);
+
+        // Extract audio data
+        String? audioBase64 = responseData["audio"];
+        if (audioBase64 != null) {
+          List<int> audioBytes = base64.decode(audioBase64);
+          Directory tempDir = await getTemporaryDirectory();
+          String pathToReadAudio = '${tempDir.path}/SpeechSynthesis_$cnt.wav';
+          cnt++;
+          File file = File(pathToReadAudio);
+          await file.writeAsBytes(audioBytes, flush: true);
+          audioPlayer.play(Platform.isIOS
+              ? DeviceFileSource(pathToReadAudio)
+              : UrlSource(pathToReadAudio));
+          return pathToReadAudio;
+        } else {
+          throw Exception("No audio data returned.");
+        }
+      } else {
+        ServerTimeoutDialog.showTimeoutDialog(context, 'tts');
+        throw Exception('Failed to request server.');
+      }
+    } catch (e) {
+      debugPrint("Connection failed: $e");
       ServerTimeoutDialog.showTimeoutDialog(context, 'tts');
       throw Exception('Failed to request server.');
-    });
-    return pathToReadAudio;
+    }
   }
 
   // 用於處理客語 TTS 的連接邏輯
