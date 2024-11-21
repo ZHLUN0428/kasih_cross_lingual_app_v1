@@ -8,6 +8,7 @@ class TranslationContainer extends StatefulWidget {
   final double textScale;
   final Map<String, String> languageListMap;
   final String bottomTranslatedText;
+  final String upperInputText;
   final String fromLanguage;
   final String toLanguage;
   final void Function(String) onSubmitted;
@@ -21,6 +22,7 @@ class TranslationContainer extends StatefulWidget {
       required this.textScale,
       required this.languageListMap,
       required this.bottomTranslatedText,
+      required this.upperInputText,
       required this.fromLanguage,
       required this.toLanguage,
       required this.onSubmitted,
@@ -39,19 +41,48 @@ class _TranslationContainerState extends State<TranslationContainer> {
   @override
   void initState() {
     super.initState();
-    _textTranslateTextController = TextEditingController();
+
+    _textTranslateTextController = TextEditingController(
+      text: widget.translationControl.getCurrentInput(),
+    );
+
+    // Listen for text field changes and update TranslationControl
+    _textTranslateTextController.addListener(() {
+      final newText = _textTranslateTextController.text;
+      if (widget.translationControl.getCurrentInput() != newText) {
+        widget.translationControl.setCurrentInput(newText);
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant TranslationContainer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncTextControllerWithTranslationControl();
+  }
+
+  void _syncTextControllerWithTranslationControl() {
+    final currentInput = widget.translationControl.getCurrentInput();
+    if (_textTranslateTextController.text != currentInput) {
+      _textTranslateTextController.value = TextEditingValue(
+        text: currentInput,
+        selection: TextSelection.collapsed(offset: currentInput.length),
+      );
+    }
   }
 
   @override
   void dispose() {
-    _textTranslateTextController.dispose();
-    _focusNode.dispose();
+    widget.translationControl
+        .setCurrentInput(_textTranslateTextController.text);
+    _focusNode.dispose(); // Dispose of focus node
+    _textTranslateTextController.dispose(); // Clean up resources
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    int reverseIndex = (widget.translationControl.length() - 1);
+    int reverseIndex = widget.translationControl.length() - 1;
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).requestFocus(_focusNode);
@@ -65,6 +96,7 @@ class _TranslationContainerState extends State<TranslationContainer> {
         ),
         child: Column(
           children: [
+            // Input Section
             Flexible(
               flex: 1,
               child: Container(
@@ -94,13 +126,14 @@ class _TranslationContainerState extends State<TranslationContainer> {
                           focusNode: _focusNode,
                           textInputAction: TextInputAction.done,
                           onChanged: (text) {
-                            setState(() {});
+                            setState(() {
+                              widget.translationControl.setCurrentInput(text);
+                            });
                           },
                           onSubmitted: widget.onSubmitted,
                         ),
                       ),
                     ),
-                    // Clear Button Row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -109,6 +142,7 @@ class _TranslationContainerState extends State<TranslationContainer> {
                             onPressed: () {
                               setState(() {
                                 _textTranslateTextController.clear();
+                                widget.translationControl.setCurrentInput("");
                                 widget.onClear();
                               });
                             },
@@ -120,6 +154,8 @@ class _TranslationContainerState extends State<TranslationContainer> {
                 ),
               ),
             ),
+
+            // Output Section
             if (widget.bottomTranslatedText.isNotEmpty)
               Flexible(
                 flex: 1,
@@ -146,28 +182,32 @@ class _TranslationContainerState extends State<TranslationContainer> {
                           ),
                         ),
                       ),
-                      // Icons Row
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          IconButton(
-                            icon: Icon(
-                              widget.translationControl.isRecordStarred(
-                                      _textTranslateTextController.text)
-                                  ? Icons.star
-                                  : Icons.star_outline,
-                              color: Colors.red,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                widget.translationControl.togglestarIcon(
-                                    widget.translationControl.length() - 1,
+                          if (reverseIndex >= 0 &&
+                              reverseIndex < widget.translationControl.length())
+                            IconButton(
+                              icon: Icon(
+                                widget.translationControl.isRecordStarred(widget
+                                        .translationControl
+                                        .getItem(reverseIndex))
+                                    ? Icons.star
+                                    : Icons.star_outline,
+                                color: Colors.red,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  widget.translationControl.togglestarIcon(
+                                    reverseIndex,
                                     existInStarred: widget.translationControl
-                                        .isRecordStarred(
-                                            _textTranslateTextController.text));
-                              });
-                            },
-                          ),
+                                        .isRecordStarred(widget
+                                            .translationControl
+                                            .getItem(reverseIndex)),
+                                  );
+                                });
+                              },
+                            ),
                           IconButton(
                             icon: const Icon(Icons.copy, color: Colors.red),
                             onPressed: () {
@@ -175,14 +215,16 @@ class _TranslationContainerState extends State<TranslationContainer> {
                                   text: widget.bottomTranslatedText));
                             },
                           ),
-                          IconButton(
-                            icon:
-                                const Icon(Icons.volume_up, color: Colors.red),
-                            onPressed: () {
-                              widget.translationControl
-                                  .play(reverseIndex, context);
-                            },
-                          ),
+                          if (reverseIndex >= 0 &&
+                              reverseIndex < widget.translationControl.length())
+                            IconButton(
+                              icon: const Icon(Icons.volume_up,
+                                  color: Colors.red),
+                              onPressed: () {
+                                widget.translationControl
+                                    .play(reverseIndex, context);
+                              },
+                            ),
                           IconButton(
                             icon: const Icon(Icons.warning_amber_outlined,
                                 color: Colors.red),
