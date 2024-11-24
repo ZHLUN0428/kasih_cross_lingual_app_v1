@@ -70,7 +70,7 @@ class _FilterModalState extends State<FilterModal> {
         children: [
           Text(
             'RES_SEARCH_FILTER_TITLE'.tr(),
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 20),
           // Generate filter options dynamically from the list

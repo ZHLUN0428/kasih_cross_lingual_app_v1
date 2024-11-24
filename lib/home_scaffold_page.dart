@@ -206,41 +206,34 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
               ),
             ),
             Expanded(
-              child: (currentPage.getCurrentPage() == 1 ||
-                      currentPage.getCurrentPage() == 2)
-                  ? Container(
-                      alignment: Alignment.centerRight,
-                      margin: EdgeInsets.only(right: contextHeight * 0.02),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Consumer2<inCardState, UpdateAssetsService>(
-                            builder: (context, cardState, assetService, child) {
-                              return cardState.isInCardsLayout &&
-                                      assetService.assetsIsUpToDate.value
-                                  ? IconButton(
-                                      icon: Icon(
-                                        Icons.info,
-                                        size: contextWidth * 0.07,
-                                        color: Colors.white,
-                                      ),
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const TutorialPage(),
-                                          ),
-                                        );
-                                      },
-                                    )
-                                  : const SizedBox();
-                            },
+              child: () {
+                if (currentPage.getCurrentPage() == 1 &&
+                    currentPage.getCurrentWidget().toString() !=
+                        'TranslateHistoryPage') {
+                  return Container(
+                    alignment: Alignment.centerRight,
+                    margin: EdgeInsets.only(right: contextHeight * 0.02),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconButton(
+                          icon: Icon(
+                            Icons.info,
+                            size: contextWidth * 0.1,
+                            color: Colors.white,
                           ),
-                        ],
-                      ),
-                    )
-                  : const SizedBox(),
+                          onPressed: () {
+                            Provider.of<TutorialState>(context, listen: false)
+                                .triggerTutorial();
+                          },
+                        ),
+                      ],
+                    ),
+                  );
+                } else {
+                  return const SizedBox();
+                }
+              }(),
             ),
           ],
         ),

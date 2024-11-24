@@ -69,6 +69,7 @@ void main() async {
         providers: [
           ChangeNotifierProvider(create: (_) => UpdateAssetsService()),
           ChangeNotifierProvider(create: (_) => inCardState()),
+          ChangeNotifierProvider(create: (_) => TutorialState()),
         ],
         child: const MyApp(),
       ),
@@ -285,5 +286,21 @@ class inCardState extends ChangeNotifier {
       isInCardsLayout = value;
       notifyListeners();
     });
+  }
+}
+
+class TutorialState extends ChangeNotifier {
+  bool _startTutorial = false;
+
+  bool get startTutorial => _startTutorial;
+
+  void triggerTutorial() {
+    _startTutorial = true;
+    notifyListeners();
+  }
+
+  void resetTutorial() {
+    _startTutorial = false;
+    notifyListeners();
   }
 }

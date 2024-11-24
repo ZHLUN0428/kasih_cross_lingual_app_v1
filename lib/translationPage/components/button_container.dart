@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avatar_glow/avatar_glow.dart';
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 // ignore: must_be_immutable
 class ButtonContainer extends StatefulWidget {
@@ -15,23 +17,30 @@ class ButtonContainer extends StatefulWidget {
   final IconData rightIcon;
   final dynamic audioController;
   final dynamic translationControl;
+  final ValueChanged<bool> onLoadingStateChanged;
   int recordNumber;
-  bool isLoading;
   final VoidCallback refresh;
+  // New GlobalKeys for each button
+  final GlobalKey leftButtonKey;
+  final GlobalKey middleButtonKey;
+  final GlobalKey rightButtonKey;
 
-  ButtonContainer(
-      {Key? key,
-      required this.onLeftButtonPressed,
-      required this.onRightButtonPressed,
-      required this.leftIcon,
-      required this.middleIcon,
-      required this.rightIcon,
-      required this.audioController,
-      required this.translationControl,
-      required this.refresh,
-      required this.isLoading,
-      required this.recordNumber})
-      : super(key: key);
+  ButtonContainer({
+    Key? key,
+    required this.onLeftButtonPressed,
+    required this.onRightButtonPressed,
+    required this.leftIcon,
+    required this.middleIcon,
+    required this.rightIcon,
+    required this.audioController,
+    required this.translationControl,
+    required this.refresh,
+    required this.recordNumber,
+    required this.leftButtonKey,
+    required this.middleButtonKey,
+    required this.rightButtonKey,
+    required this.onLoadingStateChanged,
+  }) : super(key: key);
 
   @override
   _ButtonContainerState createState() => _ButtonContainerState();
@@ -41,6 +50,7 @@ class _ButtonContainerState extends State<ButtonContainer> {
   bool isRecord = false;
   bool isLongPressed = false;
   final record = Record();
+
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -50,110 +60,122 @@ class _ButtonContainerState extends State<ButtonContainer> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Left Button
-        GestureDetector(
-          onTap: widget.onLeftButtonPressed,
-          child: Container(
-            width: buttonSize,
-            height: buttonSize,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.red[100],
+        // Left Button with Showcase
+        Showcase(
+          key: widget.leftButtonKey,
+          description: 'TRANS_TUTORIAL_FAVOURITE'.tr(),
+          child: GestureDetector(
+            onTap: widget.onLeftButtonPressed,
+            child: Container(
+              width: buttonSize,
+              height: buttonSize,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.red[100],
+              ),
+              child: Icon(widget.leftIcon,
+                  size: buttonSize * 0.5, color: Colors.black),
             ),
-            child: Icon(widget.leftIcon,
-                size: buttonSize * 0.5, color: Colors.black),
           ),
         ),
         SizedBox(width: screenWidth * 0.1), // Dynamic spacing
 
-        // Middle Button with AvatarGlow
+        // Middle Button with AvatarGlow and Showcase
         AvatarGlow(
           endRadius: middleButtonSize * 0.8,
           glowColor: Colors.red,
           animate: isRecord,
           duration: const Duration(milliseconds: 2000),
           repeat: true,
-          child: SizedBox(
-            height: middleButtonSize,
-            width: middleButtonSize,
-            child: FloatingActionButton(
-              shape: const CircleBorder(),
-              backgroundColor: isLongPressed ? Colors.white : Colors.red,
-              onPressed: () async {
-                if (!isRecord) {
-                  setState(() {
-                    isRecord = true;
-                    isLongPressed = true;
-                  });
-                  if (await record.hasPermission()) {
-                    Directory tempDir = await getTemporaryDirectory();
-                    widget.audioController.setAudioPath(
-                        '${tempDir.path}/record$widget.recordNumber.wav');
-                    widget.recordNumber++;
-                    await record.start(
-                      path: widget.audioController.getCurrentAudioPath(),
-                      bitRate: 128000,
-                      samplingRate: 16000,
-                    );
-                  }
-                } else {
-                  setState(() {
-                    isRecord = false;
-                    isLongPressed = false;
-                  });
-                  await record.stop();
+          child: Showcase(
+            key: widget.middleButtonKey,
+            description: 'TRANS_TUTORIAL_STT'.tr(),
+            child: SizedBox(
+              height: middleButtonSize,
+              width: middleButtonSize,
+              child: FloatingActionButton(
+                shape: const CircleBorder(),
+                backgroundColor: isLongPressed ? Colors.white : Colors.red,
+                onPressed: () async {
+                  if (!isRecord) {
+                    setState(() {
+                      isRecord = true;
+                      isLongPressed = true;
+                    });
+                    if (await record.hasPermission()) {
+                      Directory tempDir = await getTemporaryDirectory();
+                      widget.audioController.setAudioPath(
+                          '${tempDir.path}/record$widget.recordNumber.wav');
+                      widget.recordNumber++;
+                      await record.start(
+                        path: widget.audioController.getCurrentAudioPath(),
+                        bitRate: 128000,
+                        samplingRate: 16000,
+                      );
+                    }
+                  } else {
+                    setState(() {
+                      isRecord = false;
+                      isLongPressed = false;
+                    });
+                    await record.stop();
 
-                  // Handle translation
-                  var fileBytes =
-                      await File(widget.audioController.getCurrentAudioPath())
-                          .readAsBytes();
-                  widget.audioController
-                      .setBase64String(base64Encode(fileBytes));
-                  setState(() {
-                    widget.isLoading = true;
-                  });
-                  List<String> value =
-                      await widget.audioController.recognitionCurrentString(
-                    widget.translationControl,
-                    context,
-                  );
-                  if (value[0].isNotEmpty && value[0] != '<{silent}>') {
-                    TranslationRecord transLog = TranslationRecord(
-                      input: value[0],
-                      translatedText: value[1],
-                      audioPath: value[2],
-                      targetLanguage: value[3],
+                    // Handle translation
+                    var fileBytes =
+                        await File(widget.audioController.getCurrentAudioPath())
+                            .readAsBytes();
+                    widget.audioController
+                        .setBase64String(base64Encode(fileBytes));
+                    setState(() {
+                      widget.onLoadingStateChanged(true);
+                    });
+                    List<String> value =
+                        await widget.audioController.recognitionCurrentString(
+                      widget.translationControl,
+                      context,
                     );
-                    widget.translationControl.append(transLog);
-                    widget.refresh();
+                    if (value[0].isNotEmpty && value[0] != '<{silent}>') {
+                      TranslationRecord transLog = TranslationRecord(
+                        input: value[0],
+                        translatedText: value[1],
+                        audioPath: value[2],
+                        targetLanguage: value[3],
+                      );
+                      widget.translationControl.append(transLog);
+                      widget.refresh();
+                    }
+                    setState(() {
+                      widget.onLoadingStateChanged(false);
+                    });
                   }
-                  setState(() {
-                    widget.isLoading = false;
-                  });
-                }
-              },
-              child: Icon(
-                widget.middleIcon,
-                color: isLongPressed ? Colors.red : Colors.white,
-                size: middleButtonSize * 0.4,
+                },
+                child: Icon(
+                  widget.middleIcon,
+                  color: isLongPressed ? Colors.red : Colors.white,
+                  size: middleButtonSize * 0.4,
+                ),
               ),
             ),
           ),
         ),
         SizedBox(width: screenWidth * 0.1),
 
-        // Right Button
-        GestureDetector(
-          onTap: widget.onRightButtonPressed,
-          child: Container(
-            width: buttonSize,
-            height: buttonSize,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.red[100],
+        // Right Button with Showcase
+        Showcase(
+          key: widget.rightButtonKey,
+          description: 'TRANS_TUTORIAL_HISTORY'.tr(),
+          child: GestureDetector(
+            onTap: widget.onRightButtonPressed,
+            child: Container(
+              width: buttonSize,
+              height: buttonSize,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.red[100],
+              ),
+              child: Icon(widget.rightIcon,
+                  size: buttonSize * 0.5, color: Colors.black),
             ),
-            child: Icon(widget.rightIcon,
-                size: buttonSize * 0.5, color: Colors.black),
           ),
         ),
       ],
