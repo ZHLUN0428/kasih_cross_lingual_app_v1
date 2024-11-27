@@ -67,8 +67,7 @@ class TranslationRecordControl {
     }
 
     TranslationRecord record = translationHistory[index];
-
-    if (!record.isStarred && existInStarred) {
+    if (existInStarred) {
       record.isStarred = false;
       removeStarred(record);
       return;
@@ -83,20 +82,24 @@ class TranslationRecordControl {
     }
   }
 
-  void addStarred(TranslationRecord record) {
-    if (!starredTranslations.any((r) => r.input == record.input)) {
-      starredTranslations.add(record);
+  void addStarred(TranslationRecord _record) {
+    if (!starredTranslations.any((record) => (record.input == _record.input &&
+        record.translatedText == _record.translatedText))) {
+      starredTranslations.add(_record);
       saveStarredTranslations();
     }
   }
 
-  void removeStarred(TranslationRecord record) {
-    starredTranslations.removeWhere((r) => r.input == record.input);
+  void removeStarred(TranslationRecord _record) {
+    starredTranslations.removeWhere((record) =>
+        (record.input == _record.input &&
+            record.translatedText == _record.translatedText));
     saveStarredTranslations();
   }
 
-  bool isRecordStarred(String _record) {
-    return starredTranslations.any((record) => record.input == _record);
+  bool isRecordStarred(TranslationRecord _record) {
+    return starredTranslations.any((record) => (record.input == _record.input &&
+        record.translatedText == _record.translatedText));
   }
 
   void setCurrentInput(String input) {

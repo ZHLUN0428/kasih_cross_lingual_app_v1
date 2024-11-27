@@ -186,8 +186,7 @@ class _TranslateHistoryPageState extends State<TranslateHistoryPage> {
                                   child: Icon(
                                     widget.translationControl.isRecordStarred(
                                             widget.translationControl
-                                                .getItem(reverseIndex)
-                                                .input)
+                                                .getItem(reverseIndex))
                                         ? Icons.grade_sharp
                                         : Icons.grade_outlined,
                                     color: Colors.red[200],

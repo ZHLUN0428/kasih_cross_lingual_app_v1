@@ -56,6 +56,19 @@ class _CardsLayoutState extends State<CardsLayout> {
     });
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    Provider.of<inCardState>(context).setInCardsLayout(true);
+  }
+
+  @override
+  void dispose() {
+    Provider.of<inCardState>(context, listen: false).setInCardsLayout(false);
+    _pageController.dispose();
+    super.dispose();
+  }
+
   Future<void> _initializePreferences() async {
     _prefs = await SharedPreferences.getInstance();
     bool? hasOpenedBefore = _prefs!.getBool(_firstTimeKey);
