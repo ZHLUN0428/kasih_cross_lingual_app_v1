@@ -5,7 +5,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn
 import 'recipePage/food_layer.dart';
 import 'socialResourcesPage/social_resources.dart';
 import 'decreePage/decree_page.dart';
-import 'musicPlayerPage/music_player.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/musicPlayerPage/music_player_redesign.dart';
 import '../controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
@@ -31,7 +31,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_LIVE_LEARN_AREA".tr(),
         Colors.white,
         "assets/backgrounds/learning.png",
-        () {
+            () {
           Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
 
           widget.currentPage.pagePush(context.widget, widgetHolder);
@@ -41,7 +41,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "HOME_DISH_TXT".tr(),
         Colors.white,
         "assets/backgrounds/foodrecipe.png",
-        () async {
+            () async {
           // launchUrl(Uri.parse(
           //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
           Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
@@ -53,10 +53,8 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_MUSIC_PLAYER".tr(),
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
-        () {
-          Widget itemHolder = MusicPlayerPage(
-            currentPage: widget.currentPage,
-          );
+            () {
+          Widget itemHolder = MusicPlayerPage(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
@@ -64,7 +62,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_MAIN_SOCIAL".tr(),
         Colors.white,
         "assets/backgrounds/social_resources.png",
-        () {
+            () {
           // 點擊卡片時，導航到目標頁面
           Widget itemHolder = SocialResources(
             currentPage: widget.currentPage,
@@ -76,7 +74,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_DECREE_TXT".tr(),
         Colors.white,
         "assets/backgrounds/law_icon.png",
-        () {
+            () {
           Widget itemHolder = RelatedDecree(
             currentPage: widget.currentPage,
           );

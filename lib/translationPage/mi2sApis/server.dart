@@ -10,3 +10,5 @@ const TIMEOUT_DURATION = 10; //in Seconds
 const PDF_SEARCH_SERVER = "http://140.116.245.149:8862/get_highlight_info";
 const MUSIC_SEARCH_SERVER = 'http://140.116.245.149:8862/get_similar_song';
 const ASSET_SERVER = 'http://140.116.245.149:8866';
+const MUSIC_RECOMMENDATION_SERVER = 'http://140.116.245.149:8862/recommendations';
+

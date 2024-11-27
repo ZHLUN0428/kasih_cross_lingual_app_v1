@@ -273,5 +273,11 @@
   "CORRECTION_SUCCESS": "Koreksi berhasil dikirim.",
   "CORRECTION_FAILED": "Gagal mengirim koreksi.",
   "CORRECTION_TIMEOUT": "Permintaan habis waktu setelah 4 detik.",
-  "CORRECTION_ERROR": "Kesalahan saat mengirim koreksi: {error}"
+  "CORRECTION_ERROR": "Kesalahan saat mengirim koreksi: {error}",
+  "SEARCH_TEXT": "Cari",
+  "SEARCH_RESULTS": "Hasil Pencarian",
+  "NO_RECOMMENDATIONS": "Tidak ada rekomendasi yang tersedia.",
+  "RECOMMENDED_SONGS": "Lagu yang Direkomendasikan",
+  "SEARCH_HISTORY": "Riwayat Pencarian",
+  "NO_SEARCH_HISTORY": "Tidak ada riwayat pencarian tersedia."
 }

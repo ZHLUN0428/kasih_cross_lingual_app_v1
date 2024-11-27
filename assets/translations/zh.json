@@ -274,5 +274,11 @@
   "CORRECTION_SUCCESS": "已成功提交更正。",
   "CORRECTION_FAILED": "提交更正失敗。",
   "CORRECTION_TIMEOUT": "請求在4秒後超時。",
-  "CORRECTION_ERROR": "提交更正時出錯: {error}"
+  "CORRECTION_ERROR": "提交更正時出錯: {error}",
+  "SEARCH_TEXT": "搜索",
+  "SEARCH_RESULTS": "搜索结果",
+  "NO_RECOMMENDATIONS": "没有可用的推荐。",
+  "RECOMMENDED_SONGS": "推荐歌曲",
+  "SEARCH_HISTORY": "搜索历史",
+  "NO_SEARCH_HISTORY": "没有可用的搜索历史。"
 }
