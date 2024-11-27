@@ -273,5 +273,11 @@
   "CORRECTION_SUCCESS": "Correction successfully submitted.",
   "CORRECTION_FAILED": "Failed to submit correction.",
   "CORRECTION_TIMEOUT": "Request timed out after 4 seconds.",
-  "CORRECTION_ERROR": "Error submitting correction: {error}"
+  "CORRECTION_ERROR": "Error submitting correction: {error}",
+  "SEARCH_TEXT": "Search",
+  "SEARCH_RESULTS": "Search Results",
+  "RECOMMENDED_SONGS": "Recommended Songs",
+  "NO_RECOMMENDATIONS": "No recommendations available.",
+  "SEARCH_HISTORY": "Search History",
+  "NO_SEARCH_HISTORY": "No search history available."
 }
