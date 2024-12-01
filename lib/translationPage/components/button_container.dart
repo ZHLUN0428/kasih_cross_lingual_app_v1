@@ -54,8 +54,12 @@ class _ButtonContainerState extends State<ButtonContainer> {
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
-    final double buttonSize = screenWidth * 0.15;
+    final double screenHeight = MediaQuery.of(context).size.height;
+
+    // Dynamic button size based on both height and width
+    final double buttonSize = (screenWidth * screenHeight) * 0.00018;
     final double middleButtonSize = buttonSize * 1.5;
+    final double spacing = (screenWidth + screenHeight) * 0.03;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -78,11 +82,11 @@ class _ButtonContainerState extends State<ButtonContainer> {
             ),
           ),
         ),
-        SizedBox(width: screenWidth * 0.1), // Dynamic spacing
+        SizedBox(width: spacing),
 
         // Middle Button with AvatarGlow and Showcase
         AvatarGlow(
-          endRadius: middleButtonSize * 0.8,
+          endRadius: middleButtonSize * 0.6,
           glowColor: Colors.red,
           animate: isRecord,
           duration: const Duration(milliseconds: 2000),
@@ -105,7 +109,7 @@ class _ButtonContainerState extends State<ButtonContainer> {
                     if (await record.hasPermission()) {
                       Directory tempDir = await getTemporaryDirectory();
                       widget.audioController.setAudioPath(
-                          '${tempDir.path}/record$widget.recordNumber.wav');
+                          '${tempDir.path}/record${widget.recordNumber}.wav');
                       widget.recordNumber++;
                       await record.start(
                         path: widget.audioController.getCurrentAudioPath(),
@@ -158,7 +162,7 @@ class _ButtonContainerState extends State<ButtonContainer> {
             ),
           ),
         ),
-        SizedBox(width: screenWidth * 0.1),
+        SizedBox(width: spacing),
 
         // Right Button with Showcase
         Showcase(
