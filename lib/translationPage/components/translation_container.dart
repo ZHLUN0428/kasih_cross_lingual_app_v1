@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 
 class TranslationContainer extends StatefulWidget {
-  final double contextHeight;
   final double textScale;
   final Map<String, String> languageListMap;
   final String bottomTranslatedText;
@@ -18,7 +17,6 @@ class TranslationContainer extends StatefulWidget {
 
   const TranslationContainer(
       {super.key,
-      required this.contextHeight,
       required this.textScale,
       required this.languageListMap,
       required this.bottomTranslatedText,
@@ -83,13 +81,17 @@ class _TranslationContainerState extends State<TranslationContainer> {
   @override
   Widget build(BuildContext context) {
     int reverseIndex = widget.translationControl.length() - 1;
+    final double contextWidth = MediaQuery.of(context).size.width;
+    final double contextHeight = MediaQuery.of(context).size.height;
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).requestFocus(_focusNode);
       },
       child: Container(
         width: double.infinity,
-        height: widget.contextHeight * 0.49,
+        height: contextHeight > 780
+            ? contextHeight * 0.48
+            : contextHeight * contextWidth * 0.00109,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.0),
           color: Colors.grey[300],

@@ -245,7 +245,6 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
                         description: "TRANS_TUTORIAL_TRANSLATE_CONTAINER".tr(),
                         child: TranslationContainer(
                           translationControl: widget.translationControl,
-                          contextHeight: contextHeight,
                           textScale: textScale,
                           languageListMap: languageListMap,
                           upperInputText:
