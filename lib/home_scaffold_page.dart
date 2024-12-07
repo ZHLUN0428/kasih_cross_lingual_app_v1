@@ -249,6 +249,10 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     required IndexControl currentPage,
   }) {
     final double navbarHeight = contextHeight * 0.1;
+    double _scaledFontSize(BuildContext context, double baseSize) {
+      final textScaleFactor = MediaQuery.of(context).textScaleFactor;
+      return baseSize / textScaleFactor;
+    }
 
     return PreferredSize(
       preferredSize: Size.fromHeight(appbarHeight),
@@ -337,9 +341,9 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                         ),
                         Text(
                           '${"RES_SEARCH_SEARCH".tr()}...',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.grey,
-                            fontSize: 16,
+                            fontSize: _scaledFontSize(context, 16),
                           ),
                         ),
                       ],
@@ -372,7 +376,7 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                           child: Text(
                             "i",
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: _scaledFontSize(context, 20),
                               color: Colors.grey[700],
                               fontWeight: FontWeight.bold,
                             ),

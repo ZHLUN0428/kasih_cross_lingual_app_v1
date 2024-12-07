@@ -547,6 +547,10 @@ class _SearchPageState extends State<SearchPage> {
         });
       });
     }
+    double _scaledFontSize(BuildContext context, double baseSize) {
+      final textScaleFactor = MediaQuery.of(context).textScaleFactor;
+      return baseSize / textScaleFactor;
+    }
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -622,7 +626,9 @@ class _SearchPageState extends State<SearchPage> {
                                         )
                                       : null,
                                 ),
-                                style: const TextStyle(color: Colors.black),
+                                style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: _scaledFontSize(context, 18)),
                                 onChanged: (value) {
                                   _onSearchChanged(value);
                                   setState(() {

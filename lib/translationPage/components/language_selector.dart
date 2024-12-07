@@ -27,6 +27,10 @@ class LanguageSelector extends StatelessWidget {
     required this.swapButtonKey,
     required this.toLanguageKey,
   }) : super(key: key);
+  double _scaledFontSize(BuildContext context, double baseSize) {
+    final textScaleFactor = MediaQuery.of(context).textScaleFactor;
+    return baseSize / textScaleFactor;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,12 +73,12 @@ class LanguageSelector extends StatelessWidget {
                     closedBorder: Border.all(color: Colors.red, width: 0.75),
                     expandedBorder: Border.all(color: Colors.red, width: 1),
                     expandedBorderRadius: BorderRadius.circular(10.0),
-                    listItemStyle: const TextStyle(
-                      fontSize: 14,
+                    listItemStyle: TextStyle(
+                      fontSize: _scaledFontSize(context, 14),
                       color: Colors.black,
                     ),
-                    headerStyle: const TextStyle(
-                      fontSize: 14,
+                    headerStyle: TextStyle(
+                      fontSize: _scaledFontSize(context, 14),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -141,12 +145,12 @@ class LanguageSelector extends StatelessWidget {
                     closedBorder: Border.all(color: Colors.red, width: 0.75),
                     expandedBorder: Border.all(color: Colors.red, width: 1),
                     expandedBorderRadius: BorderRadius.circular(10.0),
-                    listItemStyle: const TextStyle(
-                      fontSize: 14,
+                    listItemStyle: TextStyle(
+                      fontSize: _scaledFontSize(context, 14),
                       color: Colors.black,
                     ),
-                    headerStyle: const TextStyle(
-                      fontSize: 14,
+                    headerStyle: TextStyle(
+                      fontSize: _scaledFontSize(context, 14),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
