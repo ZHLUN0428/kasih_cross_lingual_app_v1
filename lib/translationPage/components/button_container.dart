@@ -50,6 +50,16 @@ class _ButtonContainerState extends State<ButtonContainer> {
   bool isRecord = false;
   bool isLongPressed = false;
   final record = Record();
+  AudioEncoder encoder = Platform.isIOS ? AudioEncoder.pcm16bit : AudioEncoder.wav;
+
+
+  Future<String> _generateFilePath() async {
+    final Directory appDir = await getApplicationDocumentsDirectory(); // 使用应用沙盒目录
+    final String filePath = '${appDir.path}/record${widget.recordNumber}.wav';
+    widget.recordNumber++;
+    print("Generated file path: $filePath"); // 调试输出路径
+    return filePath;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,12 +117,12 @@ class _ButtonContainerState extends State<ButtonContainer> {
                       isLongPressed = true;
                     });
                     if (await record.hasPermission()) {
-                      Directory tempDir = await getTemporaryDirectory();
-                      widget.audioController.setAudioPath(
-                          '${tempDir.path}/record${widget.recordNumber}.wav');
-                      widget.recordNumber++;
+                      final String filePath = await _generateFilePath();
+                      widget.audioController.setAudioPath(filePath);
+
                       await record.start(
-                        path: widget.audioController.getCurrentAudioPath(),
+                        path: filePath,
+                        encoder: encoder,
                         bitRate: 128000,
                         samplingRate: 16000,
                       );
@@ -125,32 +135,37 @@ class _ButtonContainerState extends State<ButtonContainer> {
                     await record.stop();
 
                     // Handle translation
-                    var fileBytes =
-                        await File(widget.audioController.getCurrentAudioPath())
-                            .readAsBytes();
-                    widget.audioController
-                        .setBase64String(base64Encode(fileBytes));
-                    setState(() {
-                      widget.onLoadingStateChanged(true);
-                    });
-                    List<String> value =
-                        await widget.audioController.recognitionCurrentString(
-                      widget.translationControl,
-                      context,
-                    );
-                    if (value[0].isNotEmpty && value[0] != '<{silent}>') {
-                      TranslationRecord transLog = TranslationRecord(
-                        input: value[0],
-                        translatedText: value[1],
-                        audioPath: value[2],
-                        targetLanguage: value[3],
+                    final filePath = widget.audioController.getCurrentAudioPath();
+                    final file = File(filePath);
+                    if (await file.exists()) {
+                      print("Recording saved at: $filePath");
+                      var fileBytes = await file.readAsBytes();
+                      widget.audioController
+                          .setBase64String(base64Encode(fileBytes));
+                      setState(() {
+                        widget.onLoadingStateChanged(true);
+                      });
+                      List<String> value =
+                          await widget.audioController.recognitionCurrentString(
+                        widget.translationControl,
+                        context,
                       );
-                      widget.translationControl.append(transLog);
-                      widget.refresh();
+                      if (value[0].isNotEmpty && value[0] != '<{silent}>') {
+                        TranslationRecord transLog = TranslationRecord(
+                          input: value[0],
+                          translatedText: value[1],
+                          audioPath: value[2],
+                          targetLanguage: value[3],
+                        );
+                        widget.translationControl.append(transLog);
+                        widget.refresh();
+                      }
+                      setState(() {
+                        widget.onLoadingStateChanged(false);
+                      });
+                    } else {
+                      print("Recording file not found at: $filePath");
                     }
-                    setState(() {
-                      widget.onLoadingStateChanged(false);
-                    });
                   }
                 },
                 child: Icon(
