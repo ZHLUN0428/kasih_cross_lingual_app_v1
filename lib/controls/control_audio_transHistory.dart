@@ -275,8 +275,6 @@ class AudioPlayRecordController {
       results.add(transResult.toString());
       beforeTranslatedString = results[0];
       afterTranslatedString = results[1];
-      debugPrint(beforeTranslatedString);
-      debugPrint(afterTranslatedString[1]);
     });
     if (error) return [];
     if (beforeTranslatedString.isNotEmpty &&
