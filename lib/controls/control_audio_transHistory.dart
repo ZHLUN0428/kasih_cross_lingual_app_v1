@@ -217,7 +217,7 @@ class AudioPlayRecordController {
     origin ??= 'id';
     trans ??= 'tai';
   }
-
+  
   void swapLanguage() {
     String temp = origin;
     origin = trans;

@@ -11,7 +11,7 @@ class RatingDialog {
     final prefs = await SharedPreferences.getInstance();
     final lastShownList = prefs.getStringList('answeredSurveys') ?? [];
     final currentTime = DateTime.now().millisecondsSinceEpoch;
-    const appearTimeInMillis = 3 * 24 * 60 * 60 * 1000; // 設定時間間隔（此處設定為3天顯示）
+    const appearTimeInMillis = 3 * 60 * 60 * 1000; // 設定時間間隔（此處設定為3天顯示）
 
     // 從 Firebase Firestore 中讀取所有的問卷集合
     QuerySnapshot surveySnapshot =
