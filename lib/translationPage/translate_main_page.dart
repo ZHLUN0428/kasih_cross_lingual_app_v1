@@ -62,6 +62,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     "zh": 'TRANS_LANGUAGE_ZH'.tr(),
     "tai": 'TRANS_LANGUAGE_TAI'.tr(),
     "en": 'TRANS_LANGUAGE_EN'.tr(),
+    "hakka":'TRANS_LANGUAGE_HAK'.tr(),
   };
 
   @override
@@ -140,6 +141,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
       tempTranslated = "";
     } else {
       try {
+        
         tempTranslated =
             await translate(input, fromLanguage, toLanguage, context);
         widget.translationControl.setCurrentTranslation(tempTranslated);

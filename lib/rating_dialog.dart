@@ -7,12 +7,14 @@ import 'package:easy_localization/easy_localization.dart';
 
 class RatingDialog {
   // 檢查是否有需要顯示的問卷，並根據時間戳顯示對話框
+  
   static Future<void> checkAndShowSurvey(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
     final lastShownList = prefs.getStringList('answeredSurveys') ?? [];
     final currentTime = DateTime.now().millisecondsSinceEpoch;
-    const appearTimeInMillis = 3 * 60 * 60 * 1000; // 設定時間間隔（此處設定為3天顯示）
-
+    const appearTimeInMillis = 24 * 60 * 60 * 1000; // 設定時間間隔（此處設定為3小時顯示）
+    
+    
     // 從 Firebase Firestore 中讀取所有的問卷集合
     QuerySnapshot surveySnapshot =
         await FirebaseFirestore.instance.collection('surveys').get();
@@ -57,7 +59,7 @@ class RatingDialog {
 
     // 獲取使用者選擇的語言代碼
     final String currentLanguage = context.locale.languageCode;
-
+    
     // 從 Firebase Firestore 中讀取指定問卷下的所有問題
     QuerySnapshot questionSnapshot = await FirebaseFirestore.instance
         .collection('surveys')
