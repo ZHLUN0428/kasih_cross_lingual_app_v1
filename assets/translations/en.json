@@ -279,5 +279,11 @@
   "RECOMMENDED_SONGS": "Recommended Songs",
   "NO_RECOMMENDATIONS": "No recommendations available.",
   "SEARCH_HISTORY": "Search History",
-  "NO_SEARCH_HISTORY": "No search history available."
+  "NO_SEARCH_HISTORY": "No search history available.",
+  "SURVEY_TITLE": "Survey Invitation",
+  "SURVEY_MESSAGE": "We would love your feedback! Please take a moment to complete our survey.\n\nBy participating, you have a chance to win a $100 convenience store voucher!",
+  "SURVEY_TAKE": "Take Survey",
+  "SURVEY_LATER": "Maybe Later",
+  "TRANS_WELCOME_MESSAGE": "Please use complete and proper sentences when translating. Include punctuation such as periods (.) and commas (,), and avoid using incomplete phrases for better results.",
+  "TRANS_OK": "Got it!"
 }

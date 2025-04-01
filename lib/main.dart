@@ -12,6 +12,8 @@ import 'firebase_options.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'diverse_flow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:kasih_cross_lingual_app/survey_popup.dart';
 
 // Global variables to store version information
 String currentVersion = '';
@@ -183,6 +185,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("MyApp build() called!");
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarBrightness: Brightness.light,
@@ -193,6 +196,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     return ToastificationWrapper(
       child: MaterialApp(
+        navigatorKey: navigatorKey,
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: context.locale,
@@ -207,15 +211,33 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   }
 
   Widget _buildHome() {
+    debugPrint("Inside _buildHome()");
+
     if (!_upgraderInitialized) {
+      debugPrint("Upgrader is not initialized yet...");
       return const Center(child: CircularProgressIndicator());
     }
 
     if (condition) {
+      debugPrint("Condition met - Showing upgrade alert");
       condition = false;
       check = false;
       upgrader!.debugDisplayAlways = true;
       _upgradeAlertShown = true;
+
+      debugPrint("Before scheduling survey popup...");
+
+      // Delay survey popup to ensure the UI is built first
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Future.delayed(const Duration(seconds: 0), () {
+          if (navigatorKey.currentContext != null) {
+            debugPrint("Showing survey popup...");
+            SurveyPopup.show(navigatorKey.currentContext!);
+          } else {
+            debugPrint("Context is still null, survey popup not shown.");
+          }
+        });
+      });
 
       return UpgradeAlert(
         dialogStyle: UpgradeDialogStyle.cupertino,
@@ -230,6 +252,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     return const DiverseHomeLogin();
   }
+
+
 }
 
 class MyCustomUpgraderMessages extends UpgraderMessages {

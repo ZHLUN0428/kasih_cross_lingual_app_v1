@@ -279,5 +279,11 @@
   "NO_RECOMMENDATIONS": "Tidak ada rekomendasi yang tersedia.",
   "RECOMMENDED_SONGS": "Lagu yang Direkomendasikan",
   "SEARCH_HISTORY": "Riwayat Pencarian",
-  "NO_SEARCH_HISTORY": "Tidak ada riwayat pencarian tersedia."
+  "NO_SEARCH_HISTORY": "Tidak ada riwayat pencarian tersedia.",
+  "SURVEY_TITLE": "Undangan Survei",
+  "SURVEY_MESSAGE": "Kami ingin mendengar masukan Anda! Luangkan waktu sebentar untuk mengisi survei kami.\n\nDengan berpartisipasi, Anda berkesempatan memenangkan voucher toko senilai $100!",
+  "SURVEY_TAKE": "Ikuti Survei",
+  "SURVEY_LATER": "Nanti Saja",
+  "TRANS_WELCOME_MESSAGE": "Harap gunakan kalimat yang lengkap dan benar saat menerjemahkan. Sertakan tanda baca seperti titik (.) dan koma (,), dan hindari menggunakan frasa yang tidak lengkap untuk hasil yang lebih baik.",
+  "TRANS_OK": "Mengerti!"
 }

@@ -280,5 +280,11 @@
   "NO_RECOMMENDATIONS": "没有可用的推荐。",
   "RECOMMENDED_SONGS": "推荐歌曲",
   "SEARCH_HISTORY": "搜索历史",
-  "NO_SEARCH_HISTORY": "没有可用的搜索历史。"
+  "NO_SEARCH_HISTORY": "没有可用的搜索历史。",
+  "SURVEY_TITLE": "调查邀请",
+  "SURVEY_MESSAGE": "我们希望得到您的反馈！请花一点时间填写我们的调查问卷。\n\n填的话有机会抽到$100超商礼券！",
+  "SURVEY_TAKE": "参加调查",
+  "SURVEY_LATER": "稍后再说",
+  "TRANS_WELCOME_MESSAGE": "請在翻譯時使用完整且正確的句子。請包括句號（.）、逗號（,）等標點符號，避免使用不完整的片語，以獲得更好的翻譯效果。",
+  "TRANS_OK": "知道了！"
 }

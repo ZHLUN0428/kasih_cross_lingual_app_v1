@@ -21,6 +21,8 @@ class TranslateMainPage extends StatefulWidget {
   final IndexControl currentPage;
   final AudioPlayRecordController audioControl;
   final TranslationRecordControl translationControl;
+  static bool _hasCheckedWelcomeOnResume = false;
+  static bool hasShownWelcomeThisLaunch = false;
 
   const TranslateMainPage({
     Key? key,
@@ -33,7 +35,7 @@ class TranslateMainPage extends StatefulWidget {
   State<TranslateMainPage> createState() => _TranslateMainPageState();
 }
 
-class _TranslateMainPageState extends State<TranslateMainPage> {
+class _TranslateMainPageState extends State<TranslateMainPage> with WidgetsBindingObserver {
   late TutorialState tutorialState;
   BuildContext? myContext;
 
@@ -68,16 +70,18 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _checkAndShowTutorial();
     fromLanguage = widget.audioControl.getFromLanguage();
     toLanguage = widget.audioControl.getToLanguage();
     audioController = AudioPlayRecordController(() {
       if (mounted) setState(() {});
     });
-    _checkAndShowTutorial();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this); // 🔁 Important
     textTranslateTextController.dispose();
     focusnode.dispose();
     tutorialState.removeListener(_tutorialListener);
@@ -89,6 +93,22 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
     super.didChangeDependencies();
     tutorialState = Provider.of<TutorialState>(context, listen: false);
     tutorialState.addListener(_tutorialListener);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed && !TranslateMainPage._hasCheckedWelcomeOnResume) {
+      TranslateMainPage._hasCheckedWelcomeOnResume = true;
+
+      // Reset the "hasShownWelcomeThisLaunch" flag
+      TranslateMainPage.hasShownWelcomeThisLaunch = false;
+
+      debugPrint("🔄 App resumed. Resetting welcome dialog flag.");
+
+      if (mounted) {
+        _checkAndShowTutorial(); // Optionally re-check
+      }
+    }
   }
 
   void _tutorialListener() {
@@ -409,12 +429,41 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
 
   // Tutorial Checker
   Future<void> _checkAndShowTutorial() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool hasShownTutorial = prefs.getBool('hasShownTranslateTutorial') ?? false;
+    debugPrint("🚀 _checkAndShowTutorial called");
 
-    if (!hasShownTutorial) {
+    // ✅ Only show if it hasn't been shown yet this app launch
+    if (!TranslateMainPage.hasShownWelcomeThisLaunch) {
+      TranslateMainPage.hasShownWelcomeThisLaunch = true;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+
+        debugPrint("💬 Showing welcome dialog");
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Kasih App'),
+            content: Text('TRANS_WELCOME_MESSAGE'.tr()),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text('TRANS_OK'.tr()),
+              ),
+            ],
+          ),
+        );
+      });
+    } else {
+      debugPrint("🔁 Welcome already shown this launch");
+    }
+
+    // Tutorial logic still OK to run once (optional)
+    final prefs = await SharedPreferences.getInstance();
+    final hasShownTutorial = prefs.getBool('hasShownTranslateTutorial') ?? false;
+    if (!hasShownTutorial && mounted) {
       _startTutorial();
       await prefs.setBool('hasShownTranslateTutorial', true);
     }
   }
+
 }
