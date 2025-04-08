@@ -105,6 +105,7 @@ class _PhrasesState extends State<Phrases> {
         card['id_voice'] = path.join(appDocPath, card['id_voice']!);
         card['en_voice'] = path.join(appDocPath, card['en_voice']!);
         card['tai_voice'] = path.join(appDocPath, card['tai_voice']!);
+        card['hakka_voice'] = path.join(appDocPath, card['hakka_voice']!);
       }
       isLoading = false;
     });

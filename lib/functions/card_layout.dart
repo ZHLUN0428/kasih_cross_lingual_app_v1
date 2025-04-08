@@ -17,7 +17,6 @@ class CardsLayout extends StatefulWidget {
   final double imageHeight;
   final double tileHeight;
   final AudioPlayerService audioPlayerService;
-
   const CardsLayout({
     Key? key,
     required this.cards,
@@ -37,12 +36,10 @@ class CardsLayout extends StatefulWidget {
 class _CardsLayoutState extends State<CardsLayout> {
   static const int infinitePagesCount = 10000;
   late PageController _pageController;
-
-  // Track expanded state only for "tai" tile
   bool isTaiExpanded = false;
-
+  bool isHakkaExpanded = false;
+  List<String> languageOrder = ['zh', 'id', 'en', 'tai', 'hakka'];
   // List to maintain the order of languages
-  List<String> languageOrder = ['zh', 'id', 'en', 'tai'];
   SharedPreferences? _prefs;
   static const String _firstTimeKey = 'first_time_open_card';
   @override
@@ -156,12 +153,26 @@ class _CardsLayoutState extends State<CardsLayout> {
       },
       children: languageOrder.map((language) {
         if (language == 'tai') {
-          return _buildTaiLanguageTile(
-            key: ValueKey('tai_$index'),
-            context: context,
-            tileHeight: widget.tileHeight,
-            index: index,
-          );
+          return _buildSpecialLanguageTile(
+              key: ValueKey('tai_$index'),
+              context: context,
+              tileHeight: widget.tileHeight,
+              index: index,
+              onToggle: () => setState(() => isTaiExpanded = !isTaiExpanded),
+              language: "tai",
+              transcription: "tailo",
+              micColor: Colors.orange);
+        } else if (language == 'hakka') {
+          return _buildSpecialLanguageTile(
+              key: ValueKey('hakka_$index'),
+              context: context,
+              tileHeight: widget.tileHeight,
+              index: index,
+              onToggle: () =>
+                  setState(() => isHakkaExpanded = !isHakkaExpanded),
+              language: "hakka",
+              transcription: "hakka_pinyin",
+              micColor: Colors.purple);
         } else {
           IconData icon;
           Color iconColor;
@@ -178,10 +189,6 @@ class _CardsLayoutState extends State<CardsLayout> {
               icon = Icons.volume_up;
               iconColor = Colors.green;
               break;
-            // case 'hakka':
-            //   icon = Icons.volume_up;
-            //   iconColor = Colors.purple;
-            //   break;
             default:
               icon = Icons.volume_up;
               iconColor = Colors.grey;
@@ -261,25 +268,27 @@ class _CardsLayoutState extends State<CardsLayout> {
     );
   }
 
-  Widget _buildTaiLanguageTile({
-    required Key key,
-    required BuildContext context,
-    required double tileHeight,
-    required int index,
-  }) {
-    final fullSentence = widget.cards[index]['tai']!;
-    final tailoTranslation = widget.cards[index]['tailo'];
-
+  Widget _buildSpecialLanguageTile(
+      {required Key key,
+      required BuildContext context,
+      required double tileHeight,
+      required int index,
+      required VoidCallback onToggle,
+      required String language,
+      required String transcription,
+      required Color micColor}) {
+    final fullSentence = widget.cards[index][language]!;
+    final tailoTranslation = widget.cards[index][transcription];
     return Padding(
       key: key,
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
       child: AnimatedBorder(
-        isPulsating: !isTaiExpanded, // Pulsate when not expanded
+        isPulsating: !(language == "tai"
+            ? isTaiExpanded
+            : isHakkaExpanded), // Pulsate when not expanded
         child: GestureDetector(
           onTap: () {
-            setState(() {
-              isTaiExpanded = !isTaiExpanded; // Toggle expanded state
-            });
+            onToggle();
           },
           child: Container(
             width: double.infinity,
@@ -313,11 +322,11 @@ class _CardsLayoutState extends State<CardsLayout> {
                       IconButton(
                         onPressed: () async {
                           await widget.audioPlayerService
-                              .playLanguageVoice("tai", index, widget.cards);
+                              .playLanguageVoice(language, index, widget.cards);
                         },
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.volume_up,
-                          color: Colors.orange,
+                          color: micColor,
                           size: 36,
                         ),
                       ),
@@ -325,7 +334,7 @@ class _CardsLayoutState extends State<CardsLayout> {
                   ),
                   AnimatedSwitcher(
                     duration:
-                        const Duration(milliseconds: 500), // Suitable duration
+                        const Duration(milliseconds: 200), // Suitable duration
                     transitionBuilder:
                         (Widget child, Animation<double> animation) {
                       return FadeTransition(
@@ -337,12 +346,12 @@ class _CardsLayoutState extends State<CardsLayout> {
                         ),
                       );
                     },
-                    child: isTaiExpanded
+                    child: (language == "tai" ? isTaiExpanded : isHakkaExpanded)
                         ? Padding(
                             key: const ValueKey('expanded'), // Unique key
                             padding: const EdgeInsets.only(top: 8.0),
                             child: Text(
-                              tailoTranslation ?? "No Tailo available",
+                              tailoTranslation ?? "",
                               style: const TextStyle(
                                   fontSize: 14, color: Colors.black87),
                             ),
