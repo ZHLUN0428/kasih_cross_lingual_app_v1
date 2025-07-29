@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
-
 import 'recipePage/food_layer.dart';
 import 'socialResourcesPage/social_resources.dart';
 import 'decreePage/decree_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/musicPlayerPage/music_player_redesign.dart';
-import '../controls/control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/socialPage/travel.dart';
+import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+
+// 新增这一行：
+
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({super.key, required this.currentPage});
@@ -21,19 +24,15 @@ class _ResourcePageState extends State<ResourcePage> {
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
-    // final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double listMargin = contextWidth * 0.04;
-    //buildListItem(String title, Color color, String imagePath,
-    //Function()? onTap, double textScale)
-    // 改成用這邊新增
+
     List<List<dynamic>> cardItems = [
       [
         "RES_LIVE_LEARN_AREA".tr(),
         Colors.white,
         "assets/backgrounds/learning.png",
-            () {
+        () {
           Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
-
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
@@ -41,11 +40,8 @@ class _ResourcePageState extends State<ResourcePage> {
         "HOME_DISH_TXT".tr(),
         Colors.white,
         "assets/backgrounds/foodrecipe.png",
-            () async {
-          // launchUrl(Uri.parse(
-          //     "https://youtube.com/playlist?list=PLmBbXd6XQRljH5_XOTc9wH1lRvbC1OAP4&si=y2CKqCmTQ7ghvSdD"));
+        () {
           Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
-
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],
@@ -53,7 +49,7 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_MUSIC_PLAYER".tr(),
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
-            () {
+        () {
           Widget itemHolder = MusicPlayerPage(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
@@ -62,11 +58,8 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_MAIN_SOCIAL".tr(),
         Colors.white,
         "assets/backgrounds/social_resources.png",
-            () {
-          // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = SocialResources(
-            currentPage: widget.currentPage,
-          );
+        () {
+          Widget itemHolder = SocialResources(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
       ],
@@ -74,30 +67,36 @@ class _ResourcePageState extends State<ResourcePage> {
         "RES_DECREE_TXT".tr(),
         Colors.white,
         "assets/backgrounds/law_icon.png",
-            () {
-          Widget itemHolder = RelatedDecree(
-            currentPage: widget.currentPage,
-          );
+        () {
+          Widget itemHolder = RelatedDecree(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, itemHolder);
         }
-      ]
+      ],
+      // —— 下面是新增的 Travel 卡 —— 
+      [
+        "RES_TRAVEL".tr(),
+        Colors.white,
+        "assets/backgrounds/travel_icon.png",
+        () {
+          Widget widgetHolder = TravelPage(currentPage: widget.currentPage);
+          widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
     ];
+
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
+      appBar: AppBar(toolbarHeight: 0),
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),
         child: ListView.separated(
-          itemCount: cardItems.length, // card number
-          separatorBuilder: (context, index) {
-            return SizedBox(height: contextHeight * 0.01); // card space
-          },
-          // build card(名稱，顏色，圖片路徑)
-          itemBuilder: (context, index) {
-            return buildListItem(cardItems[index][0], cardItems[index][1],
-                cardItems[index][2], cardItems[index][3]);
-          },
+          itemCount: cardItems.length,
+          separatorBuilder: (_, __) => SizedBox(height: contextHeight * 0.01),
+          itemBuilder: (_, index) => buildListItem(
+            cardItems[index][0],
+            cardItems[index][1],
+            cardItems[index][2],
+            cardItems[index][3],
+          ),
         ),
       ),
     );
@@ -108,35 +107,33 @@ class _ResourcePageState extends State<ResourcePage> {
     final double contextHeight = MediaQuery.of(context).size.height;
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
-      onTap: onTap, // 調用傳入的 onTap 函數
+      onTap: onTap,
       child: Card(
-        elevation: 4, // 陰影
+        elevation: 4,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
         child: Container(
-          padding: const EdgeInsets.only(left: 10, right: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-              color: color,
-              borderRadius: const BorderRadius.all(Radius.circular(10))),
-
-          height: 120, // card height
+            color: color,
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+          ),
+          height: 120,
           child: Row(
             children: [
-              // text config
               Expanded(
                 child: Center(
                   child: Text(
                     title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 24 / textScale, // text size
-                      color: Colors.black, //text color
+                      fontSize: 24 / textScale,
+                      color: Colors.black,
                     ),
                   ),
                 ),
               ),
-              //image config
               Container(
                 width: contextHeight * 0.12,
                 decoration: BoxDecoration(
