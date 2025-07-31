@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'createActivity.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class TravelPage extends StatefulWidget {
   const TravelPage({Key? key, required this.currentPage}) : super(key: key);
@@ -81,7 +82,7 @@ class _TravelPageState extends State<TravelPage> {
       _loadEvents();
       Navigator.of(context).pop();
     } else {
-      _showMessage('登入失敗：${resp.statusCode}');
+      _showMessage('${'RES_SOCIAL_PAGE_LOGIN_FAILED'.tr()} ${resp.statusCode}');
     }
   }
 
@@ -111,9 +112,9 @@ class _TravelPageState extends State<TravelPage> {
       await _fetchUserName();
       _loadEvents();
       Navigator.of(context).pop();
-      _showMessage('註冊並登入成功');
+      _showMessage('RES_SOCIAL_PAGE_REGISTER_SUCCESS'.tr());
     } else {
-      _showMessage('註冊失敗：${resp.statusCode}');
+      _showMessage('${'RES_SOCIAL_PAGE_REGISTER_FAILED'.tr()} ${resp.statusCode}');
     }
   }
 
@@ -125,7 +126,7 @@ class _TravelPageState extends State<TravelPage> {
       final list = jsonDecode(resp.body)['activities'] as List;
       return list.map((e) => Event.fromJson(e)).toList();
     }
-    throw Exception('無法取得我的活動: ${resp.statusCode}');
+    throw Exception('${'RES_SOCIAL_PAGE_FETCH_MY_EVENTS_FAILED'.tr()} ${resp.statusCode}');
   }
 
   Future<List<Event>> _fetchAllOpenEvents() async {
@@ -134,7 +135,7 @@ class _TravelPageState extends State<TravelPage> {
       final list = jsonDecode(resp.body)['activities'] as List;
       return list.map((e) => Event.fromJson(e)).toList();
     }
-    throw Exception('無法取得活動列表: ${resp.statusCode}');
+    throw Exception('${'RES_SOCIAL_PAGE_FETCH_EVENTS_FAILED'.tr()} ${resp.statusCode}');
   }
 
   Future<List<Event>> _fetchFilteredOpenEvents() async {
@@ -168,7 +169,7 @@ class _TravelPageState extends State<TravelPage> {
           children: [
             const Icon(Icons.person, size: 20),
             const SizedBox(width: 8),
-            Text(_userName ?? '訪客'),
+            Text(_userName ?? 'RES_SOCIAL_PAGE_GUEST'.tr()),
           ],
         ),
         actions: [
@@ -181,7 +182,7 @@ class _TravelPageState extends State<TravelPage> {
               Expanded(
                 child: TextButton(
                   onPressed: () => setState(() => isJoinMode = true),
-                  child: Text('加入活動',
+                  child: Text('RES_SOCIAL_PAGE_JOIN_EVENT'.tr(),
                       style: TextStyle(color: isJoinMode ? Colors.blue : Colors.grey)),
                 ),
               ),
@@ -193,7 +194,7 @@ class _TravelPageState extends State<TravelPage> {
                       _loadEvents();
                     });
                   },
-                  child: Text('我的活動',
+                  child: Text('RES_SOCIAL_PAGE_MY_EVENTS'.tr(),
                       style: TextStyle(color: !isJoinMode ? Colors.blue : Colors.grey)),
                 ),
               ),
@@ -219,7 +220,7 @@ class _TravelPageState extends State<TravelPage> {
                 });
               },
               child: const Icon(Icons.add),
-              tooltip: '創建活動',
+              tooltip: 'RES_SOCIAL_PAGE_CREATE_EVENT'.tr(),
             )
           : null,
     );
@@ -234,11 +235,11 @@ class _TravelPageState extends State<TravelPage> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snap.hasError) {
-          return Center(child: Text('錯誤：${snap.error}'));
+          return Center(child: Text('${'RES_SOCIAL_PAGE_ERROR'.tr()} ${snap.error}'));
         }
         final events = snap.data!;
         if (events.isEmpty) {
-          return const Center(child: Text('目前沒有可加入的活動'));
+          return Center(child: Text('RES_SOCIAL_PAGE_NO_EVENTS_AVAILABLE'.tr()));
         }
         return ListView.builder(
           itemCount: events.length,
@@ -258,9 +259,9 @@ class _TravelPageState extends State<TravelPage> {
                       Text(ev.name,
                           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 6),
-                      Text('類型：${ev.type}'),
-                      Text('時間：${ev.date} ${ev.time}'),
-                      Text('集合地點：${ev.location}'),
+                      Text('${'RES_SOCIAL_PAGE_TYPE'.tr()} ${ev.type}'),
+                      Text('${'RES_SOCIAL_PAGE_TIME'.tr()} ${ev.date} ${ev.time}'),
+                      Text('${'RES_SOCIAL_PAGE_LOCATION_MEETING'.tr()} ${ev.location}'),
                     ],
                   ),
                 ),
@@ -281,11 +282,11 @@ class _TravelPageState extends State<TravelPage> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snap.hasError) {
-          return Center(child: Text('錯誤：${snap.error}'));
+          return Center(child: Text('${'RES_SOCIAL_PAGE_ERROR'.tr()} ${snap.error}'));
         }
         final events = snap.data!.where((e) => e.participantCount > 0).toList();
         if (events.isEmpty) {
-          return const Center(child: Text('尚未參加任何活動'));
+          return Center(child: Text('RES_SOCIAL_PAGE_NO_EVENTS_JOINED'.tr()));
         }
         return ListView.builder(
           itemCount: events.length,
@@ -305,15 +306,15 @@ class _TravelPageState extends State<TravelPage> {
                       Text(ev.name,
                           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('類型：${ev.type}'),
-                      Text('時間：${ev.date} ${ev.time}'),
-                      Text('集合地點：${ev.location}'),
+                      Text('${'RES_SOCIAL_PAGE_TYPE'.tr()} ${ev.type}'),
+                      Text('${'RES_SOCIAL_PAGE_TIME'.tr()} ${ev.date} ${ev.time}'),
+                      Text('${'RES_SOCIAL_PAGE_LOCATION_MEETING'.tr()} ${ev.location}'),
                       const SizedBox(height: 8),
                       Align(
                         alignment: Alignment.centerRight,
                         child: OutlinedButton(
                           onPressed: () => _performLeave(ev.id),
-                          child: const Text('離開活動'),
+                          child: Text('RES_SOCIAL_PAGE_LEAVE_EVENT'.tr()),
                         ),
                       ),
                     ],
@@ -339,29 +340,29 @@ class _TravelPageState extends State<TravelPage> {
               Text('ID：${ev.id}',
                   style: const TextStyle(fontSize: 12, color: Colors.grey)),
               const SizedBox(height: 8),
-              Text('類型：${ev.type}'),
-              Text('時間：${ev.date} ${ev.time}'),
-              Text('集合地點：${ev.location}'),
+              Text('${'RES_SOCIAL_PAGE_TYPE'.tr()} ${ev.type}'),
+              Text('${'RES_SOCIAL_PAGE_TIME'.tr()} ${ev.date} ${ev.time}'),
+              Text('${'RES_SOCIAL_PAGE_LOCATION_MEETING'.tr()} ${ev.location}'),
               const SizedBox(height: 8),
-              Text('描述：${ev.description}'),
+              Text('${'RES_SOCIAL_PAGE_DESCRIPTION'.tr()} ${ev.description}'),
               const SizedBox(height: 8),
-              Text('主辦：${ev.hostName} (${ev.hostPhone})'),
+              Text('${'RES_SOCIAL_PAGE_ORGANIZER'.tr()} ${ev.hostName} (${ev.hostPhone})'),
               const SizedBox(height: 8),
-              Text('參加人數：${ev.participantCount}'),
+              Text('${'RES_SOCIAL_PAGE_PARTICIPANTS'.tr()} ${ev.participantCount}'),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('關閉'),
+            child: Text('RES_SOCIAL_PAGE_CLOSE'.tr()),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.of(ctx).pop();
               _showJoinFormDialog(ev.id);
             },
-            child: const Text('加入活動'),
+            child: Text('RES_SOCIAL_PAGE_JOIN_EVENT'.tr()),
           ),
         ],
       ),
@@ -381,15 +382,15 @@ class _TravelPageState extends State<TravelPage> {
               Text('ID：${ev.id}',
                   style: const TextStyle(fontSize: 12, color: Colors.grey)),
               const SizedBox(height: 8),
-              Text('類型：${ev.type}'),
-              Text('時間：${ev.date} ${ev.time}'),
-              Text('集合地點：${ev.location}'),
+              Text('${'RES_SOCIAL_PAGE_TYPE'.tr()} ${ev.type}'),
+              Text('${'RES_SOCIAL_PAGE_TIME'.tr()} ${ev.date} ${ev.time}'),
+              Text('${'RES_SOCIAL_PAGE_LOCATION_MEETING'.tr()} ${ev.location}'),
               const SizedBox(height: 8),
-              Text('描述：${ev.description}'),
+              Text('${'RES_SOCIAL_PAGE_DESCRIPTION'.tr()} ${ev.description}'),
               const SizedBox(height: 8),
-              Text('主辦：${ev.hostName} (${ev.hostPhone})'),
+              Text('${'RES_SOCIAL_PAGE_ORGANIZER'.tr()} ${ev.hostName} (${ev.hostPhone})'),
               const SizedBox(height: 12),
-              const Text('參加名單：', style: TextStyle(fontWeight: FontWeight.bold)),
+              Text('RES_SOCIAL_PAGE_PARTICIPANT_LIST'.tr(), style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
               ...ev.participants.map((p) {
                 final m = p as Map<String, dynamic>;
@@ -401,7 +402,7 @@ class _TravelPageState extends State<TravelPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('關閉'),
+            child: Text('RES_SOCIAL_PAGE_CLOSE'.tr()),
           ),
         ],
       ),
@@ -415,18 +416,18 @@ class _TravelPageState extends State<TravelPage> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('加入活動'),
+        title: Text('RES_SOCIAL_PAGE_JOIN_EVENT'.tr()),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(labelText: '姓名'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_NAME'.tr()),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: phoneController,
-              decoration: const InputDecoration(labelText: '電話'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_PHONE'.tr()),
               keyboardType: TextInputType.phone,
             ),
           ],
@@ -434,14 +435,14 @@ class _TravelPageState extends State<TravelPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('取消'),
+            child: Text('RES_SOCIAL_PAGE_CANCEL'.tr()),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.of(ctx).pop();
               _performJoin(eventId);
             },
-            child: const Text('送出'),
+            child: Text('RES_SOCIAL_PAGE_SUBMIT'.tr()),
           ),
         ],
       ),
@@ -456,7 +457,7 @@ class _TravelPageState extends State<TravelPage> {
     final name  = nameController.text.trim();
     final phone = phoneController.text.trim();
     if (name.isEmpty || phone.isEmpty) {
-      _showMessage('請輸入姓名及電話');
+      _showMessage('RES_SOCIAL_PAGE_ENTER_NAME_PHONE'.tr());
       return;
     }
     final resp = await http.post(
@@ -469,7 +470,7 @@ class _TravelPageState extends State<TravelPage> {
       _loadEvents();
       setState(() {});
     } else {
-      _showMessage('加入失敗：${resp.statusCode}');
+      _showMessage('${'RES_SOCIAL_PAGE_JOIN_FAILED'.tr()} ${resp.statusCode}');
     }
   }
 
@@ -488,7 +489,7 @@ class _TravelPageState extends State<TravelPage> {
       _loadEvents();
       setState(() {});
     } else {
-      _showMessage('離開失敗：${resp.statusCode}');
+      _showMessage('${'RES_SOCIAL_PAGE_LEAVE_FAILED'.tr()} ${resp.statusCode}');
     }
   }
 
@@ -505,30 +506,30 @@ class _TravelPageState extends State<TravelPage> {
       barrierDismissible: false,
       builder: (_) => StatefulBuilder(
         builder: (ctx, setSt) => AlertDialog(
-          title: Text(isRegister ? '註冊新帳號' : '請先登入'),
+          title: Text(isRegister ? 'RES_SOCIAL_PAGE_REGISTER_NEW_ACCOUNT'.tr() : 'RES_SOCIAL_PAGE_PLEASE_LOGIN'.tr()),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
-                controller: accountCtrl,
-                decoration: const InputDecoration(labelText: '帳號'),
+                controller: accountCtrl, 
+                decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_USERNAME'.tr()),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: pwdCtrl,
-                decoration: const InputDecoration(labelText: '密碼'),
+                decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_PASSWORD'.tr()),
                 obscureText: true,
               ),
               if (isRegister) ...[
                 const SizedBox(height: 8),
                 TextField(
                   controller: nameCtrl,
-                  decoration: const InputDecoration(labelText: '姓名'),
+                  decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_NAME'.tr()),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: emailCtrl,
-                  decoration: const InputDecoration(labelText: 'Email'),
+                  decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_EMAIL'.tr()),
                 ),
               ],
             ],
@@ -536,11 +537,11 @@ class _TravelPageState extends State<TravelPage> {
           actions: [
             TextButton(
               onPressed: () => setSt(() => isRegister = !isRegister),
-              child: Text(isRegister ? '已有帳號？登入' : '沒有帳號？註冊'),
+              child: Text(isRegister ? 'RES_SOCIAL_PAGE_ALREADY_HAVE_ACCOUNT'.tr() : 'RES_SOCIAL_PAGE_NO_ACCOUNT_REGISTER'.tr()),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('取消'),
+              child: Text('RES_SOCIAL_PAGE_CANCEL'.tr()),
             ),
             ElevatedButton(
               onPressed: () {
@@ -555,7 +556,7 @@ class _TravelPageState extends State<TravelPage> {
                   _onLogin(accountCtrl.text.trim(), pwdCtrl.text.trim());
                 }
               },
-              child: Text(isRegister ? '註冊' : '登入'),
+              child: Text(isRegister ? 'RES_SOCIAL_PAGE_REGISTER'.tr() : 'RES_SOCIAL_PAGE_LOGIN'.tr()),
             ),
           ],
         ),
