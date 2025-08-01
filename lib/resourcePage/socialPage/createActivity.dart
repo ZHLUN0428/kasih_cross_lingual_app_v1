@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CreateActivityPage extends StatefulWidget {
   const CreateActivityPage({Key? key}) : super(key: key);
@@ -29,24 +30,24 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('創建活動')),
+      appBar: AppBar(title: Text('RES_SOCIAL_PAGE_CREATE_EVENT'.tr())),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(labelText: '活動名稱'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_EVENT_NAME'.tr()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _typeController,
-              decoration: const InputDecoration(labelText: '活動類型'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_EVENT_TYPE'.tr()),
             ),
             const SizedBox(height: 12),
             ListTile(
               title: Text(_selectedDate == null
-                  ? '選擇日期'
+                  ? 'RES_SOCIAL_PAGE_SELECT_DATE'.tr()
                   : DateFormat('yyyy-MM-dd').format(_selectedDate!)),
               trailing: const Icon(Icons.calendar_today),
               onTap: _pickDate,
@@ -54,7 +55,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
             const SizedBox(height: 6),
             ListTile(
               title: Text(_selectedTime == null
-                  ? '選擇時間'
+                  ? 'RES_SOCIAL_PAGE_SELECT_TIME'.tr()
                   : _selectedTime!.format(context)),
               trailing: const Icon(Icons.access_time),
               onTap: _pickTime,
@@ -62,22 +63,22 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
             const SizedBox(height: 12),
             TextField(
               controller: _locationController,
-              decoration: const InputDecoration(labelText: '地點'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_LOCATION'.tr()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _descriptionController,
-              decoration: const InputDecoration(labelText: '描述（選填）'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL'.tr()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _hostNameController,
-              decoration: const InputDecoration(labelText: '主辦人姓名'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_ORGANIZER_NAME'.tr()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _hostPhoneController,
-              decoration: const InputDecoration(labelText: '主辦人電話'),
+              decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_ORGANIZER_PHONE'.tr()),
               keyboardType: TextInputType.phone,
             ),
             const SizedBox(height: 24),
@@ -85,7 +86,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _submit,
-                child: const Text('創建活動'),
+                child: Text('RES_SOCIAL_PAGE_EVENT_NAME'.tr()),
               ),
             ),
           ],
@@ -127,7 +128,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         _selectedDate == null ||
         _selectedTime == null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('請填寫所有必填欄位')));
+          .showSnackBar(SnackBar(content: Text('RES_SOCIAL_PAGE_FILL_REQUIRED'.tr())));
       return;
     }
 
@@ -140,7 +141,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     final uid   = prefs.getString('uid');
     if (uid == null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('請先登入')));
+          .showSnackBar(SnackBar(content: Text('RES_SOCIAL_PAGE_LOGIN_FIRST'.tr())));
       return;
     }
 
@@ -167,7 +168,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       Navigator.of(context).pop(true);
     } else {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('建立失敗：${resp.statusCode}')));
+          .showSnackBar(SnackBar(content: Text('${'RES_SOCIAL_PAGE_CREATION_FAILED'.tr()} ${resp.statusCode}')));
     }
   }
 }
