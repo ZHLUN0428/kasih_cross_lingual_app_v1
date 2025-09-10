@@ -86,7 +86,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _submit,
-                child: Text('RES_SOCIAL_PAGE_EVENT_NAME'.tr()),
+                child: Text('RES_SOCIAL_PAGE_CREATE_EVENT'.tr()),
               ),
             ),
           ],

@@ -165,7 +165,54 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
     }
   }
 
-  // Implement the download dialog
+
+  // Build dialog for page details and button to show tutorial
+  Future<void> showPageDetailsDialog(BuildContext context, double contextWidth, double contextHeight) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: contextWidth * 0.1,  // controls width
+            vertical: contextHeight * 0.2,  // controls height
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "RES_CHATBOT".tr(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  "RES_CHATBOT_PAGE_DETAILS".tr(),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.school),
+                  label: Text("RES_START_TUTORIAL".tr()),
+                  onPressed: () {
+                    Navigator.of(context).pop(); // close the dialog
+                    Provider.of<TutorialState>(context, listen: false)
+                        .triggerChatBotTutorial();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      });
+  }
 
   void goToFavorite(translationHistory) {}
   PreferredSizeWidget buildAppBar({
@@ -230,7 +277,29 @@ class _HomePageScaffoldState extends State<HomePageScaffold>
                       ],
                     ),
                   );
-                } else {
+                } 
+                else if (currentPage.getCurrentPage() == 2 && currentPage.getCurrentWidget().toString() == 'ChatbotPage') {       // For SocialResourcesPage/chatbot.dart tutorial
+                  return Container(
+                    alignment: Alignment.centerRight,
+                    margin: EdgeInsets.only(right: contextHeight * 0.02),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconButton(
+                          icon: Icon(
+                            Icons.info,
+                            size: contextWidth * 0.1,
+                            color: Colors.white,
+                          ),
+                          onPressed: () {
+                            showPageDetailsDialog(context, contextWidth, contextHeight);
+                          },
+                        ),
+                      ],
+                    ),
+                  );
+                } 
+                else {
                   return const SizedBox();
                 }
               }(),

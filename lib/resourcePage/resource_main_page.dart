@@ -6,10 +6,8 @@ import 'socialResourcesPage/social_resources.dart';
 import 'decreePage/decree_page.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/musicPlayerPage/music_player_redesign.dart';
 import 'package:kasih_cross_lingual_app/resourcePage/socialPage/travel.dart';
+import 'package:kasih_cross_lingual_app/resourcePage/chatbotPage/chatbot.dart';
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
-
-// 新增这一行：
-
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({super.key, required this.currentPage});
@@ -79,6 +77,16 @@ class _ResourcePageState extends State<ResourcePage> {
         "assets/backgrounds/travel_icon.png",
         () {
           Widget widgetHolder = TravelPage(currentPage: widget.currentPage);
+          widget.currentPage.pagePush(context.widget, widgetHolder);
+        }
+      ],
+      // —— 下面是新增的 Chatbot 卡 —— 
+      [
+        "RES_CHATBOT".tr(),
+        Colors.white,
+        "assets/backgrounds/chatbot_icon.png",
+        () {
+          Widget widgetHolder = ChatbotPage(currentPage: widget.currentPage);
           widget.currentPage.pagePush(context.widget, widgetHolder);
         }
       ],

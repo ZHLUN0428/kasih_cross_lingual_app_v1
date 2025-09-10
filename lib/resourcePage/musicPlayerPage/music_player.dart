@@ -148,6 +148,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
         return "Please enter the song title";
       case 'id':
         return "Silakan masukkan judul lagu";
+        //
       default:
         return "Enter song title"; // 默认情况
     }
@@ -238,6 +239,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
           break;
 
         // 你可以根据需要继续添加其他语言的case
+        // 加客語的歌曲這邊
 
         default:
           // 如果没有匹配的语言，添加一个默认的小部件或留空
@@ -492,7 +494,9 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
       language = '';
     } else if (language.tr() == indonesian) {
       language = 'IND';
-    } else {
+    } 
+    // 加客語
+    else {
       language = '';
     }
     final url = Uri.parse(MUSIC_SEARCH_SERVER);
