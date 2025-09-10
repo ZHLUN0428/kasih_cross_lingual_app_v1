@@ -290,17 +290,22 @@ class inCardState extends ChangeNotifier {
 }
 
 class TutorialState extends ChangeNotifier {
-  bool _startTutorial = false;
+  int _startTutorial = 0;
 
-  bool get startTutorial => _startTutorial;
+  int get startTutorial => _startTutorial;
 
   void triggerTutorial() {
-    _startTutorial = true;
+    _startTutorial = 1;
     notifyListeners();
   }
 
   void resetTutorial() {
-    _startTutorial = false;
+    _startTutorial = 0;
+    notifyListeners();
+  }
+
+  void triggerChatBotTutorial(){
+    _startTutorial = 2;
     notifyListeners();
   }
 }

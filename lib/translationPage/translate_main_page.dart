@@ -92,7 +92,7 @@ class _TranslateMainPageState extends State<TranslateMainPage> {
   }
 
   void _tutorialListener() {
-    if (tutorialState.startTutorial) {
+    if (tutorialState.startTutorial == 1) {
       _startTutorial();
       tutorialState.resetTutorial();
     }

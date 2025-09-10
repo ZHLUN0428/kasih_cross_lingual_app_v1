@@ -12,7 +12,7 @@ import '../resourcePage/resource_main_page.dart';
 import '../resourcePage/SocialResourcesPage/social_resources.dart';
 import '../resourcePage/recipePage/food_layer.dart';
 import '1955_line_contact_page.dart';
-import '../resourcePage/musicPlayerPage/music_player.dart';
+import '../resourcePage/musicPlayerPage/music_player_redesign.dart';
 
 class HomePage extends StatefulWidget {
   final IndexControl currentPage;

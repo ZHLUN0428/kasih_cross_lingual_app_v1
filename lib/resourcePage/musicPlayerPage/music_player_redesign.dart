@@ -36,10 +36,11 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
   List<String> dropdownItem = [
     'RES_CHINESE',
     'RES_TAIWANESE',
+    'RES_HAKKA',
     'RES_ENGLISH',
     'RES_INDONESIAN',
   ];
-  List<String> languageIndex = ['zh', 'tai', 'en', 'id'];
+  List<String> languageIndex = ['zh', 'tai', 'hak', 'en', 'id'];    // Newly added Hakka
   TextEditingController textEditingController = TextEditingController();
   FocusNode musicSearchFocusNode = FocusNode(); // Add a FocusNode for the search bar
   bool isRecord = false;
@@ -221,6 +222,8 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
       languageCode = 'MA';
     } else if (language == 'tai') {
       languageCode = 'TA';
+    } else if (language == 'hak') {   // Newly added for Hakka
+      languageCode = 'HA';
     } else if (language == 'en') {
       languageCode = 'EN';
     } else if (language == 'id') {
@@ -288,6 +291,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
     String taiwanese = "RES_TAIWANESE".tr();
     String indonesian = "RES_INDONESIAN".tr();
     String english = "RES_ENGLISH".tr();
+    String hakka = "RES_HAKKA".tr();
     if (language.tr() == chinese) {
       language = 'MA';
     } else if (language.tr() == taiwanese) {
@@ -296,6 +300,8 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
       language = '';
     } else if (language.tr() == indonesian) {
       language = 'IND';
+    } else if (language.tr() == hakka) {
+      language = 'HA';
     } else {
       language = '';
     }
@@ -511,7 +517,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
               ),
               const SizedBox(height: 16.0),
               if (_isLoading)
-                SpinKitCircle(color: Colors.red, size: 50.0),
+                const SpinKitCircle(color: Colors.red, size: 50.0),
               if (hasSearched && !_isLoading && songDetails.isEmpty) ...[
                 Center(
                   child: Text(
@@ -524,12 +530,12 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
               if (songDetails.isNotEmpty && !_isLoading) ...[
                 Text(
                   "SEARCH_RESULTS".tr(),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8.0),
                 ListView.builder(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: songDetails.length,
                   itemBuilder: (context, index) {
                     final song = songDetails[index];
@@ -582,7 +588,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
               if (!_isLoading && recommendedSongs.isNotEmpty) ...[
                 Text(
                   'RECOMMENDED_SONGS'.tr(),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16.0),
@@ -590,8 +596,8 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: GridView.builder(
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3, // Show 3 boxes horizontally
                       mainAxisSpacing: 10.0, // Spacing between rows
                       crossAxisSpacing: 10.0, // Spacing between columns
@@ -646,7 +652,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
                   ),
                 ),
               ] else if (!_isLoading && recommendedSongs.isEmpty) ...[
-                Text('NO_RECOMMENDATIONS'.tr(), style: TextStyle(color: Colors.red)),
+                Text('NO_RECOMMENDATIONS'.tr(), style: const TextStyle(color: Colors.red)),
               ],
             ],
           ),
