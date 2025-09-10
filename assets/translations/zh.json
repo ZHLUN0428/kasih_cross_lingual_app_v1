@@ -268,7 +268,11 @@
   "RES_SOCIAL_PAGE_SELECT_DATE": "選擇日期",
   "RES_SOCIAL_PAGE_SELECT_TIME": "選擇時間",
   "RES_SOCIAL_PAGE_LOCATION": "地點",
+<<<<<<< assets/translations/zh.json
   "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "描述",
+=======
+  "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "描述（選填）",
+>>>>>>> assets/translations/zh.json
   "RES_SOCIAL_PAGE_ORGANIZER_NAME": "主辦人姓名",
   "RES_SOCIAL_PAGE_ORGANIZER_PHONE": "主辦人電話",
   "RES_SOCIAL_PAGE_FILL_REQUIRED": "請填寫所有必填欄位",
