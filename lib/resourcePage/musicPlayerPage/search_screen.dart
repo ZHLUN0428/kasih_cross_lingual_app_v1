@@ -20,7 +20,7 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  List<String> languageIndex = ['zh', 'tai', 'en', 'id'];
+  List<String> languageIndex = ['zh', 'tai', 'hakka', 'en', 'id'];
   TextEditingController textEditingController = TextEditingController();
   late FocusNode searchFocusNode; // Add focus node for the search bar
   bool isRecord = false;

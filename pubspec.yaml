@@ -29,13 +29,15 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 # TODO: 如果要加入任何東西都應該要在這裡加入
-dependencies:
-  dio: ^5.3.2
+dependencies: 
+  ## gradle 8.7
+  ## namespace (一定要有)（必須要宣告）（現在舊版沒有）
+  dio: ^5.3.2 
   avatar_glow: ^2.0.2
   fluttertoast: ^8.0.8
   syncfusion_flutter_pdf: 25.2.7
   flutter:
-    sdk: flutter
+    sdk: flutter    # 3.24
   charset: ^1.2.0
   http: ^1.1.0
   path_provider: ^2.0.11
@@ -81,14 +83,14 @@ dependencies:
   # 他們想要左右滑動
   flutter_swipe_detector: ^2.0.0
   flutter_launcher_icons: ^0.13.1
-  record: ^4.4.4
+  record: ^4.4.4  ## 5.2 套件不相容
   audioplayers: ^5.2.0
   vibration: ^1.8.3
   flutter_pdfview: ^1.3.2
   card_swiper: ^3.0.1
   upgrader: ^9.0.0
   pdfx: ^2.4.0
-  youtube_player_iframe: ^4.0.4
+  youtube_player_iframe: ^4.0.4 ## 
   flutter_rating_bar: ^4.0.1
   cloud_firestore: ^4.15.8
   package_info_plus: ^4.0.1

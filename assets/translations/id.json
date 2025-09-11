@@ -256,16 +256,10 @@
   "RES_LIVE_LEARN_AREA": "Area hidup dan belajar",
   "RES_CARD_DIALOG_TITLE": "Detail",
   "RES_CHINESE": "Mandarin",
-<<<<<<< assets/translations/id.json
   "RES_TAIWANESE": "Bahasa Taiwan",
   "RES_HAKKA": "Bahasa Hakka",
   "RES_ENGLISH": "Bahasa Inggris",
   "RES_INDONESIAN": "Bahasa Indonesia",
-=======
-  "RES_TAIWANESE": "Taiwanese",
-  "RES_ENGLISH": "Bahasa inggris",
-  "RES_INDONESIAN": "bahasa Indonesia",
->>>>>>> assets/translations/id.json
   "RES_TRAVEL":"Mengumpulkan teman-teman",
   "RES_SOCIAL_PAGE_CREATE_EVENT": "Buat Acara",
   "RES_SOCIAL_PAGE_EVENT_NAME": "Nama Acara",
@@ -273,11 +267,7 @@
   "RES_SOCIAL_PAGE_SELECT_DATE": "Pilih Tanggal",
   "RES_SOCIAL_PAGE_SELECT_TIME": "Pilih Waktu",
   "RES_SOCIAL_PAGE_LOCATION": "Lokasi",
-<<<<<<< assets/translations/id.json
   "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "Deskripsi",
-=======
-  "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "Deskripsi (opsional)",
->>>>>>> assets/translations/id.json
   "RES_SOCIAL_PAGE_ORGANIZER_NAME": "Nama Penyelenggara",
   "RES_SOCIAL_PAGE_ORGANIZER_PHONE": "Nomor Telepon Penyelenggara",
   "RES_SOCIAL_PAGE_FILL_REQUIRED": "Harap isi semua kolom yang wajib diisi",

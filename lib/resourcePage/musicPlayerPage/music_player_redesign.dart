@@ -40,7 +40,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
     'RES_ENGLISH',
     'RES_INDONESIAN',
   ];
-  List<String> languageIndex = ['zh', 'tai', 'hak', 'en', 'id'];    // Newly added Hakka
+  List<String> languageIndex = ['zh', 'tai', 'hakka', 'en', 'id'];    // Newly added Hakka
   TextEditingController textEditingController = TextEditingController();
   FocusNode musicSearchFocusNode = FocusNode(); // Add a FocusNode for the search bar
   bool isRecord = false;
@@ -165,12 +165,16 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
         isResultListDisabled = false;
       });
 
+      print(languageIndex[selectedLanguageIndex]);
+
       var fileBytes =
       await File(audioController.getCurrentAudioPath()).readAsBytes();
       audioController.setBase64String(base64Encode(fileBytes));
       isRecord = false;
       audioController.setfromLanguage(languageIndex[selectedLanguageIndex]);
       audioController.setToLanguage(languageIndex[selectedLanguageIndex]);
+
+      print(languageIndex[selectedLanguageIndex]);
 
       // Call speech2text and handle its output
       var value = await speech2text(
@@ -222,7 +226,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
       languageCode = 'MA';
     } else if (language == 'tai') {
       languageCode = 'TA';
-    } else if (language == 'hak') {   // Newly added for Hakka
+    } else if (language == 'hakka') {   // Newly added for Hakka
       languageCode = 'HA';
     } else if (language == 'en') {
       languageCode = 'EN';
