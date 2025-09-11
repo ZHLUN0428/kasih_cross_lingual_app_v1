@@ -260,22 +260,14 @@
   "RES_HAKKA": "Hakka",
   "RES_ENGLISH": "English",
   "RES_INDONESIAN": "Indonesian",
-<<<<<<< assets/translations/en.json
   "RES_TRAVEL": "Round Up Friends",
-=======
-  "RES_TRAVEL": "Round up friends",
->>>>>>> assets/translations/en.json
   "RES_SOCIAL_PAGE_CREATE_EVENT": "Create Event",
   "RES_SOCIAL_PAGE_EVENT_NAME": "Event Name",
   "RES_SOCIAL_PAGE_EVENT_TYPE": "Event Type",
   "RES_SOCIAL_PAGE_SELECT_DATE": "Select Date",
   "RES_SOCIAL_PAGE_SELECT_TIME": "Select Time",
   "RES_SOCIAL_PAGE_LOCATION": "Location",
-<<<<<<< assets/translations/en.json
   "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "Description",
-=======
-  "RES_SOCIAL_PAGE_DESCRIPTION_OPTIONAL": "Description (optional)",
->>>>>>> assets/translations/en.json
   "RES_SOCIAL_PAGE_ORGANIZER_NAME": "Organizer Name",
   "RES_SOCIAL_PAGE_ORGANIZER_PHONE": "Organizer Phone",
   "RES_SOCIAL_PAGE_FILL_REQUIRED": "Please fill in all required fields",
