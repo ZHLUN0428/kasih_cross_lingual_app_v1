@@ -499,6 +499,7 @@ class _TravelPageState extends State<TravelPage> {
     final pwdCtrl     = TextEditingController();
     final nameCtrl    = TextEditingController();
     final emailCtrl   = TextEditingController();
+    emailCtrl.text    = 'user@gmail.com';
     bool isRegister   = false;
 
     showDialog(
@@ -526,11 +527,11 @@ class _TravelPageState extends State<TravelPage> {
                   controller: nameCtrl,
                   decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_NAME'.tr()),
                 ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: emailCtrl,
-                  decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_EMAIL'.tr()),
-                ),
+                // const SizedBox(height: 8),
+                // TextField(
+                //   controller: emailCtrl,
+                //   decoration: InputDecoration(labelText: 'RES_SOCIAL_PAGE_EMAIL'.tr()),
+                // ),
               ],
             ],
           ),
