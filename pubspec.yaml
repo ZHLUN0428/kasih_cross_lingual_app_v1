@@ -1,0 +1,48 @@
+name: kasih_cross_lingual_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 多語系
+  easy_localization: ^3.0.5
+
+
+  # PDF Viewer (取代 syncfusion_flutter_pdf)
+  pdfx: ^2.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # 語言檔
+    - assets/translations/
+    - assets/translations/en.json
+    - assets/translations/zh-TW.json
+    - assets/translations/id.json
+    # 首頁跑馬燈圖片
+    - assets/1955/image.png
+    - assets/backgrounds/
+    - assets/backgrounds/Home_emerg_phoneList.png
+    - assets/backgrounds/Home_dish.png
+
+    # 首頁功能卡片圖片
+    - assets/backgrounds/Home_dailyCare.png
+    - assets/backgrounds/musicPlayer.png
+    - assets/backgrounds/Home_woundCare.png
+    - assets/backgrounds/Home_dementiaCare.png
+    - assets/backgrounds/Home_dementiaCare.png
