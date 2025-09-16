@@ -56,7 +56,27 @@ class _FavoritePageState extends State<FavoritePage> {
     final reversedRecords = _records.reversed.toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text("FAVORITES".tr())),
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: Colors.red,
+        elevation: 0,
+        title: Column(
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 26),
+              child: Image.asset(
+                "assets/backgrounds/KasihLogo.png",
+                fit: BoxFit.contain,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "TRANS_FAVORITE_APPBAR".tr(), // 副標題：語言
+              style: const TextStyle(fontSize: 14, color: Colors.white70),
+            ),
+          ],
+        ),
+      ),
       body: ListView.builder(
         itemCount: reversedRecords.length,
         itemBuilder: (_, i) {

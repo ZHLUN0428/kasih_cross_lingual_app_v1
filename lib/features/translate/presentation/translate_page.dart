@@ -21,8 +21,8 @@ class TranslationRecord {
   final String sourceText;
   final String translatedText;
   final String? audioPath;
-  final String? srcLang; // ✅ 新增來源語言，可為 null
-  final String? dstLang; // ✅ 新增目標語言，可為 null
+  final String? srcLang; // 來源語言（可為 null）
+  final String? dstLang; // 目標語言（可為 null）
   final DateTime timestamp;
 
   TranslationRecord({
@@ -41,12 +41,8 @@ class TranslationRecord {
       'audioPath': audioPath,
       'timestamp': timestamp.toIso8601String(),
     };
-    if (srcLang != null && srcLang!.isNotEmpty) {
-      map['srcLang'] = srcLang;
-    }
-    if (dstLang != null && dstLang!.isNotEmpty) {
-      map['dstLang'] = dstLang;
-    }
+    if (srcLang != null && srcLang!.isNotEmpty) map['srcLang'] = srcLang;
+    if (dstLang != null && dstLang!.isNotEmpty) map['dstLang'] = dstLang;
     return map;
   }
 
@@ -55,14 +51,14 @@ class TranslationRecord {
       sourceText: json['sourceText'],
       translatedText: json['translatedText'],
       audioPath: json['audioPath'],
-      srcLang: json['srcLang'], // 可能為 null
-      dstLang: json['dstLang'], // 可能為 null
+      srcLang: json['srcLang'],
+      dstLang: json['dstLang'],
       timestamp: DateTime.parse(json['timestamp']),
     );
   }
 }
 
-/// 儲存服務
+/// 簡易儲存服務
 class StorageService {
   static Future<String> _getFilePath(String name) async {
     final dir = await getApplicationDocumentsDirectory();
@@ -129,7 +125,7 @@ class _TranslatePageState extends State<TranslatePage> {
   Future<void> _loadData() async {
     _history = await StorageService.load("history");
     _favorites = await StorageService.load("favorites");
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override
@@ -175,26 +171,30 @@ class _TranslatePageState extends State<TranslatePage> {
     );
     _favorites.add(record);
     await StorageService.save("favorites", _favorites);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text("ADDED_TO_FAVORITES".tr())));
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("ADDED_TO_FAVORITES".tr())));
+    }
   }
 
   Future<void> _clearAll() async {
     _srcCtrl.clear();
     _dstCtrl.clear();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text("CLEARED".tr())));
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("CLEARED".tr())));
+    }
   }
 
   /// 開始錄音
   Future<void> _startRecord() async {
     final micStatus = await Permission.microphone.request();
     if (!micStatus.isGranted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("RECORD_PERMISSION_DENIED".tr())));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("RECORD_PERMISSION_DENIED".tr())),
+        );
+      }
       return;
     }
 
@@ -213,9 +213,11 @@ class _TranslatePageState extends State<TranslatePage> {
       );
       setState(() => _recording = true);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("RECORD_START_FAIL".tr(args: [e.toString()]))),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("RECORD_START_FAIL".tr(args: [e.toString()]))),
+        );
+      }
     }
   }
 
@@ -236,9 +238,8 @@ class _TranslatePageState extends State<TranslatePage> {
       await _doTranslate();
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("STT_TIMEOUT".tr())));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("STT_TIMEOUT".tr())));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -248,9 +249,10 @@ class _TranslatePageState extends State<TranslatePage> {
   Future<void> _doTranslate() async {
     final text = _srcCtrl.text.trim();
     if (text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("TRANS_EMPTY_INPUT".tr())));
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text("TRANS_EMPTY_INPUT".tr())));
+      }
       return;
     }
 
@@ -262,14 +264,11 @@ class _TranslatePageState extends State<TranslatePage> {
         targetLang: _dstLang,
       );
       _dstCtrl.text = result;
-
-      // ✅ 自動存歷史紀錄
       await _addToHistory(text, result, audio: _recordFilePath);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("TRANSLATION_TIMEOUT".tr())));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("TRANSLATION_TIMEOUT".tr())));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -288,9 +287,8 @@ class _TranslatePageState extends State<TranslatePage> {
       await _player.play(BytesSource(wav));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("TTS_TIMEOUT".tr())));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("TTS_TIMEOUT".tr())));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -338,27 +336,26 @@ class _TranslatePageState extends State<TranslatePage> {
                   ),
                 ),
 
-                // 語言選擇 + 交換
+                // 語言選擇 + 交換（加大左右 padding；互斥選單）
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 6,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 6),
                   child: Row(
                     children: [
                       Expanded(
                         child: _langDropdown(
                           _srcLang,
-                          (v) => setState(() => _srcLang = v),
+                          exclude: _dstLang,
+                          onChanged: (v) => setState(() => _srcLang = v),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      _swapButton(),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 14),
+                      _swapButton(), // 無外框
+                      const SizedBox(width: 14),
                       Expanded(
                         child: _langDropdown(
                           _dstLang,
-                          (v) => setState(() => _dstLang = v),
+                          exclude: _srcLang,
+                          onChanged: (v) => setState(() => _dstLang = v),
                         ),
                       ),
                     ],
@@ -413,137 +410,143 @@ class _TranslatePageState extends State<TranslatePage> {
 
   // ===== UI Helper =====
   Widget _bigTextCard({
-  required TextEditingController controller,
-  required String hint,
-  required String title,
-  required VoidCallback onClear,
-  required double height,
-  required double radius,
-  bool readOnly = false,
-  bool isOutput = false,
-}) {
-  return Container(
-    height: height,
-    decoration: BoxDecoration(
-      color: const Color(0xFFF0F0F0),
-      borderRadius: BorderRadius.circular(radius),
-    ),
-    padding: const EdgeInsets.all(12),
-    child: Column(
-      children: [
-        // 標題 + 清除按鈕
-        Row(
-          children: [
-            Text(title,
+    required TextEditingController controller,
+    required String hint,
+    required String title,
+    required VoidCallback onClear,
+    required double height,
+    required double radius,
+    bool readOnly = false,
+    bool isOutput = false,
+  }) {
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF0F0F0),
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          // 標題 + 清除按鈕
+          Row(
+            children: [
+              Text(
+                title,
                 style: const TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16)),
-            const Spacer(),
-            IconButton(
-              onPressed: onClear,
-              icon: const Icon(Icons.delete, size: 22),
-              color: Colors.black87,
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
+                    color: Colors.red, fontWeight: FontWeight.w600, fontSize: 16),
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: onClear,
+                icon: const Icon(Icons.delete, size: 22),
+                color: Colors.black87,
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
 
-        // ====== 輸入框 / 輸出框 ======
-        Expanded(
-          child: RawKeyboardListener(
-            focusNode: FocusNode(),
-            onKey: (event) {
-              if (!readOnly && // ✅ 只有輸入框才會觸發
-                  event.isKeyPressed(LogicalKeyboardKey.enter) &&
-                  !event.isShiftPressed &&
-                  event is RawKeyDownEvent) {
-                _doTranslate();
-              }
-            },
-            child: TextField(
-              controller: controller,
-              readOnly: readOnly,
-              maxLines: null,
-              textInputAction:
-                  readOnly ? TextInputAction.none : TextInputAction.done,
-              onSubmitted: (_) {
-                if (!readOnly) _doTranslate(); // ✅ 輸入框 Done → 翻譯
+          // 文字輸入/輸出
+          Expanded(
+            child: RawKeyboardListener(
+              focusNode: FocusNode(),
+              onKey: (event) {
+                if (!readOnly &&
+                    event.isKeyPressed(LogicalKeyboardKey.enter) &&
+                    !event.isShiftPressed &&
+                    event is RawKeyDownEvent) {
+                  _doTranslate();
+                }
               },
-              decoration: InputDecoration(
-                hintText: hint,
-                border: InputBorder.none,
+              child: TextField(
+                controller: controller,
+                readOnly: readOnly,
+                maxLines: null,
+                textInputAction:
+                    readOnly ? TextInputAction.none : TextInputAction.done,
+                onSubmitted: (_) {
+                  if (!readOnly) _doTranslate();
+                },
+                decoration: InputDecoration(
+                  hintText: hint,
+                  border: InputBorder.none,
+                ),
               ),
             ),
           ),
-        ),
 
-        // ====== 翻譯結果卡片右下角工具列 ======
-        if (isOutput)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              IconButton(
-                  icon: const Icon(Icons.star_border, size: 20),
-                  onPressed: () => _addToFavorites(
-                      _srcCtrl.text, _dstCtrl.text,
-                      audio: _recordFilePath)),
-              IconButton(
-                  icon: const Icon(Icons.copy, size: 20),
-                  onPressed: () {
-                    Clipboard.setData(
-                        ClipboardData(text: controller.text.trim()));
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("COPIED".tr())));
-                  }),
-              IconButton(
-                  icon: const Icon(Icons.volume_up, size: 20),
-                  onPressed: () => _ttsPlay(playSrc: false)),
-            ],
-          ),
-      ],
-    ),
-  );
-}
+          // 翻譯結果右下角工具列
+          if (isOutput)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                    icon: const Icon(Icons.star_border, size: 20),
+                    onPressed: () => _addToFavorites(
+                        _srcCtrl.text, _dstCtrl.text,
+                        audio: _recordFilePath)),
+                IconButton(
+                    icon: const Icon(Icons.copy, size: 20),
+                    onPressed: () {
+                      Clipboard.setData(
+                          ClipboardData(text: controller.text.trim()));
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text("COPIED".tr())));
+                    }),
+                IconButton(
+                    icon: const Icon(Icons.volume_up, size: 20),
+                    onPressed: () => _ttsPlay(playSrc: false)),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
 
-  Widget _langDropdown(String value, ValueChanged<String> onChanged) {
+  /// 無外框交換按鈕
+  Widget _swapButton() {
+    return IconButton(
+      onPressed: _swapLang,
+      icon: const Icon(Icons.swap_horiz, color: Colors.red, size: 28),
+      splashRadius: 26,
+      tooltip: "TRANS_SWAP".tr(),
+    );
+  }
+
+  /// 互斥語言下拉
+  Widget _langDropdown(
+    String value, {
+    required String exclude,
+    required ValueChanged<String> onChanged,
+  }) {
+    final filtered = _langs.entries.where((e) => e.value != exclude).toList();
+
+    // 確保目前的 value 還有效
+    String safeValue = value;
+    final stillValid = filtered.any((e) => e.value == value);
+    if (!stillValid) {
+      safeValue = filtered.first.value;
+      // 可選：onChanged(safeValue);
+    }
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: Colors.red.shade200, width: 1.2),
         borderRadius: BorderRadius.circular(12),
       ),
       child: DropdownButton<String>(
-        value: value,
+        value: safeValue,
         isExpanded: true,
         underline: const SizedBox(),
         icon: const Icon(Icons.keyboard_arrow_down),
-        items: _langs.entries
-            .map(
-              (e) => DropdownMenuItem(value: e.value, child: Text(e.key.tr())),
-            )
+        items: filtered
+            .map((e) => DropdownMenuItem(value: e.value, child: Text(e.key.tr())))
             .toList(),
         onChanged: (v) {
           if (v != null) onChanged(v);
         },
-      ),
-    );
-  }
-
-  Widget _swapButton() {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: _swapLang,
-      child: Container(
-        height: 44,
-        width: 44,
-        decoration: BoxDecoration(
-          color: Colors.red.shade50,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.red.shade200),
-        ),
-        child: const Icon(Icons.swap_horiz, color: Colors.red),
       ),
     );
   }
