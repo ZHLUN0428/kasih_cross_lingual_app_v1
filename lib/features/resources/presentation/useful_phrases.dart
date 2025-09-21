@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
-import 'controls/control_page_and_auth.dart';
+// import 'controls/control_page_and_auth.dart';
 
 import '../function/play_language_voice.dart';
 import 'data/cards_list_data.dart';

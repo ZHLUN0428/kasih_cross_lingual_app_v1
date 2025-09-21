@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/features/download/presentation/download_page.dart';
-import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
+// import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import '../function/play_language_voice.dart';
 import 'useful_phrases.dart';
-import 'resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
-import 'controls/control_page_and_auth.dart';
+// import 'resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
+// import 'controls/control_page_and_auth.dart';
 
 class LiveLearnArea extends StatefulWidget {
   const LiveLearnArea({super.key});
@@ -46,7 +46,10 @@ class _ResourcePageState extends State<LiveLearnArea> {
 
     void _navigateToUsefulPhrases() async {
       if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
-        ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
+        // ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Server Timeout while fetching asset")),
+        );
         return;
       }
       if (!updateAssetsService.assetsIsUpToDate.value) {
@@ -63,7 +66,10 @@ class _ResourcePageState extends State<LiveLearnArea> {
 
     void _navigateToSentences() async {
       if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
-        ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
+        // ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Server Timeout while fetching asset")),
+        );
         return;
       }
       if (!updateAssetsService.assetsIsUpToDate.value ||
@@ -86,10 +92,13 @@ class _ResourcePageState extends State<LiveLearnArea> {
         "assets/backgrounds/caring_tips.png",
         () {
           // 點擊卡片時，導航到目標頁面
-          Widget itemHolder = CaringTips(
-            currentPage: widget.currentPage,
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_MAIN_CARE".tr()} - Under Construction")),
           );
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const CaringTips()),
+          // );
         }
       ],
       [

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'live_learn_area.dart';
-import 'resourcePage/recipePage/food_layer.dart';
-import 'resourcePage/socialResourcesPage/social_resources.dart';
-import 'resourcePage/decreePage/decree_page.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/musicPlayerPage/music_player_redesign.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/socialPage/travel.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/chatbotPage/chatbot_page.dart';
-import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+// import 'resourcePage/recipePage/food_layer.dart';
+// import 'resourcePage/socialResourcesPage/social_resources.dart';
+// import 'resourcePage/decreePage/decree_page.dart';
+// import 'package:kasih_cross_lingual_app/resourcePage/musicPlayerPage/music_player_redesign.dart';
+// import 'package:kasih_cross_lingual_app/resourcePage/socialPage/travel.dart';
+// import 'package:kasih_cross_lingual_app/resourcePage/chatbotPage/chatbot_page.dart';
+// import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
   const ResourcePage({super.key});
@@ -40,9 +40,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/foodrecipe.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const FoodLayerPage()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const FoodLayerPage()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"HOME_DISH_TXT".tr()} - Under Construction")),
           );
         }
       ],
@@ -51,9 +54,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_MUSIC_PLAYER".tr()} - Under Construction")),
           );
         }
       ],
@@ -62,9 +68,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/social_resources.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const SocialResources()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const SocialResources()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_MAIN_SOCIAL".tr()} - Under Construction")),
           );
         }
       ],
@@ -73,9 +82,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/law_icon.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const RelatedDecree()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const RelatedDecree()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_DECREE_TXT".tr()} - Under Construction")),
           );
         }
       ],
@@ -85,9 +97,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/travel_icon.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const TravelPage()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const TravelPage()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_TRAVEL".tr()} - Under Construction")),
           );
         }
       ],
@@ -97,9 +112,12 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/chatbot_icon.png",
         () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const ChatbotPage()),
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const ChatbotPage()),
+          // );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("${"RES_CHATBOT".tr()} - Under Construction")),
           );
         }
       ],

@@ -4,11 +4,11 @@ import 'widgets/card_layout.dart';
 import '../function/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:kasih_cross_lingual_app/main.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/card_result.dart';
+// import 'package:kasih_cross_lingual_app/resourcePage/searchPage/card_result.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import '../function/card_function.dart';
-import '../../../../../controls/control_page_and_auth.dart';
+// import '../../../../../controls/control_page_and_auth.dart';
 import 'package:path/path.dart' as path;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
@@ -50,26 +50,29 @@ class _PhrasesState extends State<Phrases> {
       // If search is enabled, navigate to the SearchResultsPage
       if (widget.search) {
         // ignore: use_build_context_synchronously
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                SearchResultsPage(
-              name: widget.name,
-              audioPlayerService: widget.audioPlayerService,
-              isPhrases: true,
-            ),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
-              );
-            },
-            transitionDuration: const Duration(
-                milliseconds: 400), // Subtle fade effect duration
-          ),
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Search - Under Construction")),
         );
+        // Navigator.pushReplacement(
+        //   context,
+        //   PageRouteBuilder(
+        //     pageBuilder: (context, animation, secondaryAnimation) =>
+        //         SearchResultsPage(
+        //       name: widget.name,
+        //       audioPlayerService: widget.audioPlayerService,
+        //       isPhrases: true,
+        //     ),
+        //     transitionsBuilder:
+        //         (context, animation, secondaryAnimation, child) {
+        //       return FadeTransition(
+        //         opacity: animation,
+        //         child: child,
+        //       );
+        //     },
+        //     transitionDuration: const Duration(
+        //         milliseconds: 400), // Subtle fade effect duration
+        //   ),
+        // );
       }
     });
 

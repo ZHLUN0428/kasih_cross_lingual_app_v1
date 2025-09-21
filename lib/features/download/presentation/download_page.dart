@@ -2,7 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
+// import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import 'dart:math';
@@ -74,7 +74,10 @@ class _DownloadPageState extends State<DownloadPage> {
       Navigator.of(context).pop(true);
       if (updateAssetsService.serverError) {
         Future.delayed(Duration.zero, () {
-          ServerTimeoutDialog.showTimeoutDialog(context, 'download');
+          // ServerTimeoutDialog.showTimeoutDialog(context, 'download');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Server Timeout while fetching download")),
+          );
         });
       }
     }
