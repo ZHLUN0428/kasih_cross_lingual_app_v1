@@ -15,14 +15,12 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 class Phrases extends StatefulWidget {
   const Phrases({
     super.key,
-    required this.currentPage,
     required this.category,
     required this.audioPlayerService,
     this.search = false,
     this.name = const [],
   });
   final String category;
-  final IndexControl currentPage;
   final AudioPlayerService audioPlayerService;
   final bool search;
   final List<String> name;

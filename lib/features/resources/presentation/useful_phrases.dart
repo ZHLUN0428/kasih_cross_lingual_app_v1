@@ -3,17 +3,16 @@
 import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:kasih_cross_lingual_app/function/play_language_voice.dart';
 
 import 'controls/control_page_and_auth.dart';
 
+import '../function/play_language_voice.dart';
 import 'data/cards_list_data.dart';
 import 'phrases.dart';
 
 class UsefulPhrases extends StatefulWidget {
-  const UsefulPhrases({super.key, required this.currentPage, required this.path, required this.audioPlayerService});
+  const UsefulPhrases({super.key, required this.path, required this.audioPlayerService});
 
-  final IndexControl currentPage;
   final List<String> path;
   final AudioPlayerService audioPlayerService;
 

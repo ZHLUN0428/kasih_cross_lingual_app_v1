@@ -4,13 +4,13 @@ import 'package:kasih_cross_lingual_app/features/download/presentation/download_
 import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
+import '../function/play_language_voice.dart';
 import 'useful_phrases.dart';
 import 'resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
 import 'controls/control_page_and_auth.dart';
 
 class LiveLearnArea extends StatefulWidget {
-  const LiveLearnArea({super.key, required this.currentPage});
-  final IndexControl currentPage;
+  const LiveLearnArea({super.key});
 
   @override
   State<LiveLearnArea> createState() => _ResourcePageState();
@@ -37,7 +37,10 @@ class _ResourcePageState extends State<LiveLearnArea> {
       );
 
       if (downloadSuccess && updateAssetsService.assetsIsUpToDate.value) {
-        widget.currentPage.pagePush(context.widget, targetPage);
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => targetPage),
+        );
       }
     }
 
@@ -48,12 +51,12 @@ class _ResourcePageState extends State<LiveLearnArea> {
       }
       if (!updateAssetsService.assetsIsUpToDate.value) {
         await _navigateToDownloadAndThen(
-          UsefulPhrases(currentPage: widget.currentPage, path: ['phrases'], audioPlayerService: audioPlayerService),
+          UsefulPhrases(path: ['phrases'], audioPlayerService: audioPlayerService),
         );
       } else {
-        widget.currentPage.pagePush(
-          context.widget,
-          UsefulPhrases(currentPage: widget.currentPage, path: ['phrases'], audioPlayerService: audioPlayerService),
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => UsefulPhrases(path: ['phrases'], audioPlayerService: audioPlayerService)),
         );
       }
     }
@@ -66,12 +69,12 @@ class _ResourcePageState extends State<LiveLearnArea> {
       if (!updateAssetsService.assetsIsUpToDate.value ||
           updateAssetsService.isCheckingMetadata) {
         await _navigateToDownloadAndThen(
-          UsefulPhrases(currentPage: widget.currentPage, path: ['sentences'], audioPlayerService: audioPlayerService),
+          UsefulPhrases(path: ['sentences'], audioPlayerService: audioPlayerService),
         );
       } else {
-        widget.currentPage.pagePush(
-          context.widget,
-          UsefulPhrases(currentPage: widget.currentPage, path: ['sentences'], audioPlayerService: audioPlayerService),
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => UsefulPhrases(path: ['sentences'], audioPlayerService: audioPlayerService)),
         );
       }
     }

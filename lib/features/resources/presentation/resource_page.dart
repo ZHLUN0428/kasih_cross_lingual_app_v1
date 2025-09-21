@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/live_learn_area.dart';
+import 'live_learn_area.dart';
 import 'resourcePage/recipePage/food_layer.dart';
 import 'resourcePage/socialResourcesPage/social_resources.dart';
 import 'resourcePage/decreePage/decree_page.dart';
@@ -10,8 +10,7 @@ import 'package:kasih_cross_lingual_app/resourcePage/chatbotPage/chatbot_page.da
 import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
 
 class ResourcePage extends StatefulWidget {
-  const ResourcePage({super.key, required this.currentPage});
-  final IndexControl currentPage;
+  const ResourcePage({super.key});
 
   @override
   State<ResourcePage> createState() => _ResourcePageState();
@@ -30,8 +29,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/learning.png",
         () {
-          Widget widgetHolder = LiveLearnArea(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, widgetHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const LiveLearnArea()),
+          );
         }
       ],
       [
@@ -39,8 +40,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/foodrecipe.png",
         () {
-          Widget widgetHolder = FoodLayerPage(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, widgetHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FoodLayerPage()),
+          );
         }
       ],
       [
@@ -48,8 +51,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/musicPlayer.png",
         () {
-          Widget itemHolder = MusicPlayerPage(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+          );
         }
       ],
       [
@@ -57,8 +62,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/social_resources.png",
         () {
-          Widget itemHolder = SocialResources(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const SocialResources()),
+          );
         }
       ],
       [
@@ -66,8 +73,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/law_icon.png",
         () {
-          Widget itemHolder = RelatedDecree(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, itemHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const RelatedDecree()),
+          );
         }
       ],
       // —— 下面是新增的 Travel 卡 —— 
@@ -76,8 +85,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/travel_icon.png",
         () {
-          Widget widgetHolder = TravelPage(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, widgetHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const TravelPage()),
+          );
         }
       ],
       // —— 下面是新增的 Chatbot 卡 —— 
@@ -86,8 +97,10 @@ class _ResourcePageState extends State<ResourcePage> {
         Colors.white,
         "assets/backgrounds/chatbot_icon.png",
         () {
-          Widget widgetHolder = ChatbotPage(currentPage: widget.currentPage);
-          widget.currentPage.pagePush(context.widget, widgetHolder);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ChatbotPage()),
+          );
         }
       ],
     ];
