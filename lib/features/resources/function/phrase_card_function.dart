@@ -1,0 +1,54 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as path;
+
+List<Map<String, String>> allPhraseCard = [];
+Future<List<Map<String, String>>> buildPhrasesCard() async {
+  Directory appDocDir = await getApplicationDocumentsDirectory();
+  String appDocPath = appDocDir.path;
+  String basePath = path.join(appDocPath, 'resource', 'phrases');
+  List<String> categories = [
+    'care',
+    'cloth',
+    'education',
+    'food',
+    'fun',
+    'live',
+    'other',
+    'transportation'
+  ];
+  allPhraseCard.clear();
+  for (String category in categories) {
+    Directory categoryDir = Directory(path.join(basePath, category));
+    if (await categoryDir.exists()) {
+      List<FileSystemEntity> jsonFiles = categoryDir.listSync().where((entity) {
+        return entity is File && entity.path.endsWith('.json');
+      }).toList();
+      for (var jsonFile in jsonFiles) {
+        File file = File(jsonFile.path);
+        String jsonString = await file.readAsString();
+        List<dynamic> phrases = json.decode(jsonString);
+        for (var phrase in phrases) {
+          allPhraseCard.add(Map<String, String>.from(phrase));
+        }
+      }
+    } else {
+      print('Category directory does not exist: $categoryDir');
+    }
+  }
+  print(allPhraseCard);
+  return allPhraseCard;
+}
+
+Future<List<Map<String, String>>> findPhrasesCard(String query) async {
+  return allPhraseCard.where((map) {
+    String lowerQuery = query.toLowerCase();
+
+    return (map["zh"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["id"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["en"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tai"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false);
+  }).toList();
+}
