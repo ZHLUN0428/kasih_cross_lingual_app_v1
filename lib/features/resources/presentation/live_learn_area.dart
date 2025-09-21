@@ -4,8 +4,7 @@ import 'package:kasih_cross_lingual_app/features/download/presentation/download_
 import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/update_assets_service.dart';
 import 'package:provider/provider.dart';
-import 'resourcePage/liveLearningPage/phrasesPage/useful_phrases.dart';
-import 'sentence_page.dart';
+import 'useful_phrases.dart';
 import 'resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
 import 'controls/control_page_and_auth.dart';
 
@@ -25,6 +24,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
     final double contextWidth = MediaQuery.of(context).size.width;
     // final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double listMargin = contextWidth * 0.04;
+    final audioPlayerService = AudioPlayerService();
     //buildListItem(String title, Color color, String imagePath,
     //Function()? onTap, double textScale)
     // 改成用這邊新增
@@ -48,12 +48,12 @@ class _ResourcePageState extends State<LiveLearnArea> {
       }
       if (!updateAssetsService.assetsIsUpToDate.value) {
         await _navigateToDownloadAndThen(
-          UsefulPhrases(currentPage: widget.currentPage),
+          UsefulPhrases(currentPage: widget.currentPage, path: ['phrases'], audioPlayerService: audioPlayerService),
         );
       } else {
         widget.currentPage.pagePush(
           context.widget,
-          UsefulPhrases(currentPage: widget.currentPage),
+          UsefulPhrases(currentPage: widget.currentPage, path: ['phrases'], audioPlayerService: audioPlayerService),
         );
       }
     }
@@ -66,12 +66,12 @@ class _ResourcePageState extends State<LiveLearnArea> {
       if (!updateAssetsService.assetsIsUpToDate.value ||
           updateAssetsService.isCheckingMetadata) {
         await _navigateToDownloadAndThen(
-          Sentences(currentPage: widget.currentPage),
+          UsefulPhrases(currentPage: widget.currentPage, path: ['sentences'], audioPlayerService: audioPlayerService),
         );
       } else {
         widget.currentPage.pagePush(
           context.widget,
-          Sentences(currentPage: widget.currentPage),
+          UsefulPhrases(currentPage: widget.currentPage, path: ['sentences'], audioPlayerService: audioPlayerService),
         );
       }
     }

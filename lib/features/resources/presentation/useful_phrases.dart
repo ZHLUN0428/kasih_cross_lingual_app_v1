@@ -3,15 +3,19 @@
 import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/function/play_language_voice.dart';
 
 import 'controls/control_page_and_auth.dart';
 
-import 'resourcePage/liveLearningPage/phrasesPage/layer2/phrase_layer2.dart';
+import 'data/cards_list_data.dart';
+import 'phrases.dart';
 
 class UsefulPhrases extends StatefulWidget {
-  const UsefulPhrases({super.key, required this.currentPage});
+  const UsefulPhrases({super.key, required this.currentPage, required this.path, required this.audioPlayerService});
 
   final IndexControl currentPage;
+  final List<String> path;
+  final AudioPlayerService audioPlayerService;
 
   @override
   State<UsefulPhrases> createState() => _UsefulPhrasesState();
@@ -28,106 +32,10 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
+
     // data list build in build widget, so it can update its translation after changing pages
 
-    List<List<dynamic>> data = [
-      [
-        "RES_PHRASE_CARE".tr(),
-        "assets/backgrounds/phrase_sentence_type/care.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'care',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_FOOD".tr(),
-        "assets/backgrounds/phrase_sentence_type/food.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'food',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_CLOTH".tr(),
-        "assets/backgrounds/phrase_sentence_type/cloth.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'cloth',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_LIVE".tr(),
-        "assets/backgrounds/phrase_sentence_type/live.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'live',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_TRANSPORTATION".tr(),
-        "assets/backgrounds/phrase_sentence_type/transportation.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'transportation',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_EDU".tr(),
-        "assets/backgrounds/phrase_sentence_type/education.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'education',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_FUN".tr(),
-        "assets/backgrounds/phrase_sentence_type/fun.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'fun',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-      [
-        "RES_PHRASE_OTHER".tr(),
-        "assets/backgrounds/phrase_sentence_type/other.png",
-        () {
-          Widget itemHolder = Phrase_layer2(
-            currentPage: widget.currentPage,
-            category: 'other',
-          );
-
-          widget.currentPage.pagePush(context.widget, itemHolder);
-        }
-      ],
-    ];
+    final data = getCardsListData(widget.path);
 
     // card build before return
 
@@ -136,7 +44,19 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         Column(
           children: [
             InkWell(
-              onTap: data[i][2],
+              onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: data[i].isMenu ?
+                      (context) => UsefulPhrases(
+                        path: [...widget.path, data[i].category],
+                        audioPlayerService: widget.audioPlayerService,
+                      )
+                      : (context) => Phrases(
+                        category: data[i].category,
+                        audioPlayerService: widget.audioPlayerService,
+                      )
+                  ),
+              ),
               child: Stack(
                 children: [
                   Container(
@@ -172,7 +92,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
                         child: Container(
                           decoration: BoxDecoration(
                             image: DecorationImage(
-                              image: AssetImage(data[i][1]), // Image
+                              image: AssetImage(data[i].background), // Image
 
                               fit: BoxFit.cover,
                             ),
@@ -188,7 +108,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
                     child: Center(
                       child: Text(
-                        data[i][0],
+                        data[i].title,
                         style: TextStyle(
                           fontSize: 24 / textScale,
                           color: Colors.white,

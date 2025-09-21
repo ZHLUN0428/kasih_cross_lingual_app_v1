@@ -3,11 +3,12 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 
-List<Map<String, String>> allPhraseCard = [];
-Future<List<Map<String, String>>> buildPhrasesCard() async {
+Map<String, List<Map<String, String>>> allCardsByType = {};
+// type: 'phrases', 'sentences'
+Future<List<Map<String, String>>> buildPhrasesCard(String type) async {
   Directory appDocDir = await getApplicationDocumentsDirectory();
   String appDocPath = appDocDir.path;
-  String basePath = path.join(appDocPath, 'resource', 'phrases');
+  String basePath = path.join(appDocPath, 'resource', type);
   List<String> categories = [
     'care',
     'cloth',
@@ -18,7 +19,9 @@ Future<List<Map<String, String>>> buildPhrasesCard() async {
     'other',
     'transportation'
   ];
-  allPhraseCard.clear();
+  allCardsByType.putIfAbsent(type, () => <Map<String, String>>[]);
+  final allCards = allCardsByType[type]!;
+  allCards.clear();
   for (String category in categories) {
     Directory categoryDir = Directory(path.join(basePath, category));
     if (await categoryDir.exists()) {
@@ -30,19 +33,19 @@ Future<List<Map<String, String>>> buildPhrasesCard() async {
         String jsonString = await file.readAsString();
         List<dynamic> phrases = json.decode(jsonString);
         for (var phrase in phrases) {
-          allPhraseCard.add(Map<String, String>.from(phrase));
+          allCards.add(Map<String, String>.from(phrase));
         }
       }
     } else {
       print('Category directory does not exist: $categoryDir');
     }
   }
-  print(allPhraseCard);
-  return allPhraseCard;
+  print(allCards);
+  return allCards;
 }
 
-Future<List<Map<String, String>>> findPhrasesCard(String query) async {
-  return allPhraseCard.where((map) {
+Future<List<Map<String, String>>> findPhrasesCard(String type, String query) async {
+  return allCardsByType[type]?.where((map) {
     String lowerQuery = query.toLowerCase();
 
     return (map["zh"]?.toLowerCase().contains(lowerQuery) ?? false) ||
@@ -50,5 +53,5 @@ Future<List<Map<String, String>>> findPhrasesCard(String query) async {
         (map["en"]?.toLowerCase().contains(lowerQuery) ?? false) ||
         (map["tai"]?.toLowerCase().contains(lowerQuery) ?? false) ||
         (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false);
-  }).toList();
+  }).toList() ?? [];
 }
