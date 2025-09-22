@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../models/in_card_state.dart';
 import 'widgets/card_layout.dart';
 import 'widgets/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';

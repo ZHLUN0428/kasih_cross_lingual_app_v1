@@ -8,6 +8,8 @@ import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../models/in_card_state.dart';
+
 class CardsLayout extends StatefulWidget {
   final List<Map<String, String>> cards;
   final int currentIndex;
