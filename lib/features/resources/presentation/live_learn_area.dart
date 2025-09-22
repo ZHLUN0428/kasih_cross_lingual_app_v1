@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/features/download/presentation/download_page.dart';
 // import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
-import 'package:kasih_cross_lingual_app/update_assets_service.dart';
+import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
 import 'package:provider/provider.dart';
 import '../function/play_language_voice.dart';
 import 'useful_phrases.dart';
