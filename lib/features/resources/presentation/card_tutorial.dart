@@ -70,7 +70,6 @@ class _TutorialPageState extends State<TutorialPage> {
 
     return ShowCaseWidget(
       onFinish: Navigator.of(context).pop,
-      builder: Builder(
         builder: (context) {
           // Start the showcase after the first frame is rendered
           WidgetsBinding.instance.addPostFrameCallback(
@@ -175,7 +174,6 @@ class _TutorialPageState extends State<TutorialPage> {
             ),
           );
         },
-      ),
     );
   }
 
