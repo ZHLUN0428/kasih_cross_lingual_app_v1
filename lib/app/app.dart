@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:provider/provider.dart';
 
+import '../core/update/update_assets_service.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/translate/presentation/translate_page.dart';
 import '../features/resources/presentation/resource_page.dart';
@@ -25,6 +27,25 @@ class _KasihAppState extends State<KasihApp> {
 
   // 選中時 icon 背景 → 淡灰色
   static final _selectedIconBg = Colors.grey[300];
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Call the async function to check and update assets
+    _checkAndUpdateAssets(context);
+  }
+
+  Future<void> _checkAndUpdateAssets(BuildContext context) async {
+    final updateAssetsService =
+      Provider.of<UpdateAssetsService>(context, listen: false);
+    try {
+      await updateAssetsService.compareMetadata();
+      await updateAssetsService.loadClientMetadataVersion();
+    } catch (e) {
+      print('An error occurred during asset check: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
