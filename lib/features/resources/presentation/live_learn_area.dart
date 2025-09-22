@@ -29,14 +29,14 @@ class _ResourcePageState extends State<LiveLearnArea> {
     //Function()? onTap, double textScale)
     // 改成用這邊新增
     Future<void> _navigateToDownloadAndThen(Widget Function(BuildContext context) targetPageBuilder) async {
-      bool downloadSuccess = await Navigator.push(
+      bool? downloadSuccess = await Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => DownloadPage(),
         ),
       );
 
-      if (downloadSuccess && updateAssetsService.assetsIsUpToDate.value) {
+      if (context.mounted && (downloadSuccess ?? false) && updateAssetsService.assetsIsUpToDate.value) {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => targetPageBuilder(context)),

@@ -75,9 +75,11 @@ class _DownloadPageState extends State<DownloadPage> {
       if (updateAssetsService.serverError) {
         Future.delayed(Duration.zero, () {
           // ServerTimeoutDialog.showTimeoutDialog(context, 'download');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Server Timeout while fetching download")),
-          );
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text("Server Timeout while fetching download")),
+            );
+          }
         });
       }
     }
