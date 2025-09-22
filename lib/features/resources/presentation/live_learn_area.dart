@@ -4,7 +4,7 @@ import 'package:kasih_cross_lingual_app/features/download/presentation/download_
 // import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
 import 'package:provider/provider.dart';
-import '../function/play_language_voice.dart';
+import 'widgets/play_language_voice.dart';
 import 'useful_phrases.dart';
 // import 'resourcePage/liveLearningPage/caringTipsPage/caring_tips.dart';
 // import 'controls/control_page_and_auth.dart';

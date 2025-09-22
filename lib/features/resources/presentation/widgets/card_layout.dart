@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:kasih_cross_lingual_app/features/resources/presentation/card_tutorial.dart';
-import 'package:kasih_cross_lingual_app/features/resources/function/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
 import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/taiyu_border.dart';
 import 'package:kasih_cross_lingual_app/main.dart';
 import 'package:provider/provider.dart';
