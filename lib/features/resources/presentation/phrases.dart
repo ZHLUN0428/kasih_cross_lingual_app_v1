@@ -151,24 +151,36 @@ class _PhrasesState extends State<Phrases> {
     }
 
     if (cards.isEmpty) {
-      return Container();
+      return Scaffold(
+          appBar: AppBar(
+            toolbarHeight: appbarHeight,
+            backgroundColor: Colors.red,
+          ),
+          body: Container(),
+      );
     }
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: CardsLayout(
-        cards: cards,
-        currentIndex: currentIndex,
-        onIndexChanged: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
-        swiperController: swiperController,
-        contextWidth: contextWidth,
-        imageHeight: imageHeight,
-        tileHeight: tileHeight,
-        audioPlayerService: widget.audioPlayerService,
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: appbarHeight,
+        backgroundColor: Colors.red,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: CardsLayout(
+          cards: cards,
+          currentIndex: currentIndex,
+          onIndexChanged: (index) {
+            setState(() {
+              currentIndex = index;
+            });
+          },
+          swiperController: swiperController,
+          contextWidth: contextWidth,
+          imageHeight: imageHeight,
+          tileHeight: tileHeight,
+          audioPlayerService: widget.audioPlayerService,
+        ),
       ),
     );
   }

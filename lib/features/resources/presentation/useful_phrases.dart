@@ -29,6 +29,8 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
 
     final double contextWidth = MediaQuery.of(context).size.width;
 
+    final double appbarHeight = contextHeight * 0.08;
+
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
 
@@ -122,13 +124,19 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
         ),
     ];
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: SingleChildScrollView(
-        child: Column(
-          children: body,
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: appbarHeight,
+        backgroundColor: Colors.red,
       ),
+      body: Container(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
+          child: Column(
+            children: body,
+          ),
+        ),
+      )
     );
   }
 }

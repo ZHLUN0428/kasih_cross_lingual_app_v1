@@ -22,6 +22,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
     final updateAssetsService = Provider.of<UpdateAssetsService>(context);
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
+    final double appbarHeight = contextHeight * 0.08;
     // final double textScale = MediaQuery.of(context).textScaler.scale(1);
     final double listMargin = contextWidth * 0.04;
     final audioPlayerService = AudioPlayerService();
@@ -97,9 +98,11 @@ class _ResourcePageState extends State<LiveLearnArea> {
         }
       ],
     ];
+    debugPrint("live_learn_area");
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 0,
+        toolbarHeight: appbarHeight,
+        backgroundColor: Colors.red,
       ),
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),
