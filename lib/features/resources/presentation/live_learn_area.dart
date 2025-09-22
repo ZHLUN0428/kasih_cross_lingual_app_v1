@@ -28,7 +28,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
     //buildListItem(String title, Color color, String imagePath,
     //Function()? onTap, double textScale)
     // 改成用這邊新增
-    Future<void> _navigateToDownloadAndThen(Widget targetPage) async {
+    Future<void> _navigateToDownloadAndThen(Widget Function(BuildContext context) targetPageBuilder) async {
       bool downloadSuccess = await Navigator.push(
         context,
         MaterialPageRoute(
@@ -39,48 +39,27 @@ class _ResourcePageState extends State<LiveLearnArea> {
       if (downloadSuccess && updateAssetsService.assetsIsUpToDate.value) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => targetPage),
+          MaterialPageRoute(builder: (context) => targetPageBuilder(context)),
         );
       }
     }
 
-    void _navigateToUsefulPhrases() async {
+    void _navigateToPhrases(String type) async {
       if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
         // ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Server Timeout while fetching asset")),
+          SnackBar(content: Text("Server Timeout while fetching $type asset")),
         );
         return;
       }
-      if (!updateAssetsService.assetsIsUpToDate.value) {
-        await _navigateToDownloadAndThen(
-          UsefulPhrases(path: ['phrases'], audioPlayerService: audioPlayerService),
-        );
-      } else {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => UsefulPhrases(path: ['phrases'], audioPlayerService: audioPlayerService)),
-        );
-      }
-    }
-
-    void _navigateToSentences() async {
-      if (!updateAssetsService.hasAssets && updateAssetsService.serverError) {
-        // ServerTimeoutDialog.showTimeoutDialog(context, 'asset');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Server Timeout while fetching asset")),
-        );
-        return;
-      }
+      Widget builder(context) => UsefulPhrases(path: [type], audioPlayerService: audioPlayerService);
       if (!updateAssetsService.assetsIsUpToDate.value ||
           updateAssetsService.isCheckingMetadata) {
-        await _navigateToDownloadAndThen(
-          UsefulPhrases(path: ['sentences'], audioPlayerService: audioPlayerService),
-        );
+        await _navigateToDownloadAndThen(builder);
       } else {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => UsefulPhrases(path: ['sentences'], audioPlayerService: audioPlayerService)),
+          MaterialPageRoute(builder: builder),
         );
       }
     }
@@ -106,7 +85,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
-          _navigateToUsefulPhrases();
+          _navigateToPhrases('phrases');
         }
       ],
       [
@@ -114,7 +93,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
         Colors.white,
         "assets/backgrounds/useful_phrases.png",
         () {
-          _navigateToSentences();
+          _navigateToPhrases('sentences');
         }
       ],
     ];
