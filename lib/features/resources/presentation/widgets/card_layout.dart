@@ -5,10 +5,7 @@ import 'package:kasih_cross_lingual_app/features/resources/presentation/card_tut
 import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
 import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/taiyu_border.dart';
 import 'package:kasih_cross_lingual_app/main.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../models/in_card_state.dart';
 
 class CardsLayout extends StatefulWidget {
   final List<Map<String, String>> cards;
@@ -50,20 +47,10 @@ class _CardsLayoutState extends State<CardsLayout> {
     _initializePreferences();
     _pageController = PageController(initialPage: infinitePagesCount ~/ 2);
     _loadLanguageOrder();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<inCardState>(context, listen: false).setInCardsLayout(true);
-    });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    Provider.of<inCardState>(context).setInCardsLayout(true);
   }
 
   @override
   void dispose() {
-    Provider.of<inCardState>(context, listen: false).setInCardsLayout(false);
     _pageController.dispose();
     super.dispose();
   }
