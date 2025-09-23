@@ -53,6 +53,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
                         audioPlayerService: widget.audioPlayerService,
                       )
                       : (context) => Phrases(
+                        type: widget.path.isEmpty ? "" : widget.path[0],
                         category: data[i].category,
                         audioPlayerService: widget.audioPlayerService,
                       )

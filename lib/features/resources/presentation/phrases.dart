@@ -16,11 +16,13 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 class Phrases extends StatefulWidget {
   const Phrases({
     super.key,
+    required this.type,
     required this.category,
     required this.audioPlayerService,
     this.search = false,
     this.name = const [],
   });
+  final String type;
   final String category;
   final AudioPlayerService audioPlayerService;
   final bool search;
@@ -84,7 +86,7 @@ class _PhrasesState extends State<Phrases> {
   }
 
   Future<void> loadCards() async {
-    List<Map<String, String>> allCards = await buildPhrasesCard('phrases');
+    List<Map<String, String>> allCards = await buildPhrasesCard(widget.type);
     setState(() {
       cards = allCards
           .where((card) => card['category'] == widget.category)
