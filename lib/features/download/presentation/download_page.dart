@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 // import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
 import 'package:provider/provider.dart';
@@ -85,10 +86,7 @@ class _DownloadPageState extends State<DownloadPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: appbarHeight,
-        backgroundColor: Colors.red,
-      ),
+      appBar: buildAppBar(context),
       resizeToAvoidBottomInset: true,
       body: updateAssetsService.isCheckingMetadata
           ? const Center(

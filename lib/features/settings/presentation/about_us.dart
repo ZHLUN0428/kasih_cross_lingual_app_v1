@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -148,27 +149,7 @@ class _AboutUsState extends State<AboutUs> {
     double contextWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.red,
-        elevation: 0,
-        title: Column(
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 26),
-              child: Image.asset(
-                "assets/backgrounds/KasihLogo.png",
-                fit: BoxFit.contain,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "ACC_ABOUT_US".tr(), // 副標題：語言
-              style: const TextStyle(fontSize: 14, color: Colors.white70),
-            ),
-          ],
-        ),
-      ),
+      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()), // 副標題：語言
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(12.0),
         child: Column(

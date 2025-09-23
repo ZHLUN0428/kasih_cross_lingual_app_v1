@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_flags/circle_flags.dart';
 import 'package:flutter/scheduler.dart'; // 為了等待 frame
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 
 class SetLanguagePage extends StatefulWidget {
   const SetLanguagePage({super.key});
@@ -66,27 +67,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.red,
-        elevation: 0,
-        title: Column(
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 26),
-              child: Image.asset(
-                "assets/backgrounds/KasihLogo.png",
-                fit: BoxFit.contain,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "ACC_HOME_LANG_BTN".tr(), // 副標題：語言
-              style: const TextStyle(fontSize: 14, color: Colors.white70),
-            ),
-          ],
-        ),
-      ),
+      appBar: buildAppBar(context, subtitle: "ACC_HOME_LANG_BTN".tr()), // 副標題：語言
       body: Stack(
         children: [
           // ✅ 你的原本樣式：完全不動

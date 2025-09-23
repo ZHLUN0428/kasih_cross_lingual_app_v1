@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/taiyu_border.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -71,113 +72,67 @@ class _TutorialPageState extends State<TutorialPage> {
 
     return ShowCaseWidget(
       onFinish: Navigator.of(context).pop,
-        builder: (context) {
-          // Start the showcase after the first frame is rendered
-          WidgetsBinding.instance.addPostFrameCallback(
+      builder: (context) {
+        // Start the showcase after the first frame is rendered
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) {
             if (!hasShowCaseStarted) {
               hasShowCaseStarted = true;
-              (_) => ShowCaseWidget.of(context).startShowCase([
+              ShowCaseWidget.of(context).startShowCase([
                 _swipeOverlayKey,
                 _speakerButtonKey,
                 _taiTileKey,
                 _languageTilesKey,
-              ]),
+              ]);
             }
-          );
+          }
+        );
 
-          return Scaffold(
-            appBar: AppBar(
-              automaticallyImplyLeading: false,
-              backgroundColor: Colors.red,
-              flexibleSpace: Container(
-                margin: EdgeInsets.only(top: contextHeight * 0.02),
-                child: Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.end, // Align buttons to the right
-                  children: [
-                    Expanded(
-                      child: Container(
-                        alignment: Alignment.centerLeft,
-                        margin: const EdgeInsets.only(left: 10),
-                        child: IconButton(
-                          icon: const Icon(
-                            Icons.arrow_back_sharp,
-                            color: Colors.white,
-                          ),
-                          onPressed: () {
-                            Navigator.of(context).pop();
+        return Scaffold(
+          appBar: buildAppBar(context),
+          body: Showcase(
+            key: _swipeOverlayKey,
+            description: _tutorialDescriptions['swipeForNext'],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  GestureDetector(
+                    onHorizontalDragEnd: (_) {},
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10.0),
+                      child: SizedBox(
+                        width: contextWidth * 0.85,
+                        height: contextHeight * 0.3, // Adjust as needed
+                        child: Image.asset(
+                          _tutorialCards[0]['urlImage']!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Center(
+                                child: Text("Image not available"));
                           },
                         ),
                       ),
                     ),
-                    Container(
-                      alignment: Alignment.center,
-                      child: const Image(
-                        image:
-                            AssetImage("assets/backgrounds/Home_KasihLogo.png"),
-                        height: 40, // Adjust the height as needed
-                      ),
+                  ),
+                  SizedBox(height: contextHeight * 0.02),
+                  _buildReorderableLanguageTiles(context, 0),
+                  SizedBox(
+                    height: contextHeight * 0.02,
+                  ),
+                  SizedBox(height: contextHeight * 0.02),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [],
                     ),
-                    Expanded(
-                      child: Container(
-                        alignment: Alignment.centerRight,
-                        margin: EdgeInsets.only(right: contextHeight * 0.02),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment
-                              .end, // Align buttons to the right
-                          children: [
-                            // Information Button
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            body: Showcase(
-              key: _swipeOverlayKey,
-              description: _tutorialDescriptions['swipeForNext'],
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    GestureDetector(
-                      onHorizontalDragEnd: (_) {},
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10.0),
-                        child: SizedBox(
-                          width: contextWidth * 0.85,
-                          height: contextHeight * 0.3, // Adjust as needed
-                          child: Image.asset(
-                            _tutorialCards[0]['urlImage']!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return const Center(
-                                  child: Text("Image not available"));
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: contextHeight * 0.02),
-                    _buildReorderableLanguageTiles(context, 0),
-                    SizedBox(
-                      height: contextHeight * 0.02,
-                    ),
-                    SizedBox(height: contextHeight * 0.02),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+          ),
+        );
+      },
     );
   }
 

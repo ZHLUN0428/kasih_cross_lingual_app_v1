@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
+
 // import 'controls/control_page_and_auth.dart';
 
 import 'widgets/play_language_voice.dart';
@@ -28,8 +30,6 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     final double contextHeight = MediaQuery.of(context).size.height;
 
     final double contextWidth = MediaQuery.of(context).size.width;
-
-    final double appbarHeight = contextHeight * 0.08;
 
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
 
@@ -126,10 +126,7 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: appbarHeight,
-        backgroundColor: Colors.red,
-      ),
+      appBar: buildAppBar(context),
       body: Container(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(

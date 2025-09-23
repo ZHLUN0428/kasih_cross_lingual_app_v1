@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'translate_page.dart';
 import 'widgets/translation_record_card.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -56,27 +57,7 @@ class _FavoritePageState extends State<FavoritePage> {
     final reversedRecords = _records.reversed.toList();
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.red,
-        elevation: 0,
-        title: Column(
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 26),
-              child: Image.asset(
-                "assets/backgrounds/KasihLogo.png",
-                fit: BoxFit.contain,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "TRANS_FAVORITE_APPBAR".tr(), // 副標題：語言
-              style: const TextStyle(fontSize: 14, color: Colors.white70),
-            ),
-          ],
-        ),
-      ),
+      appBar: buildAppBar(context, subtitle: "TRANS_FAVORITE_APPBAR".tr()), // 副標題：語言
       body: ListView.builder(
         itemCount: reversedRecords.length,
         itemBuilder: (_, i) {

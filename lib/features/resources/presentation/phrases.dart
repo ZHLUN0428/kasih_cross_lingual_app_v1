@@ -1,6 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
+import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
 import '../models/in_card_state.dart';
+import 'card_tutorial.dart';
 import 'widgets/card_layout.dart';
 import 'widgets/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
@@ -154,19 +157,50 @@ class _PhrasesState extends State<Phrases> {
 
     if (cards.isEmpty) {
       return Scaffold(
-          appBar: AppBar(
-            toolbarHeight: appbarHeight,
-            backgroundColor: Colors.red,
-          ),
+          appBar: buildAppBar(context),
           body: Container(),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: appbarHeight,
-        backgroundColor: Colors.red,
-      ),
+      appBar: buildAppBar(context, actions: [
+        Consumer<UpdateAssetsService>(builder: (context, assetService, child) {
+          if (assetService.assetsIsUpToDate.value) {
+            return Container(
+                margin: EdgeInsets.only(right: contextWidth * 0.03),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TutorialPage(),
+                    ),
+                  );
+                },
+                child: Container(
+                  height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[100],
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Text(
+                      "i",
+                      style: TextStyle(
+                        fontSize: MediaQuery.of(context).textScaler.scale(20),
+                        color: Colors.grey[700],
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+          return const SizedBox();
+        }),
+      ]),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: CardsLayout(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'package:provider/provider.dart';
 
 import '../core/update/update_assets_service.dart';
@@ -70,18 +71,7 @@ class _KasihAppState extends State<KasihApp> {
         ),
       ),
       home: Scaffold(
-        appBar: AppBar(
-          centerTitle: true,
-          backgroundColor:Colors.red,
-          elevation: 0,
-          title: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 24), // 限制 Logo 區塊高度
-            child: Image.asset(
-              "assets/backgrounds/KasihLogo.png",
-              fit: BoxFit.contain,
-            ),
-          ),
-        ),
+        appBar: buildAppBar(context),
         body: _pages[_currentIndex],
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: _currentIndex,

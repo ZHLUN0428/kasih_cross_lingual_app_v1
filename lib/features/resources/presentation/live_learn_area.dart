@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'package:kasih_cross_lingual_app/features/download/presentation/download_page.dart';
 // import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
@@ -100,10 +101,7 @@ class _ResourcePageState extends State<LiveLearnArea> {
     ];
     debugPrint("live_learn_area");
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: appbarHeight,
-        backgroundColor: Colors.red,
-      ),
+      appBar: buildAppBar(context),
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),
         child: ListView.separated(

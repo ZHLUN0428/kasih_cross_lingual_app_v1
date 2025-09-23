@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'translate_page.dart';
 import 'widgets/translation_record_card.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -48,7 +49,7 @@ class _HistoryPageState extends State<HistoryPage> {
   Widget build(BuildContext context) {
     if (_records.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text("TRANS_HISTORY_TXT".tr())),
+        appBar: buildAppBar(context, subtitle: "TRANS_HISTORY_TXT".tr()),
         body: Center(child: Text("NO_HISTORY".tr())),
       );
     }
@@ -56,28 +57,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final reversedRecords = _records.reversed.toList();
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.red,
-        elevation: 0,
-        title: Column(
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 26),
-              child: Image.asset(
-                "assets/backgrounds/KasihLogo.png",
-                fit: BoxFit.contain,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "TRANS_HISTORY_TXT".tr(), // 副標題：語言
-              style: const TextStyle(fontSize: 14, color: Colors.white70),
-            ),
-          ],
-        ),
-      ),
-      
+      appBar: buildAppBar(context, subtitle: "TRANS_HISTORY_TXT".tr()),
       body: ListView.builder(
         itemCount: reversedRecords.length,
         itemBuilder: (_, i) {
