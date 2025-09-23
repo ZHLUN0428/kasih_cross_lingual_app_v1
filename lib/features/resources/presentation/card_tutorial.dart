@@ -38,6 +38,7 @@ class _TutorialPageState extends State<TutorialPage> {
     'tileReorderable': 'RES_CARD_TUTORIAL_4'.tr()
   };
 
+  bool hasShowCaseStarted = false;
   bool isTaiExpanded = false;
 
   List<String> languageOrder = ['zh', 'id', 'en', 'tai'];
@@ -73,12 +74,15 @@ class _TutorialPageState extends State<TutorialPage> {
         builder: (context) {
           // Start the showcase after the first frame is rendered
           WidgetsBinding.instance.addPostFrameCallback(
-            (_) => ShowCaseWidget.of(context).startShowCase([
-              _swipeOverlayKey,
-              _speakerButtonKey,
-              _taiTileKey,
-              _languageTilesKey,
-            ]),
+            if (!hasShowCaseStarted) {
+              hasShowCaseStarted = true;
+              (_) => ShowCaseWidget.of(context).startShowCase([
+                _swipeOverlayKey,
+                _speakerButtonKey,
+                _taiTileKey,
+                _languageTilesKey,
+              ]),
+            }
           );
 
           return Scaffold(
