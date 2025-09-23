@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.kasih_cross_lingual_app"
-    compileSdk = 35   // ✅ Android 15 (API 35)
+    compileSdk = 36   // ✅ Android 15 (API 35) // 16 (API 36), for plugin compatibility
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
