@@ -11,7 +11,9 @@ class VideoOutput extends StatefulWidget {
 }
 
 class _VideoOutputState extends State<VideoOutput> {
-  late YoutubePlayerController _controller;
+  YoutubePlayerController? _controller;
+  String? videoId;
+  Key _playerKey = UniqueKey(); // 關鍵：強制重建整個 subtree
 
   @override
   void initState() {
@@ -20,12 +22,17 @@ class _VideoOutputState extends State<VideoOutput> {
   }
 
   void _initController(String url) {
-    String? videoId = YoutubePlayer.convertUrlToId(url);
-    if (videoId == null) {
+    videoId = YoutubePlayer.convertUrlToId(url);
+    if (videoId == null || videoId!.isEmpty) {
+      _controller = null;
       print("無法解析影片 ID: $url");
+      return;
     }
+    // if (videoId == null) {
+    //   print("無法解析影片 ID: $url");
+    // }
     _controller = YoutubePlayerController(
-      initialVideoId: videoId ?? "",
+      initialVideoId: videoId!,
       flags: const YoutubePlayerFlags(
         autoPlay: false,
         mute: false,
@@ -33,28 +40,64 @@ class _VideoOutputState extends State<VideoOutput> {
     );
   }
 
+  void _replaceController(String newVideoId) {
+    // 先停掉舊的，避免續播
+    try { _controller?.pause(); } catch (_) {}
+
+    final old = _controller;
+
+    final newController = YoutubePlayerController(
+      initialVideoId: newVideoId,
+      flags: const YoutubePlayerFlags(
+        autoPlay: false,
+        mute: false,
+      ),
+    );
+
+    setState(() {
+      videoId = newVideoId;
+      _playerKey = UniqueKey();   // 讓 PlatformView/iframe 真的重建
+      _controller = newController;
+    });
+
+    // 等畫面重建後再釋放舊 controller，避免競態
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      old?.dispose();
+    });
+  }
+
   @override
   void didUpdateWidget(covariant VideoOutput oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.url != widget.url) {
-      String? newVideoId = YoutubePlayer.convertUrlToId(widget.url);
-      if (newVideoId != null) {
-        _controller.load(newVideoId); // 直接切換影片
+      final newId = YoutubePlayer.convertUrlToId(widget.url);
+      if (newId != null && newId.isNotEmpty && newId != videoId) {
+        _replaceController(newId);   // ← 不用 cue/load，直接換 controller
       }
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return YoutubePlayer(
-      controller: _controller,
-      showVideoProgressIndicator: true,
+    if (_controller == null || videoId == null || videoId!.isEmpty) {
+      return const SizedBox(
+        height: 200,
+        child: Center(child: Text('無法載入影片')),
+      );
+    }
+    return KeyedSubtree(                  // 整棵 subtree 強制重建
+      key: _playerKey,
+      child: YoutubePlayer(
+        key: ValueKey(videoId),           // 內層再以 videoId 當 key
+        controller: _controller!,
+        showVideoProgressIndicator: true,
+      ),
     );
   }
 }

@@ -110,8 +110,8 @@ class _ResourcePageState extends State<ResourcePage> {
     );
   }
 
-  Widget buildListItem(
-      String title, Color color, String imagePath, Function()? onTap) {
+  Widget buildListItem(String title, Color color, String imagePath, Function()? onTap) 
+  {
     final double contextHeight = MediaQuery.of(context).size.height;
     double textScale = MediaQuery.of(context).textScaler.scale(1);
     return InkWell(
