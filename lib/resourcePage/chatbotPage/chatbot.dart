@@ -14,7 +14,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/http_stt.dart';
 import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/translate.dart';
 import 'audioController.dart';
-import 'package:animated_custom_dropdown/custom_dropdown.dart';
+//import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:kasih_cross_lingual_app/main.dart';   // For class TutorialState (use for showing Tutorial)
 import 'package:provider/provider.dart'; // For didChangeDependencies function
@@ -335,41 +335,54 @@ class _ChatbotPageState extends State<ChatbotPage> {
                   child: Showcase(
                     key: languageMenu,
                     description: 'RES_CHATBOT_TUTORIAL_SELECT_LANGUAGE'.tr(),
-                    child: CustomDropdown<String>(
-                      initialItem: languageListMap["zh"]!, // 初始顯示中文翻譯 //還有一點小bug
-                      //controller: _dropDownMenuController,
-                      items: languageListMap.values.toList(), // 顯示翻譯名稱
-                      onChanged: (String? selectedValue) {
-                        // if (!mounted || selectedValue == null) return;
-                        setState(() {
-                          // 立即同步下拉顯示文字，避免“第一次切換不更新”
-                          //_dropDownMenuController.value = selectedValue!;
-                          // 根據 value 找對應的 key
-                          language = languageListMap.entries
-                              .firstWhere((entry) => entry.value == selectedValue)  // 回傳一個MapEntry
-                              .key;
-                          print("Current key is $language");
-                          print("current page is ${widget.currentPage.getCurrentPage()}");
-                        });
-                      },
-                      decoration: CustomDropdownDecoration(
-                        closedFillColor: Colors.white,
-                        expandedFillColor: Colors.white,
-                        closedBorder: Border.all(color: Colors.red, width: 0.75),
-                        expandedBorder: Border.all(color: Colors.red, width: 1),
-                        expandedBorderRadius: BorderRadius.circular(10.0),
-                        listItemStyle: TextStyle(
-                          fontSize: _scaledFontSize(context, 14),
-                          color: Colors.black,
-                        ),
-                        headerStyle: TextStyle(
-                          fontSize: _scaledFontSize(context, 14),
-                          fontWeight: FontWeight.bold,
+                    child: Container(
+                      height: 50, // <-- 調這裡控制高度
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(color: Colors.red, width: 0.75),
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          isExpanded: true, // <-- 撐滿寬度，避免變窄
+                          value: languageListMap[language] ?? languageListMap["zh"], // <-- 綁定目前的key
+                          items: languageListMap.values.map((value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(
+                                value,
+                                style: TextStyle(
+                                  fontSize: _scaledFontSize(context, 14),
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis, // 文字過長時不會撐爆
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (String? selectedValue) {
+                            if (selectedValue == null) return;
+                            setState(() {
+                              // value -> key
+                              language = languageListMap.entries
+                                  .firstWhere((entry) => entry.value == selectedValue)
+                                  .key;
+                              // debug
+                              print("Current key is $language");
+                              print("current page is ${widget.currentPage.getCurrentPage()}");
+                            });
+                          },
+                          dropdownColor: Colors.white,
+                          iconSize: 22, // 可調整展開箭頭大小
+                          // 可加上對齊讓文字靠左
+                          alignment: Alignment.centerLeft,
                         ),
                       ),
                     ),
-                  )
+                  ),
                 ),
+
                 Expanded  (
                   flex: 6,
                   child: Padding(
