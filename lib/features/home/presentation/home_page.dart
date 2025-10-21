@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+import 'package:kasih_cross_lingual_app/features/resources/musicPlayerPage/music_player_redesign.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -158,6 +160,12 @@ class _HomePageState extends State<HomePage> {
                           "assets/backgrounds/Home_dailyCare.png",
                           "HOME_DAILY_CARE_TXT".tr(),
                           bottomItemMargin,
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+                            );
+                          }
                         ),
                       ),
                       SizedBox(width: bottomItemMargin),
@@ -168,6 +176,12 @@ class _HomePageState extends State<HomePage> {
                           "assets/backgrounds/musicPlayer.png",
                           "RES_MUSIC_PLAYER".tr(),
                           bottomItemMargin,
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+                            );
+                          }
                         ),
                       ),
                     ],
@@ -182,6 +196,12 @@ class _HomePageState extends State<HomePage> {
                           "assets/backgrounds/Home_woundCare.png",
                           "HOME_WOUND_CARE_TXT".tr(),
                           bottomItemMargin,
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+                            );
+                          }
                         ),
                       ),
                       SizedBox(width: bottomItemMargin),
@@ -192,6 +212,12 @@ class _HomePageState extends State<HomePage> {
                           "assets/backgrounds/Home_dementiaCare.png",
                           "HOME_DEMENTIA_CARE_TXT".tr(),
                           bottomItemMargin,
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const MusicPlayerPage()),
+                            );
+                          }
                         ),
                       ),
                     ],
@@ -206,7 +232,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildFeatureCard(
-      double width, double height, String imagePath, String title, double borderRadius) {
+      double width, double height, String imagePath, String title, double borderRadius, VoidCallback onPressed
+  ) {
     return SizedBox(
       width: width,
       height: height,
@@ -219,11 +246,7 @@ class _HomePageState extends State<HomePage> {
           ),
           splashFactory: InkSparkle.splashFactory,
         ),
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("$title - Under Construction")),
-          );
-        },
+        onPressed: onPressed,
         child: Stack(
           children: [
             Positioned(

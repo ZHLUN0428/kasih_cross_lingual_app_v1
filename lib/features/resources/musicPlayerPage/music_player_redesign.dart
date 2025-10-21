@@ -378,7 +378,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_MUSIC_PLAYER".tr()),
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,

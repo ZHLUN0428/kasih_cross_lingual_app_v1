@@ -199,7 +199,7 @@ class _SearchScreenState extends State<SearchScreen> {
     print("Search History: ${widget.searchHistory}");
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_MUSIC_PLAYER".tr()),
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         onTap: () {

@@ -164,7 +164,7 @@ class _TravelPageState extends State<TravelPage> {
   Widget build(BuildContext context) {
     final margin = MediaQuery.of(context).size.width * 0.05;
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_TRAVEL".tr()),
       body: Column(
         children: [
           // 原本 AppBar 的東西
@@ -209,9 +209,11 @@ class _TravelPageState extends State<TravelPage> {
               ),
             ],
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: margin, vertical: 16),
-            child: isJoinMode ? _buildJoinView() : _buildMyEventsView(),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: margin, vertical: 16),
+              child: isJoinMode ? _buildJoinView() : _buildMyEventsView(),
+            ),
           ),
         ],
       ),
@@ -228,8 +230,8 @@ class _TravelPageState extends State<TravelPage> {
                   }
                 }); 
               },
-              child: const Icon(Icons.add),
               tooltip: 'RES_SOCIAL_PAGE_CREATE_EVENT'.tr(),
+              child: const Icon(Icons.add),
             )
           : null,
     );

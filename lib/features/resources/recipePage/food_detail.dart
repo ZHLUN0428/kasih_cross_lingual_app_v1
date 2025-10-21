@@ -53,7 +53,7 @@ class _FoodDetailPageState extends State<FoodDetailPage> {
     sendAnalytic('台灣菜譜', 'food_name', widget.foodRecipes['zh_name']);
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "HOME_DISH_TXT".tr()),
       resizeToAvoidBottomInset: false,
       body: SingleChildScrollView(
         child: Padding(

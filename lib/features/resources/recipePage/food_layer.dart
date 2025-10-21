@@ -37,7 +37,7 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
     final double listMargin = contextWidth * 0.04;
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "HOME_DISH_TXT".tr()),
       resizeToAvoidBottomInset: false,
       body: FutureBuilder<List<Map<String, dynamic>>>(
         future: _cardItems,

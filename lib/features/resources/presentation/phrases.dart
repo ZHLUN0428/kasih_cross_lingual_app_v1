@@ -7,7 +7,7 @@ import 'card_tutorial.dart';
 import 'widgets/card_layout.dart';
 import 'widgets/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:kasih_cross_lingual_app/main.dart';
+//import 'package:kasih_cross_lingual_app/main.dart';
 // import 'package:kasih_cross_lingual_app/resourcePage/searchPage/card_result.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';

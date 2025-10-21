@@ -86,7 +86,7 @@ class _SocialResourcesState extends State<SocialResources> {
     ];
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_MAIN_SOCIAL".tr()),
       resizeToAvoidBottomInset: false,
       body: Container(
         margin: EdgeInsets.only(left: listMargin, right: listMargin),

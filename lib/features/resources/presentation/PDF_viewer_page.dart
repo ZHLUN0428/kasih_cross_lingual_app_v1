@@ -93,7 +93,7 @@ class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
     final textScale = MediaQuery.of(context).textScaler.scale(1);
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_DECREE_TXT".tr()),
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [

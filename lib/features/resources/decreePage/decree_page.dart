@@ -55,7 +55,7 @@ class _RelatedDecreeState extends State<RelatedDecree> {
       ["RES_DECREE_YUE_BTN".tr(), decreeYuePdf]
     ];
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+      appBar: buildAppBar(context, subtitle: "RES_DECREE_TXT".tr()),
       resizeToAvoidBottomInset: false,
       body: ListView.separated(
         itemCount: pdfItems.length,

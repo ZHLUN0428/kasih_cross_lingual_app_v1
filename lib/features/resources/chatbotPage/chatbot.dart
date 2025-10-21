@@ -354,7 +354,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
       builder: (context){
         showcaseContext = context;
         return Scaffold(
-          appBar: buildAppBar(context, subtitle: "ACC_ABOUT_US".tr()),
+          appBar: buildAppBar(context, subtitle: "RES_CHATBOT".tr()),
           resizeToAvoidBottomInset: false,
           body: Column(
             children: [
