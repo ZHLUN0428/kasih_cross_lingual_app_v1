@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'set_language_page.dart';
 import 'about_us.dart'; // ⚡ 記得路徑要跟你的專案一致
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final double contextHeight = MediaQuery.of(context).size.height;
     final double contextWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      
       body: ListView(
         padding: EdgeInsets.symmetric(
           horizontal: contextWidth * 0.06,
@@ -24,11 +29,14 @@ class SettingsPage extends StatelessWidget {
             context,
             "ACC_HOME_LANG_BTN".tr(), // 語言設定
             Icons.language_rounded,
-            () {
-              Navigator.push(
+            () async {
+              final changed = await Navigator.push<bool>(
                 context,
                 MaterialPageRoute(builder: (_) => const SetLanguagePage()),
               );
+              if (changed == true && mounted) {
+                setState(() {}); // ⬅️ 回來後強制重建，讓 .tr() 立即使用新語系
+              }
             },
           ),
           _buildBtn(
@@ -36,9 +44,12 @@ class SettingsPage extends StatelessWidget {
             "ACC_FAQ_BTN".tr(), // FAQ
             Icons.question_answer,
             () async {
-              launchUrl(Uri.parse(
-                "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link",
-              ));
+              await launchUrl(
+                Uri.parse(
+                  "https://docs.google.com/forms/d/e/1FAIpQLSciV9CkEKQFowXqZNfMOCdBSywBjl9K-i5bVJqU2hfEU2XG-A/viewform?usp=sf_link",
+                ),
+                mode: LaunchMode.externalApplication,
+              );
             },
           ),
           _buildBtn(
@@ -57,9 +68,12 @@ class SettingsPage extends StatelessWidget {
             "ACC_PRIVACY".tr(), // 隱私權
             Icons.security_rounded,
             () async {
-              launchUrl(Uri.parse(
-                "https://www.privacypolicies.com/live/12c2de05-b640-4029-8482-37eb71d36025",
-              ));
+              await launchUrl(
+                Uri.parse(
+                  "https://www.privacypolicies.com/live/12c2de05-b640-4029-8482-37eb71d36025",
+                ),
+                mode: LaunchMode.externalApplication,
+              );
             },
           ),
         ],

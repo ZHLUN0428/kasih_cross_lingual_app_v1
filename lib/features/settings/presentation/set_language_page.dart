@@ -40,7 +40,21 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
       _applying = false;
     });
 
-   
+    // 👉 如果你想在選完就立刻回上一頁並要求重載，也可以直接：
+    // if (Navigator.of(context).canPop()) {
+    //   Navigator.of(context).pop(true);
+    // }
+  }
+
+  void _reloadPreviousPage() {
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop<bool>(true); // 帶 true 回上一頁，提示要重建
+    } else {
+      // 沒有上一頁就提示一下
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('NO_PREVIOUS_PAGE'.tr(),)),
+      );
+    }
   }
 
   @override
@@ -67,10 +81,20 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
     ];
 
     return Scaffold(
-      appBar: buildAppBar(context, subtitle: "ACC_HOME_LANG_BTN".tr()), // 副標題：語言
+      appBar: buildAppBar(
+        context,
+        subtitle: "ACC_HOME_LANG_BTN".tr(), // 副標題：語言
+        actions: [
+          IconButton(
+            tooltip: 'RELOAD_PREV_PAGE'.tr(), // 例如：重新載入上一頁
+            icon: const Icon(Icons.refresh, color: Colors.white),
+            onPressed: _reloadPreviousPage,
+          ),
+        ],
+      ),
       body: Stack(
         children: [
-          // ✅ 你的原本樣式：完全不動
+          // ✅ 原本樣式
           ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             itemCount: languages.length,
@@ -119,7 +143,7 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
             },
           ),
 
-          // ✅ 切換中：全畫面半透明遮罩 + Loader（不改原樣式）
+          // ✅ 切換中遮罩
           if (_applying)
             Container(
               color: Colors.black.withOpacity(0.15),
@@ -129,6 +153,8 @@ class _SetLanguagePageState extends State<SetLanguagePage> {
             ),
         ],
       ),
+
+      
     );
   }
 }
