@@ -5,7 +5,7 @@ PreferredSizeWidget buildAppBar(BuildContext context, {
   List<Widget>? actions,
 }) {
   final double contextHeight = MediaQuery.of(context).size.height;
-  final double appbarHeight = contextHeight * 0.08;
+  final double appbarHeight = contextHeight * 0.06;
   var titleHeight = appbarHeight - (subtitle.isEmpty ? 0 : 4 + MediaQuery.of(context).textScaler.scale(14));
 
   return AppBar(

@@ -4,6 +4,7 @@ import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'package:kasih_cross_lingual_app/features/download/presentation/download_page.dart';
 // import 'package:kasih_cross_lingual_app/function/server_timeout_dialog.dart';
 import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/home_care_resources.dart';
 import 'package:provider/provider.dart';
 import 'widgets/play_language_voice.dart';
 import 'useful_phrases.dart';
@@ -72,14 +73,11 @@ class _ResourcePageState extends State<LiveLearnArea> {
         Colors.white,
         "assets/backgrounds/caring_tips.png",
         () {
-          // 點擊卡片時，導航到目標頁面
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("${"RES_MAIN_CARE".tr()} - Under Construction")),
+          // 直接跳轉到 HomeCareResources
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const HomeCareResources()),
           );
-          // Navigator.push(
-          //   context,
-          //   MaterialPageRoute(builder: (context) => const CaringTips()),
-          // );
         }
       ],
       [

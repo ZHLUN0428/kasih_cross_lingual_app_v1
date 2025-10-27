@@ -46,7 +46,8 @@ dependencies:
   flutter_spinkit: ^5.2.1
   vibration: ^3.0.0
   firebase_analytics: ^10.0.0
-
+  flutter_phoenix: ^1.1.1
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -63,6 +64,7 @@ flutter:
     - assets/translations/id.json
     # 首頁跑馬燈圖片
     - assets/1955/image.png
+    - assets/1955/poster.png
     - assets/backgrounds/
     - assets/backgrounds/Home_emerg_phoneList.png
     - assets/backgrounds/Home_dish.png
