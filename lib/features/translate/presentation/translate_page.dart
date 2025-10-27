@@ -568,28 +568,35 @@ class _TranslatePageState extends State<TranslatePage> {
   }
 
   Widget _micButton() {
-    return InkWell(
-      borderRadius: BorderRadius.circular(100),
-      onTap: _recording ? _stopRecord : _startRecord,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        height: 88,
-        width: 88,
-        decoration: BoxDecoration(
-          color: _recording ? Colors.red.shade700 : Colors.red,
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.red.withOpacity(0.3),
-              blurRadius: 10,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: const Icon(Icons.mic, color: Colors.white, size: 36),
+  return InkWell(
+    borderRadius: BorderRadius.circular(100),
+    onTap: _recording ? _stopRecord : _startRecord,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      height: 88,
+      width: 88,
+      decoration: BoxDecoration(
+        // 背景顏色：錄音時白，非錄音時紅
+        color: _recording ? Colors.white : Colors.red,
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.red.withOpacity(0.3),
+            blurRadius: 10,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
-    );
-  }
+      // Icon 顏色相反：錄音時紅，非錄音時白
+      child: Icon(
+        Icons.mic,
+        color: _recording ? Colors.red : Colors.white,
+        size: 36,
+      ),
+    ),
+  );
+}
+
 
   String _codeToLabel(String code) {
     return _langs.entries.firstWhere((e) => e.value == code).key.tr();
