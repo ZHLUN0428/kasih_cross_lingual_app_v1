@@ -583,7 +583,7 @@ class _TranslatePageState extends State<TranslatePage> {
         height: 88,
         width: 88,
         decoration: BoxDecoration(
-          color: _recording ? Colors.red.shade700 : Colors.red,
+          color: _recording ? Colors.white : Colors.red,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -593,7 +593,11 @@ class _TranslatePageState extends State<TranslatePage> {
             ),
           ],
         ),
-        child: const Icon(Icons.mic, color: Colors.white, size: 36),
+        child: Icon(
+        Icons.mic,
+        color: _recording ? Colors.red : Colors.white,
+        size: 36,
+        ),
       ),
     );
   }
