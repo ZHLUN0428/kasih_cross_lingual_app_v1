@@ -301,6 +301,7 @@ class _TranslatePageState extends State<TranslatePage> {
     const cardRadius = 16.0;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true, // <— Added
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Stack(
@@ -308,31 +309,37 @@ class _TranslatePageState extends State<TranslatePage> {
             Column(
               children: [
                 // 輸入區
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: _bigTextCard(
-                    controller: _srcCtrl,
-                    hint: "TRANS_TXTINPUT".tr(),
-                    title: _codeToLabel(_srcLang),
-                    onClear: _clearAll,
-                    height: h * 0.26,
-                    radius: cardRadius,
-                    isOutput: false,
+                Flexible(
+                  flex: 3,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    child: _bigTextCard(
+                      controller: _srcCtrl,
+                      hint: "TRANS_TXTINPUT".tr(),
+                      title: _codeToLabel(_srcLang),
+                      onClear: _clearAll,
+                      //height: h * 0.26,
+                      //radius: cardRadius,
+                      isOutput: false,
+                    ),
                   ),
                 ),
 
                 // 輸出區 (右下角小工具列)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  child: _bigTextCard(
-                    controller: _dstCtrl,
-                    hint: "TRANS_RESULT_OUTPUT_DEFAULT_TXT".tr(),
-                    title: _codeToLabel(_dstLang),
-                    onClear: _clearAll,
-                    height: h * 0.26,
-                    radius: cardRadius,
-                    readOnly: true,
-                    isOutput: true,
+                Flexible(
+                  flex: 3,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    child: _bigTextCard(
+                      controller: _dstCtrl,
+                      hint: "TRANS_RESULT_OUTPUT_DEFAULT_TXT".tr(),
+                      title: _codeToLabel(_dstLang),
+                      onClear: _clearAll,
+                      //height: h * 0.26,
+                      //radius: cardRadius,
+                      readOnly: true,
+                      isOutput: true,
+                    ),
                   ),
                 ),
 
@@ -362,7 +369,7 @@ class _TranslatePageState extends State<TranslatePage> {
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
 
                 // 底部按鈕（跳轉）
                 Padding(
@@ -414,16 +421,16 @@ class _TranslatePageState extends State<TranslatePage> {
     required String hint,
     required String title,
     required VoidCallback onClear,
-    required double height,
-    required double radius,
+    // required double height,
+    // required double radius,
     bool readOnly = false,
     bool isOutput = false,
   }) {
     return Container(
-      height: height,
+      //height: height,
       decoration: BoxDecoration(
         color: const Color(0xFFF0F0F0),
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(16),
       ),
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -568,35 +575,28 @@ class _TranslatePageState extends State<TranslatePage> {
   }
 
   Widget _micButton() {
-  return InkWell(
-    borderRadius: BorderRadius.circular(100),
-    onTap: _recording ? _stopRecord : _startRecord,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
-      height: 88,
-      width: 88,
-      decoration: BoxDecoration(
-        // 背景顏色：錄音時白，非錄音時紅
-        color: _recording ? Colors.white : Colors.red,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.red.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 6),
-          ),
-        ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(100),
+      onTap: _recording ? _stopRecord : _startRecord,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        height: 88,
+        width: 88,
+        decoration: BoxDecoration(
+          color: _recording ? Colors.red.shade700 : Colors.red,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.red.withOpacity(0.3),
+              blurRadius: 10,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: const Icon(Icons.mic, color: Colors.white, size: 36),
       ),
-      // Icon 顏色相反：錄音時紅，非錄音時白
-      child: Icon(
-        Icons.mic,
-        color: _recording ? Colors.red : Colors.white,
-        size: 36,
-      ),
-    ),
-  );
-}
-
+    );
+  }
 
   String _codeToLabel(String code) {
     return _langs.entries.firstWhere((e) => e.value == code).key.tr();
