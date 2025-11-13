@@ -1,13 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:kasih_cross_lingual_app/download_page.dart';
-import 'package:kasih_cross_lingual_app/functions/card_layout.dart';
-import 'package:kasih_cross_lingual_app/functions/card_tutorial.dart';
-import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:kasih_cross_lingual_app/features/download/presentation/download_page.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/card_layout.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/card_tutorial.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
-import 'package:kasih_cross_lingual_app/update_assets_service.dart';
+import 'package:kasih_cross_lingual_app/features/resources/models/card_function.dart';
+import 'package:kasih_cross_lingual_app/core/update/update_assets_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 import 'package:provider/provider.dart';
@@ -56,15 +55,10 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
         });
       } else {
         // Await the result of buildPhrasesCard or buildSentencesCard
-        if (widget.isPhrases) {
-          cards = (await buildPhrasesCard())
-              .where((card) => widget.name.contains(card['zh']))
-              .toList();
-        } else {
-          cards = (await buildSentencesCard())
-              .where((card) => widget.name.contains(card['zh']))
-              .toList();
-        }
+        var type = widget.isPhrases ? 'phrases' : 'sentences';
+        cards = (await buildPhrasesCard(type))
+            .where((card) => widget.name.contains(card['zh']))
+            .toList();
 
         // Process the card paths once the data is available
         _processCardPaths();

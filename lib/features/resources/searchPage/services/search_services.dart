@@ -6,8 +6,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:syncfusion_flutter_pdf/pdf.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
+import 'package:pdfx/pdfx.dart';
+import 'pdf_services.dart';
 
 class SearchService {
   static Future<void> searchInPdfs(
@@ -51,8 +51,8 @@ class SearchService {
     List<Map<String, dynamic>> pdfDataList = [];
     for (String pdfFile in pdfFiles) {
       final ByteData data = await rootBundle.load('assets/$pdfFile');
-      final List<int> bytes = data.buffer.asUint8List();
-      PdfDocument document = PdfDocument(inputBytes: bytes);
+      final bytes = data.buffer.asUint8List();
+      PdfDocument document = await PdfDocument.openData(bytes);
       pdfDataList.add({'name': pdfFile, 'bytes': bytes, 'document': document});
     }
 

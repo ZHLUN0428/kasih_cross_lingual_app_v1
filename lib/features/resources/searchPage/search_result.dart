@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
-import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
-import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
+import 'package:pdfx/pdfx.dart';
+// import 'package:kasih_cross_lingual_app/controls/control_page_and_auth.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
 import 'package:kasih_cross_lingual_app/main.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/phrases.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/sentences.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/phrases.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
+
+import 'package:kasih_cross_lingual_app/features/resources/presentation/send_analytics_function.dart';
 
 class SearchResults {
   static Widget buildResultList(
       BuildContext context,
       List<Map<String, dynamic>> items,
       Function(String, int, List<dynamic>) onTapSearchResult, // For PDFs
-      IndexControl currentPage,
       AudioPlayerService audioPlayerService,
       bool isListDisabled) {
     return ListView.builder(
@@ -30,20 +31,13 @@ class SearchResults {
                         int.tryParse(result['pageIndex'] ?? '0')!,
                         result['pages'],
                       );
-                    } else if (result['isPhrases'] == true) {
+                    } else {
+                      var type = (result['isPhrases'] == true) ? 'phrases' : 'sentences';
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => _buildPhrases(
-                              currentPage, audioPlayerService, result['item']),
-                        ),
-                      );
-                    } else {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => _buildSentences(
-                              currentPage, audioPlayerService, result['item']),
+                              type, audioPlayerService, result['item']),
                         ),
                       );
                     }
@@ -105,26 +99,11 @@ class SearchResults {
     );
   }
 
-  static Widget _buildPhrases(IndexControl currentPage,
+  static Widget _buildPhrases(String type,
       AudioPlayerService audioPlayerService, List<Map<String, String>> items) {
     List<String> names = items.map((item) => item['zh'] ?? '').toList();
     return Phrases(
-      currentPage: currentPage,
-      audioPlayerService: audioPlayerService,
-      category: '',
-      name: names,
-      search: true,
-    );
-  }
-
-  static Widget _buildSentences(
-    IndexControl currentPage,
-    AudioPlayerService audioPlayerService,
-    List<Map<String, String>> items,
-  ) {
-    List<String> names = items.map((item) => item['zh'] ?? '').toList();
-    return Sentences(
-      currentPage: currentPage,
+      type: type,
       audioPlayerService: audioPlayerService,
       category: '',
       name: names,
@@ -204,14 +183,12 @@ class PdfViewerPage extends StatefulWidget {
   final int? totalPage;
   final List<dynamic> pagesWithHighlight;
   final NavigationBar bottomAppBar;
-  final IndexControl appCurrentPage;
   const PdfViewerPage(
       {Key? key,
       this.path,
       this.totalPage,
       required this.pagesWithHighlight,
-      required this.bottomAppBar,
-      required this.appCurrentPage})
+      required this.bottomAppBar})
       : super(key: key);
 
   @override

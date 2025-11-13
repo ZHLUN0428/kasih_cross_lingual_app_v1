@@ -4,23 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
-import 'package:kasih_cross_lingual_app/functions/play_language_voice.dart';
-import 'package:kasih_cross_lingual_app/functions/recording_wave.dart';
-import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/phrasesPage/cards/card_function.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/liveLearningPage/sentencePage/cards/card_function.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/filter_modal.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/search_result.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/pdf_services.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/search_services.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/services/highlight_services.dart';
-import 'package:kasih_cross_lingual_app/resourcePage/searchPage/utils.dart';
-import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/http_stt.dart';
-import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/server.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/widgets/play_language_voice.dart';
+// import 'package:kasih_cross_lingual_app/functions/recording_wave.dart';
+// import 'package:kasih_cross_lingual_app/functions/server_timeout_dialog.dart';
+import 'package:kasih_cross_lingual_app/features/resources/models/card_function.dart';
+import 'filter_modal.dart';
+import 'search_result.dart';
+import 'services/pdf_services.dart';
+import 'services/search_services.dart';
+import 'services/highlight_services.dart';
+import 'utils.dart';
+// import 'package:kasih_cross_lingual_app/translationPage/mi2sApis/http_stt.dart';
+import 'package:kasih_cross_lingual_app/core/api/server.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
-import '../../controls/control_page_and_auth.dart';
-import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
+// import '../../controls/control_page_and_auth.dart';
+// import 'package:kasih_cross_lingual_app/controls/control_audio_transHistory.dart';
 import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:convert';
@@ -30,11 +29,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 class SearchPage extends StatefulWidget {
   const SearchPage({
     Key? key,
-    required this.currentPage,
     required this.bottomNavigationBar,
   }) : super(key: key);
 
-  final IndexControl currentPage;
   final NavigationBar bottomNavigationBar; // Accept the NavigationBar here
 
   @override
