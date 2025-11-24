@@ -349,5 +349,6 @@
   "NO_RECOMMENDATIONS": "没有可用的推荐。",
   "RECOMMENDED_SONGS": "推荐歌曲",
   "SEARCH_HISTORY": "搜索历史",
-  "NO_SEARCH_HISTORY": "没有可用的搜索历史。"
+  "NO_SEARCH_HISTORY": "没有可用的搜索历史。",
+  "RES_LIVE_LEARNING_AREA_NO_QUERY_INSERT": "请输入要搜索的文字。"
 }

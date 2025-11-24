@@ -348,5 +348,6 @@
   "NO_RECOMMENDATIONS": "Tidak ada rekomendasi yang tersedia.",
   "RECOMMENDED_SONGS": "Lagu yang Direkomendasikan",
   "SEARCH_HISTORY": "Riwayat Pencarian",
-  "NO_SEARCH_HISTORY": "Tidak ada riwayat pencarian tersedia."
+  "NO_SEARCH_HISTORY": "Tidak ada riwayat pencarian tersedia.",
+  "RES_LIVE_LEARNING_AREA_NO_QUERY_INSERT": "Silakan masukkan teks untuk mencari."
 }

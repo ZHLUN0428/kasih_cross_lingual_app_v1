@@ -70,22 +70,28 @@ class _ChatbotPageState extends State<ChatbotPage> {
   final AudioController audioController = AudioController();
   final audioPlayer = AudioPlayer();
   final api = ApiGatewayService();
+  late FocusNode searchFocusNode; // Add focus node for the search bar
 
   @override
   void initState() {
     super.initState();
+    searchFocusNode = FocusNode(); // Initialize the focus node
     // audioController = AudioPlayRecordController(refresh);
     if (Platform.isIOS) { //IOS
       encoder = AudioEncoder.pcm16bits;   // are you sure you want raw PCM
     } else {  // Android
       encoder = AudioEncoder.wav;
     }
-
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Unfocus search bar when returning to SearchScreen
+      searchFocusNode.unfocus();
+    });
     //_dropDownMenuController = SingleSelectController<String>(languageListMap[language]!);
   }
 
   @override
   void dispose() {
+    searchFocusNode.dispose(); // Dispose of the focus node
     _textEditingController.dispose();
     //_dropDownMenuController.dispose();
     audioPlayer.dispose();
@@ -356,199 +362,205 @@ class _ChatbotPageState extends State<ChatbotPage> {
         return Scaffold(
           appBar: buildAppBar(context, subtitle: "RES_CHATBOT".tr()),
           resizeToAvoidBottomInset: false,
-          body: Column(
-            children: [
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                child: Container(
-                  height: 50, // <-- 調這裡控制高度
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Colors.red, width: 0.75),
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true, // <-- 撐滿寬度，避免變窄
-                      value: languageListMap[language] ?? languageListMap["zh"], // <-- 綁定目前的key
-                      items: languageListMap.values.map((value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: TextStyle(
-                              fontSize: _scaledFontSize(context, 14),
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            overflow: TextOverflow.ellipsis, // 文字過長時不會撐爆
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (String? selectedValue) {
-                        if (selectedValue == null) return;
-                        setState(() {
-                          // value -> key
-                          language = languageListMap.entries
-                              .firstWhere((entry) => entry.value == selectedValue)
-                              .key;
-                          // debug
-                          print("Current key is $language");
-                          //print("current page is ${widget.currentPage.getCurrentPage()}");
-                        });
-                      },
-                      dropdownColor: Colors.white,
-                      iconSize: 22, // 可調整展開箭頭大小
-                      // 可加上對齊讓文字靠左
-                      alignment: Alignment.centerLeft,
-                    ),
-                  ),
-                ),
-              ),
-
-              Expanded  (
-                //flex: 6,
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          body: GestureDetector(
+            onTap: () {
+              searchFocusNode.unfocus(); // Dismiss the keyboard when tapping outside
+            },
+            child: Column(
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                   child: Container(
-                    width: double.infinity,
+                    height: 50, // <-- 調這裡控制高度
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
-                      // border: Border.all(color: Colors.yellow, width: 3.0),
-                      borderRadius: BorderRadius.circular(15.0),
-                      color: Colors.grey[300],
+                      color: Colors.white,
+                      border: Border.all(color: Colors.red, width: 0.75),
+                      borderRadius: BorderRadius.circular(10.0),
                     ),
-                    child: Stack(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            children: [
-                              Align(
-                                alignment: Alignment.topLeft,
-                                child: answer.answerType == "video"
-                                  ? VideoOutput(url: answer.answerVideoUrl) // 影片播放
-                                  : Text(   // 文字輸出
-                                      answer.answerData.isNotEmpty ? answer.answerData : 'RES_CHATBOT_NO_QUESTION'.tr(),
-                                      style: const TextStyle(fontSize: 16),
-                                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true, // <-- 撐滿寬度，避免變窄
+                        value: languageListMap[language] ?? languageListMap["zh"], // <-- 綁定目前的key
+                        items: languageListMap.values.map((value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(
+                              value,
+                              style: TextStyle(
+                                fontSize: _scaledFontSize(context, 14),
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
                               ),
-                              const SizedBox(height: 12.0),
-                              Align(
-                                alignment: Alignment.topLeft,
-                                child: answer.answerType == "video"
-                                  ? Text(   // 文字輸出
-                                      // answer.answerData.isNotEmpty ? answer.answerData : 'RES_CHATBOT_NO_QUESTION'.tr(),
-                                      answer.answerData,
-                                      style: const TextStyle(fontSize: 16),
-                                    )
-                                  : const SizedBox.shrink(), // 什麼都不顯示 (縮小)(零大小的 widget)
-                              ),
-                            ],
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 8.0,
-                          right: 8.0,
-                          child: IconButton(
-                            icon: const Icon(Icons.volume_up),
-                            onPressed: () =>ttsPressedFunction(language),
-                          ),
-                        ),
-                      ],
+                              overflow: TextOverflow.ellipsis, // 文字過長時不會撐爆
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? selectedValue) {
+                          if (selectedValue == null) return;
+                          setState(() {
+                            // value -> key
+                            language = languageListMap.entries
+                                .firstWhere((entry) => entry.value == selectedValue)
+                                .key;
+                            // debug
+                            print("Current key is $language");
+                            //print("current page is ${widget.currentPage.getCurrentPage()}");
+                          });
+                        },
+                        dropdownColor: Colors.white,
+                        iconSize: 22, // 可調整展開箭頭大小
+                        // 可加上對齊讓文字靠左
+                        alignment: Alignment.centerLeft,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15.0),
-                    border: Border.all(
-                      color: Colors.grey,
-                      width: 2.0,
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: TextField(
-                      controller: _textEditingController,
-                      decoration: InputDecoration(
-                        hintText: 'RES_CHATBOT_INSERT'.tr(),
-                        border: InputBorder.none,
-                      ),
-                      onChanged: (text) {
-                        setState(() {
-                          inputText = text;
-                        });
-                      },
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              Padding(
-                padding: const EdgeInsets.only(right: 16.0, bottom: 16.0),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // 麥克風按鈕在正中間
-                    AvatarGlow(
-                      endRadius: 40.0,
-                      glowColor: Colors.red,
-                      animate: isMicPressed,
-                      duration: const Duration(milliseconds: 1000),
-                      repeat: true,
-                      repeatPauseDuration: const Duration(milliseconds: 100),
-                      showTwoGlows: true,
-                      child: ElevatedButton(
-                        onPressed: () => _toggleMic(language),    // 換成language了
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: isMicPressed ? Colors.white : Colors.red,
-                          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
-                          shape: const CircleBorder(),
-                        ),
-                        child: Icon(
-                          Icons.mic_rounded,
-                          color: isMicPressed ? Colors.red : Colors.white,
-                          size: 50.0,
-                        ),
-                      ),
-                    ),
 
-                    // 發送按鈕在右側，也有 AvatarGlow 效果
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: AvatarGlow(
-                        endRadius: 35.0,
-                        glowColor: Colors.blue,
-                        animate: true, // 可根據輸入狀態控制
+                Expanded  (
+                  //flex: 6,
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    child: Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        // border: Border.all(color: Colors.yellow, width: 3.0),
+                        borderRadius: BorderRadius.circular(15.0),
+                        color: Colors.grey[300],
+                      ),
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Column(
+                              children: [
+                                Align(
+                                  alignment: Alignment.topLeft,
+                                  child: answer.answerType == "video"
+                                    ? VideoOutput(url: answer.answerVideoUrl) // 影片播放
+                                    : Text(   // 文字輸出
+                                        answer.answerData.isNotEmpty ? answer.answerData : 'RES_CHATBOT_NO_QUESTION'.tr(),
+                                        style: const TextStyle(fontSize: 16),
+                                      ),
+                                ),
+                                const SizedBox(height: 12.0),
+                                Align(
+                                  alignment: Alignment.topLeft,
+                                  child: answer.answerType == "video"
+                                    ? Text(   // 文字輸出
+                                        // answer.answerData.isNotEmpty ? answer.answerData : 'RES_CHATBOT_NO_QUESTION'.tr(),
+                                        answer.answerData,
+                                        style: const TextStyle(fontSize: 16),
+                                      )
+                                    : const SizedBox.shrink(), // 什麼都不顯示 (縮小)(零大小的 widget)
+                                ),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 8.0,
+                            right: 8.0,
+                            child: IconButton(
+                              icon: const Icon(Icons.volume_up),
+                              onPressed: () =>ttsPressedFunction(language),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8.0),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15.0),
+                      border: Border.all(
+                        color: Colors.grey,
+                        width: 2.0,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: TextField(
+                        controller: _textEditingController,
+                        focusNode: searchFocusNode,
+                        decoration: InputDecoration(
+                          hintText: 'RES_CHATBOT_INSERT'.tr(),
+                          border: InputBorder.none,
+                        ),
+                        onChanged: (text) {
+                          setState(() {
+                            inputText = text;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8.0),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16.0, bottom: 16.0),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // 麥克風按鈕在正中間
+                      AvatarGlow(
+                        endRadius: 40.0,
+                        glowColor: Colors.red,
+                        animate: isMicPressed,
                         duration: const Duration(milliseconds: 1000),
                         repeat: true,
                         repeatPauseDuration: const Duration(milliseconds: 100),
                         showTwoGlows: true,
                         child: ElevatedButton(
-                          onPressed: () => getAnswerPressedFunction(language),
+                          onPressed: () => _toggleMic(language),    // 換成language了
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            padding: const EdgeInsets.all(12.0),
+                            backgroundColor: isMicPressed ? Colors.white : Colors.red,
+                            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
                             shape: const CircleBorder(),
                           ),
-                          child: const Icon(
-                            Icons.send_rounded,
-                            color: Colors.white,
-                            size: 45.0,
+                          child: Icon(
+                            Icons.mic_rounded,
+                            color: isMicPressed ? Colors.red : Colors.white,
+                            size: 50.0,
                           ),
                         ),
                       ),
-                    )
-                  ],
+
+                      // 發送按鈕在右側，也有 AvatarGlow 效果
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: AvatarGlow(
+                          endRadius: 35.0,
+                          glowColor: Colors.blue,
+                          animate: true, // 可根據輸入狀態控制
+                          duration: const Duration(milliseconds: 1000),
+                          repeat: true,
+                          repeatPauseDuration: const Duration(milliseconds: 100),
+                          showTwoGlows: true,
+                          child: ElevatedButton(
+                            onPressed: () => getAnswerPressedFunction(language),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blue,
+                              padding: const EdgeInsets.all(12.0),
+                              shape: const CircleBorder(),
+                            ),
+                            child: const Icon(
+                              Icons.send_rounded,
+                              color: Colors.white,
+                              size: 45.0,
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       }

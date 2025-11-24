@@ -11,8 +11,9 @@ import 'package:kasih_cross_lingual_app/app/appBar.dart';  // For Kasih App Bar
 
 class SearchScreen extends StatefulWidget {
   final List<String> searchHistory;
+  final int selectedLanguageIndex;
 
-  const SearchScreen({Key? key, required this.searchHistory}) : super(key: key);
+  const SearchScreen({Key? key, required this.searchHistory, required this.selectedLanguageIndex}) : super(key: key);
 
   @override
   _SearchScreenState createState() => _SearchScreenState();
@@ -28,7 +29,7 @@ class _SearchScreenState extends State<SearchScreen> {
   AudioEncoder encoder = AudioEncoder.wav;
   final AudioRecorder record = AudioRecorder();
   int recordNumber = 0;
-  int selectedLanguageIndex = 0;
+  //int selectedLanguageIndex = 0;
   TextEditingController searchController = TextEditingController();
   bool isResultListDisabled = false;
   bool showResults = false;
@@ -88,11 +89,7 @@ class _SearchScreenState extends State<SearchScreen> {
             sampleRate: 16000,
             numChannels: 1,
           ),
-          //numChannels: 1,
           path: audioController.getCurrentAudioPath(),
-          // encoder: encoder,
-          // bitRate: 128000,
-          // samplingRate: 16000,
         );
         } catch (e) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -129,9 +126,10 @@ class _SearchScreenState extends State<SearchScreen> {
       // audioController.setToLanguage(languageIndex[selectedLanguageIndex]);
 
       // Call speech2text and handle its output
+      print(languageIndex[widget.selectedLanguageIndex]);
       String value = await api.speechToText(
         wavBytes: fileBytes,
-        originLang: languageIndex[selectedLanguageIndex],
+        originLang: languageIndex[widget.selectedLanguageIndex],
       );
 
       debugPrint('Speech2Text Result: $value');

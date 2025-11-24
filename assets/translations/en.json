@@ -348,5 +348,6 @@
   "RECOMMENDED_SONGS": "Recommended Songs",
   "NO_RECOMMENDATIONS": "No recommendations available.",
   "SEARCH_HISTORY": "Search History",
-  "NO_SEARCH_HISTORY": "No search history available."
+  "NO_SEARCH_HISTORY": "No search history available.",
+  "RES_LIVE_LEARNING_AREA_NO_QUERY_INSERT": "Please enter text to search."
 }

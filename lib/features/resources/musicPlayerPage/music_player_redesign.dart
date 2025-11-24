@@ -480,7 +480,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
                               final result = await Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => SearchScreen(searchHistory: searchHistory),
+                                  builder: (context) => SearchScreen(searchHistory: searchHistory, selectedLanguageIndex: selectedLanguageIndex),
                                 ),
                               );
 
