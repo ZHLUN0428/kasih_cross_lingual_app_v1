@@ -125,7 +125,7 @@ class _FoodLayerPageState extends State<FoodLayerPage> {
                         zhName,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 24 / textScale,
+                          fontSize: 22 / textScale,
                           color: Colors.black,
                         ),
                       ),

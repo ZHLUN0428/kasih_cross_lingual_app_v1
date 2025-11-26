@@ -41,6 +41,7 @@ class _PhrasesState extends State<Phrases> {
   SwiperController swiperController = SwiperController();
   bool _pathsProcessed = false;
   bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
@@ -54,32 +55,32 @@ class _PhrasesState extends State<Phrases> {
       }
 
       // If search is enabled, navigate to the SearchResultsPage
-      if (widget.search) {
-        // ignore: use_build_context_synchronously
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Search - Under Construction")),
-        );
-        // Navigator.pushReplacement(
-        //   context,
-        //   PageRouteBuilder(
-        //     pageBuilder: (context, animation, secondaryAnimation) =>
-        //         SearchResultsPage(
-        //       name: widget.name,
-        //       audioPlayerService: widget.audioPlayerService,
-        //       isPhrases: true,
-        //     ),
-        //     transitionsBuilder:
-        //         (context, animation, secondaryAnimation, child) {
-        //       return FadeTransition(
-        //         opacity: animation,
-        //         child: child,
-        //       );
-        //     },
-        //     transitionDuration: const Duration(
-        //         milliseconds: 400), // Subtle fade effect duration
-        //   ),
-        // );
-      }
+      // if (widget.search) {
+      //   // ignore: use_build_context_synchronously
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     SnackBar(content: Text("Search - Under Construction")),
+      //   );
+      //   // Navigator.pushReplacement(
+      //   //   context,
+      //   //   PageRouteBuilder(
+      //   //     pageBuilder: (context, animation, secondaryAnimation) =>
+      //   //         SearchResultsPage(
+      //   //       name: widget.name,
+      //   //       audioPlayerService: widget.audioPlayerService,
+      //   //       isPhrases: true,
+      //   //     ),
+      //   //     transitionsBuilder:
+      //   //         (context, animation, secondaryAnimation, child) {
+      //   //       return FadeTransition(
+      //   //         opacity: animation,
+      //   //         child: child,
+      //   //       );
+      //   //     },
+      //   //     transitionDuration: const Duration(
+      //   //         milliseconds: 400), // Subtle fade effect duration
+      //   //   ),
+      //   // );
+      // }
     });
 
     // Set inCardState after loadCards completes
@@ -94,11 +95,36 @@ class _PhrasesState extends State<Phrases> {
       cards = allCards
           .where((card) => card['category'] == widget.category)
           .toList();
+
+      print(cards);
     });
-    _processCardPaths();
+    await _processCardPaths();
+
+    // 🔍 如果是從搜尋來的，試著定位到那張卡
+    if (widget.search) {
+      final targetText = widget.name.first.trim();
+      print(widget.category);
+      print(widget.name);
+      print('Searching for card with text: $targetText');
+      final idx = cards.indexWhere((c) =>
+          (c['zh']?.trim() == targetText) ||
+          (c['en']?.trim() == targetText) ||
+          (c['id']?.trim() == targetText) ||
+          (c['tai']?.trim() == targetText) ||
+          (c['hakka']?.trim() == targetText));
+      for (var c in cards) {
+        print('🔍 Compare "${c['zh']}" (${c['zh']!.codeUnits})  vs  "$targetText" (${targetText.codeUnits})');
+      }
+      if (idx != -1) {
+        setState(() {
+          currentIndex = idx;
+          print('Found target card at index: $currentIndex');
+        });
+      }
+    }
   }
 
-  void _processCardPaths() async {
+  Future<void> _processCardPaths() async {
     if (_pathsProcessed) return; // Exit if already processed
 
     // Get the absolute path to the app's document directory

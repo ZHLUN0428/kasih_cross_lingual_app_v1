@@ -41,11 +41,12 @@ class _CardsLayoutState extends State<CardsLayout> {
   // List to maintain the order of languages
   SharedPreferences? _prefs;
   static const String _firstTimeKey = 'first_time_open_card';
+
   @override
   void initState() {
     super.initState();
     _initializePreferences();
-    _pageController = PageController(initialPage: infinitePagesCount ~/ 2);
+    _pageController = PageController(initialPage: widget.currentIndex);
     _loadLanguageOrder();
   }
 
@@ -94,6 +95,7 @@ class _CardsLayoutState extends State<CardsLayout> {
       controller: _pageController,
       itemBuilder: (context, index) {
         final realIndex = index % widget.cards.length;
+        print('Widget cards length: ${widget.cards.length}');
 
         return SingleChildScrollView(
           child: Column(

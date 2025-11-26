@@ -1,82 +1,412 @@
 [
   {
     "zh_name" : "白粥",
-    "ind_name" : "bubur polos",
+    "ind_name" : "Bubur polos",
     "yt_link": "https://www.youtube.com/watch?v=XO5_-9gPjQw",
     "img": "assets/recipe/白粥.png",
     "ingredient": "米、水",
-    "ind_ingredient": "nasi, air"
+    "ind_ingredient": "nasi, air",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "廣東粥",
-    "ind_name" : "bubur style kanton",
+    "ind_name" : "Bubur style kanton",
     "yt_link": "https://www.youtube.com/watch?v=ik1hsITgxzk",
     "img": "assets/recipe/廣東粥.png",
     "ingredient": "雞蛋、肉絲、米",
-    "ind_ingredient": "Telur, daging babi suwir, nasi"
+    "ind_ingredient": "Telur, daging babi suwir, nasi",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "皮蛋瘦肉粥",
-    "ind_name" : "bubur ayam tambah telur pitan",
+    "ind_name" : "Bubur ayam tambah telur pitan",
     "yt_link": "https://www.youtube.com/watch?v=0JjJCH18_GU",
     "img": "assets/recipe/皮蛋瘦肉粥.png",
     "ingredient": "皮蛋、豬肉",
-    "ind_ingredient": "Telur yang diawetkan, daging babi"
+    "ind_ingredient": "Telur yang diawetkan, daging babi",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "海鮮粥",
-    "ind_name" : "sup ikan bandeng",
+    "ind_name" : "Sup ikan bandeng",
     "yt_link": "https://www.youtube.com/watch?v=PijuX9YT710",
     "img": "assets/recipe/海鮮粥.png",
     "ingredient": "海鮮料、米、雞蛋",
-    "ind_ingredient": "Makanan laut, nasi, telur"
+    "ind_ingredient": "Makanan laut, nasi, telur",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "虱目魚湯",
-    "ind_name" : "bubur polos",
+    "ind_name" : "Bubur polos",
     "yt_link": "https://www.youtube.com/watch?v=LMXh9eHV-AQ",
     "img": "assets/recipe/虱目魚湯.png",
     "ingredient": "虱目魚、水、薑絲、蔥",
-    "ind_ingredient": "Bandeng, air, jahe suwir, daun bawang"
+    "ind_ingredient": "Bandeng, air, jahe suwir, daun bawang",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "蛋花湯",
-    "ind_name" : "sup telur",
+    "ind_name" : "Sup telur",
     "yt_link": "https://www.youtube.com/watch?v=OVK4ffe5hG4",
     "img": "assets/recipe/蛋花湯.png",
     "ingredient": "雞蛋、水、蔥",
-    "ind_ingredient": "Telur, air, daun bawang"
+    "ind_ingredient": "Telur, air, daun bawang",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "水餃",
-    "ind_name" : "pangsit",
+    "ind_name" : "Pangsit",
     "yt_link": "https://www.youtube.com/watch?v=XcwgwOQZpCE",
     "img": "assets/recipe/水餃.png",
     "ingredient": "絞肉、水、蔥",
-    "ind_ingredient": "Daging giling, air, daun bawang"
+    "ind_ingredient": "Daging giling, air, daun bawang",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "酸辣湯",
-    "ind_name" : "sup asam pedas",
+    "ind_name" : "Sup asam pedas",
     "yt_link": "https://www.youtube.com/watch?v=YrXVf0rlYHw",
     "img": "assets/recipe/酸辣湯.png",
     "ingredient": "勾芡、水、豬血、豆腐、醋",
-    "ind_ingredient": "Pengental, air, darah babi, tahu, cuka"
+    "ind_ingredient": "Pengental, air, darah babi, tahu, cuka",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "青菜湯",
-    "ind_name" : "sup sayur tahu dengan telur",
+    "ind_name" : "Sup sayur tahu dengan telur",
     "yt_link": "https://www.youtube.com/watch?v=-ZLP_4eiYwQ",
     "img": "assets/recipe/青菜湯.png",
     "ingredient": "青菜、水",
-    "ind_ingredient": "sayuran, air"
+    "ind_ingredient": "sayuran, air",
+    "seasoning": "",
+    "ind_seasoning": ""
   },
   {
     "zh_name" : "紅油抄手",
-    "ind_name" : "pangsit minyak merah",
+    "ind_name" : "Pangsit minyak merah",
     "yt_link": "https://www.youtube.com/watch?v=hshwW6-kv2M",
     "img": "assets/recipe/紅油抄手.png",
     "ingredient": "絞肉、紅油",
-    "ind_ingredient": "daging giling, minyak merah"
+    "ind_ingredient": "daging giling, minyak merah",
+    "seasoning": "",
+    "ind_seasoning": ""
+  },
+  {
+    "zh_name" : "客家油燜筍",
+    "ind_name" : "Rebung tumis Hakka",
+    "yt_link": "https://youtu.be/nfa8nueVPn0?si=4naTZC_yNLnEBuxt",
+    "img": "assets/recipe/客家油燜筍.png",
+    "ingredient": "福菜、桂竹筍、蒜頭",
+    "ind_ingredient": "sayur asin, rebung, bawang putih",
+    "seasoning": "冰糖、香蔥鵝油、雞高湯",
+    "ind_seasoning": "gula batu, minyak bawang, kaldu ayam"
+  },
+  {
+    "zh_name" : "客家鹹湯圓",
+    "ind_name" : "Sup bola ketan asin Hakka",
+    "yt_link": "https://youtu.be/EDyoEVUEhKo?si=-0LlKGLjs2cUBl7y",
+    "img": "assets/recipe/客家鹹湯圓.png",
+    "ingredient": "小湯圓（或鮮肉湯圓）、乾香菇、蝦米、肉絲、韭菜、茼蒿",
+    "ind_ingredient": "bola ketan kecil, jamur kering, udang kering, daging iris, kucai, sayur tongho",
+    "seasoning": "醬油、米酒、太白粉、鹽、胡椒粉",
+    "ind_seasoning": "kecap asin, arak masak, tepung tapioka, garam, merica"
+  },
+  {
+    "zh_name" : "客家小炒",
+    "ind_name" : "Tumis Hakka",
+    "yt_link": "https://youtu.be/zYgRpbeWW20?si=pEr3oUmDw0sXqCdc",
+    "img": "assets/recipe/客家小炒.png",
+    "ingredient": "泡發魷魚、五花肉、豆干、蒜苗、芹菜、大辣椒",
+    "ind_ingredient": "cumi kering, daging perut babi, tahu kering, daun bawang putih, seledri, cabai besar",
+    "seasoning": "醬油、米酒、太白粉、鹽、胡椒粉",
+    "ind_seasoning": "kecap asin, arak masak, tepung tapioka, garam, merica"
+  },
+  {
+    "zh_name" : "苦瓜封肉",
+    "ind_name" : "Pare isi daging babi",
+    "yt_link": "https://youtu.be/84dGKizm_QY?si=I3VP95u3PQTx4eh-",
+    "img": "assets/recipe/苦瓜封肉.png",
+    "ingredient": "白玉苦瓜、豬絞肉、脆花瓜、蔥、蒜末",
+    "ind_ingredient": "pare putih, daging giling babi, acar sayur, daun bawang, bawang putih cincang",
+    "seasoning": "薄鹽醬油、白胡椒、塩巴",
+    "ind_seasoning": "kecap asin ringan, merica putih, garam"
+  },
+  {
+    "zh_name" : "梅干扣肉",
+    "ind_name" : "Daging perut babi dengan sayur asin kering",
+    "yt_link": "https://youtu.be/mQx9dEyuwiw?si=HeY7zEggO5R6R_dJ",
+    "img": "assets/recipe/梅干扣肉.png",
+    "ingredient": "五花肉、梅干菜、蒜頭、老薑、辣椒、香菜",
+    "ind_ingredient": "daging perut babi, sayur asin kering, bawang putih, jahe tua, cabai, ketumbar",
+    "seasoning": "醬油、蠔油、紹興酒、五香粉、冰糖、米酒、白胡椒粉、水",
+    "ind_seasoning": "kecap asin, saus tiram, arak Shaoxing, bubuk five spice, gula batu, arak masak, merica putih, air"
+  },
+  {
+    "zh_name" : "高麗菜芹菜炒客家鹹豬肉",
+    "ind_name" : "Tumis kol seledri babi asin Hakka",
+    "yt_link": "https://youtu.be/qE1xRWvgszA?si=jjo92GW48rUWFa7_",
+    "img": "assets/recipe/高麗菜芹菜炒客家鹹豬肉.png",
+    "ingredient": "芹菜、高麗菜、鹹豬肉、蒜頭",
+    "ind_ingredient": "seledri, kubis, daging babi asin, bawang putih",
+    "seasoning": "鹽、米酒",
+    "ind_seasoning": "garam, arak masak"
+  },
+  {
+    "zh_name" : "客家黃酒煮雞",
+    "ind_name" : "Ayam arak kuning Hakka",
+    "yt_link": "https://youtu.be/pMs4JSugQXM?si=5ryh_Lppzge--Z5r",
+    "img": "assets/recipe/客家黃酒煮雞.png",
+    "ingredient": "鮮雞、木耳、紅棗、杞子、薑",
+    "ind_ingredient": "ayam segar, jamur kuping, kurma merah, goji berry, jahe",
+    "seasoning": "麻油、黑糯米酒、水、鹽",
+    "ind_seasoning": "minyak wijen, arak ketan hitam, air, garam"
+  },
+  {
+    "zh_name" : "客家雞酒",
+    "ind_name" : "Ayam arak Hakka",
+    "yt_link": "https://youtu.be/bbq4fqQ5nwU?si=XIAETi3tu5pfs9DU",
+    "img": "assets/recipe/客家雞酒.png",
+    "ingredient": "土雞、薑片",
+    "ind_ingredient": "ayam kampung, irisan jahe",
+    "seasoning": "香油、米酒、麻油、薑片",
+    "ind_seasoning": "minyak wijen, arak masak, minyak wijen, irisan jahe"
+  },
+  {
+    "zh_name" : "客家菜包(豬籠粄)",
+    "ind_name" : "Kue isi sayur Hakka",
+    "yt_link": "https://youtu.be/IeuGaBEbwvE?si=hCVI6DQ_9wmEBITr",
+    "img": "assets/recipe/客家菜包.png",
+    "ingredient": "紅蔥頭、香菇、蝦米、豆乾、白蘿蔔、糯米粉、在來米粉",
+    "ind_ingredient": "bawang merah, jamur, udang kering, tahu kering, lobak putih, tepung ketan, tepung beras",
+    "seasoning": "油、鹽、醬油、醬油膏、白胡椒粉、香油、糖、水",
+    "ind_seasoning": "minyak, garam, kecap asin, kecap kental, merica putih, minyak wijen, gula, air"
+  },
+  {
+    "zh_name" : "客家九層糕",
+    "ind_name" : "Kue lapis Hakka",
+    "yt_link": "https://youtu.be/pM0sdb9s4SM?si=x0Qe1OSkaQvFHKbO",
+    "img": "assets/recipe/客家九層糕.png",
+    "ingredient": "在來米粉、糯米粉、地瓜粉、黑糖",
+    "ind_ingredient": "tepung beras, tepung ketan, tepung ubi, gula hitam",
+    "seasoning": "黑糖、二砂糖、水、冷水、熱水",
+    "ind_seasoning": "gula hitam, gula pasir kasar, air, air dingin, air panas"
+  },
+  {
+    "zh_name" : "客家粢粑",
+    "ind_name" : "Kue ketan Hakka",
+    "yt_link": "https://youtu.be/H_wwZhPC0i0?si=Vk5ft45S-XNMQb6Q",
+    "img": "assets/recipe/客家粢粑.png",
+    "ingredient": "糯米粉",
+    "ind_ingredient": "tepung ketan",
+    "seasoning": "水",
+    "ind_seasoning": "air"
+  },
+  {
+    "zh_name" : "客家板條",
+    "ind_name" : "Kwetiau Hakka",
+    "yt_link": "https://youtu.be/nn1pDVqbuZA?si=ek3Og4BZbLF4V7Kn",
+    "img": "assets/recipe/客家板條.png",
+    "ingredient": "板條、韭菜、蝦仁、干香菇",
+    "ind_ingredient": "kwetiau, kucai, udang, jamur kering",
+    "seasoning": "醬油、鹽巴、胡椒粉、水、米酒",
+    "ind_seasoning": "kecap asin, garam, merica, air, arak masak"
+  },
+  {
+    "zh_name" : "客家鹹豬肉",
+    "ind_name" : "Daging babi asin Hakka",
+    "yt_link": "https://youtu.be/5GTGMvc1ZCA?si=jJiDXiSO42ITVAHf",
+    "img": "assets/recipe/客家鹹豬肉.png",
+    "ingredient": "帶皮三層肉",
+    "ind_ingredient": "daging perut babi berkulit",
+    "seasoning": "醃肉粉、米酒",
+    "ind_seasoning": "bumbu rendaman, arak masak"
+  },
+  {
+    "zh_name" : "薑絲炒大腸",
+    "ind_name" : "Tumis usus babi jahe iris",
+    "yt_link": "https://youtu.be/49v0VSljRcQ?si=xYHq_5niB-kvlJkF",
+    "img": "assets/recipe/薑絲炒大腸.png",
+    "ingredient": "大腸、酸菜、蒜頭、薑絲、辣椒、蔥",
+    "ind_ingredient": "usus babi, sayur asin, bawang putih, jahe iris, cabai, daun bawang",
+    "seasoning": "麵粉、鹽、啤酒、水、黃豆醬、小麻油、沙拉油、糖、白醋、米酒",
+    "ind_seasoning": "tepung, garam, bir, air, saus kedelai, minyak wijen, minyak goreng, gula, cuka putih, arak masak"
+  },
+  {
+    "zh_name" : "冬瓜封",
+    "ind_name" : "Labu putih isi",
+    "yt_link": "https://youtu.be/1VvSoScCRj8?si=x44bTGAz-yfUfNDU",
+    "img": "assets/recipe/冬瓜封.png",
+    "ingredient": "迷你冬瓜、蒜頭",
+    "ind_ingredient": "labu putih mini, bawang putih",
+    "seasoning": "滷肉醬汁、醬油、水",
+    "ind_seasoning": "saus daging rebus, kecap asin, air"
+  },
+  {
+    "zh_name" : "高麗菜封",
+    "ind_name" : "Kol isi rebus",
+    "yt_link": "https://youtu.be/0co1A8M6ly8?si=SBShPPcE1Y93gFjj",
+    "img": "assets/recipe/高麗菜封.png",
+    "ingredient": "高麗菜、蔥、八角、辣椒、薑片",
+    "ind_ingredient": "kubis, daun bawang, pekak, cabai, irisan jahe",
+    "seasoning": "八角、黃豆醬、醬油、鹽巴、糖",
+    "ind_seasoning": "pekak, saus kedelai, kecap asin, garam, gula"
+  },
+  {
+    "zh_name" : "酸菜鴨肉湯",
+    "ind_name" : "Sup bebek sayur asin",
+    "yt_link": "https://youtu.be/8Lj-0GfWePQ?si=ZXDfshKvwDpOkt7W",
+    "img": "assets/recipe/酸菜鴨肉湯.png",
+    "ingredient": "鴨、老薑、烏殼筍、酸菜",
+    "ind_ingredient": "bebek, jahe tua, rebung hitam, sayur asin",
+    "seasoning": "油、米酒、鹽、白糖",
+    "ind_seasoning": "minyak, arak masak, garam, gula"
+  },
+  {
+    "zh_name" : "客家福菜雞骨湯",
+    "ind_name" : "Sup tulang ayam sayur asin Hakka",
+    "yt_link": "https://youtu.be/ebdoMGyG15Q?si=HClka-DUIEN2Q2yt",
+    "img": "assets/recipe/客家福菜雞骨湯.png",
+    "ingredient": "客家福菜、雞胸骨",
+    "ind_ingredient": "sayur asin Hakka, tulang dada ayam",
+    "seasoning": "水",
+    "ind_seasoning": "air"
+  },
+  {
+    "zh_name" : "客家福菜排骨湯",
+    "ind_name" : "Sup iga babi sayur asin Hakka",
+    "yt_link": "https://youtu.be/RCKo2y-e8Lc?si=COOJj0jAhdmdZZrj",
+    "img": "assets/recipe/客家福菜排骨湯.png",
+    "ingredient": "客家福菜、豬排骨",
+    "ind_ingredient": "sayur asin Hakka, iga babi",
+    "seasoning": "",
+    "ind_seasoning": ""
+  },
+  {
+    "zh_name" : "鹹菜排骨湯",
+    "ind_name" : "Sup iga babi sayur asin",
+    "yt_link": "https://youtu.be/ROLzx36tdE4?si=o5ZilmtuMNrEAYX9",
+    "img": "assets/recipe/鹹菜排骨湯.png",
+    "ingredient": "鹹菜、排骨、薑",
+    "ind_ingredient": "sayur asin, iga babi, jahe",
+    "seasoning": "干貝粉",
+    "ind_seasoning": "bubuk kaldu kerang"
+  },
+  {
+    "zh_name" : "紅糟鴨",
+    "ind_name" : "Bebek hong zao",
+    "yt_link": "https://youtu.be/EpyaVxAA49s?si=zvMZxr3w_s8IAUmD",
+    "img": "assets/recipe/紅糟鴨.png",
+    "ingredient": "糯米、紅麴、鴨",
+    "ind_ingredient": "beras ketan, ragi merah, bebek",
+    "seasoning": "鹽巴、冰糖、米酒、紅糟",
+    "ind_seasoning": "garam, gula batu, arak masak, hong zao"
+  },
+  {
+    "zh_name" : "客家釀豆腐",
+    "ind_name" : "Tahu isi daging Hakka",
+    "yt_link": "https://youtu.be/Ib-xu24ZbcM?si=0uhk5z1rVtZt2beG",
+    "img": "assets/recipe/客家釀豆腐.png",
+    "ingredient": "板豆腐、青蔥、豬絞肉、蒜頭、辣椒、薑",
+    "ind_ingredient": "tahu keras, daun bawang, daging giling, bawang putih, cabai, jahe",
+    "seasoning": "醬油、香油、太白粉、白胡椒粉、鹽巴、蠔油、砂糖、水、太白粉水",
+    "ind_seasoning": "kecap asin, minyak wijen, tepung tapioka, merica putih, garam, saus tiram, gula, air, larutan tepung tapioka"
+  },
+  {
+    "zh_name" : "客家算盤子",
+    "ind_name" : "Kue suan pan zi Hakka",
+    "yt_link": "https://youtu.be/JoltFPDT2z8?si=j_Cj5Q5g7S65lolv",
+    "img": "assets/recipe/客家算盤子.png",
+    "ingredient": "芋頭、糯米粉、木薯粉、豬絞肉、乾香菇、小黃豆乾、蝦米、紅蔥頭、蒜頭、辣椒、青蔥",
+    "ind_ingredient": "talas, tepung ketan, tepung tapioka, daging giling, jamur kering, kacang kedelai kering, udang kering, bawang merah, bawang putih, cabai, daun bawang",
+    "seasoning": "鹽、香油、醬油膏、醬油、砂糖、白胡椒、雞高湯、豬油、油蔥醬",
+    "ind_seasoning": "garam, minyak wijen, kecap kental, kecap asin, gula, merica putih, kaldu ayam, minyak babi, saus bawang goreng"
+  },
+  {
+    "zh_name" : "客家炒米粉",
+    "ind_name" : "Bihun goreng Hakka",
+    "yt_link": "https://youtu.be/V9QOgRPRy1E?si=1lG711mAScDIY_bb",
+    "img": "assets/recipe/客家炒米粉.png",
+    "ingredient": "米粉、綠豆芽菜、高麗菜、韭菜、紅蔥頭、蒜頭、乾香菇、辣椒、豬肉絲、紅蘿蔔、蝦米、芹菜珠",
+    "ind_ingredient": "bihun, kecambah, kubis, kucai, bawang merah, bawang putih, jamur kering, cabai, daging babi iris, wortel, udang kering, seledri cincang",
+    "seasoning": "香油、白胡椒、醬油、白糖、米酒、高湯、蔥油醬、玉米粉、水、香菇水",
+    "ind_seasoning": "minyak wijen, merica putih, kecap asin, gula, arak masak, kaldu, saus bawang goreng, tepung jagung, air, air rendaman jamur"
+  },
+  {
+    "zh_name" : "米苔目(湯) ",
+    "ind_name" : "Sup mi tai mu",
+    "yt_link": "https://youtu.be/R82WcATqaRg?si=w2Go6KNJ8wtT3CJy",
+    "img": "assets/recipe/米苔目.png",
+    "ingredient": "米苔目、肉燥、韭菜、豆芽菜、胡蘿蔔絲、油蔥酥、芹菜、辣椒、柴魚片",
+    "ind_ingredient": "mi tai mu, daging cincang, kucai, kecambah, wortel iris, bawang goreng, seledri, cabai, katsuobushi",
+    "seasoning": "柴魚高湯、水、油蔥酥",
+    "ind_seasoning": "kaldu katsuobushi, air, bawang goreng"
+  },
+  {
+    "zh_name" : "客家水粄",
+    "ind_name" : "Kue gula hitam Hakka",
+    "yt_link": "https://youtu.be/wike0dja7eo?si=7UawEDswnBx9iPle",
+    "img": "assets/recipe/客家水粄.png",
+    "ingredient": "豆干、韭菜花、蒜頭、蝦米、辣椒、紅蔥頭、在來米粉、玉米粉、黑糖",
+    "ind_ingredient": "tahu kering, bunga kucai, bawang putih, udang kering, cabai, bawang merah, tepung beras, tepung jagung, gula hitam",
+    "seasoning": "米酒、白胡椒、鹽、醬油膏、砂糖、水、豬油、冷水、在來米粉、玉米粉、熱水、黑糖",
+    "ind_seasoning": "arak masak, merica putih, garam, kecap kental, gula, air, minyak babi, air dingin, tepung beras, tepung jagung, air panas, gula hitam"
+  },
+  {
+    "zh_name" : "冬瓜蜆仔湯",
+    "ind_name" : "Sup labu putih kerang kecil",
+    "yt_link": "https://youtu.be/qYfmzoz-H5g?si=zRc8UT4S_MOHQLK_",
+    "img": "assets/recipe/冬瓜蜆仔湯.png",
+    "ingredient": "蜆仔、冬瓜、嫩薑絲",
+    "ind_ingredient": "kerang kecil, labu putih, jahe iris tipis",
+    "seasoning": "米酒、鹽",
+    "ind_seasoning": "arak masak, garam"
+  },
+  {
+    "zh_name" : "醃鹹蜆仔",
+    "ind_name" : "Kerang kecil asin rendam",
+    "yt_link": "https://youtu.be/7Vlzt6xf4ec?si=jcfbG5wuq59VWks6",
+    "img": "assets/recipe/醃鹹蜆仔.png",
+    "ingredient": "黃金蜆、蒜頭、大辣椒、薑片、話梅",
+    "ind_ingredient": "kerang emas, bawang putih, cabai besar, irisan jahe, plum kering",
+    "seasoning": "醬油露、米酒、白胡椒粉、蜆湯",
+    "ind_seasoning": "kecap asin cair, arak masak, merica putih, kuah kaldu kerang"
+  },
+  {
+    "zh_name" : "艾粄(艾草糕)",
+    "ind_name" : "Kue ai cao Hakka",
+    "yt_link": "https://youtu.be/ZX3DQNZjKdI?si=V1a9v4VWMUMehZ3D",
+    "img": "assets/recipe/艾粄.png",
+    "ingredient": "原生種艾草、糯米粉、蘿蔔絲、蝦皮、蒜末、柚子葉",
+    "ind_ingredient": "daun ai liar, tepung ketan, irisan lobak, udang kecil, bawang putih cincang, daun jeruk bali",
+    "seasoning": "水、糖、油、龜甲萬醬油、鹽、胡椒粉、五香粉",
+    "ind_seasoning": "air, gula, minyak, kecap asin Kikkoman, garam, merica, bubuk five spice"
+  },
+  {
+    "zh_name" : "客家黑糖糕",
+    "ind_name" : "Kue gula merah Hakka",
+    "yt_link": "https://youtu.be/q_JcE2dcoRU?si=DcF7PriHkVSjBfcA",
+    "img": "assets/recipe/客家黑糖糕.png",
+    "ingredient": "蓬萊米粉、糯米粉、酵母、白芝麻、黑糖",
+    "ind_ingredient": "tepung beras japonica, tepung ketan, ragi, wijen putih, gula hitam",
+    "seasoning": "黑糖、溫水",
+    "ind_seasoning": "gula hitam, air hangat"
+  },
+  {
+    "zh_name" : "客家粄粽",
+    "ind_name" : "Bakcang tepung beras Hakka",
+    "yt_link": "https://youtu.be/OUpBKvGQSqc?si=Wfz-y6WFmiRsN1Kc",
+    "img": "assets/recipe/客家粄粽.png",
+    "ingredient": "粽葉、棉繩、豬絞肉、香菇丁、蝦米、紅蔥頭、豆乾丁、油蔥酥、蘿蔔乾、糯米粉、蓬萊米粉",
+    "ind_ingredient": "daun pembungkus, tali kapas, daging giling, jamur cincang, udang kering, bawang merah, tahu cincang, bawang goreng, lobak kering, tepung ketan, tepung beras",
+    "seasoning": "沙拉油、五香粉、胡椒粉、醬油、味霖、水、糖",
+    "ind_seasoning": "minyak salad, bubuk five spice, merica, kecap asin, mirin, air, gula"
   }
 ]

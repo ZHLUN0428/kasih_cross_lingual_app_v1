@@ -11,6 +11,8 @@ import 'package:kasih_cross_lingual_app/app/appBar.dart';
 import 'widgets/play_language_voice.dart';
 import 'data/cards_list_data.dart';
 import 'phrases.dart';
+import 'package:kasih_cross_lingual_app/features/resources/presentation/search_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UsefulPhrases extends StatefulWidget {
   const UsefulPhrases({super.key, required this.path, required this.audioPlayerService});
@@ -23,7 +25,33 @@ class UsefulPhrases extends StatefulWidget {
 }
 
 class _UsefulPhrasesState extends State<UsefulPhrases> {
+  Map<String, List<String>> searchHistory = {
+    'phrases': [],
+    'sentences': [],
+  };
   final double listMargin = 20.0;
+
+  @override
+  void initState() {
+    super.initState();
+    loadSearchHistory(); // Load search history when the widget is initialized
+  }
+
+  // Load search history from local storage
+  Future<void> loadSearchHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      // Use a unique key for the music page search history
+      searchHistory[widget.path[0]] = prefs.getStringList('phrasesSearchHistory') ?? [];
+    });
+  }
+
+  // Save search history to local storage
+  Future<void> saveSearchHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    // Use the same unique key to save the search history
+    await prefs.setStringList('phrasesSearchHistory', searchHistory[widget.path[0]]!);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +60,6 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     final double contextWidth = MediaQuery.of(context).size.width;
 
     final double textScale = MediaQuery.of(context).textScaler.scale(1);
-
 
     // data list build in build widget, so it can update its translation after changing pages
 
@@ -126,7 +153,23 @@ class _UsefulPhrasesState extends State<UsefulPhrases> {
     ];
 
     return Scaffold(
-      appBar: buildAppBar(context),
+      appBar: buildAppBar(
+        context,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search, color: Colors.white),
+            onPressed: () {
+              print(widget.path);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SearchScreen(path: widget.path, searchHistory: searchHistory[widget.path[0]]!), // pass path to check whether it is phrases or sentences
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: Container(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(

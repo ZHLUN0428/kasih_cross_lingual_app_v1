@@ -52,6 +52,8 @@ Future<List<Map<String, String>>> findPhrasesCard(String type, String query) asy
         (map["id"]?.toLowerCase().contains(lowerQuery) ?? false) ||
         (map["en"]?.toLowerCase().contains(lowerQuery) ?? false) ||
         (map["tai"]?.toLowerCase().contains(lowerQuery) ?? false) ||
-        (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false);
+        (map["tailo"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["hakka"]?.toLowerCase().contains(lowerQuery) ?? false) ||
+        (map["hakka_pinyin"]?.toLowerCase().contains(lowerQuery) ?? false);
   }).toList() ?? [];
 }

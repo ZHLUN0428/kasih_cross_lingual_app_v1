@@ -2,7 +2,7 @@ name: kasih_cross_lingual_app
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 3.0.0+49
 
 environment:
   sdk: ^3.9.2
