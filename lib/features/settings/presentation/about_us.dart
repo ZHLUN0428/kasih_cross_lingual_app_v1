@@ -189,6 +189,34 @@ class _AboutUsState extends State<AboutUs> {
               ),
             ),
 
+            const SizedBox(height: 12),
+            Card(
+              elevation: 4,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              color: Colors.purple[50],
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const [
+                    Text(
+                      '補助單位：客家委員會',
+                      style: TextStyle(
+                          fontSize: 15.0, fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      '執行單位：國立成功大學 資訊工程學系 客華台英印尼語多語健樂溝通服務App開發計畫 (2025-2026)',
+                      style: TextStyle(
+                          fontSize: 15.0, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
             const SizedBox(height: 20),
 
             _buildSection("計畫主持人／研究團隊", nckuMedicContacts, contextWidth),
