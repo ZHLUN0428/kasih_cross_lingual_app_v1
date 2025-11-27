@@ -311,7 +311,7 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
     } else if (language.tr() == taiwanese) {
       language = 'TA';
     } else if (language.tr() == english) {
-      language = '';
+      language = 'EN';
     } else if (language.tr() == indonesian) {
       language = 'IND';
     } else if (language.tr() == hakka) {
@@ -561,8 +561,8 @@ class _MusicPlayerPageState extends State<MusicPlayerPage> {
 
                     return ListTile(
                       leading: Container(
-                        width: 50.0,
-                        height: 50.0,
+                        width: 80.0,
+                        height: 150.0,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8.0),
                           image: DecorationImage(
