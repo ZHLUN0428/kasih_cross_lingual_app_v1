@@ -121,7 +121,7 @@
   "TRANS_TUTORIAL_HISTORY": "在此查看您的翻譯記錄。",
   "TRANS_TUTORIAL_STT": "點擊此處說話並翻譯您的語音輸入。",
   "TRANS_TUTORIAL_FAVOURITE": "在此查看您收藏的翻譯。",
-  "ALERT_ERROR_TITLE": "糟了個糕...",
+  "ALERT_ERROR_TITLE": "錯誤",
   "ALERT_ERROR_CONTENT": "出錯了，等等再試試唄～",
   "ALERT_DELETE_TRANSLATION": "刪除此譯文？",
   "ALERT_DELETE_TRANSLATION_CONTENT": "你確定要刪除此譯文？\n此動作不可返回喔！",
@@ -347,8 +347,8 @@
   "SEARCH_TEXT": "搜索",
   "SEARCH_RESULTS": "搜索结果",
   "NO_RECOMMENDATIONS": "没有可用的推荐。",
-  "RECOMMENDED_SONGS": "推荐歌曲",
-  "SEARCH_HISTORY": "搜索历史",
+  "RECOMMENDED_SONGS": "推薦歌曲",
+  "SEARCH_HISTORY": "搜索歷史",
   "NO_SEARCH_HISTORY": "没有可用的搜索历史。",
   "RES_LIVE_LEARNING_AREA_NO_QUERY_INSERT": "请输入要搜索的文字。"
 }
